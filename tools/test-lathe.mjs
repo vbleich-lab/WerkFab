@@ -20,6 +20,13 @@ for (const cycles of [false, true]) {
   g.setup = st;
   if (!cycles) for (const op of g.ops) { const r = g.results.get(op.id); ok(`Erzeugt: ${op.name}`, r && !r.error && r.moves?.length > 0, r?.error || ''); }
   if (!cycles) {
+    // boring with a pre-drilled hole wider than every bore of the model: a message, not an empty toolpath
+    const p2 = JSON.parse(JSON.stringify(p)), b2 = p2.cam.ops.find(o => o.type === 'tbore');
+    b2.startDia = 150;
+    const g2 = cam.generateSetup(p2, bodies, p2.cam.setups.find(x => x.id === st.id) || st, null, null), r2 = g2.results.get(b2.id);
+    ok('Innendrehen ohne Bohrung im Modell: Meldung statt leerer Bahn', /keine Bohrung/.test(r2?.error || ''), r2?.error || 'kein Fehler, ' + (r2?.moves?.length ?? '–') + ' Bewegungen');
+  }
+  if (!cycles) {
     // distance of a point from a polyline
     const distTo = (q, pts, closed) => {
       let d = Infinity;

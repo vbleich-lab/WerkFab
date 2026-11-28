@@ -1,0 +1,14 @@
+{
+"Farbdesign": "Thème de couleurs",
+"Farbdesign als Datei": "Thème de couleurs en fichier",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "Thème de couleurs, couleurs, icônes, forme et police de l’interface dans un seul fichier – pour le partager ou l’utiliser sur un autre ordinateur",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "Thème de couleurs chargé – il prend effet avec « Appliquer ».",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "Ce fichier ne contient pas de thème de couleurs WerkFab.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "Le modèle ne comporte aucun perçage plus grand que l'avant-trou Ø{0} – rien à tourner",
+"Fläche anklicken: an jedem Klickpunkt entsteht die Durchgangsbohrung für die Schraube (ISO 273, Reihe mittel) durch alle Teile, die dort aufeinanderliegen – für Senkschrauben mit 90°-Senkung, für Zylinderschrauben auf Wunsch mit Senkbohrung (DIN 974-1, Reihe 1) so tief wie der Kopf. Die Schraube sitzt gleich darin. Bohrung und Schraube lassen sich danach im Verlauf ändern.": "Cliquer sur une face : à chaque point cliqué, le perçage de passage pour la vis (ISO 273, série moyenne) est créé à travers toutes les pièces superposées à cet endroit – avec fraisure à 90° pour les vis à tête fraisée, et sur demande avec lamage (DIN 974-1, série 1) aussi profond que la tête pour les vis à tête cylindrique. La vis y est placée directement. Le perçage et la vis peuvent ensuite être modifiés dans la chronologie.",
+"Bohrung Ø {0} mm mit Senkung 90° Ø {1} mm": "Perçage Ø {0} mm avec fraisure 90° Ø {1} mm",
+"Gewebe": "Réseau de nervures",
+"Gewebe: alle offenen Linien einer Skizze werden zu Rippen": "Réseau de nervures : toutes les lignes ouvertes d’une esquisse deviennent des nervures",
+"Gewebe: zuerst eine Skizze mit offenen Linien zeichnen.": "Réseau de nervures : dessiner d’abord une esquisse avec des lignes ouvertes.",
+"Eine Kunststoffregel legt Wandstärke, Formschräge, Mindestradius und Verhältnisse für Rippen und Dome fest. Zugewiesen an einen Körper gibt sie die Vorgaben für Schale, Rippe, Gewebe und Ansatz; „Konstruktion prüfen“ meldet Abweichungen.": "Une règle plastique définit l’épaisseur de paroi, la dépouille, le rayon minimal et les rapports pour nervures et bossages. Affectée à un corps, elle fournit les valeurs par défaut pour Coque, Nervure, Réseau de nervures et Bossage ; « Vérifier la conception » signale les écarts."
+}

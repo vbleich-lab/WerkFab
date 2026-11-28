@@ -1,0 +1,18 @@
+{
+"Farbdesign": "Тема боја",
+"Farbdesign als Datei": "Тема боја као датотека",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "Тема боја, боје, симболи, облик и фонт интерфејса у једној датотеци – за прослеђивање или за други рачунар",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "Тема боја је учитана – ступа на снагу са „Примени“.",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "Ово није датотека са WerkFab темом боја.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "У моделу нема рупе веће од предбушења Ø{0} – нема шта да се струже",
+"Senkungen": "Упуштања",
+"Bohrung mit Senkung": "Рупа са упуштањем",
+"Ansatz: Schraubdome mit Bohrung an den Punkten einer Skizze": "Испуст: испусти за вијке са рупом на тачкама скице",
+"Ein Dom an jedem Punkt und jedem Kreismittelpunkt der Skizze, mit Bohrung für eine Schraube (Bohrung 0 = voll).": "Испуст на свакој тачки и сваком средишту кружнице у скици, са рупом за вијак (рупа 0 = пун).",
+"Ansatz: zuerst eine Skizze mit Punkten oder Kreisen an den Stellen der Dome zeichnen.": "Испуст: прво нацртајте скицу са тачкама или кружницама на местима испуста.",
+"Dom (× Bohrung)": "Испуст (× рупа)",
+"Eine Kunststoffregel legt Wandstärke, Formschräge, Mindestradius und Verhältnisse für Rippen und Dome fest. Zugewiesen an einen Körper gibt sie die Vorgaben für Schale, Rippe, Gewebe und Ansatz; „Konstruktion prüfen“ meldet Abweichungen.": "Правило за пластику одређује дебљину зида, нагиб, најмањи полупречник и односе за ребра и испусте. Додељено телу, даје подразумеване вредности за љуску, ребро, мрежу ребара и испуст; „Провери конструкцију“ пријављује одступања.",
+"Boden": "Основа",
+"Boden: den gewählten Körper am Ursprung festhalten (erneut: lösen)": "Основа: учврсти изабрано тело у исходишту (поново: ослободи)",
+"{0} ist fest mit dem Ursprung verbunden (Boden).": "{0} је чврсто везано за исходиште (основа)."
+}

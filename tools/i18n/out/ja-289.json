@@ -1,0 +1,15 @@
+{
+"Farbdesign": "カラーテーマ",
+"Farbdesign als Datei": "カラーテーマのファイル",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "インターフェースのカラーテーマ、色、アイコン、形状、フォントを1つのファイルにまとめます – 共有や別のコンピューターへの移行用です",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "カラーテーマを読み込みました – 「適用」で有効になります。",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "これは WerkFab のカラーテーマのファイルではありません。",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "モデルに下穴 Ø{0} より大きい穴がありません – 旋削する箇所がありません",
+"Konische Senkung": "皿穴",
+"Alle Flächen des Merkmals wählen: bei einer Bohrung die Wand (und Senkung, Boden), bei einer Tasche Wände und Boden, bei einem Zapfen Mantel und Stirnfläche. Das Merkmal wandert um X/Y/Z; die alte Stelle wird geschlossen. Geht auch bei importierten STEP-Teilen ohne Verlauf. Beim ersten Mal lädt der große Geometriekern (einige Sekunden).": "フィーチャのすべての面を選択します：穴なら壁面（と座ぐり、底面）、ポケットなら壁面と底面、ボスなら側面と端面。フィーチャはX/Y/Zだけ移動し、元の位置は閉じられます。履歴のないインポートしたSTEP部品でも使えます。初回は大きなジオメトリカーネルを読み込みます（数秒）。",
+"Senkung": "座ぐり",
+"In „{0}“ wurden keine Bohrungen gefunden (gesucht: runde Durchgangs- und Sacklöcher, auch mit Senkung). Bei Netzen vorher „Netz → Körper“ – dort werden Bohrungen zu echten Zylindern.": "「{0}」に穴が見つかりませんでした（対象：丸い貫通穴と止まり穴、座ぐり付きも含む）。メッシュの場合は先に「メッシュ → ボディ」を実行してください – そこで穴が正確な円柱になります。",
+", Senkung Ø {0} × {1}": "、座ぐり Ø {0} × {1}",
+"Die gewählten Bohrungen werden im Körper geschlossen (ein Schritt „Fläche löschen“) und als Bohrungsschritte neu angelegt – gleiche Bohrungen auf einer Fläche teilen sich einen Schritt. Danach lassen sich Durchmesser, Tiefe, Senkung und Lage wie bei jeder Bohrung ändern. Beim ersten Mal lädt der große Geometriekern.": "選択した穴はボディ内で閉じられ（「面を削除」ステップ）、穴フィーチャとして再作成されます – 同じ面上の同一の穴は1つのフィーチャを共有します。その後は通常の穴と同様に直径、深さ、座ぐり、位置を変更できます。初回は大きなジオメトリカーネルを読み込みます。",
+"Auf Boden (Z = 0)": "地面に配置(Z = 0)"
+}

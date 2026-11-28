@@ -11,6 +11,42 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <meta name="theme-color" content="#2b3440">
 <script>
+// Start guard: when the program does not come up (an error while starting – a preference it cannot work with,
+// no 3D graphics on this computer …) it says so instead of leaving half an interface that takes no input, and
+// offers to start with the default preferences. Designs, tools and materials are kept.
+(() => {
+  const KEYS = ['openfab.settings.v1', 'openfab.layout.v2', 'openfab.toolbar.v1', 'openfab.tbsize.v1', 'openfab.tabs.v1', 'openfab.tree.v1', 'openfab.secs.v1', 'openfab.theme', 'openfab.shortcuts.v1', 'openfab.keys.v1'];
+  let box = null, timer = 0;
+  const lang = () => { try { return localStorage.getItem('openfab.lang') || navigator.language || 'en'; } catch { return 'en'; } };
+  const show = err => {
+    if (window.__wfReady || box) return;
+    const de = /^de/i.test(lang());
+    let gl = false;
+    try { const c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { /* no 3D graphics */ }
+    const msg = String((err && (err.message || err)) || '').slice(0, 400);
+    const el = (tag, css, text) => { const e = document.createElement(tag); e.style.cssText = css; if (text) e.textContent = text; return e; };
+    box = el('div', 'position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:rgba(10,13,17,.82);font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:#e8edf2');
+    const card = el('div', 'max-width:620px;margin:16px;padding:22px 24px;border-radius:8px;background:#232a33;border:1px solid #3a4552;box-shadow:0 12px 40px rgba(0,0,0,.5)');
+    card.append(el('div', 'font-size:20px;font-weight:700;margin-bottom:8px', de ? 'WerkFab konnte nicht vollständig starten' : 'WerkFab could not start completely'));
+    if (!gl) card.append(el('p', 'margin:0 0 8px', de ? 'Die 3D-Grafik (WebGL) steht auf diesem Rechner gerade nicht zur Verfügung. Meist hilft es, den Grafiktreiber zu aktualisieren und den Rechner neu zu starten.' : '3D graphics (WebGL) are not available on this computer right now. Updating the graphics driver and restarting the computer usually helps.'));
+    else card.append(el('p', 'margin:0 0 8px', de ? 'Beim Starten ist ein Fehler aufgetreten. Oft liegt es an einer gespeicherten Einstellung: Mit den Standardeinstellungen startet das Programm wieder. Designs, Werkzeuge und Materialien bleiben erhalten.' : 'An error occurred while starting. Often a saved preference is the cause: with the default preferences the program starts again. Designs, tools and materials are kept.'));
+    if (msg) card.append(el('pre', 'margin:0 0 14px;padding:8px 10px;border-radius:4px;background:#171c22;color:#aab6c2;font:12px/1.4 Consolas,monospace;white-space:pre-wrap;word-break:break-word;max-height:120px;overflow:auto', msg));
+    const row = el('div', 'display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end');
+    const btn = (text, primary, fn) => { const b = el('button', 'padding:7px 14px;border-radius:4px;cursor:pointer;font:inherit;border:1px solid ' + (primary ? '#1487e0;background:#1487e0;color:#fff' : '#4a5665;background:transparent;color:#e8edf2'), text); b.onclick = fn; row.append(b); };
+    btn(de ? 'Schließen' : 'Close', false, () => { box.remove(); });
+    btn(de ? 'Neu laden' : 'Reload', false, () => location.reload());
+    btn(de ? 'Mit Standardeinstellungen starten' : 'Start with default preferences', true, () => { try { for (const k of KEYS) localStorage.removeItem(k); } catch { /* storage unavailable */ } location.reload(); });
+    card.append(row); box.append(card); (document.body || document.documentElement).append(box);
+  };
+  // the start module failed: at once; any other error before the program is up: when it is still not up a little later
+  window.__wfFail = show;
+  const later = err => { if (!window.__wfReady && !timer) timer = setTimeout(() => show(err), 8000); };
+  addEventListener('error', e => later(e.error || e.message));
+  addEventListener('unhandledrejection', e => later(e.reason));
+  window.__wfUp = () => { window.__wfReady = true; clearTimeout(timer); box?.remove(); };
+})();
+</script>
+<script>
 // Browser version: the service worker (only in the built web package) keeps the app available offline.
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   addEventListener('load', () => fetch('sw.js', { method: 'HEAD' }).then(r => { if (r.ok) navigator.serviceWorker.register('sw.js'); }).catch(() => {}));
@@ -221,7 +257,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 // the language first, so the app comes up translated
 import { initI18n } from './js/i18n.js';
 await initI18n();
-import('./js/main.js');
+import('./js/main.js').catch(err => window.__wfFail?.(err));
 </script>
 </body>
 </html>

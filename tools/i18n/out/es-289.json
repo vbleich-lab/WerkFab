@@ -1,0 +1,14 @@
+{
+"Farbdesign": "Tema de color",
+"Farbdesign als Datei": "Tema de color como archivo",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "Tema de color, colores, iconos, forma y fuente de la interfaz en un archivo – para compartirlo o para otro equipo",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "Tema de color cargado – se aplica con «Aplicar».",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "Este archivo no contiene un tema de color de WerkFab.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "El modelo no tiene ningún agujero mayor que el agujero previo Ø{0} – nada que tornear",
+"Fläche anklicken: an jedem Klickpunkt entsteht die Durchgangsbohrung für die Schraube (ISO 273, Reihe mittel) durch alle Teile, die dort aufeinanderliegen – für Senkschrauben mit 90°-Senkung, für Zylinderschrauben auf Wunsch mit Senkbohrung (DIN 974-1, Reihe 1) so tief wie der Kopf. Die Schraube sitzt gleich darin. Bohrung und Schraube lassen sich danach im Verlauf ändern.": "Haga clic en una cara: en cada punto seleccionado se crea el agujero pasante para el tornillo (ISO 273, serie media) a través de todas las piezas superpuestas en ese lugar – con avellanado cónico de 90° para tornillos de cabeza avellanada y, si se desea, con avellanado cilíndrico (DIN 974-1, serie 1) tan profundo como la cabeza para tornillos de cabeza cilíndrica. El tornillo queda colocado en el agujero. Después se pueden modificar el agujero y el tornillo en la línea de tiempo.",
+"Das Teil ist für die Senkung zu dünn (Senktiefe {0} mm, Dicke {1} mm).": "La pieza es demasiado delgada para el avellanado (profundidad {0} mm, espesor {1} mm).",
+"Bohrung Ø {0} mm mit Senkung Ø {1} × {2} mm": "Agujero Ø {0} mm con avellanado cilíndrico Ø {1} × {2} mm",
+"Bohrung Ø {0} mm mit Senkung 90° Ø {1} mm": "Agujero Ø {0} mm con avellanado cónico de 90° Ø {1} mm",
+"Schwenkdatensatz (Name)": "Juego de datos de orientación (nombre)",
+"Name des Schwenkdatensatzes der Maschine, z. B. TABLE. Leer: der einzige oder der aktive Datensatz": "Nombre del juego de datos de orientación de la máquina, p. ej. TABLE. Vacío: el único juego de datos o el activo"
+}

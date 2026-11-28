@@ -221,6 +221,74 @@ app.whenReady().then(async () => {
     await orbit(720, 0, 72, frame);
     await hold(3);
   });
+  // ---- scenes of the "what is new" clips ----
+  const clean = async () => { await js(`document.querySelectorAll('.modal-head button, .mwin .fw-close').forEach(b => b.click()); document.querySelectorAll('.modal-back').forEach(m => m.remove());`); await sleep(400); };
+  const setProject = async p => { await js(`await window.werkfabAgent.call('set_project', { project: ${JSON.stringify(p)} });`); await sleep(3500); await closeStart(); await click('[data-view=iso]'); await sleep(700); await click('[data-nav=fit]'); await sleep(900); };
+  const blank = feats => js(`const S = await import('/js/state.js'); const p = S.newProject(); p.name = 'Sample'; p.features = ${JSON.stringify(feats)}; return p;`);
+  await step('l-box', async () => {
+    // a sheet-metal box: closed corners, each wall with a side flange that closes its corner
+    await clean();
+    const sk = { id: 'sk1', type: 'sketch', name: 'Skizze1', plane: { o: [0, 0, 0], x: [1, 0, 0], n: [0, 0, 1] }, entities: [{ id: 'e1', type: 'rect', x: 0, y: 0, w: 120, h: 80, r: 0 }] };
+    const sheet = { id: 'sh1', type: 'sheet', name: 'Blech1', sketch: 'sk1', thickness: 2, radius: 2, kfactor: 0.44, corner: 'closed', op: 'new', flanges: [0, 1, 2, 3].map(e => ({ edge: e, on: true, h: 35, angle: 90, sideB: { h: 14, angle: 90 } })) };
+    await setProject(await blank([sk, sheet]));
+    await zoom(2);
+    await hold(3);
+    await orbit(150, 0, 60, frame);
+    await orbit(-60, 0, 24, frame);
+    await hold(3);
+  });
+  await step('m-shell', async () => {
+    // shell: the arrow on the opened face sets the wall thickness
+    await clean();
+    await setProject(await blank([{ id: 'bx', type: 'box', name: 'Quader1', x: 0, y: 0, z: 0, w: 90, d: 60, h: 35, op: 'new' }]));
+    await zoom(1);
+    await hold(2);
+    await js(`[...document.querySelectorAll('.tbtn'), ...[...document.querySelectorAll('.tgroup')].flatMap(g => g._items || [])].find(b => b.dataset.icon === 'shell').click();`);
+    await sleep(900);
+    await js(`window.werkfabTest.click([45, 30, 35]);`);
+    await sleep(1800);
+    await hold(4);
+    // find the arrow next to its value box, then drag it with the mouse
+    const hit = await js(`const cv = document.querySelector('#viewport canvas'), bx = document.querySelector('.exg-box'); if (!bx) return null; const r = bx.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      for (let dx = -60; dx <= 20; dx += 2) for (let dy = -60; dy <= 60; dy += 2) { cv.dispatchEvent(new PointerEvent('pointermove', { clientX: cx + dx, clientY: cy + dy, bubbles: true })); if (cv.style.cursor === 'grab') return { x: Math.round(cx + dx), y: Math.round(cy + dy) }; }
+      return null;`);
+    if (!hit) throw new Error('arrow not found');
+    for (const dy of [34, -22]) {
+      const h2 = await js(`const cv = document.querySelector('#viewport canvas'), bx = document.querySelector('.exg-box'); const r = bx.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        for (let dx = -60; dx <= 20; dx += 2) for (let d2 = -60; d2 <= 60; d2 += 2) { cv.dispatchEvent(new PointerEvent('pointermove', { clientX: cx + dx, clientY: cy + d2, bubbles: true })); if (cv.style.cursor === 'grab') return { x: Math.round(cx + dx), y: Math.round(cy + d2) }; }
+        return null;`) || hit;
+      wc.sendInputEvent({ type: 'mouseMove', x: h2.x, y: h2.y });
+      await sleep(120);
+      wc.sendInputEvent({ type: 'mouseDown', x: h2.x, y: h2.y, button: 'left', clickCount: 1 });
+      for (let i = 1; i <= 12; i++) { wc.sendInputEvent({ type: 'mouseMove', x: h2.x, y: Math.round(h2.y + (dy * i) / 12), button: 'left', buttons: 1 }); await sleep(90); await frame(); }
+      wc.sendInputEvent({ type: 'mouseUp', x: h2.x, y: h2.y + dy, button: 'left', clickCount: 1 });
+      await sleep(2200);
+      await hold(5);
+    }
+    await js(`const w = [...document.querySelectorAll('.fwin')].find(w => w.offsetParent && w.querySelector('.fwin-foot button.primary')); w?.querySelector('.fwin-foot button.primary').click();`);
+    await sleep(1500);
+    await orbit(40, 0, 20, frame);
+    await hold(3);
+  });
+  await step('n-lathe', async () => {
+    // turning in a new design: a turned part drawn from scratch, with the lathe operations as they come
+    await clean();
+    await setProject(JSON.parse(fs.readFileSync(path.join(__dirname, 'tour', 'lathe-new.json'), 'utf8')));
+    await workspace('cam');
+    await sleep(6000);
+    await click('[data-view=iso]'); await sleep(700); await click('[data-nav=fit]'); await sleep(900);
+    await hold(3);
+    await orbit(60, 0, 24, frame);
+    await clickText('#tools button', 'Simulieren');
+    await sleep(2500);
+    const N = 50;
+    for (let i = 0; i <= N; i++) { await seekSim(Math.round((1000 * i) / N)); await sleep(260); await frame(); }
+    await hold(4);
+    await click('#simClose').catch(() => {});
+    await sleep(800);
+    await workspace('design');
+    await sleep(800);
+  });
   server.close();
   app.quit();
 });

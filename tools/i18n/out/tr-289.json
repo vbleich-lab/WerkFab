@@ -1,0 +1,20 @@
+{
+"Farbdesign": "Renk teması",
+"Farbdesign als Datei": "Dosya olarak renk teması",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "Arayüzün renk teması, renkleri, simgeleri, biçimi ve yazı tipi tek dosyada – paylaşmak veya başka bir bilgisayar için",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "Renk teması yüklendi – „Uygula“ ile etkinleşir.",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "Bu, WerkFab renk teması içeren bir dosya değil.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "Modelde Ø{0} ön delikten daha büyük bir delik yok – tornalanacak bir şey yok",
+"Ansatz": "Vida kulesi",
+"Ansatz: Schraubdome mit Bohrung an den Punkten einer Skizze": "Vida kulesi: eskizin noktalarında delikli vida kuleleri",
+"Ein Dom an jedem Punkt und jedem Kreismittelpunkt der Skizze, mit Bohrung für eine Schraube (Bohrung 0 = voll).": "Eskizin her noktasında ve her daire merkezinde, vida deliği olan bir vida kulesi (delik 0 = dolu).",
+"Ansatz: zuerst eine Skizze mit Punkten oder Kreisen an den Stellen der Dome zeichnen.": "Vida kulesi: önce vida kulelerinin yerlerinde noktalar veya daireler içeren bir eskiz çizin.",
+"Dom (× Bohrung)": "Vida kulesi (× delik)",
+"Eine Kunststoffregel legt Wandstärke, Formschräge, Mindestradius und Verhältnisse für Rippen und Dome fest. Zugewiesen an einen Körper gibt sie die Vorgaben für Schale, Rippe, Gewebe und Ansatz; „Konstruktion prüfen“ meldet Abweichungen.": "Plastik kuralı; et kalınlığını, çekme açısını, en küçük yarıçapı ve kaburga ile vida kulesi oranlarını belirler. Bir gövdeye atandığında Kabuk, Kaburga, Kaburga ağı ve Vida kulesi için varsayılanları verir; „Tasarımı kontrol et“ sapmaları bildirir.",
+"Rippe": "Kaburga",
+"Gewebe: alle offenen Linien einer Skizze werden zu Rippen": "Kaburga ağı: bir eskizin tüm açık çizgileri kaburgaya dönüşür",
+"Jede offene Linie der Skizze wird zu einer Rippe – ein ganzes Rippennetz in einem Schritt.": "Eskizin her açık çizgisi bir kaburgaya dönüşür – tek adımda bütün bir kaburga ağı.",
+"Rippe (× Wand)": "Kaburga (× duvar)",
+"Gewebe": "Kaburga ağı",
+"Gewebe: zuerst eine Skizze mit offenen Linien zeichnen.": "Kaburga ağı: önce açık çizgili bir eskiz çizin."
+}

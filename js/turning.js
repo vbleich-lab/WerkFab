@@ -435,6 +435,8 @@ function genTurnOp(op, t, st, prof, ctx = {}) {
         }
         pts.push([x, z]);
       }
+      // nothing to rough and nothing to finish: the model has no bore wider than the drilled hole (no empty path)
+      if (prev === h && pts.length < 2) throw new Error(`Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø${+(2 * h).toFixed(2)} – nichts zu drehen`);
       if (pts.length > 1) {
         const sp = simplify(pts), xe = Math.max(0, h - back);
         P.rapid(xe, clearZ); P.rapid(xe, sp[0][1] + 0.5);

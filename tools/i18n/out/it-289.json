@@ -1,0 +1,16 @@
+{
+"Farbdesign": "Tema colori",
+"Farbdesign als Datei": "Tema colori come file",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "Tema colori, colori, icone, forma e carattere dell'interfaccia in un unico file – da condividere o per un altro computer",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "Tema colori caricato – diventa effettivo con «Applica».",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "Questo non è un file con un tema colori WerkFab.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "Nel modello non c'è alcun foro più grande del preforo Ø{0} – niente da tornire",
+"Senkungen": "Lamature",
+"Bohrung mit Senkung": "Foro con lamatura",
+"Bohrungen erkennen: alle Bohrungen des Modells nach Durchmesser gruppieren und Anbohren, Bohren, Gewinde und Senkungen in einem Zug anlegen": "Riconosci fori: raggruppare tutti i fori del modello per diametro e creare in un solo passaggio punteggiatura, foratura, filettature e lamature",
+"Alle Flächen des Merkmals wählen: bei einer Bohrung die Wand (und Senkung, Boden), bei einer Tasche Wände und Boden, bei einem Zapfen Mantel und Stirnfläche. Das Merkmal wandert um X/Y/Z; die alte Stelle wird geschlossen. Geht auch bei importierten STEP-Teilen ohne Verlauf. Beim ersten Mal lädt der große Geometriekern (einige Sekunden).": "Selezionare tutte le facce della feature: per un foro la parete (e lamatura, fondo), per una tasca le pareti e il fondo, per un perno la superficie laterale e la faccia frontale. La feature si sposta di X/Y/Z; la posizione precedente viene chiusa. Funziona anche con pezzi STEP importati senza cronologia. La prima volta si carica il kernel geometrico grande (alcuni secondi).",
+"In „{0}“ wurden keine Bohrungen gefunden (gesucht: runde Durchgangs- und Sacklöcher, auch mit Senkung). Bei Netzen vorher „Netz → Körper“ – dort werden Bohrungen zu echten Zylindern.": "In «{0}» non sono stati trovati fori (cercati: fori tondi passanti e ciechi, anche con lamatura). Per le mesh usare prima «Mesh → corpo» – lì i fori diventano veri cilindri.",
+", Senkung Ø {0} × {1}": ", lamatura Ø {0} × {1}",
+"Die gewählten Bohrungen werden im Körper geschlossen (ein Schritt „Fläche löschen“) und als Bohrungsschritte neu angelegt – gleiche Bohrungen auf einer Fläche teilen sich einen Schritt. Danach lassen sich Durchmesser, Tiefe, Senkung und Lage wie bei jeder Bohrung ändern. Beim ersten Mal lädt der große Geometriekern.": "I fori selezionati vengono chiusi nel corpo (un passo «Elimina faccia») e ricreati come lavorazioni foro – fori uguali sulla stessa faccia condividono una lavorazione. In seguito diametro, profondità, lamatura e posizione si possono modificare come per qualsiasi foro. La prima volta si carica il kernel geometrico grande.",
+"Auf Boden (Z = 0)": "Appoggia sul pavimento (Z = 0)"
+}

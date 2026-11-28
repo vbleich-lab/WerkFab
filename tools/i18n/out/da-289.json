@@ -1,0 +1,15 @@
+{
+"Farbdesign": "Farvetema",
+"Farbdesign als Datei": "Farvetema som fil",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "Farvetema, farver, symboler, form og skrifttype for brugerfladen i én fil – til at give videre eller til en anden computer",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "Farvetema indlæst – det træder i kraft med „Anvend“.",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "Dette er ikke en fil med et WerkFab-farvetema.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "Modellen har intet hul, der er større end forboringen Ø{0} – intet at dreje",
+"Fläche anklicken: an jedem Klickpunkt entsteht die Durchgangsbohrung für die Schraube (ISO 273, Reihe mittel) durch alle Teile, die dort aufeinanderliegen – für Senkschrauben mit 90°-Senkung, für Zylinderschrauben auf Wunsch mit Senkbohrung (DIN 974-1, Reihe 1) so tief wie der Kopf. Die Schraube sitzt gleich darin. Bohrung und Schraube lassen sich danach im Verlauf ändern.": "Klik på en flade: i hvert klikpunkt oprettes gennemgangshullet til skruen (ISO 273, mellemrække) gennem alle dele, der ligger oven på hinanden dér – til undersænkede skruer med 90° konisk forsænkning, til cylinderskruer efter ønske med cylindrisk forsænkning (DIN 974-1, række 1) lige så dyb som hovedet. Skruen sidder straks i hullet. Hul og skrue kan derefter ændres i tidslinjen.",
+"Das Teil ist für die Senkung zu dünn (Senktiefe {0} mm, Dicke {1} mm).": "Delen er for tynd til forsænkningen (forsænkningsdybde {0} mm, tykkelse {1} mm).",
+"Bohrung Ø {0} mm mit Senkung Ø {1} × {2} mm": "hul Ø {0} mm med cylindrisk forsænkning Ø {1} × {2} mm",
+"Bohrung Ø {0} mm mit Senkung 90° Ø {1} mm": "hul Ø {0} mm med 90° konisk forsænkning Ø {1} mm",
+"Bohrung, Senkung oder Gewindebohrung an Skizzenpunkten oder per Klick auf eine Fläche": "Hul, forsænkning eller gevindhul i skitsepunkter eller ved klik på en flade",
+"Gerade Linien der Skizze, die zu keinem Profil gehören (auch Hilfslinien). Biegung: die Linie ist die Mitte der Biegezone, die Skizze dort der Zuschnitt – das größte Stück der Platte bleibt liegen, alles jenseits der Linie schwenkt mit seinen Laschen mit. Die Linie gilt über die ganze Platte. Sicke: eine Rippe entlang der Linie, im Querschnitt und an den Enden rund; das Blech behält seine Dicke.": "Rette linjer i skitsen, som ikke hører til nogen profil (også hjælpelinjer). Bukning: linjen er midten af bukkezonen, og skitsen er dér emnet – pladens største stykke bliver liggende, alt på den anden side af linjen svinger med sine flanger. Linjen gælder over hele pladen. Sikke: en ribbe langs linjen, rund i tværsnit og i enderne; pladen beholder sin tykkelse.",
+"Auf Boden (Z = 0)": "Placér på gulvet (Z = 0)"
+}

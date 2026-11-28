@@ -1,0 +1,11 @@
+{
+"Farbdesign": "Цветовая тема",
+"Farbdesign als Datei": "Цветовая тема в виде файла",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "Цветовая тема, цвета, значки, форма и шрифт интерфейса в одном файле – для передачи или для другого компьютера",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "Цветовая тема загружена – она вступит в силу после нажатия «Применить».",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "Это не файл с цветовой темой WerkFab.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "В модели нет отверстия больше предварительного отверстия Ø{0} – растачивать нечего",
+"Das Teil ist für die Senkung zu dünn (Senktiefe {0} mm, Dicke {1} mm).": "Деталь слишком тонкая для цековки (глубина {0} mm, толщина {1} mm).",
+"Schwenkdatensatz (Name)": "Блок данных поворота (имя)",
+"Name des Schwenkdatensatzes der Maschine, z. B. TABLE. Leer: der einzige oder der aktive Datensatz": "Имя блока данных поворота станка, напр. TABLE. Пусто: единственный или активный блок"
+}

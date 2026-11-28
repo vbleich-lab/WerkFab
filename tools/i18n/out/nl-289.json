@@ -1,0 +1,12 @@
+{
+"Farbdesign": "Kleurthema",
+"Farbdesign als Datei": "Kleurthema als bestand",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "Kleurthema, kleuren, pictogrammen, vorm en lettertype van de interface in één bestand – om door te geven of voor een andere computer",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "Kleurthema geladen – met „Toepassen” wordt het actief.",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "Dit is geen bestand met een WerkFab-kleurthema.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "In het model zit geen gat dat groter is dan de voorboring Ø{0} – niets te draaien",
+"Fläche anklicken: an jedem Klickpunkt entsteht die Durchgangsbohrung für die Schraube (ISO 273, Reihe mittel) durch alle Teile, die dort aufeinanderliegen – für Senkschrauben mit 90°-Senkung, für Zylinderschrauben auf Wunsch mit Senkbohrung (DIN 974-1, Reihe 1) so tief wie der Kopf. Die Schraube sitzt gleich darin. Bohrung und Schraube lassen sich danach im Verlauf ändern.": "Klik een vlak aan: op elk aangeklikt punt ontstaat het doorgaande gat voor de schroef (ISO 273, reeks middel) door alle delen die daar op elkaar liggen – voor verzonken schroeven met 90°-verzinking, voor cilinderkopschroeven op verzoek met een cilindrische verzinking (DIN 974-1, reeks 1) zo diep als de kop. De schroef zit meteen in het gat. Gat en schroef kunnen daarna in de tijdlijn worden gewijzigd.",
+"Das Teil ist für die Senkung zu dünn (Senktiefe {0} mm, Dicke {1} mm).": "Het deel is te dun voor de verzinking (diepte {0} mm, dikte {1} mm).",
+"Bohrung Ø {0} mm mit Senkung Ø {1} × {2} mm": "Gat Ø {0} mm met verzinking Ø {1} × {2} mm",
+"Auf Boden (Z = 0)": "Op de vloer (Z = 0)"
+}

@@ -1,0 +1,13 @@
+{
+"Farbdesign": "Fargetema",
+"Farbdesign als Datei": "Fargetema som fil",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "Fargetema, farger, ikoner, form og skrift for grensesnittet i én fil – til å gi videre eller til en annen datamaskin",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "Fargetema lastet inn – det trer i kraft med «Bruk».",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "Dette er ikke en fil med et WerkFab-fargetema.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "Modellen har ikke noe hull som er større enn forboringen Ø{0} – ingenting å dreie",
+"Zylindrische Senkung": "Sylindrisk forsenkning",
+"Konische Senkung": "Konisk forsenkning",
+"Bohrungen erkennen: alle Bohrungen des Modells nach Durchmesser gruppieren und Anbohren, Bohren, Gewinde und Senkungen in einem Zug anlegen": "Gjenkjenn hull: grupper alle hull i modellen etter diameter og lag sentrering, boring, gjenger og forsenkninger i ett grep",
+"Das Teil ist für die Senkung zu dünn (Senktiefe {0} mm, Dicke {1} mm).": "Delen er for tynn for forsenkningen (forsenkningsdybde {0} mm, tykkelse {1} mm).",
+"Gerade Linien der Skizze, die zu keinem Profil gehören (auch Hilfslinien). Biegung: die Linie ist die Mitte der Biegezone, die Skizze dort der Zuschnitt – das größte Stück der Platte bleibt liegen, alles jenseits der Linie schwenkt mit seinen Laschen mit. Die Linie gilt über die ganze Platte. Sicke: eine Rippe entlang der Linie, im Querschnitt und an den Enden rund; das Blech behält seine Dicke.": "Rette linjer i skissen som ikke hører til noen profil (også hjelpelinjer). Bøy: linjen er midten av bøyesonen, og skissen er emnet der – det største stykket av platen blir liggende, alt på den andre siden av linjen svinger med flensene sine. Linjen gjelder over hele platen. Sikke: en ribbe langs linjen, rund i tverrsnitt og i endene; platen beholder tykkelsen sin."
+}

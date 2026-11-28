@@ -1,0 +1,23 @@
+{
+"Farbdesign": "Tema warna",
+"Farbdesign als Datei": "Tema warna sebagai fail",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "Tema warna, warna, ikon, bentuk dan fon antara muka dalam satu fail – untuk dikongsi atau untuk komputer lain",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "Tema warna dimuatkan – ia berkuat kuasa dengan “Guna”.",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "Ini bukan fail yang mengandungi tema warna WerkFab.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "Model tidak mempunyai lubang yang lebih besar daripada lubang awal Ø{0} – tiada apa-apa untuk dilarik",
+"Zylindrische Senkung": "Benam silinder",
+"Konische Senkung": "Benam kon",
+"Senkungen": "Benam",
+"Bohrung mit Senkung": "Lubang dengan benam",
+"Bohrungen erkennen: alle Bohrungen des Modells nach Durchmesser gruppieren und Anbohren, Bohren, Gewinde und Senkungen in einem Zug anlegen": "Kenal pasti lubang: kumpulkan semua lubang model mengikut diameter dan cipta pemusatan, penggerudian, ulir dan benam sekali gus",
+"Senkung (Kegel)": "Benam (kon)",
+"Senkung (Kreistasche)": "Benam (poket bulat)",
+"Senkungen fräsen": "Kisar benam",
+"Senkung Ø{0}": "Benam Ø{0}",
+"Senkung": "Benam",
+"Bohrung, Senkung oder Gewindebohrung an Skizzenpunkten oder per Klick auf eine Fläche": "Lubang, benam atau lubang bertarik pada titik lakaran atau dengan mengklik muka",
+"Gerade Linien der Skizze, die zu keinem Profil gehören (auch Hilfslinien). Biegung: die Linie ist die Mitte der Biegezone, die Skizze dort der Zuschnitt – das größte Stück der Platte bleibt liegen, alles jenseits der Linie schwenkt mit seinen Laschen mit. Die Linie gilt über die ganze Platte. Sicke: eine Rippe entlang der Linie, im Querschnitt und an den Enden rund; das Blech behält seine Dicke.": "Garis lurus lakaran yang tidak tergolong dalam sebarang profil (termasuk garis bantu). Lenturan: garis ialah tengah zon lenturan dan lakaran di situ ialah blank potongan – bahagian plat yang terbesar kekal di tempatnya, segala-galanya di seberang garis berayun bersama bebibirnya. Garis itu terpakai pada seluruh plat. Rusuk tekan: rib di sepanjang garis, bulat pada keratan rentas dan di hujungnya; kepingan mengekalkan ketebalannya.",
+"Rippe: zuerst eine Skizze mit einer offenen Linie zeichnen.": "Rib: lukis lakaran dengan garisan terbuka dahulu.",
+"Alle Flächen des Merkmals wählen: bei einer Bohrung die Wand (und Senkung, Boden), bei einer Tasche Wände und Boden, bei einem Zapfen Mantel und Stirnfläche. Das Merkmal wandert um X/Y/Z; die alte Stelle wird geschlossen. Geht auch bei importierten STEP-Teilen ohne Verlauf. Beim ersten Mal lädt der große Geometriekern (einige Sekunden).": "Pilih semua muka ciri: untuk lubang dinding (dan benam, dasar), untuk poket dinding dan dasar, untuk bos sisi dan muka hujung. Ciri bergerak sebanyak X/Y/Z; lokasi lama ditutup. Juga berfungsi pada bahagian STEP diimport tanpa sejarah. Kali pertama, kernel geometri besar dimuatkan (beberapa saat).",
+"Flächen wählen, die verschoben werden (bei einer Bohrung die Wand, bei einer Tasche Wände und Boden)": "Pilih muka untuk dialihkan (untuk lubang dinding, untuk poket dinding dan dasar)"
+}

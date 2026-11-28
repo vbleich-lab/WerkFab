@@ -1,0 +1,11 @@
+{
+"Farbdesign": "색상 테마",
+"Farbdesign als Datei": "색상 테마를 파일로",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "인터페이스의 색상 테마, 색상, 아이콘, 형태, 글꼴을 하나의 파일로 – 공유하거나 다른 컴퓨터에서 사용",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "색상 테마를 불러왔습니다 – “적용”을 누르면 적용됩니다.",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "WerkFab 색상 테마가 들어 있는 파일이 아닙니다.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "모델에 밑구멍 Ø{0}보다 큰 구멍이 없습니다 – 선삭할 것이 없습니다",
+"Boden": "고정",
+"Boden: den gewählten Körper am Ursprung festhalten (erneut: lösen)": "고정: 선택한 바디를 원점에 고정(다시 누르면 해제)",
+"{0} ist fest mit dem Ursprung verbunden (Boden).": "{0}이(가) 원점에 고정되었습니다(고정)."
+}

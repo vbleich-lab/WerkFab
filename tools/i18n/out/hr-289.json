@@ -1,0 +1,23 @@
+{
+"Farbdesign": "Tema boja",
+"Farbdesign als Datei": "Tema boja kao datoteka",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "Tema boja, boje, simboli, oblik i font sučelja u jednoj datoteci – za dijeljenje ili za drugo računalo",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "Tema boja učitana – stupa na snagu s „Primijeni“.",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "Ova datoteka ne sadrži WerkFab temu boja.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "U modelu nema provrta većeg od predbušenja Ø{0} – nema se što tokariti",
+"Zylindrische Senkung": "Cilindrični upust",
+"Konische Senkung": "Konusni upust",
+"Fläche anklicken: an jedem Klickpunkt entsteht die Durchgangsbohrung für die Schraube (ISO 273, Reihe mittel) durch alle Teile, die dort aufeinanderliegen – für Senkschrauben mit 90°-Senkung, für Zylinderschrauben auf Wunsch mit Senkbohrung (DIN 974-1, Reihe 1) so tief wie der Kopf. Die Schraube sitzt gleich darin. Bohrung und Schraube lassen sich danach im Verlauf ändern.": "Kliknite plohu: u svakoj točki klika nastaje prolazni provrt za vijak (ISO 273, srednji niz) kroz sve dijelove koji tamo leže jedan na drugom – za vijke s upuštenom glavom s konusnim upustom od 90°, za vijke s cilindričnom glavom po želji s cilindričnim upustom (DIN 974-1, niz 1) dubokim koliko i glava. Vijak odmah sjedi u provrtu. Provrt i vijak mogu se poslije mijenjati na vremenskoj crti.",
+"Das Teil ist für die Senkung zu dünn (Senktiefe {0} mm, Dicke {1} mm).": "Dio je pretanak za upust (dubina upusta {0} mm, debljina {1} mm).",
+"Bohrung Ø {0} mm mit Senkung Ø {1} × {2} mm": "provrt Ø {0} mm s cilindričnim upustom Ø {1} × {2} mm",
+"Bohrung Ø {0} mm mit Senkung 90° Ø {1} mm": "provrt Ø {0} mm s konusnim upustom 90° Ø {1} mm",
+"Senkung (Kreistasche)": "Upust (kružni džep)",
+"Senkungen fräsen": "Glodaj upuste",
+"Senkung Ø{0}": "Upust Ø{0}",
+"Bohrung, Senkung oder Gewindebohrung an Skizzenpunkten oder per Klick auf eine Fläche": "Provrt, upust ili navojna rupa na točkama skice ili klikom na plohu",
+"Ansatz": "Stupić",
+"Ansatz: Schraubdome mit Bohrung an den Punkten einer Skizze": "Stupić: vijčani stupići s provrtom na točkama skice",
+"Ansatz: zuerst eine Skizze mit Punkten oder Kreisen an den Stellen der Dome zeichnen.": "Stupić: najprije nacrtajte skicu s točkama ili kružnicama na mjestima stupića.",
+"Eine Kunststoffregel legt Wandstärke, Formschräge, Mindestradius und Verhältnisse für Rippen und Dome fest. Zugewiesen an einen Körper gibt sie die Vorgaben für Schale, Rippe, Gewebe und Ansatz; „Konstruktion prüfen“ meldet Abweichungen.": "Pravilo za plastiku određuje debljinu stijenke, kosinu, najmanji polumjer i omjere za rebra i stupiće. Dodijeljeno tijelu daje zadane vrijednosti za ljusku, rebro, splet rebara i stupić; „Provjera konstrukcije“ javlja odstupanja.",
+"Auf Boden (Z = 0)": "Na podlogu (Z = 0)"
+}

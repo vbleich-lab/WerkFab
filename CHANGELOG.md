@@ -1,5 +1,14 @@
 # Änderungen
 
+## v1.0.0-rc.47 – 2026-11-28
+
+- **Start: Meldung statt halber Oberfläche:** Scheiterte beim Start etwas – eine gespeicherte Einstellung, mit der das Programm nicht zurechtkommt, oder fehlende 3D-Grafik –, blieb eine halbe Oberfläche stehen, die keine Eingabe annahm; auch eine Neuinstallation half nicht, weil die Einstellungen erhalten bleiben. Jetzt zeigt das Programm den Fehler und bietet an, mit den Standardeinstellungen zu starten. Designs, Werkzeuge und Materialien bleiben dabei erhalten.
+- **Drehen: NC-Prüfung kennt eingetippte Einstiche und Bohrungen:** Ein Einstich mit angegebenem Grund-Ø und eine Bohrung mit angegebenem Ende Z, die nicht im Modell stehen, meldete die Prüfung als „Fertigkontur verletzt“. Jetzt gelten sie als gewollt, soweit sie eingetippt sind.
+- **Drehen: Innendrehen ohne Bohrung im Modell:** Statt einer leeren Bahn ohne Meldung sagt die Bearbeitung jetzt, dass im Modell keine Bohrung ist, die größer ist als die Vorbohrung.
+- **Drehen: Fenster öffnet beim richtigen Reiter:** Einstechen, Gewinde, Abstechen, Bohren und Innendrehen öffnen auf dem Reiter „Durchgänge“, wo ihre Z-Werte stehen.
+- **Einstellungen: „Farbdesign“ statt „Design“:** Die Farben der Oberfläche heißen in den Einstellungen jetzt „Farbdesign“ (Gruppe, „Farbdesign als Datei“ und die Meldungen dazu) – „Design“ bleibt das Wort für die Konstruktion.
+- **Sprachen: Fachwörter vereinheitlicht:** In 25 Sprachen sind die Wörter für Senkung, Schwenkdatensatz, Ansatz, Rippe, Gewebe und Boden durchgesehen; je Sprache steht jetzt ein Wort dafür, falsche Wörter sind berichtigt.
+
 ## v1.0.0-rc.46 – 2026-11-27
 
 - **Drehen: Werkzeug wird von selbst angelegt:** In einem neuen Design brach jede Dreh-Bearbeitung ab, weil kein passendes Werkzeug in der Bibliothek war. Jetzt wird das übliche Werkzeug angelegt (Drehmeißel, Stechmeißel 3 mm, Gewindedrehmeißel 60°, Bohrstange) und in der Statuszeile genannt.

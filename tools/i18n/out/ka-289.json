@@ -1,0 +1,23 @@
+{
+"Farbdesign": "ფერთა თემა",
+"Farbdesign als Datei": "ფერთა თემა ფაილად",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "ინტერფეისის ფერთა თემა, ფერები, ხატულები, ფორმა და შრიფტი ერთ ფაილში – გასაზიარებლად ან სხვა კომპიუტერისთვის",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "ფერთა თემა ჩაიტვირთა – ძალაში შევა ღილაკით „გამოყენება“.",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "ეს არ არის WerkFab-ის ფერთა თემის ფაილი.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "მოდელში არ არის ხვრელი, რომელიც წინასწარ ხვრელზე Ø{0} დიდია – გამოსატორნი არაფერია",
+"Senkung (Kreistasche)": "ჩაღრმავება (წრიული ჯიბე)",
+"Senkungen fräsen": "ჩაღრმავებების ფრეზირება",
+"Senkung Ø{0}": "ჩაღრმავება Ø{0}",
+"Bohrung, Senkung oder Gewindebohrung an Skizzenpunkten oder per Klick auf eine Fläche": "ხვრელი, კონუსური ჩაღრმავება ან ხრახნიანი ხვრელი ესკიზის წერტილებზე ან წახნაგზე დაწკაპუნებით",
+"Ansatz": "ბობიშკა",
+"Ansatz: Schraubdome mit Bohrung an den Punkten einer Skizze": "ბობიშკა: ხრახნის ბობიშკები ხვრელით ესკიზის წერტილებში",
+"Ein Dom an jedem Punkt und jedem Kreismittelpunkt der Skizze, mit Bohrung für eine Schraube (Bohrung 0 = voll).": "ბობიშკა ესკიზის ყოველ წერტილსა და წრეწირის ცენტრში, ხვრელით ხრახნისთვის (ხვრელი 0 = მთლიანი).",
+"Ansatz: zuerst eine Skizze mit Punkten oder Kreisen an den Stellen der Dome zeichnen.": "ბობიშკა: ჯერ დახაზეთ ესკიზი წერტილებით ან წრეწირებით ბობიშკების ადგილებზე.",
+"Dom (× Bohrung)": "ბობიშკა (× ხვრელი)",
+"Eine Kunststoffregel legt Wandstärke, Formschräge, Mindestradius und Verhältnisse für Rippen und Dome fest. Zugewiesen an einen Körper gibt sie die Vorgaben für Schale, Rippe, Gewebe und Ansatz; „Konstruktion prüfen“ meldet Abweichungen.": "პლასტმასის წესი განსაზღვრავს კედლის სისქეს, დახრას, მინიმალურ რადიუსს და თანაფარდობებს ნეკნებისა და ბობიშკებისთვის. სხეულზე მინიჭებული, ის ნაგულისხმევ მნიშვნელობებს აძლევს გარსს, ნეკნს, ნეკნების ბადეს და ბობიშკას; „კონსტრუქციის შემოწმება“ გადახრებს აჩვენებს.",
+"Rippe: zuerst eine Skizze mit einer offenen Linie zeichnen.": "ნეკნი: ჯერ დახაზეთ ესკიზი ერთი ღია ხაზით.",
+"Umgebung, Helligkeit, Hintergrund, Boden": "გარემო, სიკაშკაშე, ფონი, იატაკი",
+"Alle Flächen des Merkmals wählen: bei einer Bohrung die Wand (und Senkung, Boden), bei einer Tasche Wände und Boden, bei einem Zapfen Mantel und Stirnfläche. Das Merkmal wandert um X/Y/Z; die alte Stelle wird geschlossen. Geht auch bei importierten STEP-Teilen ohne Verlauf. Beim ersten Mal lädt der große Geometriekern (einige Sekunden).": "აირჩიეთ ელემენტის ყველა წახნაგი: ხვრელისთვის კედელი (და ჩაღრმავება, ფსკერი), ჯიბისთვის კედლები და ფსკერი, შვერილისთვის გვერდითი და ბოლო წახნაგი. ელემენტი გადაადგილდება X/Y/Z-ით; ძველი ადგილი იხურება. მუშაობს ისტორიის გარეშე იმპორტირებულ STEP დეტალებზეც. პირველად იტვირთება დიდი გეომეტრიული ბირთვი (რამდენიმე წამი).",
+"Auf Boden (Z = 0)": "იატაკზე (Z = 0)",
+"Flächen wählen, die verschoben werden (bei einer Bohrung die Wand, bei einer Tasche Wände und Boden)": "აირჩიეთ გადასაადგილებელი წახნაგები (ხვრელისთვის კედელი, ჯიბისთვის კედლები და ფსკერი)"
+}

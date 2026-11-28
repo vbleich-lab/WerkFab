@@ -1,0 +1,10 @@
+{
+"Farbdesign": "Tema de cores",
+"Farbdesign als Datei": "Tema de cores como arquivo",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "Tema de cores, cores, ícones, forma e fonte da interface em um arquivo – para compartilhar ou para outro computador",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "Tema de cores carregado – ele passa a valer com “Aplicar”.",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "Este arquivo não contém um tema de cores do WerkFab.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "O modelo não tem nenhum furo maior que o pré-furo Ø{0} – nada a tornear",
+"Konische Senkung": "Escareado cônico",
+"Bohrungen erkennen: alle Bohrungen des Modells nach Durchmesser gruppieren und Anbohren, Bohren, Gewinde und Senkungen in einem Zug anlegen": "Reconhecer furos: agrupar todos os furos do modelo por diâmetro e criar furo de centro, furação, roscas e rebaixos de uma só vez"
+}

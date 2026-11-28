@@ -11895,6 +11895,8 @@ function addOp(type, opt = {}) {
   if (opt.batch) return op;
   pendingNew = { id, depth: undoDepth() };
   commit(pp => { if (type === 'probe') { const k = pp.cam.ops.findIndex(o => o.setup === setupId); pp.cam.ops.splice(k < 0 ? pp.cam.ops.length : k, 0, op); } else pp.cam.ops.push(op); });
+  // groove, thread, parting, drilling and boring on the lathe are set by their Z values: open on that tab
+  if (['tgroove', 'tthread', 'tpart', 'tdrill', 'tbore'].includes(type)) tabState.op = 'passes';
   select('op', id);
   if (op.geomSource === 'model') toggleCamPick(id);
 }
@@ -15705,7 +15707,7 @@ const PREF_TREE = [
     ] },
   ] },
   { id: 'look', label: 'Aussehen', groups: [
-    ['Design', [
+    ['Farbdesign', [
       ['__designs'],
       ['theme', 'Farbschema (Standard-Design)', 'Hell, dunkel oder wie im System eingestellt – gilt für das Standard-Design', [['system', 'Wie im System'], ['light', 'Hell'], ['dark', 'Dunkel']]],
     ]],
@@ -15989,7 +15991,7 @@ function openSettings(page) {
         h('i', { style: `background:${cols[n][1]};--c-top:${cols[n][0]};--c-panel:${n === 'standard' ? '#2a323b' : cols[n][1]};--c-line:${cols[n][2]}` }), h('span', null, names[n]))));
     }
     if (key === '__designIO') {
-      return h('div', { class: 'prefs-row' }, h('label', null, 'Design als Datei', info('Design, Farben, Symbole, Form und Schrift in einer Datei – zum Weitergeben oder für einen anderen Rechner')),
+      return h('div', { class: 'prefs-row' }, h('label', null, 'Farbdesign als Datei', info('Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner')),
         h('div', { class: 'prefs-ctl' },
           h('button', { class: 'prefs-btn', onclick: () => download('werkfab-design.json', JSON.stringify({ werkfabDesign: 1, ...Object.fromEntries(LOOK_KEYS.map(k => [k, draft[k]])) }, null, 1), 'application/json') }, 'Speichern …'),
           h('button', { class: 'prefs-btn', onclick: () => {
@@ -15997,12 +15999,12 @@ function openSettings(page) {
             inp.onchange = async () => {
               try {
                 const data = JSON.parse(await inp.files[0].text());
-                if (!data || data.werkfabDesign !== 1) throw new Error('keine Design-Datei');
+                if (!data || data.werkfabDesign !== 1) throw new Error();
                 for (const k of LOOK_KEYS) if (k in data && typeof data[k] === typeof DEFAULTS[k]) draft[k] = data[k];
                 setDirty(true);
                 draw();
-                status('Design geladen – mit „Übernehmen“ wird es wirksam.');
-              } catch { status('Das ist keine WerkFab-Design-Datei.'); }
+                status('Farbdesign geladen – mit „Übernehmen“ wird es wirksam.');
+              } catch { status('Das ist keine Datei mit einem WerkFab-Farbdesign.'); }
             };
             inp.click();
           } }, 'Laden …')));
@@ -18556,8 +18558,17 @@ function latheArc(a, b, up, cw) {
 // Reported: rapids into material, moves into the chuck (below the end of the stock), cuts below the finished
 // contour (threads excluded), turning tools cutting backwards (+Z) and grooving tools loaded sideways.
 // Bores: drills and boring bars cut the ring from the inside; the bar body must stay clear of the bore wall.
-function ncLatheCheck(g, pts) {
+// What an operation is told to cut beyond the model counts as wanted, as far as it was typed in: a groove with a
+// root diameter (within its width) and a hole drilled to a given end (within the drill's diameter).
+function ncLatheCheck(g, pts, opOf) {
   const s = g.stock, prof = g.profile;
+  const wanted = {};
+  for (const o of g.ops || []) {
+    const num = v => (v == null || v === '' ? null : +v);
+    if (o.type === 'tgroove' && num(o.dia) > 0 && num(o.z) != null) wanted[o.name] = { z0: +o.z - (+o.width || 0) / 2, z1: +o.z + (+o.width || 0) / 2, r: +o.dia / 2 };
+    const dt = o.type === 'tdrill' && num(o.zEnd) != null && state.project.cam.tools.find(t => t.id === o.tool);
+    if (dt) wanted[o.name] = { z0: +o.zEnd, z1: Infinity, r: (+dt.dia || 0) / 2, inside: true };
+  }
   const S = new LatheStock(s), dz = S.dz;
   const tools = new Map(state.project.cam.tools.map(t => [+t.number, t]));
   // finished radius at z; at shoulders the smaller neighbour counts (the profile is sampled)
@@ -18573,6 +18584,7 @@ function ncLatheCheck(g, pts) {
     prev = b;
     if (!t || !a || p.c != null) return; // driven tools (C axis) do not cut the turned profile
     const sh = turnCutShape(t), kinds = new Set();
+    const w = wanted[opOf?.[k]], inW = zi => w && zi >= w.z0 - 2 * dz && zi <= w.z1 + 2 * dz;
     // the trailing edge starts behind the nose: material it removes means the tool went down too steeply
     const trail = sh.rn != null ? sh.rn * 1.5 + dz : Infinity;
     let removed = 0, flank = 0, backZ = 0;
@@ -18586,7 +18598,7 @@ function ncLatheCheck(g, pts) {
         if (!kinds.has('chuck') && z + sh.lo < s.bottom - 0.05 && x < s.r + 15) kinds.add('chuck');
         segRem += S.cutAt(x, z, sh, (i, zi, d, rem, nr) => {
           if (d > trail) flank += rem;
-          if (!p.thread && !kinds.has('contour') && (sh.side === 'out' ? nr < need(zi) - 0.05 : nr > needIn(zi) + 0.05)) kinds.add('contour');
+          if (!p.thread && !kinds.has('contour') && (sh.side === 'out' ? nr < (inW(zi) && !w.inside ? Math.min(need(zi), w.r) : need(zi)) - 0.05 : nr > (inW(zi) && w.inside ? Math.max(needIn(zi), w.r) : needIn(zi)) + 0.05)) kinds.add('contour');
         });
         if (sh.bar && !kinds.has('bar') && S.barHit(x, z, sh) != null) kinds.add('bar');
       }
@@ -18730,7 +18742,7 @@ function engraveDepths(g, r) {
 function ncReport(g, r, postId, opt) {
   let issues = [], info = null, why = null, partDeep = 0, compare = null;
   if (!g?.stock) return { issues, info, why };
-  if (g.kind === 'turn') return { issues: ncLatheCheck(g, parseNcLathe(r.code)), info, why };
+  if (g.kind === 'turn') return { issues: ncLatheCheck(g, parseNcLathe(r.code), r.opOf), info, why };
   const tools = state.project.cam.tools, fam = String(postId || postForKind(state.project, state.project.post.flavor, g.kind === 'turn'));
   const hh = fam.startsWith('heidenhain') || /^\s*\d*\s*BEGIN PGM\b/m.test(r.code);
   const pts = parseNcPositions(r.code, hh, n => (+tools.find(t => +t.number === +n)?.dia || 0) / 2, n => pivotOf(tools.find(t => +t.number === +n)));
@@ -18950,7 +18962,7 @@ function ncViewer(results) {
       M = new THREE.Matrix4();
       pts = parseNcLathe(r.code);
       toolOf = new Map(state.project.cam.tools.map(t => [+t.number, t]));
-      try { issues = ncLatheCheck(g, pts); } catch (e) { console.warn(e); issues = []; }
+      try { issues = ncLatheCheck(g, pts, r.opOf); } catch (e) { console.warn(e); issues = []; }
     } else if (g?.stock) {
       origin = originOf(g.setup, g.stock);
       M = g.T.clone().invert();
@@ -19346,6 +19358,8 @@ function openPostDialog(saved = null) {
   const handedN = await takeHandedFiles();
   window.werkfabApp?.files?.onOpen(() => { takeHandedFiles(); });
   if (!handedN && getSettings().startPage !== false && !navigator.webdriver && !location.hash && !location.search) openStart();
+  // the program is up (index.html watches the start and offers the default preferences when it fails)
+  window.__wfUp?.();
   setTimeout(startAddins, 1500);
   // steps waiting for the full kernel (delete face, fillet with radius points) are computed as soon as it is there
   onFullKernel(() => { dropWaitingSnaps(); model.key = null; renderAll(); });

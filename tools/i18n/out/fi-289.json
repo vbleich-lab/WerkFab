@@ -1,0 +1,19 @@
+{
+"Farbdesign": "Väriteema",
+"Farbdesign als Datei": "Väriteema tiedostona",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "Käyttöliittymän väriteema, värit, kuvakkeet, muoto ja fontti yhdessä tiedostossa – jaettavaksi tai toiselle tietokoneelle",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "Väriteema ladattu – se tulee voimaan painamalla ”Ota käyttöön”.",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "Tämä tiedosto ei sisällä WerkFab-väriteemaa.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "Mallissa ei ole reikää, joka olisi suurempi kuin esiporaus Ø{0} – ei mitään sorvattavaa",
+"Zylindrische Senkung": "Lieriöupotus",
+"Konische Senkung": "Kartioupotus",
+"Senkungen": "Upotukset",
+"Bohrung mit Senkung": "Reikä upotuksella",
+"Fläche anklicken: an jedem Klickpunkt entsteht die Durchgangsbohrung für die Schraube (ISO 273, Reihe mittel) durch alle Teile, die dort aufeinanderliegen – für Senkschrauben mit 90°-Senkung, für Zylinderschrauben auf Wunsch mit Senkbohrung (DIN 974-1, Reihe 1) so tief wie der Kopf. Die Schraube sitzt gleich darin. Bohrung und Schraube lassen sich danach im Verlauf ändern.": "Napsauta pintaa: jokaiseen napsautuskohtaan syntyy ruuvin läpimenoreikä (ISO 273, keskisarja) kaikkien siinä päällekkäin olevien osien läpi – uppokantaruuveille 90°:n kartioupotus, lieriökantaruuveille halutessa lieriöupotus (DIN 974-1, sarja 1) kannan korkuisena. Ruuvi on heti paikallaan reiässä. Reikää ja ruuvia voi sen jälkeen muuttaa aikajanalla.",
+"Bohrung Ø {0} mm mit Senkung Ø {1} × {2} mm": "reikä Ø {0} mm ja lieriöupotus Ø {1} × {2} mm",
+"Bohrung Ø {0} mm mit Senkung 90° Ø {1} mm": "reikä Ø {0} mm ja 90°:n kartioupotus Ø {1} mm",
+"Rippe": "Ripa",
+"Rippe: zuerst eine Skizze mit einer offenen Linie zeichnen.": "Ripa: piirrä ensin luonnos, jossa on avoin viiva.",
+"Gerade Linien der Skizze, die zu keinem Profil gehören (auch Hilfslinien). Biegung: die Linie ist die Mitte der Biegezone, die Skizze dort der Zuschnitt – das größte Stück der Platte bleibt liegen, alles jenseits der Linie schwenkt mit seinen Laschen mit. Die Linie gilt über die ganze Platte. Sicke: eine Rippe entlang der Linie, im Querschnitt und an den Enden rund; das Blech behält seine Dicke.": "Luonnoksen suorat viivat, jotka eivät kuulu mihinkään profiiliin (myös apuviivat). Taivutus: viiva on taivutusvyöhykkeen keskikohta ja luonnos on siinä leikkuu – levyn suurin osa pysyy paikallaan, kaikki viivan toisella puolella kääntyy laippoineen mukana. Viiva koskee koko levyä. Painanne: viivan suuntainen ripa, poikkileikkaukseltaan ja päistään pyöreä; levy säilyttää paksuutensa.",
+"Auf Boden (Z = 0)": "Lattialle (Z = 0)"
+}

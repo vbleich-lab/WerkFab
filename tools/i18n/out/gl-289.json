@@ -1,0 +1,14 @@
+{
+"Farbdesign": "Tema de cores",
+"Farbdesign als Datei": "Tema de cores como ficheiro",
+"Farbdesign, Farben, Symbole, Form und Schrift der Oberfläche in einer Datei – zum Weitergeben oder für einen anderen Rechner": "Tema de cores, cores, iconas, forma e tipo de letra da interface nun ficheiro – para compartir ou para outro ordenador",
+"Farbdesign geladen – mit „Übernehmen“ wird es wirksam.": "Tema de cores cargado – ten efecto con «Aplicar».",
+"Das ist keine Datei mit einem WerkFab-Farbdesign.": "Este ficheiro non contén un tema de cores de WerkFab.",
+"Im Modell ist keine Bohrung, die größer ist als die Vorbohrung Ø{0} – nichts zu drehen": "No modelo non hai ningún burato maior ca o furado previo Ø{0} – nada que tornear",
+"Konische Senkung": "Avellanado cónico",
+"Senkungen": "Avellanados",
+"Bohrung mit Senkung": "Furado con avellanado",
+"Fläche anklicken: an jedem Klickpunkt entsteht die Durchgangsbohrung für die Schraube (ISO 273, Reihe mittel) durch alle Teile, die dort aufeinanderliegen – für Senkschrauben mit 90°-Senkung, für Zylinderschrauben auf Wunsch mit Senkbohrung (DIN 974-1, Reihe 1) so tief wie der Kopf. Die Schraube sitzt gleich darin. Bohrung und Schraube lassen sich danach im Verlauf ändern.": "Prema nunha cara: en cada punto premido créase o burato pasante para o parafuso (ISO 273, serie media) a través de todas as pezas que están alí unhas sobre outras – para parafusos avellanados con avellanado de 90°, para parafusos de cabeza cilíndrica, se se desexa, con abocardado cilíndrico (DIN 974-1, serie 1) tan profundo como a cabeza. O parafuso queda aloxado de seguido no burato. O burato e o parafuso pódense cambiar despois na liña do tempo.",
+"Das Teil ist für die Senkung zu dünn (Senktiefe {0} mm, Dicke {1} mm).": "A peza é demasiado fina para o avellanado (profundidade {0} mm, espesor {1} mm).",
+"Bohrung Ø {0} mm mit Senkung Ø {1} × {2} mm": "burato Ø {0} mm con abocardado cilíndrico Ø {1} × {2} mm"
+}
