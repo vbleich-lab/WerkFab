@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "Претражи: назив, пречник, број",
+ "Kein Treffer im Dokument.": "Нема погодака у документу.",
+ "Kein Werkzeug gefunden.": "Није пронађен ниједан алат.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "Изаберите алат – „Изабери …“ приказује целу табелу алата: документ и библиотеке.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "Измењено – путања алата се поново израчунава са OK.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "Путања алата се израчунава са OK.",
+ "Vorschau berechnen": "Израчунај преглед",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "Подешавања су сачувана, али поглед није могао поново да се исцрта: {0}"
+}

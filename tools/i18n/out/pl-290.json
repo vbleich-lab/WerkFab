@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "Szukaj: nazwa, średnica, numer",
+ "Kein Treffer im Dokument.": "Brak trafień w dokumencie.",
+ "Kein Werkzeug gefunden.": "Nie znaleziono narzędzia.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "Wybierz narzędzie – „Wybierz …” pokazuje całą tabelę narzędzi: dokument i biblioteki.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "Zmieniono – ścieżka narzędzia zostanie przeliczona po OK.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "Ścieżka narzędzia zostanie obliczona po OK.",
+ "Vorschau berechnen": "Oblicz podgląd",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "Ustawienia zapisane, ale nie udało się odświeżyć widoku: {0}"
+}

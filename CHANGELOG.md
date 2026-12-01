@@ -1,5 +1,13 @@
 # Änderungen
 
+## v1.0.0-rc.48 – 2026-12-01
+
+- **Adaptives Schruppen: glatte Bahn:** Die Bahn von 2D-Adaptiv und adaptivem 3D-Schruppen war wellig, lief jede zweite Bahn in der Gegenrichtung zurück und tauchte in einer Ecke ein. Jetzt taucht das Werkzeug mit einer Helix an der breitesten Stelle ein, weitet sie Ring um Ring auf und arbeitet dann in glatten Bahnen an der Materialfront entlang – immer in der gewählten Fräsrichtung, dazwischen eine Rückfahrt durch den freien Bereich. Die Rückfahrt läuft mit dem Übergangsvorschub aus den Schnittdaten der Bearbeitung. Schmale Nuten und dünne Reste werden wie bisher Schritt für Schritt geräumt. Durch die Rückfahrten wird der Weg länger.
+- **Fertigung: zuerst das Werkzeug, aus der ganzen Werkzeugtabelle:** Ein Klick auf eine Bearbeitung öffnet zuerst die Werkzeugauswahl; sie zeigt die Werkzeuge des Dokuments, die eigenen Bibliotheken und die Musterbibliotheken, mit Suchfeld. Ein Werkzeug aus einer Bibliothek wird beim Wählen ins Dokument übernommen. Dieselbe Auswahl öffnet „Auswählen …“ im Fenster der Bearbeitung.
+- **Werkzeugauswahl mit Vorschaubild:** Neben der Liste steht die Zeichnung des Werkzeugs unter dem Mauszeiger mit seinen Daten (Typ, Durchmesser, Eckenradius, Schneiden, Längen, Drehzahl, Vorschub).
+- **Fertigung: gerechnet wird mit OK:** Solange das Fenster einer Bearbeitung offen ist, wird die Werkzeugbahn nicht mehr nach jeder Änderung neu berechnet, sondern mit „OK“. „Vorschau berechnen“ rechnet die Bahn, ohne das Fenster zu schließen; „Abbrechen“ verwirft die Änderungen.
+- **Einstellungen: Fenster bleibt nicht hängen:** Scheitert das Neuzeichnen der Ansicht nach „Übernehmen“, schließt das Fenster trotzdem; die Einstellungen sind gespeichert, der Fehler steht in der Statuszeile.
+
 ## v1.0.0-rc.47 – 2026-11-28
 
 - **Start: Meldung statt halber Oberfläche:** Scheiterte beim Start etwas – eine gespeicherte Einstellung, mit der das Programm nicht zurechtkommt, oder fehlende 3D-Grafik –, blieb eine halbe Oberfläche stehen, die keine Eingabe annahm; auch eine Neuinstallation half nicht, weil die Einstellungen erhalten bleiben. Jetzt zeigt das Programm den Fehler und bietet an, mit den Standardeinstellungen zu starten. Designs, Werkzeuge und Materialien bleiben dabei erhalten.

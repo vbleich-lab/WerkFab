@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "検索：名前、直径、番号",
+ "Kein Treffer im Dokument.": "ドキュメント内に一致するものがありません。",
+ "Kein Werkzeug gefunden.": "工具が見つかりません。",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "工具を選択 – 「選択 …」で工具テーブル全体(ドキュメントとライブラリ)を表示します。",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "変更あり – OK でツールパスを再計算します。",
+ "Die Werkzeugbahn wird mit OK berechnet.": "OK でツールパスを計算します。",
+ "Vorschau berechnen": "プレビューを計算",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "基本設定は保存されましたが、表示を再描画できませんでした：{0}"
+}

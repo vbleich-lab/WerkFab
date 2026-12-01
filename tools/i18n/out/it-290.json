@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "Cerca: nome, diametro, numero",
+ "Kein Treffer im Dokument.": "Nessun risultato nel documento.",
+ "Kein Werkzeug gefunden.": "Nessun utensile trovato.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "Scegli l'utensile – «Seleziona …» mostra l'intera tabella utensili: documento e librerie.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "Modificato – il percorso utensile viene ricalcolato con OK.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "Il percorso utensile viene calcolato con OK.",
+ "Vorschau berechnen": "Calcola anteprima",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "Preferenze salvate, ma non è stato possibile ridisegnare la vista: {0}"
+}

@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "搜索：名称、直径、编号",
+ "Kein Treffer im Dokument.": "文档中没有匹配项。",
+ "Kein Werkzeug gefunden.": "未找到刀具。",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "选择刀具 – “选择 …”显示完整的刀具表：文档和库。",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "已更改 – 单击 OK 后重新计算刀具路径。",
+ "Die Werkzeugbahn wird mit OK berechnet.": "单击 OK 后计算刀具路径。",
+ "Vorschau berechnen": "计算预览",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "设置已保存，但无法重绘视图：{0}"
+}

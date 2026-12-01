@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "Buscar: nombre, diámetro, número",
+ "Kein Treffer im Dokument.": "Sin resultados en el documento.",
+ "Kein Werkzeug gefunden.": "No se encontró ninguna herramienta.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "Elegir herramienta – «Seleccionar …» muestra toda la tabla de herramientas: documento y bibliotecas.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "Modificado – la trayectoria se recalcula con OK.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "La trayectoria se calcula con OK.",
+ "Vorschau berechnen": "Calcular vista previa",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "Preferencias guardadas, pero no se pudo redibujar la vista: {0}"
+}

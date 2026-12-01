@@ -771,9 +771,21 @@ function regenProgress(st, est) {
 const modelBusy = () => !!regenJob;
 
 let camGen = { key: null };
+// The operation whose dialog is open is computed when the dialog is confirmed, not after every change: until then
+// the toolpaths show its state from when the dialog opened (a new operation has none yet). "Vorschau berechnen"
+// in the dialog takes over the current values without closing it.
+function heldOp() {
+  const t = dialogTarget();
+  if (t?.kind !== 'op') return null;
+  if (dlg.key !== 'op:' + t.id) return pendingNew?.id === t.id ? { id: t.id, op: null } : null;
+  return dlg.hold === undefined ? null : { id: t.id, op: dlg.hold };
+}
+const opPending = id => { const hd = heldOp(); if (hd?.id !== id) return false; const cur = resolved().cam.ops.find(o => o.id === id); return !hd.op || JSON.stringify(hd.op) !== JSON.stringify(cur); };
 function getCam() {
   const m = getModel();
-  const rp = resolved();
+  let rp = resolved();
+  const hd = heldOp();
+  if (hd) rp = { ...rp, cam: { ...rp.cam, ops: hd.op ? rp.cam.ops.map(o => (o.id === hd.id ? hd.op : o)) : rp.cam.ops.filter(o => o.id !== hd.id) } };
   const meshes = getMeshes();
   const key = m.key + JSON.stringify(rp.cam) + meshes.key + JSON.stringify([...state.hiddenBodies]);
   if (key === camGen.key) return camGen;
@@ -4038,6 +4050,7 @@ function renderProps() {
   if (key !== dlg.key) {
     const fresh = pendingNew && pendingNew.id === t?.id;
     dlg = { key, depth: fresh ? pendingNew.depth : undoDepth(), fresh };
+    if (t?.kind === 'op') dlg.hold = fresh ? null : JSON.parse(JSON.stringify(resolved().cam.ops.find(o => o.id === t.id) || null));
     if (fresh) pendingNew = null;
   }
   buildProps();
@@ -8085,21 +8098,84 @@ function opToolData(op) {
 }
 
 // tool picker of the operation ("Auswählen …")
-function pickToolForOp(op) {
-  const ok = x => (TOOLS_FOR[op.type] || TOOLS_FOR.default)({ ...x, type: toolBase(x), kind: x.type });
-  const tools = state.project.cam.tools.filter(x => toolBase(x));
+// Tool choice from the whole tool table: the document's tools, the own libraries and the sample libraries. A tool
+// from a library is copied into the document when it is chosen (an equal one that is already there is taken).
+function toolIntoDoc(tools, x) {
+  const same = tools.find(d => d.type === x.type && d.name === x.name && Math.abs((+d.dia || 0) - (+x.dia || 0)) < 1e-6);
+  if (same) return same;
+  const used = new Set(tools.map(d => +d.number || 0));
+  const c = { ...JSON.parse(JSON.stringify(x)), id: uid('T'), number: used.has(+x.number || 0) || !(+x.number > 0) ? Math.max(0, ...used) + 1 : +x.number };
+  tools.push(c);
+  return c;
+}
+function pickTool({ type, current = null, suggest = null, title = 'WERKZEUG AUSWÄHLEN', onPick }) {
+  const ok = x => (TOOLS_FOR[type] || TOOLS_FOR.default)({ ...x, type: toolBase(x), kind: x.type });
+  const usable = l => (l || []).filter(x => x.type !== 'holder' && toolBase(x));
+  const groups = [
+    { lib: 'doc', name: libName('doc'), tools: usable(state.project.cam.tools) },
+    ...localLibs().map(l => ({ lib: 'local:' + l.id, name: l.name, tools: usable(l.tools).filter(ok) })),
+    ...SAMPLE_LIBS.map(l => ({ lib: 'sample:' + l.id, name: l.name, tools: usable(l.tools).filter(ok) })),
+  ].filter(g => g.lib === 'doc' || g.tools.length);
   const back = h('div', { class: 'modal-back' });
   const close = () => back.remove();
-  const list = h('div', { class: 'otp-list' }, ...tools.map(x => h('button', {
-    class: 'otp-item' + (x.id === op.tool ? ' on' : '') + (ok(x) ? '' : ' no'), disabled: !ok(x), title: ok(x) ? '' : 'Für diese Strategie nicht geeignet',
-    onclick: () => { close(); editOp(op.id, o => { o.tool = x.id; delete o.cut; delete o.preset; }); },
-  }, h('span', { class: 'otp-ic' }, toolIcon(x, 22, 30)), h('span', { class: 'otp-n' }, `#${x.number}`), h('span', { class: 'otp-name' }, x.name), h('span', { class: 'otp-d' }, `Ø${f2(x.dia)} mm`), h('span', { class: 'otp-t' }, TOOL_TYPES[x.type] || x.type))));
+  const body = h('div', { class: 'otp-body' });
+  // preview of the tool under the pointer: drawing and the main data
+  const prev = h('div', { class: 'otp-prev' });
+  let shown = null;
+  const show = x => {
+    if (!x || x === shown) return;
+    shown = x;
+    const d = (label, v) => (v == null || v === '' ? null : h('div', { class: 'otp-pd' }, h('span', null, label), h('b', null, v)));
+    prev.replaceChildren(...[
+      h('div', { class: 'otp-pimg' }, toolSvg2D(x, { width: 220, height: 300 })),
+      h('div', { class: 'otp-pname' }, x.name),
+      d('Typ', TOOL_TYPES[x.type] || x.type), d('Durchmesser', `Ø${f2(x.dia)} mm`),
+      d('Eckenradius', +x.cornerR > 0 ? `${f2(x.cornerR)} mm` : null), d('Schneiden', x.flutes ? String(x.flutes) : null),
+      d('Schneidenlänge', toolBase(x) === 'turn' ? null : mm(toolFlute(x))), d('Ausspannlänge', toolBase(x) === 'turn' ? null : mm(toolStick(x))),
+      d('Drehzahl', +x.rpm > 0 ? `${Math.round(x.rpm)} U/min` : null), d('Vorschub', +x.feed > 0 ? `${Math.round(x.feed)} mm/min` : null)].filter(Boolean));
+  };
+  const find = h('input', { type: 'search', class: 'otp-find', placeholder: 'Suchen: Name, Durchmesser, Nummer' });
+  const draw = () => {
+    const q = find.value.trim().toLowerCase().replace(',', '.');
+    const hit = x => !q || `${x.name} #${x.number} t${x.number} ø${f2(x.dia)} ${f2(x.dia)} ${TOOL_TYPES[x.type] || x.type}`.toLowerCase().includes(q);
+    body.replaceChildren();
+    let n = 0, first = null;
+    for (const g of groups) {
+      const list = g.tools.filter(hit);
+      if (!list.length && g.lib !== 'doc') continue;
+      body.append(h('div', { class: 'otp-group' }, g.name));
+      if (!list.length) { body.append(h('p', { class: 'hint' }, q ? 'Kein Treffer im Dokument.' : 'Noch keine Werkzeuge im Dokument.')); continue; }
+      n += list.length;
+      body.append(h('div', { class: 'otp-list' }, ...list.map(x => {
+        if (!first && ok(x)) first = x;
+        const good = ok(x), on = g.lib === 'doc' && (x.id === current || (!current && x.id === suggest));
+        return h('button', {
+          class: 'otp-item' + (on ? ' on' : '') + (good ? '' : ' no'), disabled: !good, title: good ? '' : 'Für diese Strategie nicht geeignet',
+          onclick: () => { close(); onPick(x, g.lib); }, onmouseenter: () => show(x), onfocus: () => show(x),
+        }, h('span', { class: 'otp-ic' }, toolIcon(x, 22, 30)), h('span', { class: 'otp-n' }, g.lib === 'doc' ? `#${x.number}` : ''), h('span', { class: 'otp-name' }, x.name), h('span', { class: 'otp-d' }, `Ø${f2(x.dia)} mm`), h('span', { class: 'otp-t' }, TOOL_TYPES[x.type] || x.type));
+      })));
+    }
+    if (!n && q) body.append(h('p', { class: 'hint' }, 'Kein Werkzeug gefunden.'));
+    const cur = state.project.cam.tools.find(x => x.id === (current || suggest));
+    show(q ? first || cur : cur || first);
+  };
+  find.oninput = draw;
+  draw();
   back.append(h('div', { class: 'modal otp' },
-    h('div', { class: 'modal-head' }, 'WERKZEUG AUSWÄHLEN', h('button', { onclick: close }, '✕')),
-    h('div', { class: 'otp-body' }, tools.length ? list : h('p', { class: 'hint' }, 'Noch keine Werkzeuge im Dokument.')),
+    h('div', { class: 'modal-head' }, title, h('button', { onclick: close }, '✕')),
+    h('div', { class: 'otp-top' }, find),
+    h('div', { class: 'otp-main' }, body, prev),
     h('div', { class: 'modal-foot' }, h('button', { onclick: () => { close(); openToolLibrary(); } }, 'Werkzeugbibliothek …'), h('span', { style: 'flex:1' }), h('button', { onclick: close }, 'Abbrechen'))));
-  back.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  back.addEventListener('keydown', ev => { if (ev.key === 'Escape') close(); });
   document.body.append(back);
+  body.querySelector('.otp-item.on')?.scrollIntoView({ block: 'center' });
+  find.focus();
+}
+function pickToolForOp(op) {
+  pickTool({ type: op.type, current: op.tool, onPick: x => commit(p => {
+    const t = toolIntoDoc(p.cam.tools, x), o = p.cam.ops.find(q => q.id === op.id);
+    if (o && o.tool !== t.id) { o.tool = t.id; delete o.cut; delete o.preset; }
+  }) });
 }
 
 // faces / edges for the machining boundary and for face groups ("Auswahl" in the face manager)
@@ -8300,7 +8376,7 @@ function propsOp(b, op) {
       F('Helixvorschub', 'helixFeed'), F('Eintauchvorschub', 'plunge'), fu,
       op.cut ? h('div', { class: 'btns' }, btn('Werte vom Werkzeug übernehmen', () => ed(x => delete x.cut))) : null,
       ...cutCalcRows(op, t, ed, setup, g.machine));
-  } else if (!t) put('tool', h('p', { class: 'hint' }, 'Werkzeug wählen – „Auswählen …“ zeigt alle Werkzeuge des Dokuments.'));
+  } else if (!t) put('tool', h('p', { class: 'hint' }, 'Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.'));
   if (!probe) put('tool', row('Kühlmittel', sel([['', `Vom Werkzeug (${COOLANT_MODES[(t?.presets || []).find(x => x.id === op.preset)?.coolant || t?.coolant || (p.post.coolant ? 'flood' : 'off')]})`], ...Object.entries(COOLANT_MODES)], op.coolant || '', v => ed(x => (x.coolant = v || undefined)))));
   put('tool', sec('Allgemein'),
     row('Name', txt(op.name, v => ed(x => (x.name = v)))),
@@ -8935,6 +9011,8 @@ function propsOp(b, op) {
   b.append(...T[active]);
   // result and the operation buttons stay visible on every tab
   b.append(sec('Ergebnis'));
+  if (opPending(op.id)) b.append(h('p', { class: 'hint' }, r ? 'Geändert – die Werkzeugbahn wird mit OK neu berechnet.' : 'Die Werkzeugbahn wird mit OK berechnet.'),
+    h('div', { class: 'btns' }, btn('Vorschau berechnen', () => { dlg.hold = JSON.parse(JSON.stringify(resolved().cam.ops.find(o => o.id === op.id))); renderAll(); })));
   if (r?.error) b.append(h('p', { class: 'err' }, '⚠ ' + r.error));
   if (r?.warning) b.append(h('p', { class: 'warn' }, '⚠ ' + r.warning));
   if (r?.fullStock && op.type === 'thread') b.append(h('div', { class: 'btns' }, btn('Kontur zum Freifräsen davor anlegen', () => addClearingContour(op), 'primary')));
@@ -11848,6 +11926,10 @@ function addOp(type, opt = {}) {
     steep3d: byType('ball') || byType('flat'), scallop3d: byType('ball') || byType('flat'), spiral3d: byType('ball') || byType('flat'), radial3d: byType('ball') || byType('flat'),
     ramp3d: byType('ball') || byType('flat'), pencil3d: byType('ball'), morphspiral3d: byType('ball') || byType('flat'), blend3d: byType('ball') || byType('flat'), guidemorph3d: byType('ball') || byType('flat'),
     corner3d: byType('ball') || byType('flat'), flow3d: byType('ball') || byType('flat'), morph3d: byType('ball') || byType('flat'), deburr3d: byType('chamfer') || byType('ball'), geodesic3d: byType('ball') || byType('flat') }[type] || byType('flat'));
+  // from the toolbar the tool is chosen first, from the whole tool table; the operation is made with that tool
+  if (!opt.tool && !opt.batch && !opt.noPick) {
+    return pickTool({ type, suggest: tool?.id, onPick: (x, lib) => addOp(type, { ...opt, ...(lib === 'doc' ? { tool: x } : { tool: { ...x, id: uid('T') }, libTool: x }) }) });
+  }
   if (!tool) return status('Kein passendes Werkzeug in der Bibliothek.');
   let sketch = '';
   if (type === 'drill' || type === 'bore' || type === 'thread' || type === 'circular') sketch = [...sketches].reverse().find(s => s.entities.some(e => e.type === 'circle'))?.id || '';
@@ -11894,7 +11976,8 @@ function addOp(type, opt = {}) {
   if (type === 'probe') Object.assign(op, { probeMode: 'z', probeDepth: 3, probeClear: 5 });
   if (opt.batch) return op;
   pendingNew = { id, depth: undoDepth() };
-  commit(pp => { if (type === 'probe') { const k = pp.cam.ops.findIndex(o => o.setup === setupId); pp.cam.ops.splice(k < 0 ? pp.cam.ops.length : k, 0, op); } else pp.cam.ops.push(op); });
+  commit(pp => { if (opt.libTool) op.tool = toolIntoDoc(pp.cam.tools, opt.libTool).id;
+    if (type === 'probe') { const k = pp.cam.ops.findIndex(o => o.setup === setupId); pp.cam.ops.splice(k < 0 ? pp.cam.ops.length : k, 0, op); } else pp.cam.ops.push(op); });
   // groove, thread, parting, drilling and boring on the lathe are set by their Z values: open on that tab
   if (['tgroove', 'tthread', 'tpart', 'tdrill', 'tbore'].includes(type)) tabState.op = 'passes';
   select('op', id);
@@ -15854,8 +15937,8 @@ function openSettings(page) {
   const apply = () => {
     if (!dirty) return;
     saveSettings(draft);
-    applySettings();
-    renderAll();
+    // an error while redrawing must not leave the window open over an interface that takes no input
+    try { applySettings(); renderAll(); } catch (err) { console.error(err); status(`Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: ${err?.message || err}`); }
     setDirty(false);
   };
   const close = () => back.remove();

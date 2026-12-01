@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "Ara: ad, çap, numara",
+ "Kein Treffer im Dokument.": "Dokümanda eşleşme yok.",
+ "Kein Werkzeug gefunden.": "Takım bulunamadı.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "Takım seç – “Seç …” tüm takım tablosunu gösterir: doküman ve kütüphaneler.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "Değiştirildi – takım yolu OK ile yeniden hesaplanır.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "Takım yolu OK ile hesaplanır.",
+ "Vorschau berechnen": "Önizlemeyi hesapla",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "Tercihler kaydedildi, ancak görünüm yeniden çizilemedi: {0}"
+}

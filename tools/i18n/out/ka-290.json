@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "ძებნა: სახელი, დიამეტრი, ნომერი",
+ "Kein Treffer im Dokument.": "დოკუმენტში დამთხვევა არ არის.",
+ "Kein Werkzeug gefunden.": "ხელსაწყო ვერ მოიძებნა.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "ხელსაწყოს არჩევა – „არჩევა …“ აჩვენებს ხელსაწყოების მთელ ცხრილს: დოკუმენტი და ბიბლიოთეკები.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "შეცვლილია – ხელსაწყოს ტრაექტორია OK-ით ხელახლა გამოითვლება.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "ხელსაწყოს ტრაექტორია OK-ით გამოითვლება.",
+ "Vorschau berechnen": "წინასწარი ხედის გამოთვლა",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "პარამეტრები შენახულია, მაგრამ ხედის ხელახლა დახატვა ვერ მოხერხდა: {0}"
+}

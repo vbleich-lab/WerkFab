@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "חיפוש: שם, קוטר, מספר",
+ "Kein Treffer im Dokument.": "אין התאמה במסמך.",
+ "Kein Werkzeug gefunden.": "לא נמצא כלי.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "בחירת כלי – „בחירה …“ מציג את טבלת הכלים המלאה: מסמך וספריות.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "שונה – מסלול הכלי יחושב מחדש בלחיצה על OK.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "מסלול הכלי יחושב בלחיצה על OK.",
+ "Vorschau berechnen": "חישוב תצוגה מקדימה",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "ההגדרות נשמרו, אך לא ניתן היה לצייר מחדש את התצוגה: {0}"
+}

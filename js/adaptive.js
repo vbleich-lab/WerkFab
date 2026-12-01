@@ -1,7 +1,9 @@
-// Adaptive clearing: the tool advances in small steps and at every step picks
-// the heading whose newly removed area matches a target radial engagement.
-// Remaining material is tracked on a grid, so the load stays constant instead
-// of jumping to full width in corners like an offset pocket does.
+// Adaptive clearing. Remaining material is tracked on a grid. The tool works along the material front: every pass
+// is the curve on which the tool takes the wanted radial width off the front (a level line of the distance to the
+// material), always in the chosen cutting direction, with a return move through the cleared area in between. In a
+// closed pocket the tool enters with a helix at the widest place and widens it ring by ring. Where no such pass
+// fits (narrow slots, thin leftovers) the tool advances in small steps and at every step picks the heading whose
+// newly removed area matches the target engagement.
 
 const S = 1000; // Clipper scale (matches cam.js)
 
@@ -135,7 +137,12 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
     return n;
   };
   // clear slightly more than the radius so sub-cell slivers do not survive
-  const clearDisc = (x, y, R = r) => visitDisc(x, y, R + 0.5 * res, k => { mat[k] = 0; });
+  // where material was removed since the distances to the material were last worked out
+  const dirty = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity, R: 0 };
+  const clearDisc = (x, y, R = r) => {
+    if (x < dirty.x0) dirty.x0 = x; if (x > dirty.x1) dirty.x1 = x; if (y < dirty.y0) dirty.y0 = y; if (y > dirty.y1) dirty.y1 = y; if (R > dirty.R) dirty.R = R;
+    visitDisc(x, y, R + 0.5 * res, k => { mat[k] = 0; });
+  };
 
   const step = Math.max(res * 2, 0.1 * tool.dia);
   const target = (ae * step) / (res * res);
@@ -214,7 +221,263 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
 
   let pos = P.p ? [P.p.x, P.p.y] : [b.x0, b.y0];
   let atDepth = false;
-  for (let entries = 0; entries < 400; entries++) {
+
+  // ---- passes along the material front ----
+  const d0 = Math.max(r - ae, 1.5 * res);
+  const cx = i => g.x0 + i * res, cy = j => g.y0 + j * res;
+  // distance of every cell to the edge of the allowed region (for the entry at the widest place)
+  const notAllow = new Uint8Array(N);
+  for (let k = 0; k < N; k++) notAllow[k] = allow[k] ? 0 : 1;
+  const dA2 = edt2(notAllow, g.nx, g.ny);
+  let phi = null; // distance to the remaining material, in cells
+  const phiAt = (x, y) => { const [i, j] = cell(x, y); return i < 0 || j < 0 || i >= g.nx || j >= g.ny ? 0 : phi[j * g.nx + i]; };
+  // level lines of phi inside the allowed region (marching squares), chained to polylines
+  // win: only this part of the grid; a line that runs out of it is left out (it is found by the search over all)
+  const levelLines = (lv, win) => {
+    const segs = [], at = new Map();
+    const nx = g.nx;
+    const I0 = win ? win.i0 : 0, I1 = win ? win.i1 : nx - 1, J0 = win ? win.j0 : 0, J1 = win ? win.j1 : g.ny - 1;
+    const atEdge = q => win && ((I0 > 0 && q[0] < cx(I0) + 0.5 * res) || (I1 < nx - 1 && q[0] > cx(I1) - 0.5 * res) || (J0 > 0 && q[1] < cy(J0) + 0.5 * res) || (J1 < g.ny - 1 && q[1] > cy(J1) - 0.5 * res));
+    const put = (e, k) => { const a = at.get(e); if (a) a.push(k); else at.set(e, [k]); };
+    for (let j = J0; j < J1; j++) for (let i = I0; i < I1; i++) {
+      const k = j * nx + i;
+      if (!allow[k] || !allow[k + 1] || !allow[k + nx] || !allow[k + nx + 1]) continue;
+      const a = phi[k], bq = phi[k + 1], c = phi[k + nx + 1], d = phi[k + nx];
+      const idx = (a > lv ? 1 : 0) | (bq > lv ? 2 : 0) | (c > lv ? 4 : 0) | (d > lv ? 8 : 0);
+      if (idx === 0 || idx === 15) continue;
+      // edges: 0 bottom (a-b), 1 right (b-c), 2 top (d-c), 3 left (a-d)
+      const pt = e => {
+        if (e === 0) { const t = (lv - a) / (bq - a); return [2 * k, cx(i) + t * res, cy(j)]; }
+        if (e === 1) { const t = (lv - bq) / (c - bq); return [2 * (k + 1) + 1, cx(i + 1), cy(j) + t * res]; }
+        if (e === 2) { const t = (lv - d) / (c - d); return [2 * (k + nx), cx(i) + t * res, cy(j + 1)]; }
+        const t = (lv - a) / (d - a); return [2 * k + 1, cx(i), cy(j) + t * res];
+      };
+      const pairs = { 1: [[3, 0]], 2: [[0, 1]], 3: [[3, 1]], 4: [[1, 2]], 5: [[3, 2], [0, 1]], 6: [[0, 2]], 7: [[3, 2]], 8: [[2, 3]], 9: [[0, 2]], 10: [[0, 3], [1, 2]], 11: [[1, 2]], 12: [[1, 3]], 13: [[0, 1]], 14: [[3, 0]] }[idx];
+      for (const [e1, e2] of pairs) {
+        const p1 = pt(e1), p2 = pt(e2);
+        segs.push([p1[0], p2[0], p1[1], p1[2], p2[1], p2[2], 0]);
+        put(p1[0], segs.length - 1); put(p2[0], segs.length - 1);
+      }
+    }
+    const lines = [];
+    for (let s0 = 0; s0 < segs.length; s0++) {
+      if (segs[s0][6]) continue;
+      segs[s0][6] = 1;
+      const pts = [[segs[s0][2], segs[s0][3]], [segs[s0][4], segs[s0][5]]];
+      let closed = false;
+      const grow = (edge, add) => {
+        for (;;) {
+          const nb = (at.get(edge) || []).find(q => !segs[q][6]);
+          if (nb == null) return edge;
+          const sg = segs[nb]; sg[6] = 1;
+          if (sg[0] === edge) { add([sg[4], sg[5]]); edge = sg[1]; } else { add([sg[2], sg[3]]); edge = sg[0]; }
+        }
+      };
+      const endF = grow(segs[s0][1], q => pts.push(q));
+      if (endF === segs[s0][0]) closed = true;
+      else grow(segs[s0][0], q => pts.unshift(q));
+      if (!closed && (atEdge(pts[0]) || atEdge(pts[pts.length - 1]))) continue;
+      lines.push({ pts, closed });
+    }
+    return lines;
+  };
+  const lineLen = pts => { let l = 0; for (let i = 1; i < pts.length; i++) l += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return l; };
+  // the grid makes small steps in the level line: average them out, keep the ends of an open line
+  const smooth = (pts, closed) => {
+    let p = pts;
+    if (closed) p = p.slice(0, -1);
+    for (let it = 0; it < 4; it++) {
+      const n = p.length, q = new Array(n);
+      for (let i = 0; i < n; i++) {
+        if (!closed && (i < 2 || i > n - 3)) { q[i] = p[i]; continue; }
+        let sx = 0, sy = 0;
+        for (let d = -2; d <= 2; d++) { const w = p[(i + d + n) % n]; sx += w[0]; sy += w[1]; }
+        q[i] = allowedAt(sx / 5, sy / 5) ? [sx / 5, sy / 5] : p[i];
+      }
+      p = q;
+    }
+    // thin out: points closer than a cell say nothing
+    const out = [p[0]];
+    for (let i = 1; i < p.length; i++) if (i === p.length - 1 || Math.hypot(p[i][0] - out[out.length - 1][0], p[i][1] - out[out.length - 1][1]) >= res) out.push(p[i]);
+    if (closed) out.push(out[0]);
+    return out;
+  };
+  // material on the right of the travel direction = climb milling (spindle turning clockwise)
+  const orient = pts => {
+    let sum = 0;
+    const n = pts.length, st = Math.max(1, Math.floor(n / 12));
+    for (let i = st; i < n; i += st) {
+      const a = pts[i - 1], c = pts[i], dx = c[0] - a[0], dy = c[1] - a[1], L = Math.hypot(dx, dy) || 1;
+      const mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2, o = 2 * res;
+      sum += phiAt(mx - (dy / L) * o, my + (dx / L) * o) - phiAt(mx + (dy / L) * o, my - (dx / L) * o); // left minus right
+    }
+    return (sum >= 0) === climb ? pts : pts.slice().reverse();
+  };
+  const minLen = Math.max(3 * res, 0.25 * r);
+  let ref = null;
+  const candidates = (lv, win) => {
+    const out = [];
+    for (const ln of levelLines(lv / res, win)) {
+      if (ln.pts.length < 4) continue;
+      if (lineLen(ln.pts) < minLen) continue;
+      out.push({ pts: orient(ln.pts), closed: ln.closed });
+    }
+    return out;
+  };
+  // the next pass: the one that starts nearest to where the last one started (so one area is finished before the
+  // tool moves on); a closed pass starts at its nearest point
+  const pickNear = list => {
+    const from = ref || pos;
+    let best = null, bd = Infinity;
+    for (const c of list) {
+      if (c.closed) {
+        let bi = 0, d = Infinity;
+        for (let i = 0; i < c.pts.length - 1; i++) { const q = (c.pts[i][0] - pos[0]) ** 2 + (c.pts[i][1] - pos[1]) ** 2; if (q < d) { d = q; bi = i; } }
+        const open = c.pts.slice(0, -1), rot = open.slice(bi).concat(open.slice(0, bi));
+        rot.push(rot[0]);
+        if (d < bd) { bd = d; best = { pts: rot, closed: true }; }
+      } else {
+        const d = (c.pts[0][0] - from[0]) ** 2 + (c.pts[0][1] - from[1]) ** 2;
+        if (d < bd) { bd = d; best = c; }
+      }
+    }
+    if (best) {
+      const pts = smooth(best.pts, best.closed);
+      if (pts.length < 3) return null;
+      best = { pts, closed: best.closed };
+    }
+    return best;
+  };
+  let passTried = false;
+  const nextPass = () => {
+    passTried = false;
+    // the next pass of an area lies next to the last one: look there first, over everything only if nothing is found
+    let win = null;
+    if (phi && dirty.x1 >= dirty.x0) {
+      const mg = Math.ceil((dirty.R + r + 3 * ae) / res) + 3;
+      const [a0, b0] = cell(dirty.x0, dirty.y0), [a1, b1] = cell(dirty.x1, dirty.y1);
+      win = { i0: Math.max(0, a0 - mg), j0: Math.max(0, b0 - mg), i1: Math.min(g.nx - 1, a1 + mg), j1: Math.min(g.ny - 1, b1 + mg) };
+    }
+    if (!phi) {
+      const d2m = edt2(mat, g.nx, g.ny);
+      phi = new Float32Array(N);
+      for (let k = 0; k < N; k++) phi[k] = Math.sqrt(d2m[k]);
+    } else if (dirty.x1 >= dirty.x0) {
+      // only distances up to about the tool radius are used, and those change only near the removed material:
+      // work them out again in a window around it
+      const cap = Math.ceil(r / res) + 4, inM = Math.ceil(dirty.R / res) + 2 + cap, outM = inM + cap + 1;
+      const [a0, b0] = cell(dirty.x0, dirty.y0), [a1, b1] = cell(dirty.x1, dirty.y1);
+      const wi0 = Math.max(0, a0 - outM), wj0 = Math.max(0, b0 - outM), wi1 = Math.min(g.nx - 1, a1 + outM), wj1 = Math.min(g.ny - 1, b1 + outM);
+      const w = wi1 - wi0 + 1, hgt = wj1 - wj0 + 1;
+      if (w > 0 && hgt > 0) {
+        const sub = new Uint8Array(w * hgt);
+        for (let j = 0; j < hgt; j++) sub.set(mat.subarray((wj0 + j) * g.nx + wi0, (wj0 + j) * g.nx + wi0 + w), j * w);
+        const dd = edt2(sub, w, hgt);
+        const ii0 = Math.max(0, a0 - inM), jj0 = Math.max(0, b0 - inM), ii1 = Math.min(g.nx - 1, a1 + inM), jj1 = Math.min(g.ny - 1, b1 + inM);
+        for (let j = jj0; j <= jj1; j++) for (let i = ii0; i <= ii1; i++) phi[j * g.nx + i] = Math.min(1e6, Math.sqrt(dd[(j - wj0) * w + (i - wi0)]));
+      }
+    }
+    dirty.x0 = dirty.y0 = Infinity; dirty.x1 = dirty.y1 = -Infinity; dirty.R = 0;
+    for (const [lv, wn] of [[d0, win], [d0, null], [(d0 + r) / 2, null]]) {
+      if (lv >= r - 0.5 * res || (wn === null && win === null && lv === d0 && passTried)) continue;
+      passTried = lv === d0 && wn === null && win === null;
+      let best = pickNear(candidates(lv, wn));
+      if (!best) continue;
+      // a small ring wraps the material around the tool: take less width so the load stays about the same
+      if (best.closed && lv === d0) {
+        const rho = lineLen(best.pts) / (2 * Math.PI);
+        if (rho < 2.5 * r) {
+          const lv2 = r - ae * Math.max(0.4, rho / (rho + r));
+          const alt = lv2 < r - 0.5 * res ? pickNear(candidates(lv2).filter(c => c.closed)) : null;
+          if (alt) best = alt;
+        }
+      }
+      return best;
+    }
+    return null;
+  };
+  // a move at depth to the start of a pass: free on the way, into the material only at the very end
+  const linkClear = (a, c) => {
+    const L = Math.hypot(c[0] - a[0], c[1] - a[1]);
+    const n = Math.max(1, Math.ceil(L / res)), eT = engagement(c[0], c[1]);
+    for (let k = 1; k < n; k++) {
+      const x = a[0] + ((c[0] - a[0]) * k) / n, y = a[1] + ((c[1] - a[1]) * k) / n;
+      if (!allowedAt(x, y)) return false;
+      const e = engagement(x, y);
+      if (e > eT || (e > 0 && L * (1 - k / n) > r)) return false;
+    }
+    return true;
+  };
+  const goTo = q => {
+    // the free part of a return move runs at the transition feed (cut data of the operation), the last bit into
+    // the material at the cutting feed
+    const fl = tool.transitionFeed ?? tool.feed;
+    const freeTo = (a, c) => {
+      const L = Math.hypot(c[0] - a[0], c[1] - a[1]), keep = r + 2 * res;
+      if (fl !== tool.feed && L > 2 * keep) { const t = 1 - keep / L; feedTo(a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t, z, fl); }
+      feedTo(c[0], c[1], z, tool.feed);
+    };
+    if (atDepth && linkClear(pos, q)) { freeTo(pos, q); return; }
+    // back to where the last pass started (free: just cut), then the short step to the new start
+    if (atDepth && ref && pathClear(pos, ref) && engagement(ref[0], ref[1]) === 0 && linkClear(ref, q)) { feedTo(ref[0], ref[1], z, fl); feedTo(q[0], q[1], z, tool.feed); return; }
+    // come down in free space next to the start, if there is some
+    let fp = null, fd = Infinity;
+    const [qi, qj] = cell(q[0], q[1]), w = Math.ceil((2.5 * r) / res);
+    for (let dj = -w; dj <= w; dj += 2) for (let di = -w; di <= w; di += 2) {
+      const ii = qi + di, jj = qj + dj;
+      if (ii < 0 || jj < 0 || ii >= g.nx || jj >= g.ny || !allow[jj * g.nx + ii] || phi[jj * g.nx + ii] * res < r + res) continue;
+      const d = di * di + dj * dj;
+      if (d < fd && linkClear([cx(ii), cy(jj)], q)) { fd = d; fp = [cx(ii), cy(jj)]; }
+    }
+    const dn = fp || q;
+    P.moveAbove(dn[0], dn[1]);
+    if (zFrom < P.clear) P.rapid(dn[0], dn[1], zFrom);
+    P.feed(dn[0], dn[1], z, tool.plunge);
+    if (fp) feedTo(q[0], q[1], z, tool.feed);
+    atDepth = true;
+  };
+  // closed pocket: helix at the widest place inside the material
+  const centreEntry = () => {
+    let best = -1, bd = 0;
+    for (let k = 0; k < N; k++) if (mat[k] && allow[k] && dA2[k] > bd) { bd = dA2[k]; best = k; }
+    if (best < 0) return false;
+    // several places are equally wide (a long pocket): the one in their middle
+    let sx = 0, sy = 0, cnt = 0;
+    const lim = (Math.sqrt(bd) - 1) ** 2;
+    for (let k = 0; k < N; k++) if (mat[k] && allow[k] && dA2[k] >= lim) { sx += k % g.nx; sy += Math.floor(k / g.nx); cnt++; }
+    sx /= cnt; sy /= cnt;
+    let md = Infinity;
+    for (let k = 0; k < N; k++) if (mat[k] && allow[k] && dA2[k] >= lim) { const d = (k % g.nx - sx) ** 2 + (Math.floor(k / g.nx) - sy) ** 2; if (d < md) { md = d; best = k; } }
+    bd = dA2[best];
+    const room = Math.sqrt(bd) * res - res;
+    const rh = Math.min(0.45 * tool.dia, 0.3 * tool.dia + 0.5, room);
+    if (rh < 0.15 * tool.dia) return false;
+    const x = cx(best % g.nx), y = cy(Math.floor(best / g.nx));
+    helix(x, y, rh);
+    pos = [x, y]; atDepth = true;
+    return true;
+  };
+  const matLeft = () => { let n = 0; for (let k = 0; k < N; k++) n += mat[k]; return n; };
+
+  let afterHelix = false, stalled = 0, left = matLeft();
+  for (let entries = 0, passes = 0; entries < 400 && passes < 20000 && left > 0;) {
+    const pass = nextPass();
+    if (pass) {
+      passes++;
+      goTo(pass.pts[0]);
+      clearDisc(pass.pts[0][0], pass.pts[0][1]);
+      for (let i = 1; i < pass.pts.length; i++) { feedTo(pass.pts[i][0], pass.pts[i][1], z, tool.feed); clearDisc(pass.pts[i][0], pass.pts[i][1]); }
+      ref = pass.pts[0];
+      pos = pass.pts[pass.pts.length - 1];
+      afterHelix = false;
+      const now = matLeft();
+      stalled = now < left ? 0 : stalled + 1;
+      left = now;
+      if (stalled < 2) continue;
+    } else if (!afterHelix && centreEntry()) { afterHelix = true; ref = null; left = matLeft(); continue; }
+    // no pass fits here: advance in small steps
+    afterHelix = false; stalled = 0;
+    entries++;
     const en = findEntry(pos);
     if (!en) break;
     const [ex, ey] = en.p;
@@ -265,6 +528,8 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
       pos = [pick.nx, pick.ny];
       heading = pick.ang;
     }
+    ref = null;
+    left = matLeft();
   }
 
   if (finishPass) {

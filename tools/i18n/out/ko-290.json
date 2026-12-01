@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "검색: 이름, 지름, 번호",
+ "Kein Treffer im Dokument.": "문서에 일치하는 항목이 없습니다.",
+ "Kein Werkzeug gefunden.": "공구를 찾을 수 없습니다.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "공구 선택 – “선택 …”을 누르면 전체 공구 테이블(문서 및 라이브러리)이 표시됩니다.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "변경됨 – OK를 누르면 공구 경로를 다시 계산합니다.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "OK를 누르면 공구 경로를 계산합니다.",
+ "Vorschau berechnen": "미리보기 계산",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "환경설정을 저장했지만 보기를 다시 그릴 수 없습니다: {0}"
+}

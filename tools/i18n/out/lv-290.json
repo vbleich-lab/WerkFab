@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "Meklēt: nosaukums, diametrs, numurs",
+ "Kein Treffer im Dokument.": "Dokumentā nekas nav atrasts.",
+ "Kein Werkzeug gefunden.": "Neviens instruments nav atrasts.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "Izvēlieties instrumentu – „Izvēlēties …“ parāda visu instrumentu tabulu: dokuments un bibliotēkas.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "Mainīts – instrumenta trajektorija tiks pārrēķināta ar OK.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "Instrumenta trajektorija tiks aprēķināta ar OK.",
+ "Vorschau berechnen": "Aprēķināt priekšskatījumu",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "Iestatījumi saglabāti, bet skatu neizdevās pārzīmēt: {0}"
+}

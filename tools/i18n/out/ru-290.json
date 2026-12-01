@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "Поиск: имя, диаметр, номер",
+ "Kein Treffer im Dokument.": "В документе ничего не найдено.",
+ "Kein Werkzeug gefunden.": "Инструмент не найден.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "Выбрать инструмент – «Выбрать …» показывает всю таблицу инструментов: документ и библиотеки.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "Изменено – траектория будет пересчитана по OK.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "Траектория будет рассчитана по OK.",
+ "Vorschau berechnen": "Рассчитать просмотр",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "Параметры сохранены, но вид не удалось перерисовать: {0}"
+}

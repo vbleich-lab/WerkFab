@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "Search: name, diameter, number",
+ "Kein Treffer im Dokument.": "No match in the document.",
+ "Kein Werkzeug gefunden.": "No tool found.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "Choose a tool – “Select …” shows the whole tool table: document and libraries.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "Changed – the toolpath is recomputed with OK.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "The toolpath is computed with OK.",
+ "Vorschau berechnen": "Compute preview",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "Settings saved, but the view could not be redrawn: {0}"
+}

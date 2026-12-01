@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "Hledat: název, průměr, číslo",
+ "Kein Treffer im Dokument.": "V dokumentu nic nenalezeno.",
+ "Kein Werkzeug gefunden.": "Nebyl nalezen žádný nástroj.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "Zvolte nástroj – „Vybrat …“ zobrazí celou tabulku nástrojů: dokument a knihovny.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "Změněno – dráha nástroje se přepočítá po OK.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "Dráha nástroje se vypočítá po OK.",
+ "Vorschau berechnen": "Vypočítat náhled",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "Nastavení uloženo, ale pohled se nepodařilo překreslit: {0}"
+}

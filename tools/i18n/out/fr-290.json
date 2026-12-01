@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "Rechercher : nom, diamètre, numéro",
+ "Kein Treffer im Dokument.": "Aucun résultat dans le document.",
+ "Kein Werkzeug gefunden.": "Aucun outil trouvé.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "Choisir un outil – « Sélectionner … » affiche toute la table d'outils : document et bibliothèques.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "Modifié – la trajectoire sera recalculée avec OK.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "La trajectoire sera calculée avec OK.",
+ "Vorschau berechnen": "Calculer l'aperçu",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "Préférences enregistrées, mais la vue n'a pas pu être redessinée : {0}"
+}

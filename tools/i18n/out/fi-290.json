@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "Hae: nimi, halkaisija, numero",
+ "Kein Treffer im Dokument.": "Ei osumia dokumentissa.",
+ "Kein Werkzeug gefunden.": "Työkalua ei löytynyt.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "Valitse työkalu – „Valitse …“ näyttää koko työkalutaulukon: dokumentti ja kirjastot.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "Muutettu – työkalurata lasketaan uudelleen OK-painikkeella.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "Työkalurata lasketaan OK-painikkeella.",
+ "Vorschau berechnen": "Laske esikatselu",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "Asetukset tallennettu, mutta näkymää ei voitu piirtää uudelleen: {0}"
+}

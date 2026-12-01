@@ -1,0 +1,10 @@
+{
+ "Suchen: Name, Durchmesser, Nummer": "بحث: الاسم، القطر، الرقم",
+ "Kein Treffer im Dokument.": "لا توجد نتيجة مطابقة في المستند.",
+ "Kein Werkzeug gefunden.": "لم يتم العثور على أي أداة.",
+ "Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.": "اختر أداة – «اختيار …» يعرض جدول الأدوات كاملاً: المستند والمكتبات.",
+ "Geändert – die Werkzeugbahn wird mit OK neu berechnet.": "تم التغيير – يُعاد حساب مسار الأداة عند الضغط على OK.",
+ "Die Werkzeugbahn wird mit OK berechnet.": "يُحسب مسار الأداة عند الضغط على OK.",
+ "Vorschau berechnen": "حساب المعاينة",
+ "Einstellungen gespeichert, aber die Ansicht konnte nicht neu gezeichnet werden: {0}": "تم حفظ الإعدادات، لكن تعذّرت إعادة رسم العرض: {0}"
+}
