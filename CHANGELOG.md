@@ -1,5 +1,9 @@
 # Änderungen
 
+## v1.0.0-rc.51 – 2026-12-04
+
+- **Zeichnung: Ansichten bleiben in einer Linie:** Die Draufsicht lässt sich nur noch nach oben und unten verschieben, die Seitenansicht nur seitlich – beide bleiben in der Flucht der Vorderansicht. Wird die Vorderansicht verschoben, gehen Draufsicht und Seitenansicht mit. Die Isometrie und Detailansichten bleiben frei verschiebbar.
+
 ## v1.0.0-rc.50 – 2026-12-04
 
 - **Zeichnung: Bemaßen mit einem Werkzeug:** „Maß“ (Taste D) erkennt aus dem Angeklickten die Maßart – eine Kante gibt ihre Länge, ein Kreis den Durchmesser, ein Bogen den Radius, zwei Punkte oder zwei parallele Kanten den Abstand, zwei Kanten, die nicht parallel sind, den Winkel, ein Punkt und eine Kante den Abstand quer zur Kante.

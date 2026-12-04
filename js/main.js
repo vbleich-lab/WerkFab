@@ -15260,21 +15260,31 @@ function enableViewDrag(sheet, d, ed) {
     const p0 = toMM(e), k = viewAt(p0);
     if (!k) return;
     e.preventDefault();
-    const g = svg.querySelector(`g[data-view="${k}"]`);
-    const o0 = { dx: 0, dy: 0, ...(d.offsets?.[k] || {}) };
-    let o = o0;
+    // the top view and the side view stay in line with the front view: the top view moves up and down only, the
+    // side view sideways only, and both go along when the front view is moved
+    const off = v => ({ dx: 0, dy: 0, ...(d.offsets?.[v] || {}) }), fr = off('front'), hasFront = !!drawingCache.views?.front;
+    const tied = hasFront && (k === 'top' || k === 'left'), along = k === 'front' ? ['top', 'left'].filter(v => drawingCache.views?.[v]) : [];
+    const grp = v => svg.querySelector(`g[data-view="${v}"]`), g = grp(k);
+    const o0 = off(k), start = Object.fromEntries(along.map(v => [v, off(v)]));
+    let o = o0, mv = { dx: 0, dy: 0 };
     try { svg.setPointerCapture(e.pointerId); } catch { /* not a real pointer */ }
     g?.classList.add('dw-drag');
+    const tr = (v, q) => grp(v)?.setAttribute('transform', `translate(${q.dx.toFixed(2)} ${q.dy.toFixed(2)})`);
+    const child = v => (v === 'top' ? { dx: fr.dx + mv.dx, dy: start[v].dy + mv.dy } : { dx: start[v].dx + mv.dx, dy: fr.dy + mv.dy });
     const move = ev => {
       const p = toMM(ev);
-      o = { dx: o0.dx + p.x - p0.x, dy: o0.dy + p.y - p0.y };
-      g?.setAttribute('transform', `translate(${o.dx.toFixed(2)} ${o.dy.toFixed(2)})`);
+      mv = { dx: p.x - p0.x, dy: p.y - p0.y };
+      o = tied ? (k === 'top' ? { dx: fr.dx, dy: o0.dy + mv.dy } : { dx: o0.dx + mv.dx, dy: fr.dy }) : { dx: o0.dx + mv.dx, dy: o0.dy + mv.dy };
+      tr(k, o);
+      for (const v of along) tr(v, child(v));
     };
     const up = () => {
       svg.removeEventListener('pointermove', move);
       svg.removeEventListener('pointerup', up);
       g?.classList.remove('dw-drag');
-      if (Math.hypot(o.dx - o0.dx, o.dy - o0.dy) > 0.2) ed(x => { x.offsets = { ...(x.offsets || {}), [k]: { dx: +o.dx.toFixed(2), dy: +o.dy.toFixed(2) } }; });
+      const r2 = q => ({ dx: +q.dx.toFixed(2), dy: +q.dy.toFixed(2) });
+      if (Math.hypot(o.dx - o0.dx, o.dy - o0.dy) > 0.2) ed(x => { x.offsets = { ...(x.offsets || {}), [k]: r2(o), ...Object.fromEntries(along.map(v => [v, r2(child(v))])) }; });
+      else if (Math.hypot(mv.dx, mv.dy) > 0) { tr(k, o0); for (const v of along) tr(v, start[v]); }
     };
     svg.addEventListener('pointermove', move);
     svg.addEventListener('pointerup', up);
