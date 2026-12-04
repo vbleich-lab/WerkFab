@@ -14143,6 +14143,9 @@ function sheetRulesCmd() {
 let drawingCache = null;
 // picking on the drawing sheet: 'dim' (two corner points → a dimension) or 'detail' (centre of a detail view)
 let dwPick = { mode: null, pts: [] };
+let dwDom = null; // the sheet as it stands in the window: taken again when nothing or only dimensions changed
+let dwAbort = null; // ends the mouse handling of the sheet when it is set up anew
+let dwGeo = null; // what a drawing costs to compute (edges of the views, sections, axes): kept while only dimensions change
 let dwSelDim = -1; // the own dimension that is selected on the sheet (Del removes it)
 let dwDimOpen = -1; // the own dimension whose properties are shown at the side
 // the detail views of a drawing with their view keys: the first one of older drawings is 'detail', the others 'det<id>'
@@ -14297,17 +14300,21 @@ function renderDrawing(rebuild = false) {
   // view positions are not part of the drawing itself (moving a view needs no new computation)
   const key = model.key + JSON.stringify({ ...d, offsets: undefined }) + JSON.stringify(asm || null) + (inchUnits() ? 'in' : '');
   if (rebuild || !drawingCache || drawingCache.key !== key) {
+    // dimensions, texts and the title block do not change the views: their edges, the sections and the axes stay
+    const geoKey = model.key + JSON.stringify({ ...d, offsets: undefined, userDims: undefined, title: undefined, sheet: undefined, scale: undefined, hidden: undefined, dims: undefined, centerLines: undefined, details: undefined, detail: undefined, arrow: undefined, lineVis: undefined, lineHid: undefined, lineThin: undefined, balloons: undefined, generalTol: undefined, dimBreak: undefined, holeTable: undefined, partsList: undefined, dimKind: undefined }) + JSON.stringify(asm || null) + bodies.map(b => b.id).join(',');
+    if (rebuild || !dwGeo || dwGeo.key !== geoKey) dwGeo = { key: geoKey, geo: {} };
+    const once = (name, fn) => (name in dwGeo ? dwGeo[name] : (dwGeo[name] = fn()));
     const mat = MATERIALS[bodyMeta(bodies[0]?.id).material || 'alu'];
     let mass = '';
-    try { mass = bodies.length ? `${String(f2(bodies.reduce((a, b) => a + bodyProps(b).volume, 0) / 1000 * mat.density)).replace('.', ',')} g` : ''; } catch { /* skip */ }
-    const section = d.section ? drawingSection(bodies, d) : null;
+    try { mass = bodies.length ? `${String(f2(once('vol', () => bodies.reduce((a, b) => a + bodyProps(b).volume, 0)) / 1000 * mat.density)).replace('.', ',')} g` : ''; } catch { /* skip */ }
+    const section = d.section ? once('section', () => drawingSection(bodies, d)) : null;
     // flat pattern of the (last) sheet metal part as a view of its own
     let flat = null;
     if (d.flat) {
       const sf = [...state.project.features].reverse().find(x => x.type === 'sheet' && !x.suppressed);
       try { const base = sheetOf(sf), fp = flatPattern(base.poly, base.f, base.holes); flat = { outline: fp.outline, table: fp.table, size: fp.size, thickness: +sf.thickness }; } catch { /* no sheet metal part */ }
     }
-    const sectionX = d.sectionX ? drawingSection(bodies, d, 'x') : null;
+    const sectionX = d.sectionX ? once('sectionX', () => drawingSection(bodies, d, 'x')) : null;
     // parts list: one line per body name (same name = same part, counted)
     let parts = null;
     if (d.partsList) {
@@ -14321,11 +14328,10 @@ function renderDrawing(rebuild = false) {
       }
       parts = [...by.values()];
     }
-    drawingCache = { key, sectionY: section?.y, sectionXv: sectionX?.x, sectionStepX: section?.stepX, sectionY2: section?.y2, ...makeDrawing(bodies, { ...d, inch: inchUnits(), flat, section, sectionX, details: drawingDetails(d), parts, axes: d.centerLines === false ? [] : drawingAxes(bodies), threads: getModel().threads || [], userDims: d.userDims || [], detail: null, title: { name: p.name, material: mat.label, mass, ...d.title } }) };
+    drawingCache = { key, sectionY: section?.y, sectionXv: sectionX?.x, sectionStepX: section?.stepX, sectionY2: section?.y2, ...makeDrawing(bodies, { ...d, geo: dwGeo.geo, inch: inchUnits(), flat, section, sectionX, details: drawingDetails(d), parts, axes: d.centerLines === false ? [] : once('axes', () => drawingAxes(bodies)), threads: getModel().threads || [], userDims: d.userDims || [], detail: null, title: { name: p.name, material: mat.label, mass, ...d.title } }) };
     // the corner of an edge extension and the middle of a centre mark or a pitch circle can be picked like corners of the part
     for (const u of d.userDims || []) { const pt = u.kind === 'ext' ? u.v : u.kind === 'cmark' || u.kind === 'pcd' ? u.c : null; if (pt && drawingCache.snaps?.[u.view]) drawingCache.snaps[u.view].push(pt); }
   }
-  const placed = placedDrawingSvg(drawingCache.svg, d.offsets);
   const keep = { sx: root.querySelector('.dw-sheet')?.scrollLeft, sy: root.querySelector('.dw-sheet')?.scrollTop, side: root.querySelector('.dw-side')?.scrollTop };
   root.replaceChildren();
   const T = (label, k) => row(label, txt(d.title?.[k] ?? '', v => ed(x => { x.title ||= {}; x.title[k] = v; })));
@@ -14429,13 +14435,33 @@ function renderDrawing(rebuild = false) {
     ...drawingCache.warnings.map(w => h('p', { class: 'err' }, '⚠ ' + w)),
     h('p', { class: 'hint' }, `Maßstab ${drawingCache.scaleLabel} · ${drawingCache.holes} Bohrung(en) erkannt · Projektionsmethode 1 (DIN ISO 128). Ansichten lassen sich mit der Maus auf dem Blatt verschieben.`),
   );
-  const sheet = h('div', { class: 'dw-sheet', html: placed });
+  // the sheet: as it is when nothing on it changed; with the lines of the views taken over when only dimensions,
+  // texts or view positions changed; built anew otherwise
+  const offKey = JSON.stringify(d.offsets || {}), old = dwDom?.sheet?.isConnected || dwDom?.sheet?.querySelector('svg') ? dwDom : null;
+  let sheet = null, fresh = true;
+  if (old && old.svg === drawingCache.svg && old.off === offKey) { sheet = old.sheet; fresh = false; }
+  else if (old && old.geo === dwGeo?.geo && old.linesKey === drawingCache.linesKey && drawingCache.svgLight) {
+    const next = h('div', { class: 'dw-sheet', html: placedDrawingSvg(drawingCache.svgLight, d.offsets) });
+    const from = [...old.sheet.querySelectorAll('g.dw-keep')], to = [...next.querySelectorAll('g.dw-keep')];
+    if (from.length === to.length && from.every((m, i) => m.dataset.n === to[i].dataset.n && m.parentNode?.dataset.view === to[i].parentNode?.dataset.view)) {
+      from.forEach((m, i) => {
+        const frag = document.createDocumentFragment();
+        let el = m.nextElementSibling;
+        for (let n = +m.dataset.n; n > 0 && el; n--) { const nx = el.nextElementSibling; el.classList.remove('hl'); frag.append(el); el = nx; }
+        to[i].after(frag);
+      });
+      sheet = next;
+    }
+  }
+  sheet ||= h('div', { class: 'dw-sheet', html: placedDrawingSvg(drawingCache.svg, d.offsets) });
+  if (old && old.sheet !== sheet) old.sheet.replaceChildren(); // (the old lines go at once, not when memory is cleared some time)
+  dwDom = { sheet, svg: drawingCache.svg, off: offKey, geo: dwGeo?.geo, linesKey: drawingCache.linesKey };
   root.append(h('div', { class: 'dw' }, side, sheet));
   dwLayout();
   if (keep.sx != null) { sheet.scrollLeft = keep.sx; sheet.scrollTop = keep.sy; }
   if (keep.side) side.scrollTop = keep.side;
   // wheel: zoom in on the place under the mouse; middle button: move the sheet
-  sheet.addEventListener('wheel', e => {
+  if (fresh) sheet.addEventListener('wheel', e => {
     const svg = sheet.querySelector('svg');
     if (!svg) return;
     e.preventDefault();
@@ -14446,7 +14472,7 @@ function renderDrawing(rebuild = false) {
     sheet.scrollLeft += r2.left + fx * r2.width - e.clientX;
     sheet.scrollTop += r2.top + fy * r2.height - e.clientY;
   }, { passive: false });
-  sheet.addEventListener('pointerdown', e => {
+  if (fresh) sheet.addEventListener('pointerdown', e => {
     if (e.button !== 1) return;
     e.preventDefault();
     const at = { x: e.clientX, y: e.clientY, sx: sheet.scrollLeft, sy: sheet.scrollTop };
@@ -14454,7 +14480,7 @@ function renderDrawing(rebuild = false) {
     const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
     addEventListener('pointermove', mv); addEventListener('pointerup', up);
   });
-  sheet.addEventListener('auxclick', e => { if (e.button === 1 && e.detail === 2) dwFit(); });
+  if (fresh) sheet.addEventListener('auxclick', e => { if (e.button === 1 && e.detail === 2) dwFit(); });
   enableViewDrag(sheet, d, ed);
 }
 
@@ -14566,7 +14592,12 @@ function enableViewDrag(sheet, d, ed) {
   const DK = () => dwPick.kind || d.dimKind || 'auto';
   const MULTI = ['chain', 'base', 'ord'];
   const svg = sheet.querySelector('svg');
+  dwAbort?.abort();
   if (!svg) return;
+  dwAbort = new AbortController();
+  const signal = dwAbort.signal, on = (type, fn) => svg.addEventListener(type, fn, { signal });
+  for (const el of svg.querySelectorAll('.dw-mark, .dw-preview')) el.remove();
+  for (const el of svg.querySelectorAll('line.hl')) el.classList.remove('hl');
   const toMM = e => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
   const viewAt = p => {
     for (const [k, r] of Object.entries(drawingCache.views || {})) {
@@ -14575,7 +14606,7 @@ function enableViewDrag(sheet, d, ed) {
     }
     return null;
   };
-  svg.addEventListener('pointermove', e => { if (!svg.hasPointerCapture?.(e.pointerId)) svg.style.cursor = dwPick.mode ? 'crosshair' : viewAt(toMM(e)) ? 'move' : ''; });
+  on('pointermove', e => { if (!svg.hasPointerCapture?.(e.pointerId)) svg.style.cursor = dwPick.mode ? 'crosshair' : viewAt(toMM(e)) ? 'move' : ''; });
   let pickChain = () => null, viewSegs = () => [];
   // the edge under the mouse lights up: the nearest line and what continues it without a corner (a circle or an
   // arc is drawn as many short lines, an edge that is partly hidden as several pieces)
@@ -14625,8 +14656,8 @@ function enableViewDrag(sheet, d, ed) {
     viewSegs = k => groups.find(G => G.g.dataset.view === k)?.segs || [];
     let lit = [];
     const clear = () => { for (const l of lit) l.classList.remove('hl'); lit = []; };
-    svg.addEventListener('pointerleave', clear);
-    svg.addEventListener('pointermove', e => {
+    on('pointerleave', clear);
+    on('pointermove', e => {
       if (svg.hasPointerCapture?.(e.pointerId)) return clear();
       let hit = null, hd = 7; // px
       for (const G of groups) {
@@ -14659,7 +14690,7 @@ function enableViewDrag(sheet, d, ed) {
     const o = d.offsets?.[pt.k] || { dx: 0, dy: 0 };
     const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
     c.setAttribute('cx', x.px + (pt.p[0] - x.x0) * x.s + o.dx); c.setAttribute('cy', x.py + (x.y1 - pt.p[1]) * x.s + o.dy);
-    c.setAttribute('r', '1.2'); c.setAttribute('fill', '#0696d7');
+    c.setAttribute('r', '1.2'); c.setAttribute('fill', '#0696d7'); c.setAttribute('class', 'dw-mark');
     svg.append(c);
   }
   // sheet point → view and view coordinates (with the view's shift)
@@ -14718,11 +14749,11 @@ function enableViewDrag(sheet, d, ed) {
     }
     if (e1.t === 'edge' && e2.t === 'edge') {
       const d1 = [e1.b[0] - e1.a[0], e1.b[1] - e1.a[1]], d2 = [e2.b[0] - e2.a[0], e2.b[1] - e2.a[1]], l1 = Math.hypot(...d1), l2 = Math.hypot(...d2), den = d1[0] * d2[1] - d1[1] * d2[0];
-      if (Math.abs(den) < 1e-6 * l1 * l2) {
-        // parallel edges: the distance between them
+      if (Math.abs(den) < 1e-3 * l1 * l2) {
+        // parallel edges (or as good as: their lines would meet far off the sheet): the distance between them
         if (k === 'ang') return null;
-        if (Math.abs(d1[0]) < 1e-6 * l1) return linDim(view, near(e1), near(e2), pm, 'h');
-        if (Math.abs(d1[1]) < 1e-6 * l1) return linDim(view, near(e1), near(e2), pm, 'v');
+        if (Math.abs(d1[0]) < 1e-3 * l1) return linDim(view, near(e1), near(e2), pm, 'h');
+        if (Math.abs(d1[1]) < 1e-3 * l1) return linDim(view, near(e1), near(e2), pm, 'v');
         const m = [(e1.a[0] + e1.b[0]) / 2, (e1.a[1] + e1.b[1]) / 2];
         return linDim(view, m, foot(m, e2), pm, 'a');
       }
@@ -14790,18 +14821,18 @@ function enableViewDrag(sheet, d, ed) {
     return best;
   };
   let hov = null;
-  svg.addEventListener('pointermove', e => {
+  on('pointermove', e => {
     if (!smart()) return;
     const pm = toMM(e);
     if (dwPick.sel?.length) preview(pm);
     const q = !dwPick.lockPlace && (dwPick.sel?.length || 0) < 2 && !['ang', 'rad', 'dia'].includes(DK()) ? toView(pm) : null, p = q && q.k !== 'iso' && (!dwPick.sel?.length || q.k === dwPick.view) ? snapAt(q) : null;
     if (!p) { hov?.remove(); hov = null; return; }
     const sp = S2(q.k, p);
-    hov ||= mk('rect', { width: 2.4, height: 2.4, fill: 'none', stroke: '#0696d7', 'stroke-width': 0.4 });
+    hov ||= mk('rect', { width: 2.4, height: 2.4, fill: 'none', stroke: '#0696d7', 'stroke-width': 0.4, class: 'dw-mark' });
     hov.setAttribute('x', sp[0] - 1.2); hov.setAttribute('y', sp[1] - 1.2);
   });
   const placeDim = dm => { dwPick = { mode: 'dim', kind: dwPick.kind, pts: [] }; status('Maß gesetzt – nächstes Maß: Kante, Kreis oder zwei Punkte anklicken. Esc beendet.'); ed(x => { x.userDims = [...(x.userDims || []), dm]; }); };
-  svg.addEventListener('click', e => {
+  on('click', e => {
     if (!dwPick.mode) return;
     if (smart() && dwPick.sel?.length) {
       const q0 = toView(toMM(e));
@@ -14973,9 +15004,14 @@ function enableViewDrag(sheet, d, ed) {
       if (L0 < 1e-6) return null;
       const on = p => Math.abs((p[0] - h0.a[0]) * uy - (p[1] - h0.a[1]) * ux) / L0 < 0.003, tOf = p => ((p[0] - h0.a[0]) * ux + (p[1] - h0.a[1]) * uy) / L0;
       const eq = (p, p2) => Math.hypot(p[0] - p2[0], p[1] - p2[1]) < 0.02;
-      const run = new Set([h0]);
-      for (let grown = true; grown;) { grown = false; for (const g of ch.segs) if (!run.has(g) && on(g.a) && on(g.b) && [...run].some(r => eq(r.a, g.a) || eq(r.a, g.b) || eq(r.b, g.a) || eq(r.b, g.b))) { run.add(g); grown = true; } }
-      if (run.size === 1) {
+      // the pieces on the same line that touch each other, from the clicked one outwards (sorted once: an edge of a
+      // large assembly can come in thousands of pieces)
+      const col = ch.segs.filter(g => g !== h0 && on(g.a) && on(g.b)).map(g => { const t1 = tOf(g.a), t2 = tOf(g.b); return t1 < t2 ? { lo: t1, hi: t2, a: g.a, b: g.b } : { lo: t2, hi: t1, a: g.b, b: g.a }; });
+      let lo = 0, hi = L0, pLo = h0.a, pHi = h0.b, joined = 0;
+      const up = col.slice().sort((p, p2) => p.lo - p2.lo), down = col.slice().sort((p, p2) => p2.hi - p.hi);
+      for (const c of up) { if (c.lo > hi + 0.02) break; if (c.hi >= lo - 0.02) { joined++; if (c.hi > hi) { hi = c.hi; pHi = c.b; } } }
+      for (const c of down) { if (c.hi < lo - 0.02) break; if (c.lo <= hi + 0.02 && c.lo < lo) { joined++; lo = c.lo; pLo = c.a; } }
+      if (!joined) {
         // a short line with a bend of the same turn at both ends is a piece of a curve
         const nb = ch.segs.filter(g => g !== h0 && (eq(g.a, h0.a) || eq(g.b, h0.a) || eq(g.a, h0.b) || eq(g.b, h0.b)));
         if (nb.length >= 2) {
@@ -14984,7 +15020,7 @@ function enableViewDrag(sheet, d, ed) {
           if (Math.sign(turn(nb[0])) === Math.sign(turn(nb[1])) && L0 < 3 * len) return null;
         }
       }
-      const ts = [...run].flatMap(g => [g.a, g.b]).sort((p, p2) => tOf(p) - tOf(p2));
+      const ts = [pLo, pHi];
       // the ends are corner points of the view: taken from there, exact
       const exact = p => { let best = p, bd = 0.01; for (const sp of drawingCache.snaps?.[q.k] || []) { const dd = Math.hypot(sp[0] - p[0], sp[1] - p[1]); if (dd < bd) { bd = dd; best = sp; } } return best; };
       return { t: 'edge', a: r3(exact(V(ts[0]))), b: r3(exact(V(ts[ts.length - 1]))) };
@@ -15174,7 +15210,7 @@ function enableViewDrag(sheet, d, ed) {
   // own dimensions are moved with the mouse: lengths by the distance of the dimension line, diameters / notes
   // by the angle of their leader (notes also by its length), angles by the radius of the arc
   for (const g of svg.querySelectorAll('g.udim[data-dim]')) { g.style.cursor = dwPick.mode ? '' : 'grab'; g.classList.toggle('sel', !dwPick.mode && +g.dataset.dim === dwSelDim); }
-  svg.addEventListener('dblclick', e => { const g = e.target.closest?.('g.udim'); if (!g || dwPick.mode) return; dwDimOpen = +g.dataset.dim; renderDrawing(); document.querySelector('.dw-side .dw-props')?.scrollIntoView({ block: 'nearest' }); });
+  on('dblclick', e => { const g = e.target.closest?.('g.udim'); if (!g || dwPick.mode) return; dwDimOpen = +g.dataset.dim; renderDrawing(); document.querySelector('.dw-side .dw-props')?.scrollIntoView({ block: 'nearest' }); });
   const dimDrag = e => {
     const g = e.target.closest?.('g.udim'), i = g ? +g.dataset.dim : -1, dm = d.userDims?.[i];
     const x = dm && drawingCache.xf?.[dm.view];
@@ -15249,11 +15285,11 @@ function enableViewDrag(sheet, d, ed) {
         if (patch) renderDrawing();
       }
     };
-    svg.addEventListener('pointermove', move);
-    svg.addEventListener('pointerup', up);
+    on('pointermove', move);
+    on('pointerup', up);
     return true;
   };
-  svg.addEventListener('pointerdown', e => {
+  on('pointerdown', e => {
     if (e.button !== 0 || dwPick.mode) return;
     if (dimDrag(e)) return;
     if (dwSelDim >= 0) { dwSelDim = -1; for (const o2 of svg.querySelectorAll('g.udim.sel')) o2.classList.remove('sel'); }
@@ -15286,8 +15322,8 @@ function enableViewDrag(sheet, d, ed) {
       if (Math.hypot(o.dx - o0.dx, o.dy - o0.dy) > 0.2) ed(x => { x.offsets = { ...(x.offsets || {}), [k]: r2(o), ...Object.fromEntries(along.map(v => [v, r2(child(v))])) }; });
       else if (Math.hypot(mv.dx, mv.dy) > 0) { tr(k, o0); for (const v of along) tr(v, start[v]); }
     };
-    svg.addEventListener('pointermove', move);
-    svg.addEventListener('pointerup', up);
+    on('pointermove', move);
+    on('pointerup', up);
   });
 }
 

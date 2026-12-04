@@ -166,7 +166,8 @@ const fl = v => (INCH_OUT ? String(+(+v / 25.4).toFixed(3)).replace('.', ',') : 
 export function makeDrawing(bodies, opts) {
   INCH_OUT = !!opts.inch;
   const [SW, SH] = SHEETS[opts.sheet] || SHEETS.A3;
-  const prep = prepare(bodies);
+  // the edges of the views and the circles are kept (opts.geo) while only dimensions, texts or the sheet change
+  const geo = opts.geo || {};
   const box = new THREE.Box3();
   for (const b of bodies) { b.geometry.computeBoundingBox(); box.union(b.geometry.boundingBox); }
   const size = box.getSize(new THREE.Vector3());
@@ -179,7 +180,8 @@ export function makeDrawing(bodies, opts) {
   if (opts.section?.bodies?.length && opts.views?.front !== false) secs.front = { ...opts.section, letter: LETTERS[nextLetter++] };
   if (opts.sectionX?.bodies?.length && opts.views?.left !== false) secs.left = { ...opts.sectionX, letter: LETTERS[nextLetter++] };
   const sec = secs.front || null;
-  const segs = Object.fromEntries(want.map(([k, v]) => [k, viewSegments(secs[k] ? prepare(secs[k].bodies) : prep, v)]));
+  if (!geo.segs) { const prep = prepare(bodies); geo.segs = Object.fromEntries(want.map(([k, v]) => [k, viewSegments(secs[k] ? prepare(secs[k].bodies) : prep, v)])); }
+  const segs = geo.segs;
   const ext = k => {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const list of [segs[k].vis, segs[k].hid]) for (const s of list) for (const [x, y] of s) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
@@ -251,13 +253,16 @@ export function makeDrawing(bodies, opts) {
     cur = k;
     // a section view shows no hidden edges (DIN ISO 128-40)
     const showHidden = opts.hidden !== false && k !== 'iso' && !asSection(k);
-    if (showHidden) for (const [a, b] of segs[k].hid) line(toSheet(k, a), toSheet(k, b), 'hid');
+    // the edges of a view stand in blocks behind a mark that says how many lines follow: the drawing window keeps
+    // these lines on the sheet when only dimensions change (a large assembly has tens of thousands of them)
+    const block = (list, cls) => { const at = (G[k] ||= []).length; L.push(''); for (const [a, b] of list) line(toSheet(k, a), toSheet(k, b), cls); G[k][at] = `<g class="dw-keep" data-n="${G[k].length - at - 1}"></g>`; };
+    if (showHidden) block(segs[k].hid, 'hid');
     // cut faces: hatched at 45°
     if (asSection(k)) for (const poly of secs[k].polys) {
       const d = poly.map(loop => loop.map((p, i) => `${i ? 'L' : 'M'}${toSheet(k, p).map(v => v.toFixed(3)).join(' ')}`).join('') + 'Z').join('');
       L.push(`<path d="${d}" class="hatch" fill-rule="evenodd"/>`);
     }
-    for (const [a, b] of segs[k].vis) line(toSheet(k, a), toSheet(k, b), 'vis');
+    block(segs[k].vis, 'vis');
     const e = E[k], pl = place[k], s = pl.s || scale;
     text(pl.x + (e.w * s) / 2, pl.y + e.h * s + (k === 'iso' ? 8 : 5), asSection(k) ? `${secs[k].mode === 'half' ? 'Halbschnitt' : 'Schnitt'} ${secs[k].letter}–${secs[k].letter}` : VIEWS[k].label, asSection(k) ? 'lbl sec' : 'lbl');
   }
@@ -306,7 +311,7 @@ export function makeDrawing(bodies, opts) {
   }
 
   // hole centre lines and callouts in the top view; concentric circles form one hole
-  const circ = circles(bodies);
+  const circ = (geo.circ ||= circles(bodies));
   const holes = [];
   for (const c of circ) {
     let hole = holes.find(q => Math.hypot(q.cx - c.cx, q.cy - c.cy) < 1e-3);
@@ -658,7 +663,7 @@ export function makeDrawing(bodies, opts) {
       const rad = Math.max(4, +dm.off || 16), at = t => [V[0] + rad * Math.cos(a0 + sw * t), V[1] + rad * Math.sin(a0 + sw * t)];
       // legs out to just beyond the arc where the edge is shorter
       [[A, dm.fa], [B, dm.fb]].forEach(([P, far]) => { const L0 = Math.hypot(P[0] - V[0], P[1] - V[1]) || 1; if (far || L0 < rad + 2) line(far ? V : P, [V[0] + ((P[0] - V[0]) / L0) * (rad + 2), V[1] + ((P[1] - V[1]) / L0) * (rad + 2)], 'ext'); });
-      const n = Math.max(8, Math.ceil((Math.abs(sw) * rad) / 1.5));
+      const n = Math.min(360, Math.max(8, Math.ceil((Math.abs(sw) * rad) / 1.5))); // (never more: the corner may lie far off the sheet)
       for (let i = 1; i < n - 1; i++) line(at(i / n), at((i + 1) / n), 'dim');
       line(at(1 / n), at(0), 'dim arrow1');
       line(at((n - 1) / n), at(1), 'dim arrow1');
@@ -949,7 +954,8 @@ export function makeDrawing(bodies, opts) {
   // line widths in mm on the sheet (ISO 128: wide for visible edges, narrow for everything else)
   const lw = (v, def) => (Number.isFinite(+v) && +v > 0 ? Math.min(2, Math.max(0.05, +v)) : def);
   const LW = { vis: lw(opts.lineVis, 0.5), hid: lw(opts.lineHid, 0.25), thin: lw(opts.lineThin, 0.18) };
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SW}mm" height="${SH}mm" viewBox="0 0 ${SW} ${SH}">
+  const lightOf = arr => { const out = []; for (let i = 0; i < arr.length; i++) { out.push(arr[i]); const m = /^<g class="dw-keep" data-n="(\d+)">/.exec(arr[i]); if (m) i += +m[1]; } return out; };
+  const sheetSvg = light => `<svg xmlns="http://www.w3.org/2000/svg" width="${SW}mm" height="${SH}mm" viewBox="0 0 ${SW} ${SH}">
 <defs>${{
   open: '<marker id="ar" viewBox="0 0 10 4" refX="10" refY="2" markerUnits="userSpaceOnUse" markerWidth="2.5" markerHeight="1" orient="auto-start-reverse" overflow="visible"><path d="M0,0 L10,2 L0,4" fill="none" stroke="#000" stroke-width=".7"/></marker>',
   tick: '<marker id="ar" viewBox="-3 -3 6 6" refX="0" refY="0" markerUnits="userSpaceOnUse" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M-2,2 L2,-2" stroke="#000" stroke-width=".6"/></marker>',
@@ -976,8 +982,11 @@ export function makeDrawing(bodies, opts) {
 </style>
 <rect x="0" y="0" width="${SW}" height="${SH}" fill="#fff"/>
 <rect x="${margin}" y="10" width="${SW - margin - 10}" height="${SH - 20}" class="frame"/>
-${Object.entries(G).map(([k, arr]) => (k === 'sheet' ? arr.join('\n') : `<g data-view="${k}">\n${arr.join('\n')}\n</g>`)).join('\n')}
+${Object.entries(G).map(([k, arr]) => (k === 'sheet' ? arr.join('\n') : `<g data-view="${k}">\n${(light ? lightOf(arr) : arr).join('\n')}\n</g>`)).join('\n')}
 </svg>`;
+  const svg = sheetSvg(false), svgLight = sheetSvg(true);
+  // where the kept lines stand: they can be taken over as long as this stays the same
+  const linesKey = JSON.stringify([scale, place, opts.hidden !== false, Object.keys(secs), opts.sheet]);
   // area of every view on the sheet (with its dimensions), for picking it up with the mouse
   const views = Object.fromEntries(Object.keys(place).map(k => { const e = E[k], pl = place[k], s = pl.s || scale; return [k, { x: pl.x - 14, y: pl.y - 14, w: e.w * s + 28, h: e.h * s + 24 }]; }));
   Object.assign(views, detailInfo);
@@ -1003,5 +1012,5 @@ ${Object.entries(G).map(([k, arr]) => (k === 'sheet' ? arr.join('\n') : `<g data
     circlesOf[key] = (circlesOf[dd.k] || []).filter(ci => ci.rs.some(r => Math.abs(Math.hypot(ci.c[0] - dd.c[0], ci.c[1] - dd.c[1]) - r) <= dd.rv));
     details.push({ key, letter: dd.letter, view: dd.k });
   }
-  return { svg, dimSvg, scale, scaleLabel: scaleLabel(scale), warnings, holes: holes.length, views, xf, snaps, circles: circlesOf, details, sections: Object.fromEntries(Object.entries(secs).map(([k, s]) => [k, s.letter])) };
+  return { svg, svgLight, linesKey, dimSvg, scale, scaleLabel: scaleLabel(scale), warnings, holes: holes.length, views, xf, snaps, circles: circlesOf, details, sections: Object.fromEntries(Object.entries(secs).map(([k, s]) => [k, s.letter])) };
 }

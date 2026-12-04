@@ -1,5 +1,10 @@
 # Änderungen
 
+## v1.0.0-rc.52 – 2026-12-04
+
+- **Zeichnung: Einfrieren beim Bemaßen großer Baugruppen:** Bei jedem gesetzten Maß, jedem Esc und jedem Werkzeugwechsel wurde das ganze Blatt neu aufgebaut; bei Baugruppen mit zehntausenden Kanten lief dabei nach einigen Dutzend Maßen der Speicher voll und das Fenster blieb stehen. Das Blatt bleibt jetzt stehen, wenn sich nichts darauf ändert; bei einem neuen, verschobenen oder gelöschten Maß bleiben die Kanten der Ansichten erhalten und nur Maße und Texte werden ersetzt. Kanten, Schnitte und Achsen werden dabei nicht neu berechnet.
+- **Zeichnung: fast parallele Kanten:** Zwei Kanten, deren Linien sich erst weit außerhalb des Blatts treffen, gelten beim Bemaßen als parallel (Abstand statt eines riesigen Winkelbogens). Eine gerade Kante aus sehr vielen Teilstücken wird ohne Wartezeit gefunden.
+
 ## v1.0.0-rc.51 – 2026-12-04
 
 - **Zeichnung: Ansichten bleiben in einer Linie:** Die Draufsicht lässt sich nur noch nach oben und unten verschieben, die Seitenansicht nur seitlich – beide bleiben in der Flucht der Vorderansicht. Wird die Vorderansicht verschoben, gehen Draufsicht und Seitenansicht mit. Die Isometrie und Detailansichten bleiben frei verschiebbar.
