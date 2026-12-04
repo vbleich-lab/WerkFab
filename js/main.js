@@ -3079,13 +3079,13 @@ function toolbarTabs() {
   if (state.workspace === 'drawing') {
     const d = drawingDoc();
     const pk = (icon, label, mode, tip) => { const b = tbtn(icon, label, () => { dwPick = dwPick.mode === mode && !dwPick.key ? { mode: null, pts: [] } : { mode, pts: [] }; renderDrawing(); }, dwPick.mode === mode && !dwPick.key ? 'active' : '', tip); b.dataset.dwmode = mode; return b; };
-    const dk = (icon, label, kind, tip) => { const on = dwPick.mode === 'dim' && dwPick.kind === kind; const b = tbtn(icon, label, () => { dwPick = dwPick.mode === 'dim' && dwPick.kind === kind ? { mode: null, pts: [] } : { mode: 'dim', kind, pts: [] }; dwPlace = null; renderDrawing(); }, on ? 'active' : '', tip); b.dataset.dwmode = 'dim'; b.dataset.dwkind = kind; return b; };
+    const dk = (icon, label, kind, tip) => { const on = dwPick.mode === 'dim' && dwPick.kind === kind; const b = tbtn(icon, label, () => { dwPick = dwPick.mode === 'dim' && dwPick.kind === kind ? { mode: null, pts: [] } : { mode: 'dim', kind, pts: [] }; renderDrawing(); }, on ? 'active' : '', tip); b.dataset.dwmode = 'dim'; b.dataset.dwkind = kind; return b; };
     tabs.ZEICHNUNG = [
       tgroup('ANSICHTEN',
         tbtn('dw_cut', 'Schnitt', () => drawingEd(x => (x.section = !d.section)), d.section ? 'active' : '', 'Vorderansicht als Schnitt'),
         pk('dw_detail', 'Detail', 'detail', 'Detailansicht: die Mitte im Blatt anklicken'),
         tbtn('fit', 'Einpassen', fitView, '', 'Einpassen (F)')),
-      tgroup('BEMASSUNG', pk('dw_dim', 'Maß', 'dim', 'Maß hinzufügen: zwei Punkte oder einen Kreisrand im Blatt anklicken'),
+      tgroup('BEMASSUNG', pk('dw_dim', 'Maß', 'dim', 'Maß (D): eine Kante, einen Kreis, zwei Punkte oder zwei Kanten anklicken – das Maß hängt an der Maus (darüber oder darunter waagerecht, daneben senkrecht, sonst ausgerichtet), ein Klick setzt es ab'),
         dk('dw_dimh', 'Waagerecht', 'h', 'Waagerechtes Maß: zwei Punkte oder eine Kante anklicken'),
         dk('dw_dimv', 'Vertikal', 'v', 'Senkrechtes Maß: zwei Punkte oder eine Kante anklicken'),
         dk('dw_dima', 'Ausgerichtet', 'a', 'Ausgerichtetes Maß: gemessen wird schräg von Punkt zu Punkt'),
@@ -14143,8 +14143,7 @@ function sheetRulesCmd() {
 let drawingCache = null;
 // picking on the drawing sheet: 'dim' (two corner points → a dimension) or 'detail' (centre of a detail view)
 let dwPick = { mode: null, pts: [] };
-// a length dimension that was just set and still follows the mouse (index in userDims): the next click places it
-let dwPlace = null;
+let dwSelDim = -1; // the own dimension that is selected on the sheet (Del removes it)
 let dwDimOpen = -1; // the own dimension whose properties are shown at the side
 // the detail views of a drawing with their view keys: the first one of older drawings is 'detail', the others 'det<id>'
 const drawingDetails = d => [...(d.detail ? [{ ...d.detail, key: 'detail' }] : []), ...(d.details || []).map(t => ({ ...t, key: 'det' + t.id }))];
@@ -14577,7 +14576,7 @@ function enableViewDrag(sheet, d, ed) {
     return null;
   };
   svg.addEventListener('pointermove', e => { if (!svg.hasPointerCapture?.(e.pointerId)) svg.style.cursor = dwPick.mode ? 'crosshair' : viewAt(toMM(e)) ? 'move' : ''; });
-  let pickChain = () => null;
+  let pickChain = () => null, viewSegs = () => [];
   // the edge under the mouse lights up: the nearest line and what continues it without a corner (a circle or an
   // arc is drawn as many short lines, an edge that is partly hidden as several pieces)
   {
@@ -14623,6 +14622,7 @@ function enableViewDrag(sheet, d, ed) {
       }
       return hit ? { view: hit.G.g.dataset.view, hit: hit.G.segs[hit.i], segs: [...chain(hit.G, hit.i)].map(i => hit.G.segs[i]) } : null;
     };
+    viewSegs = k => groups.find(G => G.g.dataset.view === k)?.segs || [];
     let lit = [];
     const clear = () => { for (const l of lit) l.classList.remove('hl'); lit = []; };
     svg.addEventListener('pointerleave', clear);
@@ -14670,43 +14670,142 @@ function enableViewDrag(sheet, d, ed) {
     const o = d.offsets?.[k] || { dx: 0, dy: 0 };
     return { k, u: x.x0 + (p.x - o.dx - x.px) / x.s, v: x.y1 - (p.y - o.dy - x.py) / x.s, x };
   };
-  // where the dimension line of a length dimension goes for a mouse position on the sheet: above or below (h),
-  // right or left (v) of the points, or across the edge (aligned)
-  const placeLine = dm => {
-    const x = drawingCache.xf?.[dm.view], o = d.offsets?.[dm.view] || { dx: 0, dy: 0 };
-    const S = q => [x.px + (q[0] - x.x0) * x.s + o.dx, x.py + (x.y1 - q[1]) * x.s + o.dy];
-    return { a: S(dm.a), b: S(dm.b) };
-  };
-  const placeOff = (i, p) => {
-    const dm = d.userDims?.[i];
-    if (!dm || !['h', 'v', 'a'].includes(dm.kind) || !drawingCache.xf?.[dm.view]) return null;
-    const { a, b } = placeLine(dm);
-    if (dm.kind === 'h') { const lo = Math.min(a[1], b[1]), hi = Math.max(a[1], b[1]); return +(p.y < (lo + hi) / 2 ? Math.max(2, lo - p.y) : -Math.max(2, p.y - hi)).toFixed(1); }
-    if (dm.kind === 'v') { const lo = Math.min(a[0], b[0]), hi = Math.max(a[0], b[0]); return +(p.x > (lo + hi) / 2 ? Math.max(2, p.x - hi) : -Math.max(2, lo - p.x)).toFixed(1); }
-    const L0 = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    let n = [-(b[1] - a[1]) / L0, (b[0] - a[0]) / L0];
+  // ----- dimensioning: one or two elements are picked, the dimension then hangs at the mouse and a click sets it -----
+  const SMART = ['auto', 'dim', 'h', 'v', 'a', 'ldia', 'rad', 'dia', 'ang'];
+  const smart = () => dwPick.mode === 'dim' && (SMART.includes(DK()) || !!dwPick.lockPlace);
+  const S2 = (k, p) => { const x = drawingCache.xf[k], o = d.offsets?.[k] || { dx: 0, dy: 0 }; return [x.px + (p[0] - x.x0) * x.s + o.dx, x.py + (x.y1 - p[1]) * x.s + o.dy]; };
+  const r3 = p => [+p[0].toFixed(3), +p[1].toFixed(3)];
+  // distance of the dimension line and shift of the number for a mouse position: the line lies on the side of the
+  // mouse; the number stays in the middle until the mouse is beyond the extension lines (free: wherever it is)
+  const linPlace = (view, A, B, kind, pm, free) => {
+    const a = S2(view, A), b = S2(view, B), sh = (t, half) => (free ? (Math.abs(t) < 3 ? 0 : +t.toFixed(1)) : Math.abs(t) > half + 2 ? +t.toFixed(1) : 0);
+    if (kind === 'h') { const lo = Math.min(a[1], b[1]), hi = Math.max(a[1], b[1]); return { off: +(pm.y < (lo + hi) / 2 ? Math.max(2, lo - pm.y) : -Math.max(2, pm.y - hi)).toFixed(1), ts: sh(pm.x - (a[0] + b[0]) / 2, Math.abs(a[0] - b[0]) / 2) }; }
+    if (kind === 'v') { const lo = Math.min(a[0], b[0]), hi = Math.max(a[0], b[0]); return { off: +(pm.x > (lo + hi) / 2 ? Math.max(2, pm.x - hi) : -Math.max(2, lo - pm.x)).toFixed(1), ts: sh((a[1] + b[1]) / 2 - pm.y, Math.abs(a[1] - b[1]) / 2) }; }
+    const dx = b[0] - a[0], dy = b[1] - a[1], L0 = Math.hypot(dx, dy) || 1;
+    let n = [-dy / L0, dx / L0];
     if (n[1] > 0) n = [-n[0], -n[1]];
-    return +Math.max(2, (p.x - a[0]) * n[0] + (p.y - a[1]) * n[1]).toFixed(1);
+    const o = (pm.x - a[0]) * n[0] + (pm.y - a[1]) * n[1], t = ((pm.x - (a[0] + b[0]) / 2) * dx + (pm.y - (a[1] + b[1]) / 2) * dy) / L0;
+    return { off: +(Math.abs(o) < 2 ? (o < 0 ? -2 : 2) : o).toFixed(1), ts: sh(t, L0 / 2) * (dx < 0 ? -1 : 1) };
   };
-  if (dwPlace && !(dwPick.mode === 'dim' && d.userDims?.[dwPlace.i])) dwPlace = null;
-  if (dwPlace) svg.addEventListener('pointermove', e => {
-    const pl = dwPlace, dm = pl && d.userDims?.[pl.i], g = pl && svg.querySelector(`g.udim[data-dim="${pl.i}"]`), off = pl && placeOff(pl.i, toMM(e));
-    if (!dm || !g || off == null) return;
-    // the line itself moves with the mouse (the extension lines follow at the click)
-    const { a, b } = placeLine(dm), cur = +dm.off || 16;
-    const at = f => (dm.kind === 'h' ? (f < 0 ? Math.max(a[1], b[1]) - f : Math.min(a[1], b[1]) - f) : dm.kind === 'v' ? (f < 0 ? Math.min(a[0], b[0]) + f : Math.max(a[0], b[0]) + f) : f);
-    const dl = at(off) - at(cur);
-    if (dm.kind === 'h') g.setAttribute('transform', `translate(0 ${dl.toFixed(2)})`);
-    else if (dm.kind === 'v') g.setAttribute('transform', `translate(${dl.toFixed(2)} 0)`);
-    else { const L0 = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; let n = [-(b[1] - a[1]) / L0, (b[0] - a[0]) / L0]; if (n[1] > 0) n = [-n[0], -n[1]]; g.setAttribute('transform', `translate(${(n[0] * dl).toFixed(2)} ${(n[1] * dl).toFixed(2)})`); }
+  // a length between two points: waagerecht, senkrecht or along the points – by where the mouse is (above or
+  // below: waagerecht; beside: senkrecht; else along), unless the tool or the picked elements fix it
+  const linDim = (view, A, B, pm, lock) => {
+    const a = S2(view, A), b = S2(view, B), dx = Math.abs(a[0] - b[0]), dy = Math.abs(a[1] - b[1]);
+    if (dx < 1e-4 && dy < 1e-4) return null;
+    let kind = ['h', 'v', 'a'].includes(DK()) ? DK() : lock;
+    if (!kind) {
+      if (dy < 1e-4) kind = 'h'; else if (dx < 1e-4) kind = 'v';
+      else { const inX = pm.x > Math.min(a[0], b[0]) && pm.x < Math.max(a[0], b[0]), inY = pm.y > Math.min(a[1], b[1]) && pm.y < Math.max(a[1], b[1]); kind = inX && !inY ? 'h' : inY && !inX ? 'v' : 'a'; }
+    }
+    if ((kind === 'h' && dx < 1e-4) || (kind === 'v' && dy < 1e-4)) kind = 'a';
+    const pl = linPlace(view, A, B, kind, pm);
+    return { view, a: r3(A), b: r3(B), kind, off: pl.off, ...(pl.ts ? { ts: pl.ts } : {}), ...(DK() === 'ldia' ? { pre: 'Ø' } : {}) };
+  };
+  // the dimension the picked elements give for a mouse position (null: one more element is needed)
+  const buildDim = pm => {
+    const sel = dwPick.sel || [], view = dwPick.view, k = DK(), x = drawingCache.xf?.[view];
+    if (!sel.length || !x) return null;
+    const [e1, e2] = sel, P = en => (en.t === 'pt' ? en.p : en.c);
+    const near = en => { const a = S2(view, en.a), b = S2(view, en.b); return Math.hypot(pm.x - a[0], pm.y - a[1]) <= Math.hypot(pm.x - b[0], pm.y - b[1]) ? en.a : en.b; };
+    const foot = (p, en) => { const ux = en.b[0] - en.a[0], uy = en.b[1] - en.a[1], t = ((p[0] - en.a[0]) * ux + (p[1] - en.a[1]) * uy) / (ux * ux + uy * uy || 1); return [en.a[0] + t * ux, en.a[1] + t * uy]; };
+    if (!e2) {
+      if (e1.t === 'edge') return k === 'ang' ? null : linDim(view, e1.a, e1.b, pm);
+      if (e1.t === 'circ' && !['h', 'v', 'a', 'ldia'].includes(k) && !dwPick.lockPlace) {
+        const c = S2(view, e1.c);
+        return { view, kind: k === 'rad' || k === 'dia' ? k : e1.full ? 'dia' : 'rad', c: e1.c, r: e1.r, ang: Math.round((Math.atan2(-(pm.y - c[1]), pm.x - c[0]) * 180) / Math.PI), len: +Math.max(3, Math.hypot(pm.x - c[0], pm.y - c[1]) - e1.r * x.s).toFixed(1) };
+      }
+      return null;
+    }
+    if (e1.t === 'edge' && e2.t === 'edge') {
+      const d1 = [e1.b[0] - e1.a[0], e1.b[1] - e1.a[1]], d2 = [e2.b[0] - e2.a[0], e2.b[1] - e2.a[1]], l1 = Math.hypot(...d1), l2 = Math.hypot(...d2), den = d1[0] * d2[1] - d1[1] * d2[0];
+      if (Math.abs(den) < 1e-6 * l1 * l2) {
+        // parallel edges: the distance between them
+        if (k === 'ang') return null;
+        if (Math.abs(d1[0]) < 1e-6 * l1) return linDim(view, near(e1), near(e2), pm, 'h');
+        if (Math.abs(d1[1]) < 1e-6 * l1) return linDim(view, near(e1), near(e2), pm, 'v');
+        const m = [(e1.a[0] + e1.b[0]) / 2, (e1.a[1] + e1.b[1]) / 2];
+        return linDim(view, m, foot(m, e2), pm, 'a');
+      }
+      // two edges that are not parallel: the angle, in the one of the four corners the mouse is in
+      const t = ((e2.a[0] - e1.a[0]) * d2[1] - (e2.a[1] - e1.a[1]) * d2[0]) / den, V = [e1.a[0] + t * d1[0], e1.a[1] + t * d1[1]];
+      const o = d.offsets?.[view] || { dx: 0, dy: 0 }, w = [x.x0 + (pm.x - o.dx - x.px) / x.s - V[0], x.y1 - (pm.y - o.dy - x.py) / x.s - V[1]];
+      const far = en => (Math.hypot(en.a[0] - V[0], en.a[1] - V[1]) >= Math.hypot(en.b[0] - V[0], en.b[1] - V[1]) ? en.a : en.b);
+      const da = [far(e1)[0] - V[0], far(e1)[1] - V[1]], db = [far(e2)[0] - V[0], far(e2)[1] - V[1]], dd = da[0] * db[1] - da[1] * db[0] || 1e-9;
+      const fa = (w[0] * db[1] - w[1] * db[0]) / dd < 0, fb = (da[0] * w[1] - da[1] * w[0]) / dd < 0, vs = S2(view, V);
+      return { view, kind: 'ang', v: r3(V), a: r3(fa ? [V[0] - da[0], V[1] - da[1]] : [V[0] + da[0], V[1] + da[1]]), b: r3(fb ? [V[0] - db[0], V[1] - db[1]] : [V[0] + db[0], V[1] + db[1]]), off: +Math.max(4, Math.hypot(pm.x - vs[0], pm.y - vs[1])).toFixed(1), ...(fa ? { fa: true } : {}), ...(fb ? { fb: true } : {}) };
+    }
+    if (k === 'ang') return null;
+    // a point (or the middle of a circle) and an edge: the distance across the edge
+    const eg = e1.t === 'edge' ? e1 : e2.t === 'edge' ? e2 : null;
+    if (eg) {
+      const p = P(eg === e1 ? e2 : e1), ux = eg.b[0] - eg.a[0], uy = eg.b[1] - eg.a[1], L0 = Math.hypot(ux, uy);
+      if (Math.abs(uy) < 1e-6 * L0) return linDim(view, p, near(eg), pm, 'v');
+      if (Math.abs(ux) < 1e-6 * L0) return linDim(view, p, near(eg), pm, 'h');
+      return linDim(view, p, foot(p, eg), pm, 'a');
+    }
+    return linDim(view, P(e1), P(e2), pm);
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, at) => { const el = document.createElementNS(NS, tag); for (const [k2, v] of Object.entries(at)) el.setAttribute(k2, v); el.style.pointerEvents = 'none'; svg.append(el); return el; };
+  // what is picked is marked on the sheet
+  const mark = en => {
+    const view = dwPick.view, x = drawingCache.xf?.[view];
+    if (!x) return;
+    if (en.t === 'pt') { const p = S2(view, en.p); mk('circle', { cx: p[0], cy: p[1], r: 1.1, fill: '#0696d7', class: 'dw-mark' }); }
+    else if (en.t === 'edge') { const a = S2(view, en.a), b = S2(view, en.b); mk('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#0696d7', 'stroke-width': 0.7, class: 'dw-mark' }); }
+    else { const c = S2(view, en.c); mk('circle', { cx: c[0], cy: c[1], r: en.r * x.s, fill: 'none', stroke: '#0696d7', 'stroke-width': 0.7, class: 'dw-mark' }); }
+  };
+  if (smart()) for (const en of dwPick.sel || []) mark(en);
+  // the dimension at the mouse
+  let pv = null;
+  const preview = pm => {
+    const dm = smart() && dwPick.sel?.length ? buildDim(pm) : null;
+    if (!dm) { pv?.remove(); pv = null; return; }
+    if (!pv) { pv = mk('g', { class: 'udim dw-preview' }); }
+    const o = d.offsets?.[dm.view] || { dx: 0, dy: 0 };
+    pv.setAttribute('transform', `translate(${o.dx} ${o.dy})`);
+    pv.innerHTML = drawingCache.dimSvg(dm);
+  };
+  // corner points and circle middles catch the mouse
+  // a point inside a curve (where two of its short lines meet with a small bend) is no corner
+  const curvePoint = (k, p) => {
+    const x = drawingCache.xf?.[k];
+    if (!x) return false;
+    const L = [x.px + (p[0] - x.x0) * x.s, x.py + (x.y1 - p[1]) * x.s], dirs = [];
+    for (const g of viewSegs(k)) {
+      const atA = Math.abs(g.a[0] - L[0]) < 0.01 && Math.abs(g.a[1] - L[1]) < 0.01, atB = !atA && Math.abs(g.b[0] - L[0]) < 0.01 && Math.abs(g.b[1] - L[1]) < 0.01;
+      if (!atA && !atB) continue;
+      const o = atA ? g.b : g.a, v = [o[0] - L[0], o[1] - L[1]], l = Math.hypot(v[0], v[1]);
+      if (l < 1e-6 || dirs.some(d2 => Math.abs(d2.l - l) < 1e-3 && (d2.v[0] * v[0] + d2.v[1] * v[1]) / (l * l) > 0.9999)) continue; // (the same line twice)
+      dirs.push({ v, l });
+    }
+    if (dirs.length !== 2) return false;
+    const c = -(dirs[0].v[0] * dirs[1].v[0] + dirs[0].v[1] * dirs[1].v[1]) / (dirs[0].l * dirs[1].l), r = dirs[0].l / dirs[1].l;
+    return c > 0.82 && c < 0.99996 && r < 2.5 && r > 0.4;
+  };
+  const snapAt = q => {
+    let best = null, bd = 2 / q.x.s;
+    for (const p of drawingCache.snaps?.[q.k] || []) { const dd = Math.hypot(p[0] - q.u, p[1] - q.v); if (dd < bd && !curvePoint(q.k, p)) { bd = dd; best = p; } }
+    for (const ci of drawingCache.circles?.[q.k] || []) { const dd = Math.hypot(ci.c[0] - q.u, ci.c[1] - q.v); if (dd < bd) { bd = dd; best = ci.c; } }
+    return best;
+  };
+  let hov = null;
+  svg.addEventListener('pointermove', e => {
+    if (!smart()) return;
+    const pm = toMM(e);
+    if (dwPick.sel?.length) preview(pm);
+    const q = !dwPick.lockPlace && (dwPick.sel?.length || 0) < 2 && !['ang', 'rad', 'dia'].includes(DK()) ? toView(pm) : null, p = q && q.k !== 'iso' && (!dwPick.sel?.length || q.k === dwPick.view) ? snapAt(q) : null;
+    if (!p) { hov?.remove(); hov = null; return; }
+    const sp = S2(q.k, p);
+    hov ||= mk('rect', { width: 2.4, height: 2.4, fill: 'none', stroke: '#0696d7', 'stroke-width': 0.4 });
+    hov.setAttribute('x', sp[0] - 1.2); hov.setAttribute('y', sp[1] - 1.2);
   });
+  const placeDim = dm => { dwPick = { mode: 'dim', kind: dwPick.kind, pts: [] }; status('Maß gesetzt – nächstes Maß: Kante, Kreis oder zwei Punkte anklicken. Esc beendet.'); ed(x => { x.userDims = [...(x.userDims || []), dm]; }); };
   svg.addEventListener('click', e => {
     if (!dwPick.mode) return;
-    if (dwPlace) {
-      const i = dwPlace.i, off = placeOff(i, toMM(e));
-      dwPlace = null;
-      status('Maß gesetzt – nächstes Maß: Kante, Kreis oder zwei Punkte anklicken. Esc beendet.');
-      return off == null ? renderDrawing() : ed(x => { x.userDims[i].off = off; });
+    if (smart() && dwPick.sel?.length) {
+      const q0 = toView(toMM(e));
+      if (dwPick.lockPlace || !q0 || q0.k !== dwPick.view) { const dm = buildDim(toMM(e)); return dm ? placeDim(dm) : status('Beide Punkte müssen in derselben Ansicht liegen.'); }
     }
     const q = toView(toMM(e));
     const inDetail = !!q && /^det/.test(q.k);
@@ -14817,6 +14916,7 @@ function enableViewDrag(sheet, d, ed) {
       for (let i = lo; i < hi; i++) sg.push([poly[i], poly[i + 1]]);
       const P = sg.flat();
       if (sg.length < 2) return ('Das ist eine gerade Kante – für die Bogenlänge einen Bogen anklicken.');
+      { const ll = sg.map(([p, q2]) => Math.hypot(q2[0] - p[0], q2[1] - p[1])).sort((p, q2) => p - q2); if (ll[ll.length - 1] > 2.5 * ll[(ll.length - 1) >> 1]) return ('Das ist eine gerade Kante – für die Bogenlänge einen Bogen anklicken.'); }
       // least squares circle (x² + y² + D·x + E·y + F = 0)
       let sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0, sxz = 0, syz = 0, sz = 0;
       for (const [px, py] of P) { const z = px * px + py * py; sx += px; sy += py; sxx += px * px; syy += py * py; sxy += px * py; sxz += px * z; syz += py * z; sz += z; }
@@ -14865,6 +14965,63 @@ function enableViewDrag(sheet, d, ed) {
     };
     const again = () => { dwPick = { mode: 'dim', kind: dwPick.kind, pts: [] }; status(''); };
     const push = (...add) => ed(x => { x.userDims = [...(x.userDims || []), ...add]; });
+    // the straight edge under the mouse as a whole (its pieces where it is partly hidden); not a piece of a curve
+    const lineAt = () => {
+      const ch = pickChain(e), x = ch && drawingCache.xf?.[ch.view];
+      if (!x || ch.view !== q.k) return null;
+      const V = s2 => [x.x0 + (s2[0] - x.px) / x.s, x.y1 - (s2[1] - x.py) / x.s], h0 = ch.hit, ux = h0.b[0] - h0.a[0], uy = h0.b[1] - h0.a[1], L0 = Math.hypot(ux, uy);
+      if (L0 < 1e-6) return null;
+      const on = p => Math.abs((p[0] - h0.a[0]) * uy - (p[1] - h0.a[1]) * ux) / L0 < 0.003, tOf = p => ((p[0] - h0.a[0]) * ux + (p[1] - h0.a[1]) * uy) / L0;
+      const eq = (p, p2) => Math.hypot(p[0] - p2[0], p[1] - p2[1]) < 0.02;
+      const run = new Set([h0]);
+      for (let grown = true; grown;) { grown = false; for (const g of ch.segs) if (!run.has(g) && on(g.a) && on(g.b) && [...run].some(r => eq(r.a, g.a) || eq(r.a, g.b) || eq(r.b, g.a) || eq(r.b, g.b))) { run.add(g); grown = true; } }
+      if (run.size === 1) {
+        // a short line with a bend of the same turn at both ends is a piece of a curve
+        const nb = ch.segs.filter(g => g !== h0 && (eq(g.a, h0.a) || eq(g.b, h0.a) || eq(g.a, h0.b) || eq(g.b, h0.b)));
+        if (nb.length >= 2) {
+          const turn = g => { const other = eq(g.a, h0.a) || eq(g.a, h0.b) ? g.b : g.a; return (other[0] - h0.a[0]) * uy - (other[1] - h0.a[1]) * ux; };
+          const len = nb.reduce((a, g) => a + Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]), 0) / nb.length;
+          if (Math.sign(turn(nb[0])) === Math.sign(turn(nb[1])) && L0 < 3 * len) return null;
+        }
+      }
+      const ts = [...run].flatMap(g => [g.a, g.b]).sort((p, p2) => tOf(p) - tOf(p2));
+      // the ends are corner points of the view: taken from there, exact
+      const exact = p => { let best = p, bd = 0.01; for (const sp of drawingCache.snaps?.[q.k] || []) { const dd = Math.hypot(sp[0] - p[0], sp[1] - p[1]); if (dd < bd) { bd = dd; best = sp; } } return best; };
+      return { t: 'edge', a: r3(exact(V(ts[0]))), b: r3(exact(V(ts[ts.length - 1]))) };
+    };
+    const curveAt = () => {
+      let hit = null, hd = 2.5 / q.x.s;
+      for (const ci of drawingCache.circles?.[q.k] || []) for (const r of ci.rs) { const dd = Math.abs(Math.hypot(q.u - ci.c[0], q.v - ci.c[1]) - r); if (dd < hd) { hd = dd; hit = { t: 'circ', c: ci.c, r: +r.toFixed(4), full: true }; } }
+      for (const u of d.userDims || []) if (u.kind === 'pcd' && u.view === q.k) { const dd = Math.abs(Math.hypot(q.u - u.c[0], q.v - u.c[1]) - u.r); if (dd < hd) { hd = dd; hit = { t: 'circ', c: u.c, r: u.r, full: true }; } }
+      if (hit) return hit;
+      const a = arcAt();
+      return typeof a === 'string' ? null : { t: 'circ', c: a.c, r: a.r, full: a.sweep > 2 * Math.PI - 0.03 };
+    };
+    const entAt = () => {
+      const k = DK();
+      if (!['ang', 'rad', 'dia'].includes(k)) { const p = snapAt(q); if (p) return { t: 'pt', p }; }
+      if (k !== 'ang') { const c = curveAt(); if (c) return c; }
+      return k === 'rad' || k === 'dia' ? null : lineAt();
+    };
+    // the dimension tool: an edge, a circle, two points, two edges, a point and an edge … – what is picked decides
+    // the kind of dimension; it follows the mouse and the next click beside the elements sets it
+    if (SMART.includes(DK()) && !(DK() === 'ang' && !dwPick.sel?.length && (dwPick.pts.length || snapAt(q)))) {
+      const k = DK(), sel = (dwPick.sel ||= []), pm = toMM(e), cur0 = buildDim(pm);
+      const same = (en, o) => en.t === o.t && (en.t === 'pt' ? Math.hypot(en.p[0] - o.p[0], en.p[1] - o.p[1]) < 1e-6 : en.t === 'circ' ? Math.hypot(en.c[0] - o.c[0], en.c[1] - o.c[1]) < 1e-6 && Math.abs(en.r - o.r) < 1e-6 : Math.hypot(en.a[0] - o.a[0], en.a[1] - o.a[1]) + Math.hypot(en.b[0] - o.b[0], en.b[1] - o.b[1]) < 1e-6);
+      let ent = sel.length < 2 && !(sel.length && (k === 'rad' || k === 'dia')) && (!sel.length || q.k === dwPick.view) ? entAt() : null;
+      if (ent && sel.length && same(ent, sel[0])) ent = null;
+      if (ent) {
+        sel.push(ent); dwPick.view = q.k;
+        // two elements that give no dimension together: the second one is not taken
+        if (sel.length === 2 && !buildDim(pm)) { sel.pop(); ent = null; }
+      }
+      if (ent) {
+        mark(ent); preview(pm);
+        return status(buildDim(pm) ? 'Maßlinie mit der Maus an ihre Stelle ziehen und klicken.' : ent.t === 'edge' ? 'Erste Kante gewählt – jetzt die zweite anklicken.' : ent.t === 'circ' ? 'Ersten Kreis gewählt – jetzt den zweiten anklicken.' : 'Ersten Punkt gewählt – jetzt den zweiten anklicken.');
+      }
+      if (cur0) return placeDim(cur0);
+      return status(sel.length ? 'Ersten Punkt gewählt – jetzt den zweiten anklicken.' : k === 'rad' || k === 'dia' ? 'Kein Kreis in der Nähe – näher an einen Kreisrand oder Bogen klicken.' : k === 'ang' ? 'Keine Kante in der Nähe – näher an eine gerade Kante klicken.' : 'Kein Eckpunkt und keine Kante in der Nähe – näher an eine Ecke, ein Linienende oder eine Kante klicken.');
+    }
     if (DK() === 'cmark' || DK() === 'jog' || DK() === 'hole') {
       const c = circleAt(), view = q.k;
       if (typeof c === 'string') return status(c);
@@ -14890,11 +15047,9 @@ function enableViewDrag(sheet, d, ed) {
       // circles around one centre: the width of the ring between them
       const A = DK() === 'cc' ? first.c : L0 < 1e-6 ? [first.c[0] + first.r, first.c[1]] : [first.c[0] + sg * u[0] * first.r, first.c[1] + sg * u[1] * first.r];
       const B = DK() === 'cc' ? c.c : L0 < 1e-6 ? [c.c[0] + c.r, c.c[1]] : [c.c[0] - sg * u[0] * c.r, c.c[1] - sg * u[1] * c.r];
-      const r3 = p => [+p[0].toFixed(3), +p[1].toFixed(3)], kind = Math.abs(u[1]) < 1e-6 ? 'h' : Math.abs(u[0]) < 1e-6 ? 'v' : 'a';
-      again();
-      dwPlace = { i: (d.userDims || []).length };
-      status('Maßlinie mit der Maus an ihre Stelle ziehen und klicken.');
-      return push({ view, a: r3(A), b: r3(B), kind, off: 16 });
+      dwPick = { mode: 'dim', kind: dwPick.kind, pts: [], sel: [{ t: 'pt', p: r3(A) }, { t: 'pt', p: r3(B) }], view, lockPlace: true };
+      renderDrawing();
+      return status('Maßlinie mit der Maus an ihre Stelle ziehen und klicken.');
     }
     // pitch circle: through the middles of three holes
     if (DK() === 'pcd') {
@@ -14956,68 +15111,14 @@ function enableViewDrag(sheet, d, ed) {
       if (y1 - y0 > 1e-6) add.push({ view, kind: 'v', a: [x1, y0], b: [x1, y1], off: 22 });
       return push(...add);
     }
-    // angle between two edges: the corner is where their lines meet
-    if (DK() === 'ang' && !dwPick.pts.length) {
-      const sn = drawingCache.snaps?.[q.k] || [], near = sn.some(p => Math.hypot(p[0] - q.u, p[1] - q.v) < 4 / q.x.s), ed2 = near && !dwPick.edge ? null : edgeAt(), view = q.k;
-      if (ed2) {
-        const first = dwPick.edge;
-        if (!first) { dwPick.edge = { k: view, e: ed2 }; renderDrawing(); return status('Erste Kante gewählt – jetzt die zweite anklicken.'); }
-        if (first.k !== view) return status('Beide Kanten müssen in derselben Ansicht liegen.');
-        const [P1, P2] = first.e, [P3, P4] = ed2, d1 = [P2[0] - P1[0], P2[1] - P1[1]], d2 = [P4[0] - P3[0], P4[1] - P3[1]], den = d1[0] * d2[1] - d1[1] * d2[0];
-        again();
-        if (Math.abs(den) < 1e-6 * Math.hypot(...d1) * Math.hypot(...d2)) return status('Die beiden Kanten sind parallel – zwischen ihnen gibt es keinen Winkel.');
-        const t = ((P3[0] - P1[0]) * d2[1] - (P3[1] - P1[1]) * d2[0]) / den, V = [+(P1[0] + t * d1[0]).toFixed(3), +(P1[1] + t * d1[1]).toFixed(3)];
-        const far = (a, b) => (Math.hypot(a[0] - V[0], a[1] - V[1]) >= Math.hypot(b[0] - V[0], b[1] - V[1]) ? a : b);
-        return push({ view, kind: 'ang', v: V, a: far(P1, P2), b: far(P3, P4), off: 16 });
-      }
-    }
     if (DK() === 'arc') {
       const arc = arcAt(), view = q.k;
       if (typeof arc === 'string') return status(arc);
       return ed(xd => { xd.userDims = [...(xd.userDims || []), { view, kind: 'arc', ...arc, off: 10 }]; });
     }
-    // a click on a circle (hole, boss) in the top view: diameter dimension right away
-    if (!dwPick.pts.length && !['ang', 'cha', 'slope', 'ldia', ...MULTI].includes(DK())) {
-      let hit = null, hd = 2.5 / q.x.s;
-      for (const ci of drawingCache.circles?.[q.k] || []) for (const r of ci.rs) {
-        const dd = Math.abs(Math.hypot(q.u - ci.c[0], q.v - ci.c[1]) - r);
-        if (dd < hd) { hd = dd; hit = { c: ci.c, r }; }
-      }
-      if (hit) {
-        const ang = (Math.atan2(q.v - hit.c[1], q.u - hit.c[0]) * 180) / Math.PI;
-        return ed(x => { x.userDims = [...(x.userDims || []), { view: q.k, kind: DK() === 'rad' ? 'rad' : 'dia', c: hit.c, r: +hit.r.toFixed(4), ang: Math.round(ang) }]; });
-      }
-    }
-    // radius / diameter of any arc or circle of the view (a fillet, a turned shoulder seen from the end)
-    if (!dwPick.pts.length && (DK() === 'rad' || DK() === 'dia')) {
-      const arc = arcAt(), view = q.k;
-      if (typeof arc === 'string') return status(arc);
-      const ang = Math.round((Math.atan2(q.v - arc.c[1], q.u - arc.c[0]) * 180) / Math.PI);
-      return ed(xd => { xd.userDims = [...(xd.userDims || []), { view, kind: DK(), c: arc.c, r: arc.r, ang }]; });
-    }
     // dimension: snap to the nearest corner of the view (within 4 mm on the sheet)
     let best = null, bd = 4 / q.x.s;
-    for (const p of drawingCache.snaps?.[q.k] || []) { const dd = Math.hypot(p[0] - q.u, p[1] - q.v); if (dd < bd) { bd = dd; best = p; } }
-    // no corner under the mouse, but an edge: its length (both ends), as a click on a line does everywhere else
-    if (!best && !dwPick.pts.length && !['ang', 'cha', 'slope', 'rad', 'dia', ...MULTI].includes(DK())) {
-      const gv = svg.querySelector(`g[data-view="${q.k}"]`), o = d.offsets?.[q.k] || { dx: 0, dy: 0 }, pm = toMM(e);
-      let hit = null, hd = 2.5;
-      for (const l of gv?.querySelectorAll('line.vis') || []) {
-        const a = [+l.getAttribute('x1') + o.dx, +l.getAttribute('y1') + o.dy], b = [+l.getAttribute('x2') + o.dx, +l.getAttribute('y2') + o.dy];
-        const ux = b[0] - a[0], uy = b[1] - a[1], L2 = ux * ux + uy * uy;
-        if (L2 < 0.25) continue;
-        const t = Math.max(0, Math.min(1, ((pm.x - a[0]) * ux + (pm.y - a[1]) * uy) / L2)), dd = Math.hypot(pm.x - a[0] - t * ux, pm.y - a[1] - t * uy);
-        if (dd < hd) { hd = dd; hit = [a, b]; }
-      }
-      if (hit) {
-        const V = s => [+(q.x.x0 + (s[0] - o.dx - q.x.px) / q.x.s).toFixed(3), +(q.x.y1 - (s[1] - o.dy - q.x.py) / q.x.s).toFixed(3)], A = V(hit[0]), B = V(hit[1]);
-        const ddx = Math.abs(A[0] - B[0]), ddy = Math.abs(A[1] - B[1]);
-        const kind = ['h', 'v', 'a'].includes(DK()) ? DK() : ddy < 1e-6 ? 'h' : ddx < 1e-6 ? 'v' : 'a';
-        dwPlace = { i: (d.userDims || []).length };
-        status('Maßlinie mit der Maus an ihre Stelle ziehen und klicken.');
-        return ed(x => { x.userDims = [...(x.userDims || []), { view: q.k, a: A, b: B, kind, off: 16, ...(DK() === 'ldia' ? { pre: 'Ø' } : {}) }]; });
-      }
-    }
+    for (const p of drawingCache.snaps?.[q.k] || []) { const dd = Math.hypot(p[0] - q.u, p[1] - q.v); if (dd < bd && !curvePoint(q.k, p)) { bd = dd; best = p; } }
     if (!best) return status('Kein Eckpunkt und keine Kante in der Nähe – näher an eine Ecke, ein Linienende oder eine Kante klicken.');
     if (dwPick.pts.length && dwPick.pts[0].k !== q.k) return status('Beide Punkte müssen in derselben Ansicht liegen.');
     dwPick.pts.push({ k: q.k, p: best });
@@ -15069,15 +15170,10 @@ function enableViewDrag(sheet, d, ed) {
       if (la % 90 === 0) la += 45;
       return ed(x => { x.userDims = [...(x.userDims || []), { view: q.k, kind: 'note', a: [+mid[0].toFixed(3), +mid[1].toFixed(3)], text, ang: la, off: 12 }]; });
     }
-    const kind = ['h', 'v', 'a'].includes(DK()) ? DK() : dy < 1e-6 ? 'h' : dx < 1e-6 ? 'v' : dx >= dy ? 'h' : 'v';
-    dwPick = { mode: 'dim', kind: dwPick.kind, pts: [] };
-    dwPlace = { i: (d.userDims || []).length };
-    status('Maßlinie mit der Maus an ihre Stelle ziehen und klicken.');
-    ed(x => { x.userDims = [...(x.userDims || []), { view: q.k, a: A, b: B, kind, off: 16, ...(DK() === 'ldia' ? { pre: 'Ø' } : {}) }]; });
   });
   // own dimensions are moved with the mouse: lengths by the distance of the dimension line, diameters / notes
   // by the angle of their leader (notes also by its length), angles by the radius of the arc
-  for (const g of svg.querySelectorAll('g.udim')) g.style.cursor = dwPick.mode ? '' : 'grab';
+  for (const g of svg.querySelectorAll('g.udim[data-dim]')) { g.style.cursor = dwPick.mode ? '' : 'grab'; g.classList.toggle('sel', !dwPick.mode && +g.dataset.dim === dwSelDim); }
   svg.addEventListener('dblclick', e => { const g = e.target.closest?.('g.udim'); if (!g || dwPick.mode) return; dwDimOpen = +g.dataset.dim; renderDrawing(); document.querySelector('.dw-side .dw-props')?.scrollIntoView({ block: 'nearest' }); });
   const dimDrag = e => {
     const g = e.target.closest?.('g.udim'), i = g ? +g.dataset.dim : -1, dm = d.userDims?.[i];
@@ -15097,7 +15193,23 @@ function enableViewDrag(sheet, d, ed) {
         const c = S(dm.a), ang = Math.round(((Math.atan2(-(p.y - c[1]), p.x - c[0]) * 180) / Math.PI - 90) / 15) * 15;
         patch = { ang };
         g.setAttribute('transform', `rotate(${(+dm.ang || 0) - ang} ${c[0].toFixed(2)} ${c[1].toFixed(2)})`);
-      } else if (dm.kind === 'dia' || dm.kind === 'rad' || dm.kind === 'note' || dm.kind === 'gdt' || dm.kind === 'weld') {
+      } else if (dm.kind === 'dia' || dm.kind === 'rad') {
+        // the number goes where the mouse is: angle and length of the leader
+        // (moved by as much as the mouse moved, from where the number stood)
+        const c = S(dm.c), a0 = ((+dm.ang || 45) * Math.PI) / 180, l0 = dm.r * x.s + Math.max(3, +dm.len || 9), px = c[0] + Math.cos(a0) * l0 + dx, py = c[1] - Math.sin(a0) * l0 + dy;
+        patch = { ang: Math.round((Math.atan2(-(py - c[1]), px - c[0]) * 180) / Math.PI), len: +Math.max(3, Math.hypot(px - c[0], py - c[1]) - dm.r * x.s).toFixed(1) };
+        g.innerHTML = drawingCache.dimSvg({ ...dm, ...patch });
+      } else if (dm.kind === 'h' || dm.kind === 'v' || dm.kind === 'a' || !dm.kind) {
+        // dimension line and number follow the mouse; the number catches in the middle
+        const kd = dm.kind || 'h', a = S(dm.a), b = S(dm.b), of0 = +dm.off || 16, ts0 = +dm.ts || 0;
+        let at;
+        if (kd === 'h') at = [(a[0] + b[0]) / 2 + ts0, of0 < 0 ? Math.max(a[1], b[1]) - of0 : Math.min(a[1], b[1]) - of0];
+        else if (kd === 'v') at = [of0 < 0 ? Math.min(a[0], b[0]) + of0 : Math.max(a[0], b[0]) + of0, (a[1] + b[1]) / 2 - ts0];
+        else { const ex = b[0] - a[0], ey = b[1] - a[1], L0 = Math.hypot(ex, ey) || 1; let n = [-ey / L0, ex / L0]; if (n[1] > 0) n = [-n[0], -n[1]]; const t2 = ts0 * (ex < 0 ? -1 : 1); at = [(a[0] + b[0]) / 2 + n[0] * of0 + (ex / L0) * t2, (a[1] + b[1]) / 2 + n[1] * of0 + (ey / L0) * t2]; }
+        const pl = linPlace(dm.view, dm.a, dm.b, kd, { x: at[0] + dx, y: at[1] + dy }, true);
+        patch = { off: pl.off, ts: pl.ts };
+        g.innerHTML = drawingCache.dimSvg({ ...dm, ...patch });
+      } else if (dm.kind === 'note' || dm.kind === 'gdt' || dm.kind === 'weld') {
         const lead = dm.kind === 'note' || dm.kind === 'gdt' || dm.kind === 'weld';
         const c = S(lead ? dm.a : dm.c), ang = Math.round((Math.atan2(-(p.y - c[1]), p.x - c[0]) * 180) / Math.PI);
         patch = { ang, ...(lead ? { off: +Math.max(4, Math.hypot(p.x - c[0], p.y - c[1])).toFixed(1) } : {}) };
@@ -15128,7 +15240,14 @@ function enableViewDrag(sheet, d, ed) {
       svg.removeEventListener('pointerup', up);
       g.classList.remove('dw-drag');
       if (patch && Object.entries(patch).some(([k2, v]) => Math.abs(v - (+dm[k2] || 0)) > 0.05)) ed(xd => xd.userDims.forEach((u, j) => { if (j === i || (dm.kind === 'ord' && u.kind === 'ord' && u.view === dm.view && u.dir === dm.dir && Math.hypot(u.o[0] - dm.o[0], u.o[1] - dm.o[1]) < 1e-6)) Object.assign(u, patch); }));
-      else g.removeAttribute('transform');
+      else {
+        g.removeAttribute('transform');
+        // a click without moving selects the dimension (Del removes it)
+        dwSelDim = i;
+        for (const o2 of svg.querySelectorAll('g.udim.sel')) o2.classList.remove('sel');
+        g.classList.add('sel');
+        if (patch) renderDrawing();
+      }
     };
     svg.addEventListener('pointermove', move);
     svg.addEventListener('pointerup', up);
@@ -15137,6 +15256,7 @@ function enableViewDrag(sheet, d, ed) {
   svg.addEventListener('pointerdown', e => {
     if (e.button !== 0 || dwPick.mode) return;
     if (dimDrag(e)) return;
+    if (dwSelDim >= 0) { dwSelDim = -1; for (const o2 of svg.querySelectorAll('g.udim.sel')) o2.classList.remove('sel'); }
     const p0 = toMM(e), k = viewAt(p0);
     if (!k) return;
     e.preventDefault();
@@ -15860,7 +15980,7 @@ $('#workspace').addEventListener('change', e => {
   closeModes();
   state.workspace = e.target.value;
   state.sel = null;
-  dwPick = { mode: null, pts: [] }; dwPlace = null;
+  dwPick = { mode: null, pts: [] }; dwSelDim = -1;
   studio.setActive(state.workspace === 'render');
   renderAll();
   fitView();
@@ -15944,11 +16064,17 @@ window.addEventListener('keydown', e => {
   if (e.key === 'F2') { e.preventDefault(); renameSelection(); return; }
   if ((e.ctrlKey || e.metaKey) && k === 'n') { e.preventDefault(); newDoc(); return; }
   if (state.sketchId) { const r = sketcher.key(e); if (r) { if (r !== 'focus') e.preventDefault(); return; } }
+  // drawing: Del removes the selected dimension, D starts dimensioning
+  if (state.workspace === 'drawing' && !(e.ctrlKey || e.metaKey || e.altKey)) {
+    if ((e.key === 'Delete' || e.key === 'Backspace') && dwSelDim >= 0 && drawingDoc().userDims?.[dwSelDim]) { e.preventDefault(); const i = dwSelDim; dwSelDim = -1; dwDimOpen = -1; drawingEd(x => x.userDims.splice(i, 1)); return; }
+    if (k === 'd') { e.preventDefault(); dwPick = dwPick.mode === 'dim' && !dwPick.kind ? { mode: null, pts: [] } : { mode: 'dim', pts: [] }; dwSelDim = -1; renderDrawing(); return; }
+  }
   if (e.key === 'Escape') {
     // a command dialog that is picking: Esc cancels the command (as Abbrechen); a selection made without a command goes
     // drawing window: Esc first drops the dimension that still follows the mouse, then ends the tool
-    if (state.workspace === 'drawing' && (dwPlace || dwPick.mode)) {
-      if (dwPlace) dwPlace = null; else if (dwPick.pts.length && ['chain', 'base', 'ord'].includes(dwPick.kind)) dwPick = { mode: 'dim', kind: dwPick.kind, pts: [] }; else dwPick = { mode: null, pts: [] };
+    if (state.workspace === 'drawing' && (dwPick.mode || dwSelDim >= 0)) {
+      dwSelDim = -1;
+      if (dwPick.sel?.length) dwPick = { mode: 'dim', kind: dwPick.kind, pts: [] }; else if (dwPick.pts.length && ['chain', 'base', 'ord'].includes(dwPick.kind)) dwPick = { mode: 'dim', kind: dwPick.kind, pts: [] }; else dwPick = { mode: null, pts: [] };
       status(''); renderDrawing();
     }
     // an open command window without a pick: Esc is Abbrechen as well (a new feature goes, changes are taken back)

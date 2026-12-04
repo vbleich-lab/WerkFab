@@ -1626,3 +1626,5 @@ body.tb-moving, body.tb-moving * { cursor: grabbing !important; user-select: non
 
 .dw-props { margin: 2px 0 8px 8px; padding: 4px 0 4px 8px; border-left: 2px solid var(--accent, #0696d7); }
 .dw-dim .gx.on { color: var(--accent, #0696d7); }
+.dw-sheet g.udim.sel :is(line, path, circle, rect):not(.hit), .dw-sheet g.dw-preview :is(line, path, circle, rect) { stroke: #0696d7; }
+.dw-sheet g.udim.sel text, .dw-sheet g.dw-preview text { fill: #0696d7; }

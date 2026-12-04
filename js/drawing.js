@@ -657,7 +657,7 @@ export function makeDrawing(bodies, opts) {
       if (dm.reflex) sw = sw > 0 ? sw - 2 * Math.PI : sw + 2 * Math.PI; // the long way round
       const rad = Math.max(4, +dm.off || 16), at = t => [V[0] + rad * Math.cos(a0 + sw * t), V[1] + rad * Math.sin(a0 + sw * t)];
       // legs out to just beyond the arc where the edge is shorter
-      for (const P of [A, B]) { const L0 = Math.hypot(P[0] - V[0], P[1] - V[1]) || 1; if (L0 < rad + 2) line(P, [V[0] + ((P[0] - V[0]) / L0) * (rad + 2), V[1] + ((P[1] - V[1]) / L0) * (rad + 2)], 'ext'); }
+      [[A, dm.fa], [B, dm.fb]].forEach(([P, far]) => { const L0 = Math.hypot(P[0] - V[0], P[1] - V[1]) || 1; if (far || L0 < rad + 2) line(far ? V : P, [V[0] + ((P[0] - V[0]) / L0) * (rad + 2), V[1] + ((P[1] - V[1]) / L0) * (rad + 2)], 'ext'); });
       const n = Math.max(8, Math.ceil((Math.abs(sw) * rad) / 1.5));
       for (let i = 1; i < n - 1; i++) line(at(i / n), at((i + 1) / n), 'dim');
       line(at(1 / n), at(0), 'dim arrow1');
@@ -670,7 +670,7 @@ export function makeDrawing(bodies, opts) {
     if (dm.kind === 'dia' || dm.kind === 'rad') {
       const c = toSheet(dm.view, dm.c), rr = (+dm.r) * viewScale(dm.view);
       const ang = ((+dm.ang || 45) * Math.PI) / 180, ux = Math.cos(ang), uy = -Math.sin(ang);
-      const outer = [c[0] + ux * (rr + 9), c[1] + uy * (rr + 9)];
+      const outer = [c[0] + ux * (rr + Math.max(3, +dm.len || 9)), c[1] + uy * (rr + Math.max(3, +dm.len || 9))];
       if (dm.kind === 'dia') line([c[0] - ux * rr, c[1] - uy * rr], [c[0] + ux * rr, c[1] + uy * rr], 'dim arrow2');
       else if (dm.jog) {
         // shortened radius (the centre is far away or off the sheet): a short leader with a kink instead of the whole radius
@@ -719,19 +719,21 @@ export function makeDrawing(bodies, opts) {
       const y = off < 0 ? Math.max(a[1], b[1]) - off : Math.min(a[1], b[1]) - off, sg = off < 0 ? -1 : 1;
       line([a[0], a[1] - sg], [a[0], y - 2 * sg], 'ext'); line([b[0], b[1] - sg], [b[0], y - 2 * sg], 'ext');
       line([a[0], y], [b[0], y], 'dim arrow2');
+      { const tx = (a[0] + b[0]) / 2 + (+dm.ts || 0), lo = Math.min(a[0], b[0]), hi = Math.max(a[0], b[0]); if (tx < lo - 1) line([lo, y], [tx - 4, y], 'dim'); else if (tx > hi + 1) line([hi, y], [tx + 4, y], 'dim'); }
       dimText((a[0] + b[0]) / 2 + (+dm.ts || 0), y - 1.5, dm, len);
     } else if (dm.kind === 'v') {
       // a negative distance puts the dimension line left of the points
       const x = off < 0 ? Math.min(a[0], b[0]) + off : Math.max(a[0], b[0]) + off, sg = off < 0 ? -1 : 1;
       line([a[0] + sg, a[1]], [x + 2 * sg, a[1]], 'ext'); line([b[0] + sg, b[1]], [x + 2 * sg, b[1]], 'ext');
       line([x, a[1]], [x, b[1]], 'dim arrow2');
+      { const ty = (a[1] + b[1]) / 2 - (+dm.ts || 0), lo = Math.min(a[1], b[1]), hi = Math.max(a[1], b[1]); if (ty < lo - 1) line([x, lo], [x, ty - 4], 'dim'); else if (ty > hi + 1) line([x, hi], [x, ty + 4], 'dim'); }
       dimText(x - 1.5, (a[1] + b[1]) / 2 - (+dm.ts || 0), dm, len, { rot: -90 });
     } else {
       const dx = b[0] - a[0], dy = b[1] - a[1], L0 = Math.hypot(dx, dy) || 1;
       let nx = -dy / L0, ny = dx / L0;
       if (ny > 0) { nx = -nx; ny = -ny; } // dimension line above / left of the edge
       const A2 = [a[0] + nx * off, a[1] + ny * off], B2 = [b[0] + nx * off, b[1] + ny * off];
-      line(a, [A2[0] + nx * 2, A2[1] + ny * 2], 'ext'); line(b, [B2[0] + nx * 2, B2[1] + ny * 2], 'ext');
+      { const s2 = off < 0 ? -2 : 2; line(a, [A2[0] + nx * s2, A2[1] + ny * s2], 'ext'); line(b, [B2[0] + nx * s2, B2[1] + ny * s2], 'ext'); }
       line(A2, B2, 'dim arrow2');
       let ang = (Math.atan2(dy, dx) * 180) / Math.PI;
       if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
@@ -765,6 +767,16 @@ export function makeDrawing(bodies, opts) {
     L.push('</g>');
   });
 
+  // one dimension alone as SVG (in the coordinates of its view's group): the preview that follows the mouse
+  const dimSvg = dm => {
+    if (!place[dm.view] && !DET[dm.view]) return '';
+    const keep = cur;
+    G.__one = []; cur = '__one'; hitLines = false;
+    try { drawUserDim(dm); } catch { /* an unfinished dimension */ }
+    const out = G.__one.join('');
+    delete G.__one; cur = keep;
+    return out;
+  };
   // ----- detail view: a circle of a view, enlarged ("Detailansicht") -----
   const detailInfo = {};
   let clipNo = 0;
@@ -991,5 +1003,5 @@ ${Object.entries(G).map(([k, arr]) => (k === 'sheet' ? arr.join('\n') : `<g data
     circlesOf[key] = (circlesOf[dd.k] || []).filter(ci => ci.rs.some(r => Math.abs(Math.hypot(ci.c[0] - dd.c[0], ci.c[1] - dd.c[1]) - r) <= dd.rv));
     details.push({ key, letter: dd.letter, view: dd.k });
   }
-  return { svg, scale, scaleLabel: scaleLabel(scale), warnings, holes: holes.length, views, xf, snaps, circles: circlesOf, details, sections: Object.fromEntries(Object.entries(secs).map(([k, s]) => [k, s.letter])) };
+  return { svg, dimSvg, scale, scaleLabel: scaleLabel(scale), warnings, holes: holes.length, views, xf, snaps, circles: circlesOf, details, sections: Object.fromEntries(Object.entries(secs).map(([k, s]) => [k, s.letter])) };
 }

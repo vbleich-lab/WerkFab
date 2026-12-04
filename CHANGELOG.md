@@ -1,5 +1,13 @@
 # Änderungen
 
+## v1.0.0-rc.50 – 2026-12-04
+
+- **Zeichnung: Bemaßen mit einem Werkzeug:** „Maß“ (Taste D) erkennt aus dem Angeklickten die Maßart – eine Kante gibt ihre Länge, ein Kreis den Durchmesser, ein Bogen den Radius, zwei Punkte oder zwei parallele Kanten den Abstand, zwei Kanten, die nicht parallel sind, den Winkel, ein Punkt und eine Kante den Abstand quer zur Kante.
+- **Zeichnung: das Maß hängt an der Maus:** Nach dem Anklicken folgt das Maß als Vorschau der Maus, ein Klick setzt es ab, das Werkzeug bleibt für das nächste Maß aktiv. Bei schrägen Strecken entscheidet die Maus: darüber oder darunter waagerecht, daneben senkrecht, sonst ausgerichtet. Beim Winkel wählt sie einen der vier Sektoren, bei Radius und Durchmesser Richtung und Länge der Hinweislinie. Die Maßlinie eines ausgerichteten Maßes kann auf beiden Seiten liegen.
+- **Zeichnung: Fangpunkte:** Ecken und Kreismitten werden unter der Maus markiert. Punkte mitten auf einem Bogen fangen den Klick nicht mehr – ein Klick auf einen Kreisrand trifft den Kreis.
+- **Zeichnung: Maße auswählen, ziehen, löschen:** Ein Klick wählt ein Maß, Entf löscht es. Beim Ziehen folgen Maßlinie und Maßzahl der Maus; die Zahl rastet in der Mitte ein und lässt sich über die Hilfslinien hinausziehen, die Maßlinie geht dann mit. Esc nimmt zuerst die Auswahl zurück und beendet dann das Werkzeug.
+- **Zeichnung: genaue Kantenlängen:** Eine gerade Kante, die ohne Ecke in eine Verrundung übergeht, wird bis zum Übergang gemessen (144 statt 145,57); eine lange gerade Kante wird nicht mehr für einen großen Bogen gehalten.
+
 ## v1.0.0-rc.49 – 2026-12-04
 
 - **Zeichnung als eigener Arbeitsbereich:** Die Zeichnung ist kein Fenster mehr, sondern steht neben KONSTRUKTION und FERTIGUNG in der Auswahl des Arbeitsbereichs. Das Blatt nimmt den Platz der 3D-Ansicht ein, die Werkzeuge liegen in der Werkzeugleiste (Ansichten, Bemaßung, Mittellinien, Maße ordnen, Text, Symbole, Tabellen, Ausgabe). Mausrad zoomt zur Maus, mittlere Taste verschiebt, „Einpassen“ zeigt das ganze Blatt.
