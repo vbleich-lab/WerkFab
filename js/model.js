@@ -2208,7 +2208,33 @@ export function meshBody(shape, K = activeKernel()) {
   const faceOf = new Int32Array(m.triangles.length / 3);
   m.faceGroups.forEach((fg, i) => faceOf.fill(i, fg.start / 3, (fg.start + fg.count) / 3));
   const segPts = [], segEdge = [];
+  // The line where a round face closes on itself (the seam of a cylinder, a cone, a fillet running all the way
+  // round) is no edge of the part and is not drawn. It is known by this: along it only one face has points, and
+  // that face has them twice (once for each side of the seam).
+  const seam = new Set();
+  {
+    const V = m.vertices, T = m.triangles, vface = new Int32Array(V.length / 3).fill(-1);
+    m.faceGroups.forEach((fg, i) => { for (let t = fg.start; t < fg.start + fg.count; t++) vface[T[t]] = i; });
+    const hash = (x, y, z) => (Math.round(x * 1000) * 73856093) ^ (Math.round(y * 1000) * 19349663) ^ (Math.round(z * 1000) * 83492791);
+    // only the places asked for are collected: the ends and the middle of every edge
+    const want = new Map(), samples = m.edgeGroups.map(eg => (eg.count < 2 ? [] : eg.count === 2 ? [eg.start, eg.start + 1] : [eg.start, eg.start + (eg.count >> 1), eg.start + eg.count - 1]));
+    for (const sm of samples) for (const q of sm) want.set(hash(m.lines[q * 3], m.lines[q * 3 + 1], m.lines[q * 3 + 2]), null);
+    for (let v = 0; v < vface.length; v++) { const h = hash(V[v * 3], V[v * 3 + 1], V[v * 3 + 2]); if (want.has(h)) { const l = want.get(h); if (l) l.push(v); else want.set(h, [v]); } }
+    const facesAt = q => {
+      const x = m.lines[q * 3], y = m.lines[q * 3 + 1], z = m.lines[q * 3 + 2], cnt = new Map();
+      for (const v of want.get(hash(x, y, z)) || []) if (vface[v] >= 0 && Math.abs(V[v * 3] - x) + Math.abs(V[v * 3 + 1] - y) + Math.abs(V[v * 3 + 2] - z) < 3e-3) cnt.set(vface[v], (cnt.get(vface[v]) || 0) + 1);
+      return cnt;
+    };
+    samples.forEach((sm, gi) => {
+      if (!sm.length) return;
+      const at = sm.map(facesAt);
+      // faces that have points at every one of the places; in the middle of an edge no other face comes near
+      const common = [...at[0].keys()].filter(fc => at.every(c => c.has(fc)));
+      if (common.length === 1 && at.every(c => c.get(common[0]) >= 2) && (sm.length < 3 || at[1].size === 1)) seam.add(gi);
+    });
+  }
   m.edgeGroups.forEach((eg, gi) => {
+    if (seam.has(gi)) return;
     for (let k = eg.start; k + 1 < eg.start + eg.count; k++) {
       for (const q of [k, k + 1]) segPts.push(m.lines[q * 3], m.lines[q * 3 + 1], m.lines[q * 3 + 2]);
       segEdge.push(gi);

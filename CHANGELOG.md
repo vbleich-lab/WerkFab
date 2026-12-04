@@ -1,5 +1,9 @@
 # Änderungen
 
+## v1.0.0-rc.53 – 2026-12-04
+
+- **3D-Ansicht: keine Nahtlinien mehr:** An Zylindern, Bohrungen, Kegeln und Verrundungen wird die Naht der Fläche nicht mehr als Strich längs über die Fläche gezeichnet. Zu sehen sind nur noch die echten Kanten – an einem Radius der Anfang und das Ende.
+
 ## v1.0.0-rc.52 – 2026-12-04
 
 - **Zeichnung: Einfrieren beim Bemaßen großer Baugruppen:** Bei jedem gesetzten Maß, jedem Esc und jedem Werkzeugwechsel wurde das ganze Blatt neu aufgebaut; bei Baugruppen mit zehntausenden Kanten lief dabei nach einigen Dutzend Maßen der Speicher voll und das Fenster blieb stehen. Das Blatt bleibt jetzt stehen, wenn sich nichts darauf ändert; bei einem neuen, verschobenen oder gelöschten Maß bleiben die Kanten der Ansichten erhalten und nur Maße und Texte werden ersetzt. Kanten, Schnitte und Achsen werden dabei nicht neu berechnet.
