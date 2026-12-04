@@ -1,5 +1,20 @@
 # Änderungen
 
+## v1.0.0-rc.49 – 2026-12-04
+
+- **Zeichnung als eigener Arbeitsbereich:** Die Zeichnung ist kein Fenster mehr, sondern steht neben KONSTRUKTION und FERTIGUNG in der Auswahl des Arbeitsbereichs. Das Blatt nimmt den Platz der 3D-Ansicht ein, die Werkzeuge liegen in der Werkzeugleiste (Ansichten, Bemaßung, Mittellinien, Maße ordnen, Text, Symbole, Tabellen, Ausgabe). Mausrad zoomt zur Maus, mittlere Taste verschiebt, „Einpassen“ zeigt das ganze Blatt.
+- **Zeichnung: Kanten leuchten auf:** Die Kante unter dem Mauszeiger wechselt die Farbe – mit allem, was ohne Ecke an sie anschließt (ein Kreis, ein Bogen, eine teilweise verdeckte Kante).
+- **Zeichnung: Linienbreiten und Maßpfeile einstellbar:** Sichtbare Kanten, verdeckte Kanten sowie Maße und Mittellinien haben je ihre Breite; die Maßpfeile gibt es gefüllt, offen, als Schrägstrich oder als Punkt.
+- **Zeichnung: Maßarten:** Waagerecht, senkrecht, ausgerichtet, Winkel (auch durch zwei Kanten), Radius, Durchmesser, Kettenmaß, Bezugsmaß, Koordinatenmaß, Bogenlänge, Fase, Durchmesser in der Seitenansicht (mit Ø), verkürzter Radius, Mittenabstand, kleinster und größter Abstand zweier Kreise, Bohrungsinfo (z. B. 4× Ø6,8), Neigung und Kegel (1:n mit Zeichen), Gesamtmaße einer Ansicht. Radius, Durchmesser und Bogenlänge greifen an jedem Bogen, auch an Verrundungen, die ohne Ecke in gerade Kanten übergehen.
+- **Zeichnung: Eigenschaften je Maß:** Text vor der Zahl, Nachkommastellen, eigener Text mit {value}, Abmaße übereinander („+0,1/-0,05“), Grenzmaße, Hilfsmaß in Klammern, theoretisch genaues Maß im Rahmen, Prüfmaß im Oval, nicht maßstäblich, zweite Einheit, Maßzahl verschieben, überstumpfer Winkel und Nebenwinkel. Die Eigenschaften öffnet „⋯“ in der Maßliste oder ein Doppelklick auf das Maß. Hilfsmaße stehen nicht im Prüfplan.
+- **Zeichnung: Mittellinien:** Mittenkreuz an Kreisen und Bögen, Mittellinie zwischen zwei Kanten, Lochkreis durch drei Bohrungen (lässt sich wie ein Kreis bemaßen), Kantenverlängerung bis zum Schnittpunkt zweier Kanten – der Punkt lässt sich bemaßen.
+- **Zeichnung: Maße ordnen:** „Maße anordnen“ legt die waagerechten und senkrechten Maße jeder Ansicht gestaffelt neben die Ansicht; „Maßunterbrechung“ unterbricht Linien an den Maßzahlen.
+- **Zeichnung: Text, Symbole, Tabellen:** Freier Text ohne Pfeil, Positionsnummer im Kreis, Schweißsymbol (Kehlnaht, V-, I-, HV- und Lochnaht, ringsum, Gegenseite), Bohrungstabelle mit Nummern an den Bohrungen der Draufsicht.
+- **Zeichnung: fehlende Umrisskanten:** An Rohren und Wellen entlang einer Hauptachse fehlte in den Ansichten oft der Umriss, oder er war gestrichelt. Die Umrisssuche übergeht Flächenstücke nicht mehr, die genau in Blickrichtung liegen, und prüft Kanten auf dem Umriss runder Körper beidseits.
+- **Zeichnung: Schnitt:** Die Schnittlage liegt von selbst auf der Achse, die die meisten Bohrungen und Wellen teilen; im Halbschnitt einer Baugruppe werden damit die Wände geschnitten und schraffiert. Scheitert der Schnitt eines Körpers, bleibt er ungeschnitten stehen, statt zu fehlen.
+- **Zeichnung: Absturz bei manchen STEP-Dateien:** Dateien mit Dreiecken ohne Fläche brachten die Zeichnung zum Abbruch; sie wird jetzt gezeichnet.
+- **Sprachen:** Alle neuen Texte der Zeichnung in 26 Sprachen.
+
 ## v1.0.0-rc.48 – 2026-12-01
 
 - **Adaptives Schruppen: glatte Bahn:** Die Bahn von 2D-Adaptiv und adaptivem 3D-Schruppen war wellig, lief jede zweite Bahn in der Gegenrichtung zurück und tauchte in einer Ecke ein. Jetzt taucht das Werkzeug mit einer Helix an der breitesten Stelle ein, weitet sie Ring um Ring auf und arbeitet dann in glatten Bahnen an der Materialfront entlang – immer in der gewählten Fräsrichtung, dazwischen eine Rückfahrt durch den freien Bereich. Die Rückfahrt läuft mit dem Übergangsvorschub aus den Schnittdaten der Bearbeitung. Schmale Nuten und dünne Reste werden wie bisher Schritt für Schritt geräumt. Durch die Rückfahrten wird der Weg länger.

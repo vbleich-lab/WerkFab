@@ -103,14 +103,13 @@ app.whenReady().then(async () => {
     await sleep(2000);
   });
   await step('c-drawing', async () => {
-    await clickText('button', 'Zeichnung');
-    // the sheet takes a moment; ask again when it stays empty
-    for (let i = 0; i < 6 && !(await js(`return !!document.querySelector('#drawingView svg')`)); i++) { await sleep(3000); if (i === 2) await js(`document.querySelector('#winDrawing .fw-close')?.click();`).then(() => sleep(500)).then(() => clickText('button', 'Zeichnung')); }
-    // the drawing window as large as the program window
-    await js(`const w=document.querySelector('#winDrawing'); Object.assign(w.style,{left:'8px',top:'96px',width:(innerWidth-16)+'px',height:(innerHeight-140)+'px'});`);
+    // the drawing is a workspace of its own: the sheet takes the place of the 3D view
+    const toWs = v => js(`const w=document.querySelector('#workspace'); w.value='${v}'; w.dispatchEvent(new Event('change',{bubbles:true}));`);
+    await toWs('drawing');
+    for (let i = 0; i < 6 && !(await js(`return !!document.querySelector('#drawingView svg')`)); i++) await sleep(3000);
     await sleep(1500);
     await hold(3);
-    await js(`document.querySelector('#winDrawing .fw-close')?.click();`);
+    await toWs('design');
     await sleep(800);
   });
   await step('d-cam', async () => {

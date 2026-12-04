@@ -492,7 +492,6 @@ wm.add($('#winTimeline'), B => ({ x: 0, y: Math.max(8, B.h - 62), w: B.w, h: 62,
 wm.add($('#winTools'), B => ({ x: Math.max(8, Math.round((B.w - 960) / 2)), y: 36, w: Math.min(960, B.w - 16), h: Math.min(580, B.h - 60) }));
 wm.add($('#winMachines'), B => ({ x: Math.max(8, Math.round((B.w - 820) / 2)), y: 50, w: Math.min(820, B.w - 16), h: Math.min(560, B.h - 70) }));
 wm.add($('#winPost'), B => ({ x: 20, y: 20, w: Math.min(1180, B.w - 40), h: Math.max(300, B.h - 40) }));
-wm.add($('#winDrawing'), B => ({ x: 16, y: 16, w: Math.min(1250, B.w - 32), h: Math.max(320, B.h - 32) }));
 wm.add($('#winComments'), B => ({ x: 8, y: Math.max(8, B.h - 62 - 38), w: 260, h: 180, collapsed: true }));
 wm.onChange = renderWindowMenu;
 
@@ -2709,7 +2708,7 @@ function hinted(b, label, title, hint = TIPS[label]) {
 const gbtn = (glyph, label, onClick, title) => hinted(h('button', { class: 'tbtn gl', onclick: onClick, title: title || label }, h('b', { class: 'glyph-ic' }, glyph), h('span', null, label)), label, title);
 // Like a group shows its main tools; the label opens a dropdown with all of them.
 const GROUP_VISIBLE = { VERWALTEN: 4, 'EINFÜGEN': 4, ERSTELLEN: 7, 'ÄNDERN': 6, 'ABHÄNGIGKEITEN': 8, SKIZZE: 8, KONSTRUKTION: 3, KONSTRUIEREN: 3, '2D-FRÄSEN': 6, '3D-FRÄSEN': 5, 'FLÄCHE ERSTELLEN': 7,
-  ANORDNEN: 3, KONFIGURIEREN: 1, BEARBEITEN: 5, GELENKE: 4, POSITION: 2, ANSICHTEN: 7, 'AUSWÄHLEN': 6, PARAMETER: 3, MATERIALIEN: 3, REGELN: 3, DESIGN: 4, MESSEN: 3, OBERFLÄCHE: 4, VERLAUF: 3, BIBLIOTHEK: 3, ABWICKLUNG: 3, AUSGABE: 3, 'PRÜFEN': 5 };
+  ANORDNEN: 3, KONFIGURIEREN: 1, BEARBEITEN: 5, GELENKE: 4, POSITION: 2, ANSICHTEN: 7, 'AUSWÄHLEN': 6, PARAMETER: 3, MATERIALIEN: 3, REGELN: 3, DESIGN: 4, MESSEN: 3, OBERFLÄCHE: 4, VERLAUF: 3, BIBLIOTHEK: 3, ABWICKLUNG: 3, AUSGABE: 3, BEMASSUNG: 8, MITTELLINIEN: 2, TEXT: 1, SYMBOLE: 1, TABELLEN: 2, 'PRÜFEN': 5 };
 // Which commands sit in the toolbar is up to the user (⋮ in the group dropdown).
 // The buttons of a group are placed by fillGroup() once the tab is known.
 function tgroup(label, ...items) {
@@ -3026,7 +3025,7 @@ function editShortcut(b) {
 }
 
 // Toolbar tabs per workspace (SOLID, SURFACE, SHEET METAL, UTILITIES / MILLING, TURNING ...)
-const uiTab = { design: 'MODELL', cam: 'FRÄSEN', render: 'RENDERN' };
+const uiTab = { design: 'MODELL', cam: 'FRÄSEN', render: 'RENDERN', drawing: 'ZEICHNUNG' };
 function toolbarTabs() {
   const tabs = {};
   if (state.workspace === 'design' && state.sketchId) {
@@ -3077,6 +3076,62 @@ function toolbarTabs() {
   const SETUP = () => tgroup('SETUP', tbtn('setup', 'Setup', () => select('setup', activeSetupId())), tbtn('setup', 'Neues Setup', addSetup),
     tbtn('post', 'Manuelle NC', () => addOp('manual'), '', 'Manuelle NC: Kommentar, Programmhalt, Verweilzeit oder eigener NC-Code zwischen den Operationen'),
     tbtn('tasks', 'Werkzeugwechsel sparen', optimizeOpOrder, '', 'Reihenfolge der Operationen so ändern, dass seltener das Werkzeug gewechselt wird – ohne Operationen zu überholen, die an derselben Stelle arbeiten'));
+  if (state.workspace === 'drawing') {
+    const d = drawingDoc();
+    const pk = (icon, label, mode, tip) => { const b = tbtn(icon, label, () => { dwPick = dwPick.mode === mode && !dwPick.key ? { mode: null, pts: [] } : { mode, pts: [] }; renderDrawing(); }, dwPick.mode === mode && !dwPick.key ? 'active' : '', tip); b.dataset.dwmode = mode; return b; };
+    const dk = (icon, label, kind, tip) => { const on = dwPick.mode === 'dim' && dwPick.kind === kind; const b = tbtn(icon, label, () => { dwPick = dwPick.mode === 'dim' && dwPick.kind === kind ? { mode: null, pts: [] } : { mode: 'dim', kind, pts: [] }; dwPlace = null; renderDrawing(); }, on ? 'active' : '', tip); b.dataset.dwmode = 'dim'; b.dataset.dwkind = kind; return b; };
+    tabs.ZEICHNUNG = [
+      tgroup('ANSICHTEN',
+        tbtn('dw_cut', 'Schnitt', () => drawingEd(x => (x.section = !d.section)), d.section ? 'active' : '', 'Vorderansicht als Schnitt'),
+        pk('dw_detail', 'Detail', 'detail', 'Detailansicht: die Mitte im Blatt anklicken'),
+        tbtn('fit', 'Einpassen', fitView, '', 'Einpassen (F)')),
+      tgroup('BEMASSUNG', pk('dw_dim', 'Maß', 'dim', 'Maß hinzufügen: zwei Punkte oder einen Kreisrand im Blatt anklicken'),
+        dk('dw_dimh', 'Waagerecht', 'h', 'Waagerechtes Maß: zwei Punkte oder eine Kante anklicken'),
+        dk('dw_dimv', 'Vertikal', 'v', 'Senkrechtes Maß: zwei Punkte oder eine Kante anklicken'),
+        dk('dw_dima', 'Ausgerichtet', 'a', 'Ausgerichtetes Maß: gemessen wird schräg von Punkt zu Punkt'),
+        dk('dw_dimang', 'Winkel', 'ang', 'Winkelmaß: zwei Kanten anklicken – oder erst die Ecke, dann je einen Punkt auf beiden Schenkeln'),
+        dk('dw_dimrad', 'Radius', 'rad', 'Radiusmaß: einen Kreisrand oder Bogen anklicken'),
+        dk('dw_dimdia', 'Durchmesser', 'dia', 'Durchmessermaß: einen Kreisrand oder Bogen anklicken'),
+        dk('dw_dimchain', 'Kettenmaß', 'chain', 'Kettenmaß: Punkte der Reihe nach anklicken, gemessen wird von Punkt zu Punkt'),
+        dk('dw_dimbase', 'Bezugsmaß', 'base', 'Bezugsmaß: alle Maße gehen vom ersten Punkt aus, die Maßlinien liegen gestaffelt'),
+        dk('dw_dimord', 'Koordinatenmaß', 'ord', 'Koordinatenmaß: erst den Nullpunkt, dann die Punkte – an jedem steht sein Abstand zum Nullpunkt'),
+        dk('dw_dimarc', 'Bogenlänge', 'arc', 'Bogenlänge: einen Bogen oder Kreisrand im Blatt anklicken'),
+        dk('dw_dimcha', 'Fase', 'cha', 'Fasenmaß: beide Enden der schrägen Kante anklicken – ergibt z. B. 2×45°'),
+        dk('dw_dimldia', 'Durchmesser linear', 'ldia', 'Durchmesser in der Seitenansicht: beide Mantellinien (zwei Punkte) oder eine Kante anklicken – das Maß bekommt das Zeichen Ø'),
+        dk('dw_dimjog', 'Radius verkürzt', 'jog', 'Verkürztes Radiusmaß für große Radien: einen Bogen anklicken – die Maßlinie bekommt einen Knick und reicht nicht bis zur Mitte'),
+        dk('dw_dimcc', 'Mittenabstand', 'cc', 'Mittenabstand: zwei Kreise anklicken – gemessen wird von Mitte zu Mitte'),
+        dk('dw_dimmin', 'Kleinster Abstand', 'cmin', 'Kleinster Abstand zweier Kreise: zwei Kreise anklicken – gemessen wird zwischen den nächsten Punkten ihrer Ränder'),
+        dk('dw_dimmax', 'Größter Abstand', 'cmax', 'Größter Abstand zweier Kreise: zwei Kreise anklicken – gemessen wird über die äußeren Punkte ihrer Ränder'),
+        dk('dw_dimhole', 'Bohrungsinfo', 'hole', 'Bohrungsinfo: einen Kreis anklicken – Hinweis mit Anzahl und Durchmesser, z. B. 4× Ø6,6'),
+        dk('dw_dimslope', 'Neigung 1:n', 'slope', 'Neigung: beide Enden einer schrägen Kante anklicken – ergibt z. B. 1:10'),
+        dk('dw_dimtaper', 'Kegel 1:n', 'taper', 'Kegelverjüngung: beide schrägen Mantellinien des Kegels anklicken – ergibt z. B. 1:5'),
+        dk('dw_dimall', 'Gesamtmaße', 'overall', 'Gesamtmaße: in eine Ansicht klicken – Breite und Höhe der Ansicht werden bemaßt')),
+      tgroup('MITTELLINIEN',
+        dk('dw_cmark', 'Mittenkreuz', 'cmark', 'Mittenkreuz: einen Kreis oder Bogen anklicken'),
+        dk('dw_cline', 'Mittellinie', 'cline', 'Mittellinie: zwei Kanten anklicken – die Linie liegt in ihrer Mitte'),
+        dk('dw_pcd', 'Lochkreis', 'pcd', 'Lochkreis: drei Bohrungen anklicken – der Kreis geht durch ihre Mitten und lässt sich wie jeder Kreis bemaßen'),
+        dk('dw_ext', 'Kantenverlängerung', 'ext', 'Kantenverlängerung: zwei Kanten anklicken – beide werden bis zu ihrem Schnittpunkt verlängert, der Punkt lässt sich bemaßen')),
+      tgroup('MASSE ORDNEN',
+        tbtn('dw_arrange', 'Maße anordnen', dwArrange, '', 'Maße anordnen: die waagerechten und senkrechten Maße jeder Ansicht gestaffelt neben die Ansicht legen, kurze innen, lange außen'),
+        tbtn('dw_break', 'Maßunterbrechung', () => drawingEd(x => (x.dimBreak = !d.dimBreak)), d.dimBreak ? 'active' : '', 'Maßunterbrechung: Linien, die eine Maßzahl kreuzen, werden an der Zahl unterbrochen')),
+      tgroup('TEXT', pk('dw_note', 'Hinweis', 'note', 'Hinweis mit Pfeil: die Stelle im Blatt anklicken'),
+        pk('dw_text', 'Text', 'text', 'Freier Text ohne Pfeil: die Stelle im Blatt anklicken'),
+        pk('dw_bal', 'Positionsnummer', 'bal', 'Positionsnummer: die Stelle am Teil anklicken – eine Nummer im Kreis an einer Hinweislinie')),
+      tgroup('SYMBOLE',
+        pk('dw_surf', 'Oberflächenzeichen', 'surf', 'Oberflächenzeichen: eine Kante im Blatt anklicken'),
+        pk('dw_gdt', 'Form- und Lagetoleranz', 'gdt', 'Form-/Lagetoleranz: die Stelle im Blatt anklicken'),
+        pk('dw_datum', 'Bezug', 'datum', 'Bezug: eine Kante im Blatt anklicken'),
+        pk('dw_weld', 'Schweißsymbol', 'weld', 'Schweißsymbol: die Stelle der Naht im Blatt anklicken')),
+      tgroup('TABELLEN',
+        tbtn('dw_holes', 'Bohrungstabelle', () => drawingEd(x => (x.holeTable = !d.holeTable)), d.holeTable ? 'active' : '', 'Bohrungstabelle: alle Bohrungen der Draufsicht bekommen eine Nummer, die Tabelle nennt Lage und Durchmesser'),
+        tbtn('dw_list', 'Stückliste', () => drawingEd(x => (x.partsList = !d.partsList)), d.partsList ? 'active' : '', 'Stückliste auf dem Blatt'),
+        tbtn('dw_plan', 'Prüfplan', () => inspectionPlan(d, 'print'), '', 'Prüfplan drucken / PDF …')),
+      tgroup('AUSGABE',
+        tbtn('dw_print', 'PDF', dwPrint, '', 'Drucken / PDF'),
+        tbtn('dw_svg', 'SVG', dwSaveSvg, '', 'Zeichnung als SVG speichern')),
+    ];
+    return tabs;
+  }
   if (state.workspace === 'render') {
     tabs.RENDERN = [
       tgroup('EINRICHTEN', tbtn('appearance', 'Darstellung', openAppearance, '', 'Darstellung (A): Material auf Körper ziehen'), tbtn('scene', 'Szeneneinstellungen', () => { state.sel = null; renderAll(); }, '', 'Umgebung, Helligkeit, Hintergrund, Boden')),
@@ -10801,6 +10856,7 @@ function renameSelection() {
 }
 
 function fitView() {
+  if (state.workspace === 'drawing') return dwFit();
   const box = getModel().box.clone().union(meshBox());
   const ag = state.workspace === 'cam' ? activeGen() : null;
   if (ag?.stock) {
@@ -14089,6 +14145,7 @@ let drawingCache = null;
 let dwPick = { mode: null, pts: [] };
 // a length dimension that was just set and still follows the mouse (index in userDims): the next click places it
 let dwPlace = null;
+let dwDimOpen = -1; // the own dimension whose properties are shown at the side
 // the detail views of a drawing with their view keys: the first one of older drawings is 'detail', the others 'det<id>'
 const drawingDetails = d => [...(d.detail ? [{ ...d.detail, key: 'detail' }] : []), ...(d.details || []).map(t => ({ ...t, key: 'det' + t.id }))];
 const drawingDetailRef = (d, key) => (key === 'detail' ? d.detail : (d.details || []).find(t => 'det' + t.id === key));
@@ -14119,22 +14176,117 @@ function drawingAxes(bodies) {
 
 function openDrawing() {
   if (!getModel().bodies.length) return status('Kein Körper für die Zeichnung vorhanden.');
-  wm.get('winDrawing').show(true);
-  renderDrawing(true);
+  if (state.workspace === 'drawing' || state.sketchId) return;
+  $('#workspace').value = 'drawing';
+  $('#workspace').dispatchEvent(new Event('change'));
 }
 
-// The drawing window can also be opened through the window menu: fill the sheet then too.
-{
-  const w = $('#winDrawing');
-  if (w) new MutationObserver(() => { if (!w.hidden && !$('#drawingView')?.firstChild && getModel().bodies.length) renderDrawing(true); }).observe(w, { attributes: true, attributeFilter: ['hidden'] });
+// The drawing is a workspace of its own: the sheet takes the place of the 3D view, its commands sit in the toolbar.
+const dwI = p2 => `<svg viewBox="0 0 24 24">${p2}</svg>`;
+Object.assign(ICONS, {
+  dw_dim: dwI('<path d="M4 6v12M20 6v12M4 12h16"/><path d="M7 9.5 4 12l3 2.5M17 9.5l3 2.5-3 2.5"/>'),
+  dw_dimh: dwI('<path d="M4 15v-9M20 15v-9M4 8h16"/><path d="M7 5.5 4 8l3 2.5M17 5.5l3 2.5-3 2.5"/><path d="M4 19h16" stroke-width="2"/>'),
+  dw_dimv: dwI('<path d="M9 4h9M9 20h9M16 4v16"/><path d="M13.5 7 16 4l2.5 3M13.5 17l2.5 3 2.5-3"/><path d="M5 4v16" stroke-width="2"/>'),
+  dw_dima: dwI('<path d="M5 20 19 10" stroke-width="2"/><path d="M3 16 17 6"/><path d="M3 16l1-3.6M3 16l3.7.2M17 6l-3.7-.2M17 6l-1 3.6"/>'),
+  dw_dimldia: dwI('<path d="M5 4v16M19 4v16" stroke-width="2"/><path d="M5 12h14"/><path d="M7.5 10.3 5 12l2.5 1.7M16.5 10.3 19 12l-2.5 1.7"/><circle cx="12" cy="6" r="2.2"/><path d="M10 8.5l4-5"/>'),
+  dw_dimjog: dwI('<path d="M3 16A14 14 0 0 1 21 16" stroke-width="2"/><path d="M12 10.5V14l-3 2 0 4"/><path d="M12 10.5l-1.6 2.6M12 10.5l1.6 2.6"/>'),
+  dw_dimcc: dwI('<circle cx="6" cy="14" r="3.5"/><circle cx="18" cy="14" r="3.5"/><path d="M6 14V5M18 14V5M6 7h12"/><path d="M8.5 5.3 6 7l2.5 1.7M15.5 5.3 18 7l-2.5 1.7"/>'),
+  dw_dimmin: dwI('<circle cx="5.5" cy="14" r="3.5"/><circle cx="18.5" cy="14" r="3.5"/><path d="M9 14V5M15 14V5M9 7h6"/><path d="M11 5.6 9 7l2 1.4M13 5.6 15 7l-2 1.4"/>'),
+  dw_dimmax: dwI('<circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M3 14V5M21 14V5M3 7h18"/><path d="M5.5 5.3 3 7l2.5 1.7M18.5 5.3 21 7l-2.5 1.7"/>'),
+  dw_dimhole: dwI('<circle cx="8" cy="15" r="5"/><path d="M11.5 11.5 17 6h5"/><path d="M11.5 11.5l3.2-.6M11.5 11.5l.6-3.2"/>'),
+  dw_dimslope: dwI('<path d="M3 19h18L3 11z" stroke-width="2"/><path d="M12 6h8M12 6l3 3"/>'),
+  dw_dimall: dwI('<rect x="7" y="8" width="13" height="12" stroke-width="2"/><path d="M7 4h13M3 8v12"/><path d="M9.5 2.3 7 4l2.5 1.7M17.5 2.3 20 4l-2.5 1.7M1.3 10.5 3 8l1.7 2.5M1.3 17.5 3 20l1.7-2.5"/>'),
+  dw_cmark: dwI('<circle cx="12" cy="12" r="6.5"/><path d="M2 12h5M9 12h6M17 12h5M12 2v5M12 9v6M12 17v5"/>'),
+  dw_cline: dwI('<path d="M3 6h18M3 18h18" stroke-width="2"/><path d="M2 12h6M10 12h1.5M13.5 12h6M21 12h1"/>'),
+  dw_dimang: dwI('<path d="M4 19h16M4 19 16 5"/><path d="M14 19a10 10 0 0 0-3.4-7.6"/>'),
+  dw_dimrad: dwI('<circle cx="11" cy="13" r="8"/><path d="M11 13l5.6-5.6"/><path d="M16.6 7.4l-3.4.5M16.6 7.4l-.5 3.4"/>'),
+  dw_dimdia: dwI('<circle cx="12" cy="12" r="8"/><path d="M6.3 17.7 17.7 6.3"/><path d="M17.7 6.3l-3.4.5M17.7 6.3l-.5 3.4M6.3 17.7l3.4-.5M6.3 17.7l.5-3.4"/>'),
+  dw_dimcha: dwI('<path d="M4 20V10l6-6h10" stroke-width="2"/><path d="M12 12l7 7"/><path d="M15 19h5"/>'),
+  dw_dimchain: dwI('<path d="M3 16V7M10 16V7M21 16V7M3 9h18"/><path d="M5.5 7.3 3 9l2.5 1.7M7.5 7.3 10 9 7.5 10.7M12.5 7.3 10 9l2.5 1.7M18.5 7.3 21 9l-2.5 1.7"/>'),
+  dw_dimbase: dwI('<path d="M3 20V4M11 20v-8M20 20V5M3 13h8M3 7h17"/><path d="M8.5 11.3 11 13l-2.5 1.7M17.5 5.3 20 7l-2.5 1.7"/>'),
+  dw_dimord: dwI('<path d="M4 20V9M11 20V9M19 20V9"/><path d="M4 20h15" stroke-width="2"/><path d="M3 5h2M10 5h2M18 5h2"/>'),
+  dw_dimarc: dwI('<path d="M4 18A10 10 0 0 1 20 18" stroke-width="2"/><path d="M2 12A12.5 12.5 0 0 1 22 12"/><path d="M2 12l.4-3.5M2 12l3.3.9M22 12l-.4-3.5M22 12l-3.3.9"/>'),
+  dw_arrange: dwI('<path d="M4 20V5M20 20V5M12 20v-7"/><path d="M4 7h16M4 14h8"/><path d="M17 5 20 7l-3 2M9 12l3 2-3 2"/>'),
+  dw_break: dwI('<path d="M3 12h5M16 12h5M12 3v4M12 17v4"/><rect x="8" y="8" width="8" height="8" rx="1"/>'),
+  dw_dimtaper: dwI('<path d="M4 7l16 3v4L4 17z" stroke-width="2"/><path d="M2 12h3M7 12h2M11 12h3M16 12h2M20 12h2"/>'),
+  dw_pcd: dwI('<circle cx="12" cy="12" r="7" stroke-dasharray="4 1.5 1 1.5"/><circle cx="12" cy="5" r="2"/><circle cx="6" cy="15.5" r="2"/><circle cx="18" cy="15.5" r="2"/>'),
+  dw_ext: dwI('<path d="M3 20V11M12 3h9" stroke-width="2"/><path d="M3 9V3h7" stroke-dasharray="2 1.5"/>'),
+  dw_text: dwI('<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'),
+  dw_bal: dwI('<circle cx="15" cy="9" r="6"/><path d="M10.6 13.2 4 20"/><path d="M4 20l.6-3.4M4 20l3.4-.6"/><path d="M14 7l1.3-.8V12"/>'),
+  dw_weld: dwI('<path d="M3 20l6-8h12"/><path d="M3 20l.8-3.6M3 20l3.6-.6"/><path d="M13 12V6l5 6"/>'),
+  dw_holes: dwI('<rect x="11" y="4" width="10" height="16"/><path d="M11 9h10M11 14h10M15 4v16"/><circle cx="5" cy="8" r="2.2"/><circle cx="5" cy="16" r="2.2"/>'),
+  dw_note: dwI('<path d="M4 19 11 10h9"/><path d="M4 19l1-4M4 19l4-.6"/><path d="M13 6h7"/>'),
+  dw_surf: dwI('<path d="M3 13l4 7 8-15h6"/><path d="M5 13h5"/>'),
+  dw_gdt: dwI('<rect x="3" y="8" width="18" height="8"/><path d="M10 8v8"/><circle cx="6.5" cy="12" r="1.8"/><path d="M13 12h5"/>'),
+  dw_datum: dwI('<rect x="7" y="3" width="10" height="9"/><path d="M12 12v5"/><path d="M8 21h8l-4-4z"/>'),
+  dw_detail: dwI('<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21"/><path d="M8 10h4M10 8v4"/>'),
+  dw_cut: dwI('<path d="M3 12h18" stroke-dasharray="5 2 1 2"/><path d="M5 12v6M19 12v6"/><path d="M3.5 16 5 18l1.5-2M17.5 16l1.5 2 1.5-2"/>'),
+  dw_list: dwI('<rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M3 14h18M9 4v16"/>'),
+  dw_print: dwI('<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="1"/><path d="M7 14h10v7H7z"/>'),
+  dw_svg: dwI('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 16c1-4 2 2 3-2s2 2 3-1"/>'),
+  dw_plan: dwI('<circle cx="6" cy="7" r="2.5"/><path d="M11 7h9"/><circle cx="6" cy="16" r="2.5"/><path d="M11 16h9"/>'),
+});
+const drawingDoc = () => ({ sheet: 'A3', scale: 'auto', hidden: true, dims: true, views: { front: true, top: true, left: true, iso: true }, title: {}, ...(state.project.drawing || {}) });
+const drawingEd = fn => commit(pp => { pp.drawing ||= { ...drawingDoc() }; fn(pp.drawing); });
+const dwPlaced = () => (drawingCache ? placedDrawingSvg(drawingCache.svg, drawingDoc().offsets) : '');
+function dwPrint() {
+  const placed = dwPlaced();
+  if (!placed) return;
+  const w = window.open('', '_blank');
+  if (!w) return status('Popup blockiert.');
+  w.document.write(`<!doctype html><title>${state.project.name}</title><style>@page{size:${drawingDoc().sheet} landscape;margin:0}body{margin:0}svg{width:100vw;height:auto}</style>${tHtml(placed)}<script>onload=()=>print()<\/script>`);
+  w.document.close();
 }
+// Arrange: the horizontal and vertical dimensions of every view go beside the view in steps, short ones inside.
+function dwArrange() {
+  const d = drawingDoc(), ud = d.userDims || [];
+  if (!ud.some(u => u.kind === 'h' || u.kind === 'v')) return status('Keine waagerechten oder senkrechten Maße zum Anordnen.');
+  const off = new Map();
+  for (const view of new Set(ud.map(u => u.view))) {
+    const x = drawingCache?.xf?.[view], sn = drawingCache?.snaps?.[view];
+    if (!x || !sn?.length) continue;
+    const us = sn.map(p => p[0]), vs = sn.map(p => p[1]), box = { u0: Math.min(...us), u1: Math.max(...us), v0: Math.min(...vs), v1: Math.max(...vs) };
+    // one stack per side: above / below for horizontal, right / left for vertical dimensions
+    for (const [kind, neg] of [['h', false], ['h', true], ['v', false], ['v', true]]) {
+      const set = ud.map((u, i) => ({ u, i })).filter(({ u }) => u.view === view && u.kind === kind && ((+u.off || 16) < 0) === neg);
+      const ax = kind === 'h' ? 0 : 1;
+      set.sort((p, q) => Math.abs(p.u.a[ax] - p.u.b[ax]) - Math.abs(q.u.a[ax] - q.u.b[ax]));
+      set.forEach(({ u, i }, n) => {
+        const step = 16 + 8 * n;
+        const gap = kind === 'h' ? (neg ? Math.min(u.a[1], u.b[1]) - box.v0 : box.v1 - Math.max(u.a[1], u.b[1])) : (neg ? Math.min(u.a[0], u.b[0]) - box.u0 : box.u1 - Math.max(u.a[0], u.b[0]));
+        off.set(i, +((neg ? -1 : 1) * (Math.max(0, gap) * x.s + step)).toFixed(1));
+      });
+    }
+  }
+  if (!off.size) return;
+  drawingEd(xd => { for (const [i, o] of off) xd.userDims[i].off = o; });
+  status(`${off.size} Maße angeordnet.`);
+}
+function dwSaveSvg() { const placed = dwPlaced(); if (placed) download(`${safeName()}_Zeichnung.svg`, tHtml(placed), 'image/svg+xml'); }
+
+// size of the sheet on screen: the whole sheet fits into the pane, the wheel zooms in on the place under the mouse
+let dwZoom = 1;
+function dwLayout() {
+  const sheet = $('#drawingView .dw-sheet'), svg = sheet?.querySelector('svg');
+  if (!svg) return;
+  const vb = svg.viewBox.baseVal, cw = sheet.offsetWidth - 32, ch = sheet.offsetHeight - 32;
+  if (cw <= 0 || ch <= 0 || !vb.height) return;
+  svg.style.width = (Math.max(160, Math.min(cw, (ch * vb.width) / vb.height)) * dwZoom).toFixed(1) + 'px';
+}
+function dwFit() { dwZoom = 1; dwLayout(); }
+if ($('#drawingView') && window.ResizeObserver) new ResizeObserver(() => dwLayout()).observe($('#drawingView'));
 
 function renderDrawing(rebuild = false) {
+
   const root = $('#drawingView');
-  if (!root || wm.get('winDrawing').el.hidden) return;
+  if (!root) return;
+  root.hidden = state.workspace !== 'drawing';
+  if (root.hidden) return;
+  for (const b of document.querySelectorAll('#tools [data-dwmode]')) b.classList.toggle('active', dwPick.mode === b.dataset.dwmode && !dwPick.key && (b.dataset.dwmode !== 'dim' || (b.dataset.dwkind || '') === (dwPick.kind || '')));
+  if (!getModel().bodies.length) return root.replaceChildren(h('div', { class: 'dw-empty' }, 'Kein Körper für die Zeichnung vorhanden.'));
   const p = state.project;
-  const d = { sheet: 'A3', scale: 'auto', hidden: true, dims: true, views: { front: true, top: true, left: true, iso: true }, title: {}, ...(p.drawing || {}) };
-  const ed = fn => commit(pp => { pp.drawing ||= { ...d }; fn(pp.drawing); });
+  const d = drawingDoc();
+  const ed = drawingEd;
   // components where the assembly puts them (joints, placements) like the usual drawings of assemblies
   const asm = state.project.assembly;
   const bodies = getModel().bodies.filter(b => !state.hiddenBodies.has(b.id)).map(b => {
@@ -14171,8 +14323,11 @@ function renderDrawing(rebuild = false) {
       parts = [...by.values()];
     }
     drawingCache = { key, sectionY: section?.y, sectionXv: sectionX?.x, sectionStepX: section?.stepX, sectionY2: section?.y2, ...makeDrawing(bodies, { ...d, inch: inchUnits(), flat, section, sectionX, details: drawingDetails(d), parts, axes: d.centerLines === false ? [] : drawingAxes(bodies), threads: getModel().threads || [], userDims: d.userDims || [], detail: null, title: { name: p.name, material: mat.label, mass, ...d.title } }) };
+    // the corner of an edge extension and the middle of a centre mark or a pitch circle can be picked like corners of the part
+    for (const u of d.userDims || []) { const pt = u.kind === 'ext' ? u.v : u.kind === 'cmark' || u.kind === 'pcd' ? u.c : null; if (pt && drawingCache.snaps?.[u.view]) drawingCache.snaps[u.view].push(pt); }
   }
   const placed = placedDrawingSvg(drawingCache.svg, d.offsets);
+  const keep = { sx: root.querySelector('.dw-sheet')?.scrollLeft, sy: root.querySelector('.dw-sheet')?.scrollTop, side: root.querySelector('.dw-side')?.scrollTop };
   root.replaceChildren();
   const T = (label, k) => row(label, txt(d.title?.[k] ?? '', v => ed(x => { x.title ||= {}; x.title[k] = v; })));
   const side = h('div', { class: 'dw-side' },
@@ -14194,6 +14349,12 @@ function renderDrawing(rebuild = false) {
     state.project.features.some(x => x.type === 'sheet') ? row('Abwicklung (Blech)', chk(!!d.flat, v => ed(x => (x.flat = v)))) : null,
     row('Bemaßung', chk(d.dims !== false, v => ed(x => (x.dims = v)))),
     row('Mittellinien', chk(d.centerLines !== false, v => ed(x => (x.centerLines = v)))),
+    sec('LINIEN'),
+    row('Sichtbare Kanten', num(d.lineVis ?? 0.5, v => ed(x => (x.lineVis = v || 0.5)), { unit: 'mm', min: 0.05 })),
+    row('Verdeckte Kanten', num(d.lineHid ?? 0.25, v => ed(x => (x.lineHid = v || 0.25)), { unit: 'mm', min: 0.05 })),
+    row('Maßpfeile', sel([['', 'gefüllt'], ['open', 'offen'], ['tick', 'Schrägstrich'], ['dot', 'Punkt']], d.arrow || '', v => ed(x => { if (v) x.arrow = v; else delete x.arrow; }))),
+    row('Maße und Mittellinien', num(d.lineThin ?? 0.18, v => ed(x => (x.lineThin = v || 0.18)), { unit: 'mm', min: 0.05 })),
+    sec('TOLERANZEN'),
     row('Allgemeintoleranz', sel(Object.entries(GENERAL_CLASSES).map(([k, l]) => [k, `ISO 2768-${k} (${l})`]), d.generalTol || 'm', v => ed(x => (x.generalTol = v)))),
     sec('PRÜFPLAN'),
     row('Prüfnummern', sel([['', 'aus'], ['all', 'alle Maße und Toleranzen'], ['tol', 'nur Maße mit eigener Toleranz']], d.balloons === true ? 'all' : d.balloons || '', v => ed(x => { if (v) x.balloons = v; else delete x.balloons; }))),
@@ -14210,18 +14371,39 @@ function renderDrawing(rebuild = false) {
       btn(dwPick.mode === 'gdt' ? 'Stelle im Blatt anklicken …' : 'Form-/Lagetoleranz hinzufügen', () => { dwPick = dwPick.mode === 'gdt' ? { mode: null, pts: [] } : { mode: 'gdt', pts: [] }; renderDrawing(); }, dwPick.mode === 'gdt' ? 'on' : ''),
       btn(dwPick.mode === 'datum' ? 'Kante im Blatt anklicken …' : 'Bezug hinzufügen', () => { dwPick = dwPick.mode === 'datum' ? { mode: null, pts: [] } : { mode: 'datum', pts: [] }; renderDrawing(); }, dwPick.mode === 'datum' ? 'on' : '')),
     h('p', { class: 'hint' }, 'Eigene Maße und Hinweise lassen sich im Blatt mit der Maus ziehen (Abstand der Maßlinie, Winkel der Hinweislinie, Radius des Winkelbogens). Zwei Ecken anklicken = Längenmaß. Einen Kreisrand in der Draufsicht anklicken = Durchmesser (bzw. Radius). Winkel: erst die Ecke, dann je einen Eckpunkt auf beiden Schenkeln. Fase: beide Enden der schrägen Kante – ergibt z. B. 2×45°. Im Textfeld hinter jedem Maß steht ein Zusatz wie ±0,1, H7 oder 4×.'),
-    ...(d.userDims || []).map((dm, i) => h('div', { class: 'dw-dim' },
-      h('span', null, `${{ front: 'Vorne', top: 'Oben', left: 'Links' }[dm.view] || (drawingCache.details?.find(t => t.key === dm.view) ? 'Detail ' + drawingCache.details.find(t => t.key === dm.view).letter : dm.view)}: ${dm.kind === 'note' ? 'Hinweis' : dm.kind === 'surf' ? 'Oberfläche' : dm.kind === 'gdt' ? 'Toleranz' : dm.kind === 'datum' ? 'Bezug' : dm.kind === 'ang' ? 'Winkel ' + f2((() => { let w = Math.atan2(dm.b[1] - dm.v[1], dm.b[0] - dm.v[0]) - Math.atan2(dm.a[1] - dm.v[1], dm.a[0] - dm.v[0]); while (w > Math.PI) w -= 2 * Math.PI; while (w < -Math.PI) w += 2 * Math.PI; return (Math.abs(w) * 180) / Math.PI; })()) + '°' : dm.kind === 'dia' ? 'Ø' + f2(2 * dm.r) : dm.kind === 'rad' ? 'R' + f2(dm.r) : f2(dm.kind === 'h' ? Math.abs(dm.a[0] - dm.b[0]) : dm.kind === 'v' ? Math.abs(dm.a[1] - dm.b[1]) : Math.hypot(dm.a[0] - dm.b[0], dm.a[1] - dm.b[1])) + ' mm'}`),
+    ...(d.userDims || []).flatMap((dm, i) => [h('div', { class: 'dw-dim' },
+      h('span', null, `${{ front: 'Vorne', top: 'Oben', left: 'Links' }[dm.view] || (drawingCache.details?.find(t => t.key === dm.view) ? 'Detail ' + drawingCache.details.find(t => t.key === dm.view).letter : dm.view)}: ${dm.kind === 'note' ? 'Hinweis' : dm.kind === 'surf' ? 'Oberfläche' : dm.kind === 'gdt' ? 'Toleranz' : dm.kind === 'datum' ? 'Bezug' : dm.kind === 'cmark' ? 'Mittenkreuz' : dm.kind === 'cline' ? 'Mittellinie' : dm.kind === 'pcd' ? 'Lochkreis Ø' + f2(2 * dm.r) : dm.kind === 'ext' ? 'Kantenverlängerung' : dm.kind === 'weld' ? 'Schweißnaht' : dm.kind === 'ang' ? 'Winkel ' + f2((() => { let w = Math.atan2(dm.b[1] - dm.v[1], dm.b[0] - dm.v[0]) - Math.atan2(dm.a[1] - dm.v[1], dm.a[0] - dm.v[0]); while (w > Math.PI) w -= 2 * Math.PI; while (w < -Math.PI) w += 2 * Math.PI; const g = (Math.abs(w) * 180) / Math.PI; return dm.reflex ? 360 - g : g; })()) + '°' : dm.kind === 'arc' ? 'Bogen ' + f2(dm.r * dm.sweep) : dm.kind === 'ord' ? 'Koordinate ' + f2(Math.abs(dm.dir === 'v' ? dm.a[1] - dm.o[1] : dm.a[0] - dm.o[0])) : dm.kind === 'dia' ? 'Ø' + f2(2 * dm.r) : dm.kind === 'rad' ? 'R' + f2(dm.r) : f2(dm.kind === 'h' ? Math.abs(dm.a[0] - dm.b[0]) : dm.kind === 'v' ? Math.abs(dm.a[1] - dm.b[1]) : Math.hypot(dm.a[0] - dm.b[0], dm.a[1] - dm.b[1])) + ' mm'}`),
       dm.kind === 'gdt' ? Object.assign(sel([['pos', 'Position'], ['flat', 'Ebenheit'], ['straight', 'Geradheit'], ['round', 'Rundheit'], ['cyl', 'Zylinderform'], ['par', 'Parallelität'], ['perp', 'Rechtwinkligkeit'], ['angle', 'Neigung'], ['conc', 'Koaxialität'], ['sym', 'Symmetrie'], ['run', 'Rundlauf']], dm.sym || 'pos', v => ed(x => (x.userDims[i].sym = v))), { title: 'Toleranzart', style: 'width:92px' }) : null,
+      dm.kind === 'weld' ? Object.assign(sel([['fillet', 'Kehlnaht'], ['v', 'V-Naht'], ['i', 'I-Naht'], ['bevel', 'HV-Naht'], ['plug', 'Lochnaht']], dm.sym || 'fillet', v => ed(x => (x.userDims[i].sym = v))), { title: 'Nahtart', style: 'width:92px' }) : null,
+      dm.kind === 'weld' ? Object.assign(chk(!!dm.around, v => ed(x => (x.userDims[i].around = v))), { title: 'Ringsum geschweißt (Kreis am Knick)' }) : null,
+      dm.kind === 'weld' ? Object.assign(chk(!!dm.other, v => ed(x => (x.userDims[i].other = v))), { title: 'Naht auf der Gegenseite (Zeichen an der gestrichelten Linie)' }) : null,
       dm.kind === 'surf' ? Object.assign(sel([['m', 'spanend'], ['any', 'beliebig'], ['none', 'ohne Abtrag']], dm.sym || 'm', v => ed(x => (x.userDims[i].sym = v))), { title: 'Fertigungsverfahren', style: 'width:92px' }) : null,
-      Object.assign(txt(['note', 'surf', 'gdt', 'datum'].includes(dm.kind) ? dm.text || '' : dm.txt || '', v => ed(x => { if (['note', 'surf', 'gdt', 'datum'].includes(dm.kind)) x.userDims[i].text = v; else x.userDims[i].txt = v; })), { placeholder: { surf: 'Ra 3,2', note: 'Text', gdt: '0,05 A', datum: 'A' }[dm.kind] || '±0,1 / H7', title: { surf: 'Rauheitsangabe', note: 'Text des Hinweises', gdt: 'Toleranzwert, dahinter die Bezüge (durch Leerzeichen getrennt), z. B. Ø0,05 A B. Zusätze in Klammern werden als Buchstabe im Kreis gezeichnet: Ø0,05(M) A(M) – (M) Maximum-Material, (L) Minimum-Material, (P) projiziert, (F) freier Zustand, (E) Hüllbedingung', datum: 'Bezugsbuchstabe' }[dm.kind] || 'Zusatz hinter der Maßzahl (Toleranz, Passung, Anzahl)', style: 'width:64px' }),
+      Object.assign(txt(['note', 'surf', 'gdt', 'datum', 'weld'].includes(dm.kind) ? dm.text || '' : dm.txt || '', v => ed(x => { if (['note', 'surf', 'gdt', 'datum', 'weld'].includes(dm.kind)) x.userDims[i].text = v; else x.userDims[i].txt = v; })), { placeholder: { surf: 'Ra 3,2', note: 'Text', gdt: '0,05 A', datum: 'A', weld: 'a5' }[dm.kind] || '±0,1 / H7', title: { surf: 'Rauheitsangabe', note: 'Text des Hinweises', gdt: 'Toleranzwert, dahinter die Bezüge (durch Leerzeichen getrennt), z. B. Ø0,05 A B. Zusätze in Klammern werden als Buchstabe im Kreis gezeichnet: Ø0,05(M) A(M) – (M) Maximum-Material, (L) Minimum-Material, (P) projiziert, (F) freier Zustand, (E) Hüllbedingung', datum: 'Bezugsbuchstabe', weld: 'Nahtdicke, z. B. a5 oder z7' }[dm.kind] || 'Zusatz hinter der Maßzahl (Toleranz, Passung, Anzahl)', style: 'width:64px' }),
       parseFit(dm.txt) && !['note', 'surf', 'gdt', 'datum', 'ang', 'rad'].includes(dm.kind) ? Object.assign(chk(dm.fitDev !== false, v => ed(x => (x.userDims[i].fitDev = v))), { title: 'Abmaße der Passung anzeigen, z. B. H7 (+0,021/0)' }) : null,
+      dm.kind === 'arc' ? num(dm.off ?? 10, v => ed(x => (x.userDims[i].off = v ?? 10)), { unit: 'Abst.', min: 2 }) :
+      dm.kind === 'ord' ? num(dm.off ?? 16, v => ed(x => (x.userDims[i].off = v ?? 16)), { unit: 'Abst.' }) :
       dm.kind === 'surf' || dm.kind === 'datum' ? num(dm.ang ?? 0, v => ed(x => (x.userDims[i].ang = v ?? 0)), { unit: '°' }) :
-      dm.kind === 'note' || dm.kind === 'gdt' ? num(dm.ang ?? 45, v => ed(x => (x.userDims[i].ang = v ?? 45)), { unit: '°' }) :
+      dm.kind === 'note' || dm.kind === 'gdt' || dm.kind === 'weld' ? num(dm.ang ?? 45, v => ed(x => (x.userDims[i].ang = v ?? 45)), { unit: '°' }) :
       dm.kind === 'dia' || dm.kind === 'rad'
         ? num(dm.ang ?? 45, v => ed(x => (x.userDims[i].ang = v ?? 45)), { unit: '°' })
         : num(dm.off ?? 16, v => ed(x => (x.userDims[i].off = v ?? 16)), { unit: 'Abst.', min: 2 }),
-      h('button', { class: 'gx', title: 'Maß löschen', onclick: () => ed(x => x.userDims.splice(i, 1)) }, '✕'))),
+      DIM_NUMERIC(dm) ? h('button', { class: 'gx' + (dwDimOpen === i ? ' on' : ''), title: 'Eigenschaften des Maßes (auch mit Doppelklick auf das Maß im Blatt)', onclick: () => { dwDimOpen = dwDimOpen === i ? -1 : i; renderDrawing(); } }, '⋯') : null,
+      h('button', { class: 'gx', title: 'Maß löschen', onclick: () => { dwDimOpen = -1; ed(x => x.userDims.splice(i, 1)); } }, '✕')),
+      dwDimOpen === i && DIM_NUMERIC(dm) ? h('div', { class: 'dw-props' },
+        row('Text vor der Zahl', Object.assign(txt(dm.pre || '', v => ed(x => { if (v) x.userDims[i].pre = v; else delete x.userDims[i].pre; })), { placeholder: 'Ø / 4× / S' })),
+        row('Nachkommastellen', sel([['', 'automatisch'], ['0', '0'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']], dm.dec == null ? '' : String(dm.dec), v => ed(x => { if (v === '') delete x.userDims[i].dec; else x.userDims[i].dec = +v; }))),
+        row('Eigener Text', Object.assign(txt(dm.ovr || '', v => ed(x => { if (v) x.userDims[i].ovr = v; else delete x.userDims[i].ovr; })), { placeholder: '{value}', title: 'Eigener Text statt der Maßzahl; {value} steht für die gemessene Zahl, z. B. „{value} tief“' })),
+        dm.kind === 'ang' ? null : row('Grenzmaße statt Abmaße', chk(!!dm.lim, v => ed(x => (x.userDims[i].lim = v)))),
+        row('Hilfsmaß (in Klammern)', chk(!!dm.ref, v => ed(x => (x.userDims[i].ref = v)))),
+        row('Theoretisch genaues Maß (Rahmen)', chk(!!dm.box, v => ed(x => { x.userDims[i].box = v; if (v) x.userDims[i].insp = false; }))),
+        row('Prüfmaß (Oval)', chk(!!dm.insp, v => ed(x => { x.userDims[i].insp = v; if (v) x.userDims[i].box = false; }))),
+        row('Nicht maßstäblich (unterstrichen)', chk(!!dm.nts, v => ed(x => (x.userDims[i].nts = v)))),
+        dm.kind === 'ang' ? null : row(inchUnits() ? 'Zweite Einheit [mm]' : 'Zweite Einheit [Zoll]', chk(!!dm.dual, v => ed(x => (x.userDims[i].dual = v)))),
+        ['h', 'v', 'a', undefined].includes(dm.kind) ? row('Maßzahl verschieben', num(dm.ts ?? 0, v => ed(x => { if (v) x.userDims[i].ts = v; else delete x.userDims[i].ts; }), { unit: 'mm' })) : null,
+        dm.kind === 'ang' ? row('Überstumpfer Winkel (außen herum)', chk(!!dm.reflex, v => ed(x => (x.userDims[i].reflex = v)))) : null,
+        dm.kind === 'ang' ? h('div', { class: 'btns' }, btn('Nebenwinkel', () => ed(x => { const u = x.userDims[i]; u.b = [+(2 * u.v[0] - u.b[0]).toFixed(3), +(2 * u.v[1] - u.b[1]).toFixed(3)]; }))) : null,
+        dm.kind === 'rad' ? row('Verkürzt (mit Knick)', chk(!!dm.jog, v => ed(x => (x.userDims[i].jog = v)))) : null,
+        h('p', { class: 'hint' }, 'Abmaße im Feld hinter dem Maß: „+0,1/-0,05“ steht übereinander hinter der Zahl, „±0,1“ und Passungen wie H7 dahinter in einer Zeile.')) : null]),
     sec('DETAILANSICHTEN'),
     ...drawingDetails(d).map(dt => h('div', null,
       h('p', { class: 'hint', style: 'margin:6px 0 2px;font-weight:600' }, `Detail ${drawingCache.details?.find(t => t.key === dt.key)?.letter || ''} (${{ front: 'Vorderansicht', top: 'Draufsicht', left: 'Seitenansicht' }[dt.view] || dt.view})`),
@@ -14243,48 +14425,37 @@ function renderDrawing(rebuild = false) {
     sec('SCHRIFTFELD'),
     T('Benennung', 'name'), T('Zeichnungsnr.', 'number'), T('Werkstoff', 'material'), T('Gezeichnet', 'author'),
     h('div', { class: 'btns' },
-      btn('Drucken / PDF', () => { const w = window.open('', '_blank'); if (!w) return status('Popup blockiert.'); w.document.write(`<!doctype html><title>${p.name}</title><style>@page{size:${d.sheet} landscape;margin:0}body{margin:0}svg{width:100vw;height:auto}</style>${tHtml(placed)}<script>onload=()=>print()<\/script>`); w.document.close(); }, 'primary'),
-      btn('SVG', () => download(`${safeName()}_Zeichnung.svg`, tHtml(placed), 'image/svg+xml'))),
+      btn('Drucken / PDF', dwPrint, 'primary'),
+      btn('SVG', dwSaveSvg)),
     ...drawingCache.warnings.map(w => h('p', { class: 'err' }, '⚠ ' + w)),
     h('p', { class: 'hint' }, `Maßstab ${drawingCache.scaleLabel} · ${drawingCache.holes} Bohrung(en) erkannt · Projektionsmethode 1 (DIN ISO 128). Ansichten lassen sich mit der Maus auf dem Blatt verschieben.`),
   );
   const sheet = h('div', { class: 'dw-sheet', html: placed });
-  // toolbar above the sheet: the same commands as in the list at the side, one click away
-  const dI = p2 => `<svg viewBox="0 0 24 24">${p2}</svg>`;
-  const DW_ICONS = {
-    dim: dI('<path d="M4 6v12M20 6v12M4 12h16"/><path d="M7 9.5 4 12l3 2.5M17 9.5l3 2.5-3 2.5"/>'),
-    note: dI('<path d="M4 19 11 10h9"/><path d="M4 19l1-4M4 19l4-.6"/><path d="M13 6h7"/>'),
-    surf: dI('<path d="M3 13l4 7 8-15h6"/><path d="M5 13h5"/>'),
-    gdt: dI('<rect x="3" y="8" width="18" height="8"/><path d="M10 8v8"/><circle cx="6.5" cy="12" r="1.8"/><path d="M13 12h5"/>'),
-    datum: dI('<rect x="7" y="3" width="10" height="9"/><path d="M12 12v5"/><path d="M8 21h8l-4-4z"/>'),
-    detail: dI('<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21"/><path d="M8 10h4M10 8v4"/>'),
-    cut: dI('<path d="M3 12h18" stroke-dasharray="5 2 1 2"/><path d="M5 12v6M19 12v6"/><path d="M3.5 16 5 18l1.5-2M17.5 16l1.5 2 1.5-2"/>'),
-    list: dI('<rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M3 14h18M9 4v16"/>'),
-    print: dI('<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="1"/><path d="M7 14h10v7H7z"/>'),
-    svg: dI('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 16c1-4 2 2 3-2s2 2 3-1"/>'),
-    plan: dI('<circle cx="6" cy="7" r="2.5"/><path d="M11 7h9"/><circle cx="6" cy="16" r="2.5"/><path d="M11 16h9"/>'),
-  };
-  const pickBtn = (icon, label, mode, hint) => { const on = dwPick.mode === mode && !dwPick.key; return h('button', { class: 'tbtn' + (on ? ' active' : ''), title: hint, html: DW_ICONS[icon] + `<span>${label}</span>`, onclick: () => { dwPick = on ? { mode: null, pts: [] } : { mode, pts: [] }; renderDrawing(); } }); };
-  const doBtn = (icon, label, fn, hint, on = false) => h('button', { class: 'tbtn' + (on ? ' active' : ''), title: hint || label, html: DW_ICONS[icon] + `<span>${label}</span>`, onclick: fn });
-  const grp = (label, ...items) => h('div', { class: 'tgroup' }, h('div', { class: 'tgroup-items' }, ...items), h('div', { class: 'tgroup-label' }, label));
-  const [bPrint, bSvg] = [...side.querySelectorAll('.btns')].pop().children;
-  const bar = h('div', { class: 'dw-bar' },
-    grp('ANSICHTEN',
-      doBtn('cut', 'Schnitt', () => ed(x => (x.section = !d.section)), 'Vorderansicht als Schnitt', !!d.section),
-      pickBtn('detail', 'Detail', 'detail', 'Detailansicht: die Mitte im Blatt anklicken')),
-    grp('BEMASSUNG', pickBtn('dim', 'Maß', 'dim', 'Maß hinzufügen: zwei Punkte oder einen Kreisrand im Blatt anklicken')),
-    grp('TEXT', pickBtn('note', 'Hinweis', 'note', 'Hinweis mit Pfeil: die Stelle im Blatt anklicken')),
-    grp('SYMBOLE',
-      pickBtn('surf', 'Oberfläche', 'surf', 'Oberflächenzeichen: eine Kante im Blatt anklicken'),
-      pickBtn('gdt', 'Form/Lage', 'gdt', 'Form-/Lagetoleranz: die Stelle im Blatt anklicken'),
-      pickBtn('datum', 'Bezug', 'datum', 'Bezug: eine Kante im Blatt anklicken')),
-    grp('TABELLEN',
-      doBtn('list', 'Stückliste', () => ed(x => (x.partsList = !d.partsList)), 'Stückliste auf dem Blatt', !!d.partsList),
-      doBtn('plan', 'Prüfplan', () => inspectionPlan(d, 'print'), 'Prüfplan drucken / PDF …')),
-    grp('AUSGABE',
-      doBtn('print', 'PDF', () => bPrint.click(), 'Drucken / PDF'),
-      doBtn('svg', 'SVG', () => bSvg.click(), 'Zeichnung als SVG speichern')));
-  root.append(h('div', { class: 'dw-wrap' }, bar, h('div', { class: 'dw' }, side, sheet)));
+  root.append(h('div', { class: 'dw' }, side, sheet));
+  dwLayout();
+  if (keep.sx != null) { sheet.scrollLeft = keep.sx; sheet.scrollTop = keep.sy; }
+  if (keep.side) side.scrollTop = keep.side;
+  // wheel: zoom in on the place under the mouse; middle button: move the sheet
+  sheet.addEventListener('wheel', e => {
+    const svg = sheet.querySelector('svg');
+    if (!svg) return;
+    e.preventDefault();
+    const r = svg.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    dwZoom = Math.max(0.4, Math.min(16, dwZoom * (e.deltaY < 0 ? 1.2 : 1 / 1.2)));
+    dwLayout();
+    const r2 = svg.getBoundingClientRect();
+    sheet.scrollLeft += r2.left + fx * r2.width - e.clientX;
+    sheet.scrollTop += r2.top + fy * r2.height - e.clientY;
+  }, { passive: false });
+  sheet.addEventListener('pointerdown', e => {
+    if (e.button !== 1) return;
+    e.preventDefault();
+    const at = { x: e.clientX, y: e.clientY, sx: sheet.scrollLeft, sy: sheet.scrollTop };
+    const mv = ev => { sheet.scrollLeft = at.sx - (ev.clientX - at.x); sheet.scrollTop = at.sy - (ev.clientY - at.y); };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up);
+  });
+  sheet.addEventListener('auxclick', e => { if (e.button === 1 && e.detail === 2) dwFit(); });
   enableViewDrag(sheet, d, ed);
 }
 
@@ -14296,11 +14467,17 @@ function drawingSection(bodies, d, axis = 'y') {
   for (const b of bodies) { b.geometry.computeBoundingBox(); box.union(b.geometry.boundingBox); }
   let y = axis === 'x' ? d.sectionXv : d.sectionY;
   if (!Number.isFinite(+y) || y === null || y === '') {
-    // automatically through the holes closest to the middle (the most telling cut), else through the middle
+    // automatically through the axis most holes lie on (the most telling cut), else through the middle
     const mid = (box.min[axis] + box.max[axis]) / 2;
     const ys = [];
     for (const b of bodies) for (const e of b.shape.edges) if (e.geomType === 'CIRCLE' && e.isClosed) { const c = e.boundingBox.center; ys.push(c[ai]); }
-    y = ys.length ? ys.reduce((a, v) => (Math.abs(v - mid) < Math.abs(a - mid) ? v : a), ys[0]) : mid;
+    // the axis most circles lie on (the bore of a turned part, a row of holes); of equally common ones the one
+    // closest to the middle
+    const cnt = new Map();
+    for (const v of ys) { const k = Math.round(v * 100) / 100; cnt.set(k, (cnt.get(k) || 0) + 1); }
+    const most = Math.max(0, ...cnt.values());
+    const cand = [...cnt].filter(([k, n]) => n === most && k > box.min[axis] + 1e-4 && k < box.max[axis] - 1e-4).map(([k]) => k);
+    y = cand.length ? cand.reduce((a, v) => (Math.abs(v - mid) < Math.abs(a - mid) ? v : a), cand[0]) : mid;
   }
   y = +y;
   if (!(y > box.min[axis] + 1e-4 && y < box.max[axis] - 1e-4)) return null;
@@ -14339,19 +14516,28 @@ function drawingSection(bodies, d, axis = 'y') {
           half = half.cut(OC.makeBox(lo, hi));
         }
       }
-    } catch { continue; }
-    if (!half) continue;
+    } catch { half = null; }
+    // a body that cannot be cut stays in the view uncut (it must not vanish from the drawing)
+    if (!half) { b.geometry.computeBoundingBox(); const bb = b.geometry.boundingBox; if (bb.min[axis] < y && bb.max[axis] > y) halves.push(b); continue; }
     const mb = meshBody(half);
     halves.push({ shape: half, ...mb });
     // triangles of the faces lying in the cut plane, merged into clean outlines
+    // found by where their triangles lie: the bounding box of a face of an imported part is wider than the
+    // face by the tolerance of the file, so it does not tell
     const cutFaces = new Set();
-    half.faces.forEach((fc, i) => {
-      const bb = fc.boundingBox.bounds;
-      if (!steps) { if (Math.abs(bb[0][ai] - y) < 1e-4 && Math.abs(bb[1][ai] - y) < 1e-4) cutFaces.add(i); return; }
-      // the faces in the plane of a step, within its stretch of X (the faces across, at the jump, stay plain)
-      if (steps.some(st => Math.abs(bb[0][1] - st.y) < 1e-4 && Math.abs(bb[1][1] - st.y) < 1e-4 && bb[0][0] >= st.x0 - 1e-4 && bb[1][0] <= st.x1 + 1e-4)) cutFaces.add(i);
-    });
     const idx = mb.geometry.index.array, P = mb.geometry.attributes.position.array;
+    const ext = new Map(); // face → [min, max] across the plane, [min, max] along X
+    for (let t = 0; t < mb.faceOf.length; t++) {
+      let e = ext.get(mb.faceOf[t]);
+      if (!e) ext.set(mb.faceOf[t], (e = [Infinity, -Infinity, Infinity, -Infinity]));
+      for (let k = 0; k < 3; k++) { const v = idx[t * 3 + k], a = P[v * 3 + ai], x = P[v * 3]; if (a < e[0]) e[0] = a; if (a > e[1]) e[1] = a; if (x < e[2]) e[2] = x; if (x > e[3]) e[3] = x; }
+    }
+    const TOL = 2e-3;
+    for (const [i, e] of ext) {
+      if (!steps) { if (Math.abs(e[0] - y) < TOL && Math.abs(e[1] - y) < TOL) cutFaces.add(i); continue; }
+      // the faces in the plane of a step, within its stretch of X (the faces across, at the jump, stay plain)
+      if (steps.some(st => Math.abs(e[0] - st.y) < TOL && Math.abs(e[1] - st.y) < TOL && e[2] >= st.x0 - TOL && e[3] <= st.x1 + TOL)) cutFaces.add(i);
+    }
     const tris = [];
     for (let t = 0; t < mb.faceOf.length; t++) {
       if (!cutFaces.has(mb.faceOf[t])) continue;
@@ -14375,7 +14561,11 @@ function placedDrawingSvg(svg, offsets = {}) {
 }
 
 // drag a view on the sheet (views are moved with the mouse); saved when released
+const DIM_NUMERIC = dm => !['note', 'surf', 'gdt', 'datum', 'cmark', 'cline', 'pcd', 'ext', 'weld'].includes(dm.kind);
 function enableViewDrag(sheet, d, ed) {
+  // the kind of dimension: the tool chosen in the toolbar, else the direction set at the side
+  const DK = () => dwPick.kind || d.dimKind || 'auto';
+  const MULTI = ['chain', 'base', 'ord'];
   const svg = sheet.querySelector('svg');
   if (!svg) return;
   const toMM = e => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
@@ -14387,6 +14577,81 @@ function enableViewDrag(sheet, d, ed) {
     return null;
   };
   svg.addEventListener('pointermove', e => { if (!svg.hasPointerCapture?.(e.pointerId)) svg.style.cursor = dwPick.mode ? 'crosshair' : viewAt(toMM(e)) ? 'move' : ''; });
+  let pickChain = () => null;
+  // the edge under the mouse lights up: the nearest line and what continues it without a corner (a circle or an
+  // arc is drawn as many short lines, an edge that is partly hidden as several pieces)
+  {
+    const groups = [...svg.querySelectorAll('g[data-view], g.det')].map(g => {
+      const segs = [...g.children].filter(l => l.tagName === 'line' && (l.classList.contains('vis') || l.classList.contains('hid'))).map(l => ({ el: l, a: [+l.getAttribute('x1'), +l.getAttribute('y1')], b: [+l.getAttribute('x2'), +l.getAttribute('y2')] }));
+      const clip = g.classList.contains('det') ? g.parentNode.nextElementSibling : null;
+      return { g, segs, ends: null, clip: clip?.tagName === 'circle' ? clip : null };
+    }).filter(x => x.segs.length);
+    const local = (el, e) => { const m = el.getScreenCTM(); if (!m) return null; const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(m.inverse()); return { x: q.x, y: q.y, s: Math.hypot(m.a, m.b) }; };
+    const key = q => q[0].toFixed(2) + ',' + q[1].toFixed(2);
+    const chain = (G, i0) => {
+      if (!G.ends) { G.ends = new Map(); G.segs.forEach((sg, i) => { for (const q of [sg.a, sg.b]) { const k = key(q); (G.ends.get(k) || G.ends.set(k, []).get(k)).push(i); } }); }
+      const out = new Set([i0]);
+      for (const fwd of [true, false]) {
+        let i = i0, from = fwd ? G.segs[i0].a : G.segs[i0].b, at = fwd ? G.segs[i0].b : G.segs[i0].a;
+        for (let n = 0; n < 4000; n++) {
+          const ux = at[0] - from[0], uy = at[1] - from[1], ul = Math.hypot(ux, uy) || 1;
+          let best = -1, bc = 0.82, bto = null; // cos 35°
+          for (const j of G.ends.get(key(at)) || []) {
+            if (j === i || out.has(j)) continue;
+            const sg = G.segs[j], to = key(sg.a) === key(at) ? sg.b : sg.a, vx = to[0] - at[0], vy = to[1] - at[1], vl = Math.hypot(vx, vy);
+            if (vl < 1e-6) continue;
+            const c = (ux * vx + uy * vy) / (ul * vl);
+            if (c > bc) { bc = c; best = j; bto = to; }
+          }
+          if (best < 0) break;
+          out.add(best); i = best; from = at; at = bto;
+        }
+      }
+      return out;
+    };
+    pickChain = e => {
+      let hit = null, hd = 9;
+      for (const G of groups) {
+        if (G.clip) continue;
+        const q = local(G.g, e);
+        if (!q) continue;
+        G.segs.forEach(({ a, b }, i) => {
+          const ux = b[0] - a[0], uy = b[1] - a[1], L2 = ux * ux + uy * uy, t = L2 > 1e-12 ? Math.max(0, Math.min(1, ((q.x - a[0]) * ux + (q.y - a[1]) * uy) / L2)) : 0;
+          const dd = Math.hypot(q.x - a[0] - t * ux, q.y - a[1] - t * uy) * q.s;
+          if (dd < hd) { hd = dd; hit = { G, i }; }
+        });
+      }
+      return hit ? { view: hit.G.g.dataset.view, hit: hit.G.segs[hit.i], segs: [...chain(hit.G, hit.i)].map(i => hit.G.segs[i]) } : null;
+    };
+    let lit = [];
+    const clear = () => { for (const l of lit) l.classList.remove('hl'); lit = []; };
+    svg.addEventListener('pointerleave', clear);
+    svg.addEventListener('pointermove', e => {
+      if (svg.hasPointerCapture?.(e.pointerId)) return clear();
+      let hit = null, hd = 7; // px
+      for (const G of groups) {
+        if (G.clip) { const c = local(G.clip, e); if (!c || Math.hypot(c.x - +G.clip.getAttribute('cx'), c.y - +G.clip.getAttribute('cy')) > +G.clip.getAttribute('r')) continue; }
+        const q = local(G.g, e);
+        if (!q) continue;
+        const lim = hd / q.s;
+        let bi = -1, bd = lim;
+        for (let i = 0; i < G.segs.length; i++) {
+          const { a, b } = G.segs[i];
+          if (q.x < Math.min(a[0], b[0]) - bd || q.x > Math.max(a[0], b[0]) + bd || q.y < Math.min(a[1], b[1]) - bd || q.y > Math.max(a[1], b[1]) + bd) continue;
+          const ux = b[0] - a[0], uy = b[1] - a[1], L2 = ux * ux + uy * uy, t = L2 > 1e-12 ? Math.max(0, Math.min(1, ((q.x - a[0]) * ux + (q.y - a[1]) * uy) / L2)) : 0;
+          const dd = Math.hypot(q.x - a[0] - t * ux, q.y - a[1] - t * uy);
+          if (dd < bd) { bd = dd; bi = i; }
+        }
+        if (bi >= 0) { hd = bd * q.s; hit = { G, i: bi }; }
+      }
+      if (!hit) return clear();
+      const want = [...chain(hit.G, hit.i)].map(i => hit.G.segs[i].el);
+      if (want.length === lit.length && want.every((l, i) => l === lit[i])) return;
+      clear();
+      lit = want;
+      for (const l of lit) l.classList.add('hl');
+    });
+  }
   // the first picked dimension point is marked
   for (const pt of dwPick.pts) {
     const x = drawingCache.xf?.[pt.k];
@@ -14492,6 +14757,15 @@ function enableViewDrag(sheet, d, ed) {
       dwPick = { mode: null, pts: [] };
       return ed(x => { x.userDims = [...(x.userDims || []), { view: q.k, kind: 'gdt', a: at, sym: 'pos', text: '0,05 A', ang: 45, off: 14 }]; });
     }
+    if (dwPick.mode === 'text' || dwPick.mode === 'bal' || dwPick.mode === 'weld') {
+      const mode = dwPick.mode, view = q.k;
+      let at = [+q.u.toFixed(3), +q.v.toFixed(3)], nd = 3 / q.x.s;
+      if (mode !== 'text') for (const p of drawingCache.snaps?.[q.k] || []) { const dd = Math.hypot(p[0] - q.u, p[1] - q.v); if (dd < nd) { nd = dd; at = p; } }
+      dwPick = { mode: null, pts: [] };
+      if (mode === 'weld') return ed(x => { x.userDims = [...(x.userDims || []), { view, kind: 'weld', a: at, sym: 'fillet', text: 'a5', ang: 45, off: 14 }]; });
+      if (mode === 'bal') { const no = (d.userDims || []).filter(u => u.kind === 'note' && u.bal).length + 1; return ed(x => { x.userDims = [...(x.userDims || []), { view, kind: 'note', bal: true, a: at, text: String(no), ang: 45, off: 14 }]; }); }
+      return askValue('Text:', '').then(tx => { if (tx == null || !String(tx).trim()) return renderDrawing(); ed(x => { x.userDims = [...(x.userDims || []), { view, kind: 'note', plain: true, a: at, text: String(tx).trim() }]; }); });
+    }
     if (dwPick.mode === 'note') {
       let at = [+q.u.toFixed(3), +q.v.toFixed(3)], nd = 3 / q.x.s;
       for (const p of drawingCache.snaps?.[q.k] || []) { const dd = Math.hypot(p[0] - q.u, p[1] - q.v); if (dd < nd) { nd = dd; at = p; } }
@@ -14499,8 +14773,211 @@ function enableViewDrag(sheet, d, ed) {
       const view = q.k;
       return askValue('Text des Hinweises:', '').then(tx => { if (tx == null || !String(tx).trim()) return renderDrawing(); ed(x => { x.userDims = [...(x.userDims || []), { view, kind: 'note', a: at, text: String(tx).trim(), ang: 45, off: 14 }]; }); });
     }
+    // the arc (or circle) under the mouse: a circle through the points of its lines; a text when there is none
+    const arcAt = () => {
+      const ch = pickChain(e), x = ch && drawingCache.xf?.[ch.view];
+      if (!x || ch.view !== q.k) return ('Kein Bogen in der Nähe – näher an einen Bogen oder Kreisrand klicken.');
+      const V = s => [x.x0 + (s[0] - x.px) / x.s, x.y1 - (s[1] - x.py) / x.s];
+      // the edge under the mouse may go on into straight edges without a corner (a fillet): its lines are put in
+      // order, and from the clicked one only those are kept whose points lie on one circle
+      const all = ch.segs.map(g => [V(g.a), V(g.b)]), hi0 = Math.max(0, ch.segs.indexOf(ch.hit)), pk = p => p[0].toFixed(3) + ',' + p[1].toFixed(3), at = new Map();
+      all.forEach((s2, i) => { for (const p of s2) { const k = pk(p); (at.get(k) || at.set(k, []).get(k)).push(i); } });
+      const walk = from => {
+        const pts = [], used = new Set([hi0]);
+        let p = pk(all[hi0][0]) === pk(from) ? all[hi0][1] : all[hi0][0];
+        for (;;) { pts.push(p); const nx = (at.get(pk(p)) || []).find(j => !used.has(j)); if (nx === undefined) break; used.add(nx); p = pk(all[nx][0]) === pk(p) ? all[nx][1] : all[nx][0]; }
+        return pts;
+      };
+      const fwd = walk(all[hi0][0]), closed = fwd.length > 1 && pk(fwd[fwd.length - 1]) === pk(all[hi0][0]);
+      let poly, j;
+      if (closed) {
+        // a closed outline: started half-way round, so the clicked line has neighbours on both sides
+        const cyc = [all[hi0][0], ...fwd.slice(0, -1)], k = cyc.length >> 1;
+        poly = [...cyc.slice(k), ...cyc.slice(0, k), cyc[k]]; j = cyc.length - k;
+      } else { const back = walk(all[hi0][1]); poly = [...back.reverse(), ...fwd]; j = back.length - 1; }
+      const circ3 = (a, b, c2) => { const d2 = 2 * (a[0] * (b[1] - c2[1]) + b[0] * (c2[1] - a[1]) + c2[0] * (a[1] - b[1])); if (Math.abs(d2) < 1e-7 * (Math.hypot(b[0] - a[0], b[1] - a[1]) * Math.hypot(c2[0] - b[0], c2[1] - b[1]) + 1e-9)) return null; const A2 = a[0] * a[0] + a[1] * a[1], B2 = b[0] * b[0] + b[1] * b[1], C2 = c2[0] * c2[0] + c2[1] * c2[1]; const cx = (A2 * (b[1] - c2[1]) + B2 * (c2[1] - a[1]) + C2 * (a[1] - b[1])) / d2, cy = (A2 * (c2[0] - b[0]) + B2 * (a[0] - c2[0]) + C2 * (b[0] - a[0])) / d2; return { c: [cx, cy], r: Math.hypot(a[0] - cx, a[1] - cy) }; };
+      let c0 = (poly[j + 2] && circ3(poly[j], poly[j + 1], poly[j + 2])) || (poly[j - 1] && circ3(poly[j - 1], poly[j], poly[j + 1]));
+      if (!c0) return ('Das ist eine gerade Kante – für die Bogenlänge einen Bogen anklicken.');
+      // a line of the arc ends on the circle and its middle lies inside it; a straight edge that goes on from the
+      // arc starts on the circle too, but its middle lies outside
+      const on = (p, q2) => { const L1 = Math.hypot(p[0] - q2[0], p[1] - q2[1]), dm2 = Math.hypot((p[0] + q2[0]) / 2 - c0.c[0], (p[1] + q2[1]) / 2 - c0.c[1]); return Math.abs(Math.hypot(p[0] - c0.c[0], p[1] - c0.c[1]) - c0.r) < Math.max(0.02, c0.r * 0.01) && dm2 < c0.r - (L1 * L1) / (16 * c0.r) + 0.004; };
+      let lo = j, hi = j + 1;
+      // three points next to each other give the circle only roughly: it is taken again from the ends and the
+      // middle of what was found, until nothing more joins
+      for (let it = 0; it < 30; it++) {
+        const n0 = hi - lo;
+        while (hi + 1 < poly.length && on(poly[hi + 1], poly[hi])) hi++;
+        while (lo > 0 && on(poly[lo - 1], poly[lo])) lo--;
+        if (hi - lo === n0 && it) break;
+        const fit = hi - lo >= 2 && circ3(poly[lo], poly[(lo + hi) >> 1], poly[hi]);
+        if (!fit) break;
+        c0 = fit;
+      }
+      const sg = [];
+      for (let i = lo; i < hi; i++) sg.push([poly[i], poly[i + 1]]);
+      const P = sg.flat();
+      if (sg.length < 2) return ('Das ist eine gerade Kante – für die Bogenlänge einen Bogen anklicken.');
+      // least squares circle (x² + y² + D·x + E·y + F = 0)
+      let sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0, sxz = 0, syz = 0, sz = 0;
+      for (const [px, py] of P) { const z = px * px + py * py; sx += px; sy += py; sxx += px * px; syy += py * py; sxy += px * py; sxz += px * z; syz += py * z; sz += z; }
+      const n = P.length, det3 = (m) => m[0] * (m[4] * m[8] - m[5] * m[7]) - m[1] * (m[3] * m[8] - m[5] * m[6]) + m[2] * (m[3] * m[7] - m[4] * m[6]);
+      const M = [sxx, sxy, sx, sxy, syy, sy, sx, sy, n], D0 = det3(M);
+      if (Math.abs(D0) < 1e-9) return ('Das ist eine gerade Kante – für die Bogenlänge einen Bogen anklicken.');
+      const Dd = det3([-sxz, sxy, sx, -syz, syy, sy, -sz, sy, n]) / D0, Ee = det3([sxx, -sxz, sx, sxy, -syz, sy, sx, -sz, n]) / D0, Ff = det3([sxx, sxy, -sxz, sxy, syy, -syz, sx, sy, -sz]) / D0;
+      const c = [-Dd / 2, -Ee / 2], r = Math.sqrt(Math.max(0, c[0] * c[0] + c[1] * c[1] - Ff));
+      if (!(r > 1e-3) || P.some(p => Math.abs(Math.hypot(p[0] - c[0], p[1] - c[1]) - r) > Math.max(0.05, r * 0.02))) return ('Diese Kante ist kein Kreisbogen – die Bogenlänge gibt es nur für Kreisbögen.');
+      // the lines one after the other give the angle; it starts where no other line of the edge goes on
+      const sweep = Math.min(2 * Math.PI, sg.reduce((a, [p, q2]) => a + 2 * Math.asin(Math.min(1, Math.hypot(q2[0] - p[0], q2[1] - p[1]) / (2 * r))), 0));
+      const key = p => p[0].toFixed(3) + ',' + p[1].toFixed(3), cnt = new Map();
+      for (const p of P) cnt.set(key(p), (cnt.get(key(p)) || 0) + 1);
+      const ends = P.filter(p => cnt.get(key(p)) === 1);
+      let a0 = 0;
+      if (ends.length >= 2 && sweep < 2 * Math.PI - 0.02) {
+        // of the two ends the one from which the arc runs counter-clockwise through the middle of the edge
+        const ang = p => Math.atan2(p[1] - c[1], p[0] - c[0]), mid = P.reduce((a, p) => [a[0] + p[0] / n, a[1] + p[1] / n], [0, 0]);
+        const rel = (t, from) => { let w = t - from; while (w < 0) w += 2 * Math.PI; while (w >= 2 * Math.PI) w -= 2 * Math.PI; return w; };
+        a0 = [ang(ends[0]), ang(ends[1])].sort((s1, s2) => Math.abs(rel(ang(mid), s1) - sweep / 2) - Math.abs(rel(ang(mid), s2) - sweep / 2))[0];
+      }
+      return { c: c.map(v => +v.toFixed(4)), r: +r.toFixed(4), a0: +a0.toFixed(5), sweep: +(sweep > 2 * Math.PI - 0.02 ? 2 * Math.PI : sweep).toFixed(5) };
+    };
+    // a circle or arc under the mouse: the known circles of the view first, then any arc of its lines
+    const circleAt = () => {
+      let hit = null, hd = 2.5 / q.x.s;
+      for (const ci of drawingCache.circles?.[q.k] || []) for (const r of ci.rs) { const dd = Math.abs(Math.hypot(q.u - ci.c[0], q.v - ci.c[1]) - r); if (dd < hd) { hd = dd; hit = { c: ci.c, r: +r.toFixed(4) }; } }
+      for (const u of d.userDims || []) if (u.kind === 'pcd' && u.view === q.k) { const dd = Math.abs(Math.hypot(q.u - u.c[0], q.v - u.c[1]) - u.r); if (dd < hd) { hd = dd; hit = { c: u.c, r: u.r }; } }
+      if (hit) return hit;
+      const a = arcAt();
+      return typeof a === 'string' ? 'Kein Kreis in der Nähe – näher an einen Kreisrand oder Bogen klicken.' : { c: a.c, r: a.r };
+    };
+    // the straight edge under the mouse: both ends in view coordinates
+    const edgeAt = () => {
+      const gv = svg.querySelector(`g[data-view="${q.k}"]`), o = d.offsets?.[q.k] || { dx: 0, dy: 0 }, pm = toMM(e);
+      let hit = null, hd = 2.5;
+      for (const l of gv?.querySelectorAll('line.vis, line.hid') || []) {
+        const a = [+l.getAttribute('x1') + o.dx, +l.getAttribute('y1') + o.dy], b = [+l.getAttribute('x2') + o.dx, +l.getAttribute('y2') + o.dy];
+        const ux = b[0] - a[0], uy = b[1] - a[1], L2 = ux * ux + uy * uy;
+        if (L2 < 0.25) continue;
+        const t = Math.max(0, Math.min(1, ((pm.x - a[0]) * ux + (pm.y - a[1]) * uy) / L2)), dd = Math.hypot(pm.x - a[0] - t * ux, pm.y - a[1] - t * uy);
+        if (dd < hd) { hd = dd; hit = [a, b]; }
+      }
+      const V = s => [+(q.x.x0 + (s[0] - o.dx - q.x.px) / q.x.s).toFixed(3), +(q.x.y1 - (s[1] - o.dy - q.x.py) / q.x.s).toFixed(3)];
+      return hit ? [V(hit[0]), V(hit[1])] : null;
+    };
+    const again = () => { dwPick = { mode: 'dim', kind: dwPick.kind, pts: [] }; status(''); };
+    const push = (...add) => ed(x => { x.userDims = [...(x.userDims || []), ...add]; });
+    if (DK() === 'cmark' || DK() === 'jog' || DK() === 'hole') {
+      const c = circleAt(), view = q.k;
+      if (typeof c === 'string') return status(c);
+      const ang = Math.round((Math.atan2(q.v - c.c[1], q.u - c.c[0]) * 180) / Math.PI);
+      if (DK() === 'cmark') return push({ view, kind: 'cmark', c: c.c, r: c.r });
+      if (DK() === 'jog') return push({ view, kind: 'rad', c: c.c, r: c.r, ang, jog: true });
+      // hole note: how many circles of this size the view shows, and the diameter
+      let n = 0;
+      for (const ci of drawingCache.circles?.[view] || []) if (ci.rs.some(r => Math.abs(r - c.r) < 1e-3)) n++;
+      const ar = (ang * Math.PI) / 180;
+      return push({ view, kind: 'note', a: [+(c.c[0] + c.r * Math.cos(ar)).toFixed(3), +(c.c[1] + c.r * Math.sin(ar)).toFixed(3)], text: `${n > 1 ? n + '× ' : ''}Ø${String(f2(2 * c.r)).replace('.', ',')}`, ang, off: 14 });
+    }
+    // distance of two circles: from centre to centre, or between the nearest / the farthest points of their edges
+    if (['cc', 'cmin', 'cmax'].includes(DK())) {
+      const c = circleAt(), view = q.k;
+      if (typeof c === 'string') return status(c);
+      const first = dwPick.circ;
+      if (!first) { dwPick.circ = { ...c, k: view }; dwPick.pts = [{ k: view, p: c.c }]; renderDrawing(); return status('Ersten Kreis gewählt – jetzt den zweiten anklicken.'); }
+      if (first.k !== view) return status('Beide Kreise müssen in derselben Ansicht liegen.');
+      const dx = c.c[0] - first.c[0], dy = c.c[1] - first.c[1], L0 = Math.hypot(dx, dy);
+      if (L0 < 1e-6 && (DK() === 'cc' || Math.abs(c.r - first.r) < 1e-6)) return status(DK() === 'cc' ? 'Beide Kreise haben dieselbe Mitte – der Mittenabstand wäre 0.' : 'Zweimal derselbe Kreis.');
+      const u = L0 < 1e-6 ? [1, 0] : [dx / L0, dy / L0], sg = DK() === 'cmin' ? 1 : -1;
+      // circles around one centre: the width of the ring between them
+      const A = DK() === 'cc' ? first.c : L0 < 1e-6 ? [first.c[0] + first.r, first.c[1]] : [first.c[0] + sg * u[0] * first.r, first.c[1] + sg * u[1] * first.r];
+      const B = DK() === 'cc' ? c.c : L0 < 1e-6 ? [c.c[0] + c.r, c.c[1]] : [c.c[0] - sg * u[0] * c.r, c.c[1] - sg * u[1] * c.r];
+      const r3 = p => [+p[0].toFixed(3), +p[1].toFixed(3)], kind = Math.abs(u[1]) < 1e-6 ? 'h' : Math.abs(u[0]) < 1e-6 ? 'v' : 'a';
+      again();
+      dwPlace = { i: (d.userDims || []).length };
+      status('Maßlinie mit der Maus an ihre Stelle ziehen und klicken.');
+      return push({ view, a: r3(A), b: r3(B), kind, off: 16 });
+    }
+    // pitch circle: through the middles of three holes
+    if (DK() === 'pcd') {
+      const c = circleAt(), view = q.k;
+      if (typeof c === 'string') return status(c);
+      const cs = dwPick.cs || [];
+      if (cs.length && cs[0].k !== view) return status('Alle Bohrungen müssen in derselben Ansicht liegen.');
+      if (cs.some(o => Math.hypot(o.c[0] - c.c[0], o.c[1] - c.c[1]) < 1e-6)) return status('Diese Bohrung ist schon gewählt.');
+      cs.push({ k: view, c: c.c });
+      dwPick.cs = cs; dwPick.pts = cs.map(o => ({ k: o.k, p: o.c }));
+      if (cs.length < 3) { renderDrawing(); return status(cs.length === 1 ? 'Erste Bohrung gewählt – jetzt die zweite anklicken.' : 'Zweite Bohrung gewählt – jetzt die dritte anklicken.'); }
+      const [a, b, c2] = cs.map(o => o.c), d2 = 2 * (a[0] * (b[1] - c2[1]) + b[0] * (c2[1] - a[1]) + c2[0] * (a[1] - b[1]));
+      again();
+      if (Math.abs(d2) < 1e-6) return status('Die drei Bohrungen liegen auf einer Geraden – durch sie geht kein Kreis.');
+      const A2 = a[0] * a[0] + a[1] * a[1], B2 = b[0] * b[0] + b[1] * b[1], C2 = c2[0] * c2[0] + c2[1] * c2[1];
+      const cx = (A2 * (b[1] - c2[1]) + B2 * (c2[1] - a[1]) + C2 * (a[1] - b[1])) / d2, cy = (A2 * (c2[0] - b[0]) + B2 * (a[0] - c2[0]) + C2 * (b[0] - a[0])) / d2;
+      return push({ view, kind: 'pcd', c: [+cx.toFixed(3), +cy.toFixed(3)], r: +Math.hypot(a[0] - cx, a[1] - cy).toFixed(4) });
+    }
+    // edge extension and taper: two edges and the point where their lines meet
+    if (DK() === 'ext' || DK() === 'taper') {
+      const ed2 = edgeAt(), view = q.k;
+      if (!ed2) return status('Keine Kante in der Nähe – näher an eine gerade Kante klicken.');
+      const first = dwPick.edge;
+      if (!first) { dwPick.edge = { k: view, e: ed2 }; dwPick.pts = [{ k: view, p: [(ed2[0][0] + ed2[1][0]) / 2, (ed2[0][1] + ed2[1][1]) / 2] }]; renderDrawing(); return status('Erste Kante gewählt – jetzt die zweite anklicken.'); }
+      if (first.k !== view) return status('Beide Kanten müssen in derselben Ansicht liegen.');
+      const [P1, P2] = first.e, [P3, P4] = ed2, d1 = [P2[0] - P1[0], P2[1] - P1[1]], d2 = [P4[0] - P3[0], P4[1] - P3[1]], den = d1[0] * d2[1] - d1[1] * d2[0], kindNow = DK();
+      again();
+      if (Math.abs(den) < 1e-6 * Math.hypot(...d1) * Math.hypot(...d2)) return status(kindNow === 'taper' ? 'Die beiden Kanten sind parallel – das ist kein Kegel.' : 'Die beiden Kanten sind parallel – sie haben keinen Schnittpunkt.');
+      if (kindNow === 'taper') {
+        // taper 1:n from the angle between the two outline lines: n = 1 / (2·tan(α/2))
+        const al = Math.asin(Math.min(1, Math.abs(den) / (Math.hypot(...d1) * Math.hypot(...d2)))), n = 1 / (2 * Math.tan(al / 2));
+        return push({ view, kind: 'note', sym: 'taper', a: [+((P1[0] + P2[0]) / 2).toFixed(3), +((P1[1] + P2[1]) / 2).toFixed(3)], text: `1:${String(f2(n)).replace('.', ',')}`, ang: 45, off: 12 });
+      }
+      const t = ((P3[0] - P1[0]) * d2[1] - (P3[1] - P1[1]) * d2[0]) / den, V = [+(P1[0] + t * d1[0]).toFixed(3), +(P1[1] + t * d1[1]).toFixed(3)];
+      const nearer = (a, b) => (Math.hypot(a[0] - V[0], a[1] - V[1]) <= Math.hypot(b[0] - V[0], b[1] - V[1]) ? a : b);
+      return push({ view, kind: 'ext', a: nearer(P1, P2), b: nearer(P3, P4), v: V });
+    }
+    // centre line: in the middle between two edges
+    if (DK() === 'cline') {
+      const ed2 = edgeAt(), view = q.k;
+      if (!ed2) return status('Keine Kante in der Nähe – näher an eine gerade Kante klicken.');
+      const first = dwPick.edge;
+      if (!first) { dwPick.edge = { k: view, e: ed2 }; dwPick.pts = [{ k: view, p: [(ed2[0][0] + ed2[1][0]) / 2, (ed2[0][1] + ed2[1][1]) / 2] }]; renderDrawing(); return status('Erste Kante gewählt – jetzt die zweite anklicken.'); }
+      if (first.k !== view) return status('Beide Kanten müssen in derselben Ansicht liegen.');
+      let [A1, B1] = first.e, [A2, B2] = ed2;
+      // the ends that belong together: the second edge the same way round as the first
+      if ((B1[0] - A1[0]) * (B2[0] - A2[0]) + (B1[1] - A1[1]) * (B2[1] - A2[1]) < 0) [A2, B2] = [B2, A2];
+      const A = [+((A1[0] + A2[0]) / 2).toFixed(3), +((A1[1] + A2[1]) / 2).toFixed(3)], B = [+((B1[0] + B2[0]) / 2).toFixed(3), +((B1[1] + B2[1]) / 2).toFixed(3)];
+      again();
+      if (Math.hypot(B[0] - A[0], B[1] - A[1]) < 1e-6) return status('Zweimal dieselbe Kante.');
+      return push({ view, kind: 'cline', a: A, b: B });
+    }
+    // overall dimensions of the view: width above, height at the right
+    if (DK() === 'overall') {
+      const sn = drawingCache.snaps?.[q.k] || [], view = q.k;
+      if (sn.length < 2) return status('In dieser Ansicht gibt es nichts zu bemaßen.');
+      const xs = sn.map(p => p[0]), ys = sn.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), add = [];
+      if (x1 - x0 > 1e-6) add.push({ view, kind: 'h', a: [x0, y1], b: [x1, y1], off: 22 });
+      if (y1 - y0 > 1e-6) add.push({ view, kind: 'v', a: [x1, y0], b: [x1, y1], off: 22 });
+      return push(...add);
+    }
+    // angle between two edges: the corner is where their lines meet
+    if (DK() === 'ang' && !dwPick.pts.length) {
+      const sn = drawingCache.snaps?.[q.k] || [], near = sn.some(p => Math.hypot(p[0] - q.u, p[1] - q.v) < 4 / q.x.s), ed2 = near && !dwPick.edge ? null : edgeAt(), view = q.k;
+      if (ed2) {
+        const first = dwPick.edge;
+        if (!first) { dwPick.edge = { k: view, e: ed2 }; renderDrawing(); return status('Erste Kante gewählt – jetzt die zweite anklicken.'); }
+        if (first.k !== view) return status('Beide Kanten müssen in derselben Ansicht liegen.');
+        const [P1, P2] = first.e, [P3, P4] = ed2, d1 = [P2[0] - P1[0], P2[1] - P1[1]], d2 = [P4[0] - P3[0], P4[1] - P3[1]], den = d1[0] * d2[1] - d1[1] * d2[0];
+        again();
+        if (Math.abs(den) < 1e-6 * Math.hypot(...d1) * Math.hypot(...d2)) return status('Die beiden Kanten sind parallel – zwischen ihnen gibt es keinen Winkel.');
+        const t = ((P3[0] - P1[0]) * d2[1] - (P3[1] - P1[1]) * d2[0]) / den, V = [+(P1[0] + t * d1[0]).toFixed(3), +(P1[1] + t * d1[1]).toFixed(3)];
+        const far = (a, b) => (Math.hypot(a[0] - V[0], a[1] - V[1]) >= Math.hypot(b[0] - V[0], b[1] - V[1]) ? a : b);
+        return push({ view, kind: 'ang', v: V, a: far(P1, P2), b: far(P3, P4), off: 16 });
+      }
+    }
+    if (DK() === 'arc') {
+      const arc = arcAt(), view = q.k;
+      if (typeof arc === 'string') return status(arc);
+      return ed(xd => { xd.userDims = [...(xd.userDims || []), { view, kind: 'arc', ...arc, off: 10 }]; });
+    }
     // a click on a circle (hole, boss) in the top view: diameter dimension right away
-    if (!dwPick.pts.length && d.dimKind !== 'ang') {
+    if (!dwPick.pts.length && !['ang', 'cha', 'slope', 'ldia', ...MULTI].includes(DK())) {
       let hit = null, hd = 2.5 / q.x.s;
       for (const ci of drawingCache.circles?.[q.k] || []) for (const r of ci.rs) {
         const dd = Math.abs(Math.hypot(q.u - ci.c[0], q.v - ci.c[1]) - r);
@@ -14508,14 +14985,21 @@ function enableViewDrag(sheet, d, ed) {
       }
       if (hit) {
         const ang = (Math.atan2(q.v - hit.c[1], q.u - hit.c[0]) * 180) / Math.PI;
-        return ed(x => { x.userDims = [...(x.userDims || []), { view: q.k, kind: d.dimKind === 'rad' ? 'rad' : 'dia', c: hit.c, r: +hit.r.toFixed(4), ang: Math.round(ang) }]; });
+        return ed(x => { x.userDims = [...(x.userDims || []), { view: q.k, kind: DK() === 'rad' ? 'rad' : 'dia', c: hit.c, r: +hit.r.toFixed(4), ang: Math.round(ang) }]; });
       }
+    }
+    // radius / diameter of any arc or circle of the view (a fillet, a turned shoulder seen from the end)
+    if (!dwPick.pts.length && (DK() === 'rad' || DK() === 'dia')) {
+      const arc = arcAt(), view = q.k;
+      if (typeof arc === 'string') return status(arc);
+      const ang = Math.round((Math.atan2(q.v - arc.c[1], q.u - arc.c[0]) * 180) / Math.PI);
+      return ed(xd => { xd.userDims = [...(xd.userDims || []), { view, kind: DK(), c: arc.c, r: arc.r, ang }]; });
     }
     // dimension: snap to the nearest corner of the view (within 4 mm on the sheet)
     let best = null, bd = 4 / q.x.s;
     for (const p of drawingCache.snaps?.[q.k] || []) { const dd = Math.hypot(p[0] - q.u, p[1] - q.v); if (dd < bd) { bd = dd; best = p; } }
     // no corner under the mouse, but an edge: its length (both ends), as a click on a line does everywhere else
-    if (!best && !dwPick.pts.length && !['ang', 'cha', 'rad'].includes(d.dimKind)) {
+    if (!best && !dwPick.pts.length && !['ang', 'cha', 'slope', 'rad', 'dia', ...MULTI].includes(DK())) {
       const gv = svg.querySelector(`g[data-view="${q.k}"]`), o = d.offsets?.[q.k] || { dx: 0, dy: 0 }, pm = toMM(e);
       let hit = null, hd = 2.5;
       for (const l of gv?.querySelectorAll('line.vis') || []) {
@@ -14528,20 +15012,37 @@ function enableViewDrag(sheet, d, ed) {
       if (hit) {
         const V = s => [+(q.x.x0 + (s[0] - o.dx - q.x.px) / q.x.s).toFixed(3), +(q.x.y1 - (s[1] - o.dy - q.x.py) / q.x.s).toFixed(3)], A = V(hit[0]), B = V(hit[1]);
         const ddx = Math.abs(A[0] - B[0]), ddy = Math.abs(A[1] - B[1]);
-        const kind = d.dimKind && d.dimKind !== 'auto' ? d.dimKind : ddy < 1e-6 ? 'h' : ddx < 1e-6 ? 'v' : 'a';
+        const kind = ['h', 'v', 'a'].includes(DK()) ? DK() : ddy < 1e-6 ? 'h' : ddx < 1e-6 ? 'v' : 'a';
         dwPlace = { i: (d.userDims || []).length };
         status('Maßlinie mit der Maus an ihre Stelle ziehen und klicken.');
-        return ed(x => { x.userDims = [...(x.userDims || []), { view: q.k, a: A, b: B, kind, off: 16 }]; });
+        return ed(x => { x.userDims = [...(x.userDims || []), { view: q.k, a: A, b: B, kind, off: 16, ...(DK() === 'ldia' ? { pre: 'Ø' } : {}) }]; });
       }
     }
     if (!best) return status('Kein Eckpunkt und keine Kante in der Nähe – näher an eine Ecke, ein Linienende oder eine Kante klicken.');
     if (dwPick.pts.length && dwPick.pts[0].k !== q.k) return status('Beide Punkte müssen in derselben Ansicht liegen.');
     dwPick.pts.push({ k: q.k, p: best });
+    // chain, baseline and ordinate dimensions: one click after the other, until Esc. The first two points give the
+    // direction; chain measures from point to point, baseline and ordinate from the first point.
+    if (MULTI.includes(DK())) {
+      const pts = dwPick.pts.map(x => x.p), n = pts.length;
+      if (n < 2) { renderDrawing(); return status(DK() === 'ord' ? 'Nullpunkt gewählt – jetzt die Punkte anklicken. Esc beendet.' : 'Ersten Punkt gewählt – jetzt die weiteren Punkte der Reihe nach anklicken. Esc beendet.'); }
+      const B = pts[n - 1], P0 = pts[0], A = DK() === 'chain' ? pts[n - 2] : P0;
+      if (pts.slice(0, n - 1).some(p => Math.hypot(B[0] - p[0], B[1] - p[1]) < 1e-6)) { dwPick.pts.pop(); return status('Zweimal derselbe Punkt.'); }
+      dwPick.dir ||= Math.abs(pts[1][0] - P0[0]) >= Math.abs(pts[1][1] - P0[1]) ? 'h' : 'v';
+      const dir = dwPick.dir, view = q.k;
+      if (Math.abs(dir === 'h' ? B[0] - A[0] : B[1] - A[1]) < 1e-6) { dwPick.pts.pop(); return status(dir === 'h' ? 'Dieser Punkt liegt genau über oder unter dem letzten – das waagerechte Maß wäre 0.' : 'Dieser Punkt liegt genau neben dem letzten – das senkrechte Maß wäre 0.'); }
+      return ed(x => {
+        const add = [];
+        if (DK() === 'ord') { if (n === 2) add.push({ view, kind: 'ord', o: P0, a: P0, dir, off: 16 }); add.push({ view, kind: 'ord', o: P0, a: B, dir, off: 16 }); }
+        else add.push({ view, a: A, b: B, kind: dir, off: DK() === 'base' ? 16 + 8 * (n - 2) : 16 });
+        x.userDims = [...(x.userDims || []), ...add];
+      });
+    }
     // angle: corner first, then one point on each leg
-    if (d.dimKind === 'ang') {
+    if (DK() === 'ang') {
       if (dwPick.pts.length < 3) { renderDrawing(); return status(dwPick.pts.length === 1 ? 'Scheitel gewählt – jetzt einen Punkt auf dem ersten Schenkel.' : 'Jetzt einen Punkt auf dem zweiten Schenkel.'); }
       const [V, A, B] = dwPick.pts.map(x => x.p);
-      dwPick = { mode: 'dim', pts: [] };
+      dwPick = { mode: 'dim', kind: dwPick.kind, pts: [] };
       if (Math.hypot(A[0] - V[0], A[1] - V[1]) < 1e-6 || Math.hypot(B[0] - V[0], B[1] - V[1]) < 1e-6) return status('Schenkelpunkt liegt auf dem Scheitel.');
       return ed(x => { x.userDims = [...(x.userDims || []), { view: q.k, kind: 'ang', v: V, a: A, b: B, off: 16 }]; });
     }
@@ -14549,9 +15050,16 @@ function enableViewDrag(sheet, d, ed) {
     const [A, B] = dwPick.pts.map(x => x.p);
     const dx = Math.abs(A[0] - B[0]), dy = Math.abs(A[1] - B[1]);
     if (dx < 1e-6 && dy < 1e-6) { dwPick.pts.pop(); return status('Zweimal derselbe Punkt.'); }
+    // slope of an inclined edge: 1:n (rise to run), on a leader from the middle of the edge
+    if (DK() === 'slope') {
+      dwPick = { mode: 'dim', kind: dwPick.kind, pts: [] };
+      if (dx < 1e-6 || dy < 1e-6) return status('Das ist keine schräge Kante – beide Enden der schrägen Kante anklicken.');
+      const mid = [+((A[0] + B[0]) / 2).toFixed(3), +((A[1] + B[1]) / 2).toFixed(3)];
+      return ed(x => { x.userDims = [...(x.userDims || []), { view: q.k, kind: 'note', sym: 'slope', a: mid, text: `1:${String(f2(Math.max(dx, dy) / Math.min(dx, dy))).replace('.', ',')}`, ang: 45, off: 12 }]; });
+    }
     // chamfer: the two ends of its edge give the callout (2×45° or 2×3), on a leader from the middle of the edge
-    if (d.dimKind === 'cha') {
-      dwPick = { mode: 'dim', pts: [] };
+    if (DK() === 'cha') {
+      dwPick = { mode: 'dim', kind: dwPick.kind, pts: [] };
       if (dx < 1e-6 || dy < 1e-6) return status('Das ist keine schräge Kante – beide Enden der Fasenkante anklicken.');
       const c = v => String(f2(v)).replace('.', ','), text = Math.abs(dx - dy) < 0.01 ? `${c(dx)}×45°` : `${c(dx)}×${c(dy)}`;
       // the leader points away from the middle of the view (in steps of 45°), so the text lands outside the part
@@ -14561,19 +15069,20 @@ function enableViewDrag(sheet, d, ed) {
       if (la % 90 === 0) la += 45;
       return ed(x => { x.userDims = [...(x.userDims || []), { view: q.k, kind: 'note', a: [+mid[0].toFixed(3), +mid[1].toFixed(3)], text, ang: la, off: 12 }]; });
     }
-    const kind = d.dimKind && !['auto', 'rad'].includes(d.dimKind) ? d.dimKind : dy < 1e-6 ? 'h' : dx < 1e-6 ? 'v' : dx >= dy ? 'h' : 'v';
-    dwPick = { mode: 'dim', pts: [] };
+    const kind = ['h', 'v', 'a'].includes(DK()) ? DK() : dy < 1e-6 ? 'h' : dx < 1e-6 ? 'v' : dx >= dy ? 'h' : 'v';
+    dwPick = { mode: 'dim', kind: dwPick.kind, pts: [] };
     dwPlace = { i: (d.userDims || []).length };
     status('Maßlinie mit der Maus an ihre Stelle ziehen und klicken.');
-    ed(x => { x.userDims = [...(x.userDims || []), { view: q.k, a: A, b: B, kind, off: 16 }]; });
+    ed(x => { x.userDims = [...(x.userDims || []), { view: q.k, a: A, b: B, kind, off: 16, ...(DK() === 'ldia' ? { pre: 'Ø' } : {}) }]; });
   });
   // own dimensions are moved with the mouse: lengths by the distance of the dimension line, diameters / notes
   // by the angle of their leader (notes also by its length), angles by the radius of the arc
   for (const g of svg.querySelectorAll('g.udim')) g.style.cursor = dwPick.mode ? '' : 'grab';
+  svg.addEventListener('dblclick', e => { const g = e.target.closest?.('g.udim'); if (!g || dwPick.mode) return; dwDimOpen = +g.dataset.dim; renderDrawing(); document.querySelector('.dw-side .dw-props')?.scrollIntoView({ block: 'nearest' }); });
   const dimDrag = e => {
     const g = e.target.closest?.('g.udim'), i = g ? +g.dataset.dim : -1, dm = d.userDims?.[i];
     const x = dm && drawingCache.xf?.[dm.view];
-    if (!x) return false;
+    if (!x || ['cmark', 'cline', 'pcd', 'ext'].includes(dm.kind) || dm.plain) return false;
     e.preventDefault(); e.stopPropagation();
     const o = d.offsets?.[dm.view] || { dx: 0, dy: 0 };
     const S = q => [x.px + (q[0] - x.x0) * x.s + o.dx, x.py + (x.y1 - q[1]) * x.s + o.dy]; // view -> sheet
@@ -14588,11 +15097,18 @@ function enableViewDrag(sheet, d, ed) {
         const c = S(dm.a), ang = Math.round(((Math.atan2(-(p.y - c[1]), p.x - c[0]) * 180) / Math.PI - 90) / 15) * 15;
         patch = { ang };
         g.setAttribute('transform', `rotate(${(+dm.ang || 0) - ang} ${c[0].toFixed(2)} ${c[1].toFixed(2)})`);
-      } else if (dm.kind === 'dia' || dm.kind === 'rad' || dm.kind === 'note' || dm.kind === 'gdt') {
-        const lead = dm.kind === 'note' || dm.kind === 'gdt';
+      } else if (dm.kind === 'dia' || dm.kind === 'rad' || dm.kind === 'note' || dm.kind === 'gdt' || dm.kind === 'weld') {
+        const lead = dm.kind === 'note' || dm.kind === 'gdt' || dm.kind === 'weld';
         const c = S(lead ? dm.a : dm.c), ang = Math.round((Math.atan2(-(p.y - c[1]), p.x - c[0]) * 180) / Math.PI);
         patch = { ang, ...(lead ? { off: +Math.max(4, Math.hypot(p.x - c[0], p.y - c[1])).toFixed(1) } : {}) };
         g.setAttribute('transform', `rotate(${(+dm.ang || 45) - ang} ${c[0].toFixed(2)} ${c[1].toFixed(2)})`);
+      } else if (dm.kind === 'arc') {
+        const c = S(dm.c);
+        patch = { off: +Math.max(2, Math.hypot(p.x - c[0], p.y - c[1]) - dm.r * x.s).toFixed(1) };
+      } else if (dm.kind === 'ord') {
+        // along its leader: up (coordinates in X) or to the left (coordinates in Y)
+        const n = dm.dir === 'v' ? [-1, 0] : [0, -1], t = dx * n[0] + dy * n[1];
+        patch = { off: +((+dm.off || 16) + t).toFixed(1) };
       } else if (dm.kind === 'ang') {
         const v = S(dm.v);
         patch = { off: +Math.max(4, Math.hypot(p.x - v[0], p.y - v[1])).toFixed(1) };
@@ -14611,7 +15127,7 @@ function enableViewDrag(sheet, d, ed) {
       svg.removeEventListener('pointermove', move);
       svg.removeEventListener('pointerup', up);
       g.classList.remove('dw-drag');
-      if (patch && Object.entries(patch).some(([k2, v]) => Math.abs(v - (+dm[k2] || 0)) > 0.05)) ed(xd => Object.assign(xd.userDims[i], patch));
+      if (patch && Object.entries(patch).some(([k2, v]) => Math.abs(v - (+dm[k2] || 0)) > 0.05)) ed(xd => xd.userDims.forEach((u, j) => { if (j === i || (dm.kind === 'ord' && u.kind === 'ord' && u.view === dm.view && u.dir === dm.dir && Math.hypot(u.o[0] - dm.o[0], u.o[1] - dm.o[1]) < 1e-6)) Object.assign(u, patch); }));
       else g.removeAttribute('transform');
     };
     svg.addEventListener('pointermove', move);
@@ -15344,6 +15860,7 @@ $('#workspace').addEventListener('change', e => {
   closeModes();
   state.workspace = e.target.value;
   state.sel = null;
+  dwPick = { mode: null, pts: [] }; dwPlace = null;
   studio.setActive(state.workspace === 'render');
   renderAll();
   fitView();
@@ -15430,8 +15947,8 @@ window.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     // a command dialog that is picking: Esc cancels the command (as Abbrechen); a selection made without a command goes
     // drawing window: Esc first drops the dimension that still follows the mouse, then ends the tool
-    if (!wm.get('winDrawing').el.hidden && (dwPlace || dwPick.mode)) {
-      if (dwPlace) dwPlace = null; else dwPick = { mode: null, pts: [] };
+    if (state.workspace === 'drawing' && (dwPlace || dwPick.mode)) {
+      if (dwPlace) dwPlace = null; else if (dwPick.pts.length && ['chain', 'base', 'ord'].includes(dwPick.kind)) dwPick = { mode: 'dim', kind: dwPick.kind, pts: [] }; else dwPick = { mode: null, pts: [] };
       status(''); renderDrawing();
     }
     // an open command window without a pick: Esc is Abbrechen as well (a new feature goes, changes are taken back)
@@ -15488,6 +16005,8 @@ function renderAll() {
   if (state.sel?.kind === 'body' && !model.bodies.some(x => x.id === state.sel.id)) state.sel = null;
   if (state.sel?.kind === 'mesh' && !getMeshes().bodies.some(x => x.id === state.sel.id)) state.sel = null;
   if (state.rollback != null && state.rollback >= state.project.features.length) state.rollback = null;
+  // the drawing workspace shows the sheet alone: browser, properties and comments belong to the 3D view
+  for (const id of ['winBrowser', 'winProps', 'winComments']) wm.get(id)?.setForcedHidden(state.workspace === 'drawing');
   renderDocTabs();
   renderComments();
   renderToolbar();

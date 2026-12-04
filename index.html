@@ -131,6 +131,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       <select id="workspace">
         <option value="design">KONSTRUKTION</option>
         <option value="cam">FERTIGUNG</option>
+        <option value="drawing">ZEICHNUNG</option>
         <option value="render">RENDERN</option>
       </select>
     </div>
@@ -151,6 +152,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         <button class="cube-roll ccw" data-turn="rollCCW" title="Ansicht gegen den Uhrzeigersinn rollen (90°)"><svg viewBox="84 1 26 21"><path d="M108.1 15.9A20 20 0 0 0 90.5 10.3"/><path d="M96 12.8L90.5 10.3 94.8 6"/></svg></button>
         <button class="cube-roll cw" data-turn="rollCW" title="Ansicht im Uhrzeigersinn rollen (90°)"><svg viewBox="103 14 19 25"><path d="M108.1 15.9A20 20 0 0 1 113.7 33.5"/><path d="M118 29.2L113.7 33.5 111.2 28"/></svg></button>
       </div>
+      <div id="drawingView" hidden></div>
       <div id="cursorTip" hidden></div>
       <div id="loading"><div class="spinner"></div><div id="loadingText">CAD-Kern (OpenCascade) wird geladen …</div></div>
       <div id="banner" hidden></div>
@@ -234,11 +236,6 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     <section class="fwin" id="winPost" data-title="Postprozessor-Editor" data-closable="1" hidden>
       <header class="fwin-head"><span class="fw-title">POSTPROZESSOR-EDITOR</span></header>
       <div class="fwin-body" id="postEd"></div>
-    </section>
-
-    <section class="fwin" id="winDrawing" data-title="Zeichnung" data-closable="1" hidden>
-      <header class="fwin-head"><span class="fw-title">ZEICHNUNGSABLEITUNG</span></header>
-      <div class="fwin-body" id="drawingView"></div>
     </section>
 
     <section class="fwin" id="winTools" data-title="Werkzeugbibliothek" data-closable="1" hidden>

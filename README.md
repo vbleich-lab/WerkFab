@@ -13,7 +13,7 @@ WerkFab is a parametric 3D CAD program with integrated CAM. Parts are designed w
 > [!CAUTION]
 > **Every NC program must be verified before it runs on a machine for the first time – in a dry run on the machine (single block, reduced rapid, in the air or with a safe Z offset) or in an external NC simulator.** The simulation inside WerkFab does not replace this check. WerkFab is free software and comes with no warranty of any kind; there is no liability for damage to machines, tools, workpieces or people. See [Safety](#safety-always-simulate-nc-programs-first).
 
-> **Status: Release Candidate 48 (v1.0.0-rc.48).** Feature complete for 1.0.
+> **Status: Release Candidate 49 (v1.0.0-rc.49).** Feature complete for 1.0.
 
 ![Designing a part on the timeline, then toolpaths and a simulation with stock removal](docs/media/demo.gif)
 
@@ -39,7 +39,7 @@ WerkFab is a parametric 3D CAD program with integrated CAM. Parts are designed w
 | **Example: design test part** | **Example: milling test part** |
 | ![A part that uses every design step: solids, surfaces, sheet metal, frames, patterns and text](docs/media/09-konstruktionstestteil.png) | ![A part with pockets, bosses, holes and 3D surfaces, and the toolpaths of all milling strategies](docs/media/10-fraestestteil.png) |
 | **Simulation of the milling test part** | |
-| ![Simulation of the milling test part with stock removal](docs/media/11-fraestestteil-simulation.png) | |
+| ![Simulation of the milling test part with stock removal](docs/media/11-fraestestteil-simulation.png) | ![Drawing workspace: views of a part with dimensions, centre marks and a hole table](docs/media/14-zeichnung.png) |
 | **Start page** | **Display** |
 | ![Start page with new design, examples and the recently used designs](docs/media/12-startseite.png) | ![The display window: appearance, body colour, surface, edge colour, camera and background](docs/media/13-anzeige.png) |
 
@@ -78,8 +78,12 @@ The interface is available in **28 languages**: English (US and UK), German, Chi
 - Collision check between bodies
 
 ### Drawings
+- A workspace of its own next to design and manufacturing: the sheet takes the place of the 3D view, edges light up under the mouse
 - Standard views, isometric view, sections (full, half and offset section; front and side view) and several detail views with their own dimensions; centre lines on shafts, bosses and holes
-- Your own dimensions (linear, diameter, radius, angle) with tolerance / fit text, notes with a leader, surface texture symbols, geometric tolerances with datums, thread and chamfer callouts, balloons, parts list, title block
+- Dimensions: horizontal, vertical, aligned, angle (three points or two edges), radius, jogged radius, diameter, linear diameter, chain, baseline, ordinate, arc length, chamfer, slope and taper, centre distance and smallest / largest distance of two circles, hole note, overall dimensions; arrange dimensions and dimension break
+- Per dimension: prefix, decimals, own text, tolerance or fit, stacked deviations, limits, reference, theoretically exact and inspection dimension, second unit
+- Centre marks, centre lines, pitch circles and edge extensions; notes with a leader, free text, item numbers, surface texture symbols, geometric tolerances with datums, welding symbols, thread and chamfer callouts
+- Hole table, parts list with balloons, inspection plan, title block; line widths and arrowheads can be set
 - Export as SVG, print or save as PDF
 
 ### Rendering

@@ -45,12 +45,15 @@ export function parseTol(txt, nominal) {
 // nominal value of a drawing dimension (the same as the number on the sheet)
 export function dimNominal(dm) {
   if (dm.kind === 'dia') return 2 * dm.r;
+  if (dm.kind === 'ord') return Math.abs(dm.dir === 'v' ? dm.a[1] - dm.o[1] : dm.a[0] - dm.o[0]);
+  if (dm.kind === 'arc') return +dm.r * +dm.sweep;
   if (dm.kind === 'rad') return +dm.r;
   if (dm.kind === 'ang') {
     let w = Math.atan2(dm.b[1] - dm.v[1], dm.b[0] - dm.v[0]) - Math.atan2(dm.a[1] - dm.v[1], dm.a[0] - dm.v[0]);
     while (w > Math.PI) w -= 2 * Math.PI;
     while (w < -Math.PI) w += 2 * Math.PI;
-    return (Math.abs(w) * 180) / Math.PI;
+    const deg = (Math.abs(w) * 180) / Math.PI;
+    return dm.reflex ? 360 - deg : deg;
   }
   if (dm.kind === 'h') return Math.abs(dm.a[0] - dm.b[0]);
   if (dm.kind === 'v') return Math.abs(dm.a[1] - dm.b[1]);
@@ -59,7 +62,7 @@ export function dimNominal(dm) {
 }
 
 const GDT_NAMES = { pos: 'Position', flat: 'Ebenheit', straight: 'Geradheit', round: 'Rundheit', cyl: 'Zylinderform', par: 'Parallelität', perp: 'Rechtwinkligkeit', angle: 'Neigung', conc: 'Koaxialität', sym: 'Symmetrie', run: 'Rundlauf' };
-const MEASURED = ['h', 'v', 'lin', 'dia', 'rad', 'ang', 'gdt'];
+const MEASURED = ['h', 'v', 'lin', 'dia', 'rad', 'ang', 'gdt', 'ord', 'arc'];
 
 // rows of the inspection plan; opt.general = ISO 2768 class, opt.onlyTol = only dimensions with a written tolerance
 export function inspectionItems(userDims, opt = {}) {
@@ -68,6 +71,7 @@ export function inspectionItems(userDims, opt = {}) {
   (userDims || []).forEach((dm, idx) => {
     const kind = dm.kind || 'lin';
     if (!MEASURED.includes(kind)) return;
+    if (dm.ref) return; // an auxiliary dimension (in brackets) is not inspected
     if (kind === 'gdt') {
       const t = String(dm.text || '').trim(), m = /(\d+(?:[.,]\d+)?)/.exec(t);
       out.push({ idx, view: dm.view, kind, feature: GDT_NAMES[dm.sym || 'pos'] || 'Form/Lage', nominal: null, nominalText: '', tolText: t, up: m ? num(m[1]) : null, lo: m ? 0 : null, source: 'Form- und Lagetoleranz' });
@@ -83,7 +87,7 @@ export function inspectionItems(userDims, opt = {}) {
     }
     const pre = kind === 'dia' ? 'Ø' : kind === 'rad' ? 'R' : '', unit = kind === 'ang' ? '°' : '';
     const nm = r4(nominal);
-    const feature = { h: 'Länge (waagrecht)', v: 'Länge (senkrecht)', lin: 'Länge', dia: 'Durchmesser', rad: 'Radius', ang: 'Winkel' }[kind];
+    const feature = { h: 'Länge (waagrecht)', v: 'Länge (senkrecht)', lin: 'Länge', dia: 'Durchmesser', rad: 'Radius', ang: 'Winkel', ord: 'Koordinate', arc: 'Bogenlänge' }[kind];
     out.push({
       idx, view: dm.view, kind, feature, nominal: nm, nominalText: `${pre}${String(+nm.toFixed(kind === 'ang' ? 2 : 3)).replace('.', ',')}${unit}`,
       tolText: tol ? tol.text : '', up: tol ? tol.up : null, lo: tol ? tol.lo : null, source,

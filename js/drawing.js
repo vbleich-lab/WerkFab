@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import { parseFit, fitDevText } from './fits.js';
-import { inspectionItems } from './inspect.js';
+import { inspectionItems, parseTol } from './inspect.js';
 
 export const SHEETS = { A4: [297, 210], A3: [420, 297], A2: [594, 420] };
 const SCALES = [10, 5, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02];
@@ -19,7 +19,8 @@ export const VIEWS = {
 };
 
 function prepare(bodies) {
-  return bodies.map(b => ({ b, bvh: new MeshBVH(b.geometry.clone()) }));
+  // positions only: with normals the ray test interpolates them at the hit, which fails on a triangle without area
+  return bodies.map(b => { const g = b.geometry.clone(); for (const k of Object.keys(g.attributes)) if (k !== 'position') g.deleteAttribute(k); return { b, bvh: new MeshBVH(g) }; });
 }
 
 // Segments of B-rep edges + mesh silhouettes for one view, split into visible/hidden.
@@ -37,11 +38,17 @@ function viewSegments(prep, view) {
   const pushSeg = (a, b) => {
     // split long segments so partly hidden edges are drawn correctly
     const n = Math.max(1, Math.ceil(a.distanceTo(b) / 1.5));
+    // an edge on the outline of a round body (the seam of a cylinder seen from the side) has the body's own
+    // surface along its line of sight: there the test is repeated a little to both sides of the edge, and the
+    // edge is hidden only when it is covered on both
+    const side = new THREE.Vector3().subVectors(b, a).cross(d);
+    const grazing = side.lengthSq() > 1e-12 ? side.normalize().multiplyScalar(0.05) : null;
     let prev = a, prevHidden = null, start = a;
     for (let k = 1; k <= n; k++) {
       const q = a.clone().lerp(b, k / n);
       const mid = prev.clone().lerp(q, 0.5);
-      const h = occluded(mid);
+      let h = occluded(mid);
+      if (h && grazing) h = occluded(mid.clone().add(grazing)) && occluded(mid.clone().sub(grazing));
       if (prevHidden !== null && h !== prevHidden) { (prevHidden ? hid : vis).push([start, prev]); start = prev; }
       prevHidden = h;
       prev = q;
@@ -66,14 +73,28 @@ function viewSegments(prep, view) {
       e1.copy(tri(t, 1)).sub(p0); e2.copy(tri(t, 2)).sub(p0);
       nn.crossVectors(e1, e2);
       const s = nn.dot(d);
-      faceSign[t] = Math.abs(s) < 1e-9 * nn.length() ? 0 : Math.sign(s);
+      // a triangle seen exactly edge-on counts as facing the viewer: a tube along a main axis often has such a
+      // strip right on its outline, and leaving it out would lose the outline between its two neighbours
+      faceSign[t] = s < -1e-9 * nn.length() ? -1 : 1;
+    }
+    // neighbours are found by position, not by vertex number: imported and cut bodies often carry the same
+    // point several times within one face, and then no triangle of a tube would have a neighbour
+    const pid = new Int32Array(P.length / 3), seen = new Map();
+    for (let i = 0; i < pid.length; i++) {
+      const k = Math.round(P[i * 3] * 1e4) + ',' + Math.round(P[i * 3 + 1] * 1e4) + ',' + Math.round(P[i * 3 + 2] * 1e4);
+      let id = seen.get(k);
+      if (id === undefined) { id = seen.size; seen.set(k, id); }
+      pid[i] = id;
     }
     const edgeMap = new Map();
     for (let t = 0; t < faceSign.length; t++) {
       if (b.faceOf && !curvedFace(b, t)) continue;
+      const f = b.faceOf ? b.faceOf[t] : 0;
       for (let k = 0; k < 3; k++) {
         const ia = idx[t * 3 + k], ib = idx[t * 3 + ((k + 1) % 3)];
-        const key = ia < ib ? ia + ',' + ib : ib + ',' + ia;
+        const pa = pid[ia], pb = pid[ib];
+        if (pa === pb) continue;
+        const key = f + ':' + (pa < pb ? pa + ',' + pb : pb + ',' + pa);
         const other = edgeMap.get(key);
         if (other === undefined) edgeMap.set(key, t);
         else if (faceSign[other] * faceSign[t] < 0) pushSeg(new THREE.Vector3(P[ia * 3], P[ia * 3 + 1], P[ia * 3 + 2]), new THREE.Vector3(P[ib * 3], P[ib * 3 + 1], P[ib * 3 + 2]));
@@ -320,6 +341,9 @@ export function makeDrawing(bodies, opts) {
     if (opts.dims !== false) {
       for (const [, list] of groups) {
         const { a, r, parts } = list[0];
+        // more than a bore with counterbore and countersink is the stepped contour of a turned part, not a hole:
+        // its diameters belong at the contour (section), a list of them at the top view says nothing
+        if (parts.length > 3) continue;
         const tip = [a[0] + r * 0.707, a[1] - r * 0.707], knee = [tip[0] + 6, tip[1] - 6 - 4 * (parts.length - 1)];
         line(tip, knee, 'dim'); line(knee, [knee[0] + 22, knee[1]], 'dim');
         parts.forEach((txt, i) => text(knee[0] + 1, knee[1] - 1 + 4.2 * i + (i ? 1.5 : 0), `${i === 0 && list.length > 1 ? list.length + '× ' : ''}${txt}`, 'dtx', 'start'));
@@ -434,15 +458,52 @@ export function makeDrawing(bodies, opts) {
   // ----- user dimensions (picked on the sheet): stored in view coordinates, so they follow scale and view -----
   // each one in its own group (the drawing window moves them with the mouse), every line with a wide
   // invisible twin so the thin lines can be grabbed
+  // the number of a dimension with what belongs to it: text in front, own number of decimals, second unit,
+  // own text ({value} = the number), deviations one above the other, limits, brackets (auxiliary dimension),
+  // frame (theoretically exact), oval (inspection dimension), underline (not to scale). Returns its width.
+  let curDim = null;
+  const sfxOf = nom => {
+    const dm = curDim, sfx = dm && dm.txt ? ' ' + String(dm.txt) : '';
+    if (!sfx || dm.fitDev === false || !parseFit(dm.txt)) return sfx;
+    const dev = fitDevText(dm.txt, Math.round(nom * 1000) / 1000);
+    return dev ? `${sfx} (${dev})` : sfx;
+  };
+  const dimText = (x, y, dm, val, o = {}) => {
+    const anchor = o.anchor || 'middle', rot = o.rot || 0, tw = t => t.length * 1.9;
+    const nstr = v => (dm.dec == null || dm.dec === '' ? (o.angle ? f2(v) : fl(v)) : (o.angle || !INCH_OUT ? +v : v / 25.4).toFixed(Math.max(0, Math.min(4, +dm.dec))).replace('.', ','));
+    const head = String(dm.pre || '') + (o.pre || '');
+    let main = nstr(val) + (o.unit || '');
+    if (dm.dual && !o.angle) main += ` [${INCH_OUT ? f2(val) : (val / 25.4).toFixed(3).replace('.', ',')}]`;
+    if (dm.ovr) main = String(dm.ovr).includes('{value}') ? String(dm.ovr).split('{value}').join(main) : String(dm.ovr);
+    const t = String(dm.txt || '').trim(), tol = t && !o.angle ? parseTol(t, val) : null;
+    let stack = null, tail = '';
+    const lim = !!(tol && dm.lim);
+    if (lim) { stack = [nstr(val + tol.up), nstr(val + tol.lo)]; main = ''; }
+    else if (tol && tol.text === t && !parseFit(t) && !/^±/.test(t)) { const sg = v => (Math.abs(v) < 1e-9 ? '0' : (v > 0 ? '+' : '−') + nstr(Math.abs(v))); stack = [sg(tol.up), sg(tol.lo)]; }
+    else tail = o.fit === false ? (t ? ' ' + t : '') : sfxOf(val);
+    let body = head + main + tail;
+    if (dm.ref) body = '(' + body + (stack ? '' : ')');
+    const plain = !stack && !dm.box && !dm.insp && !dm.nts;
+    if (plain) { text(x, y, body, 'dtx', anchor, rot); return tw(body); }
+    const sw = stack ? Math.max(...stack.map(q => q.length)) * (lim ? 1.65 : 1.3) + 0.6 : 0, cw = stack && dm.ref ? 1.3 : 0, W = tw(body) + sw + cw;
+    const r = (rot * Math.PI) / 180, u = [Math.cos(r), Math.sin(r)], n = [-Math.sin(r), Math.cos(r)];
+    const s0 = anchor === 'middle' ? -W / 2 : anchor === 'end' ? -W : 0, P = (t2, dn) => [x + u[0] * t2 + n[0] * dn, y + u[1] * t2 + n[1] * dn];
+    // frames first, so the number stays the last text of the dimension
+    if (dm.box || dm.insp) L.push(`<rect x="${(x + s0 - 1.2).toFixed(2)}" y="${(y - (lim ? 5.6 : 3.9)).toFixed(2)}" width="${(W + 2.4).toFixed(2)}" height="${lim ? 7.4 : 5.4}" rx="${dm.insp ? 2.7 : 0}" class="dim" fill="none"${rot ? ` transform="rotate(${rot} ${x.toFixed(2)} ${y.toFixed(2)})"` : ''}/>`);
+    if (dm.nts) L.push(`<line x1="${P(s0, 0.9)[0].toFixed(2)}" y1="${P(s0, 0.9)[1].toFixed(2)}" x2="${P(s0 + W, 0.9)[0].toFixed(2)}" y2="${P(s0 + W, 0.9)[1].toFixed(2)}" class="dim"/>`);
+    if (stack) {
+      const a = P(s0 + tw(body) + 0.5, lim ? -2.4 : -1.9), b = P(s0 + tw(body) + 0.5, lim ? 0.9 : 0.7), cl = lim ? 'dtx lim' : 'dtx tol';
+      text(a[0], a[1], stack[0], cl, 'start', rot); text(b[0], b[1], stack[1], cl, 'start', rot);
+      if (cw) { const c = P(s0 + W - cw, 0); text(c[0], c[1], ')', 'dtx', 'start', rot); }
+    }
+    const m = P(s0, 0);
+    text(m[0], m[1], body, 'dtx', 'start', rot);
+    return W;
+  };
   const drawUserDim = dm => {
     // text behind the number: tolerance, fit, count ("±0,1", "H7", "2×")
-    const sfx = dm.txt ? ' ' + String(dm.txt) : '';
+    curDim = dm;
     // an ISO fit (H7, g6) gets its limit deviations behind it: "Ø25 H7 (+0,021/0)" (off with dm.fitDev === false)
-    const sfxOf = nom => {
-      if (!sfx || dm.fitDev === false || !parseFit(dm.txt)) return sfx;
-      const dev = fitDevText(dm.txt, Math.round(nom * 1000) / 1000);
-      return dev ? `${sfx} (${dev})` : sfx;
-    };
     // surface texture symbol (ISO 1302, material removal required): the tip on the surface, the value above
     // the bar; ang turns it (0 = standing on a top edge, 90 = on a left face, …)
     if (dm.kind === 'surf') {
@@ -511,14 +572,79 @@ export function makeDrawing(bodies, opts) {
       }
       return;
     }
+    // centre mark of a circle: two centre lines crossing in its middle, a little beyond the edge
+    if (dm.kind === 'cmark') {
+      const c = toSheet(dm.view, dm.c), rr = +dm.r * viewScale(dm.view) + 2.5;
+      line([c[0] - rr, c[1]], [c[0] + rr, c[1]], 'ctr'); line([c[0], c[1] - rr], [c[0], c[1] + rr], 'ctr');
+      return;
+    }
+    // centre line between two points (the middle of two edges), a little beyond both ends
+    if (dm.kind === 'cline') {
+      const a = toSheet(dm.view, dm.a), b = toSheet(dm.view, dm.b), L0 = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = ((b[0] - a[0]) / L0) * 3, uy = ((b[1] - a[1]) / L0) * 3;
+      line([a[0] - ux, a[1] - uy], [b[0] + ux, b[1] + uy], 'ctr');
+      return;
+    }
+    // pitch circle of holes: a centre-line circle through their middles
+    if (dm.kind === 'pcd') {
+      const c = toSheet(dm.view, dm.c), rr = +dm.r * viewScale(dm.view);
+      L.push(`<circle cx="${c[0].toFixed(3)}" cy="${c[1].toFixed(3)}" r="${rr.toFixed(3)}" class="ctr" fill="none"/>`);
+      if (hitLines) L.push(`<circle cx="${c[0].toFixed(3)}" cy="${c[1].toFixed(3)}" r="${rr.toFixed(3)}" class="hit"/>`);
+      line([c[0] - 2, c[1]], [c[0] + 2, c[1]], 'ctr'); line([c[0], c[1] - 2], [c[0], c[1] + 2], 'ctr');
+      return;
+    }
+    // edge extension: two edges drawn on to the point where their lines meet (the corner a fillet or chamfer took away)
+    if (dm.kind === 'ext') {
+      const v = toSheet(dm.view, dm.v);
+      for (const q of [dm.a, dm.b]) { const p = toSheet(dm.view, q), L0 = Math.hypot(v[0] - p[0], v[1] - p[1]) || 1; line(p, [v[0] + ((v[0] - p[0]) / L0) * 1.5, v[1] + ((v[1] - p[1]) / L0) * 1.5], 'ext'); }
+      return;
+    }
+    // welding symbol (ISO 2553): leader with arrow, reference line with the dashed identification line, the sign of
+    // the weld on it; the size in front, "all round" as a circle at the bend
+    if (dm.kind === 'weld') {
+      const p = toSheet(dm.view, dm.a), ang = ((+dm.ang || 45) * Math.PI) / 180, ux = Math.cos(ang), uy = -Math.sin(ang), len = +dm.off || 14;
+      const knee = [p[0] + ux * len, p[1] + uy * len], right = ux >= 0, sg = right ? 1 : -1, tx = String(dm.text || ''), tw2 = tx.length * 1.9, W = Math.max(18, tw2 + 12);
+      line(knee, p, 'dim arrow1');
+      line(knee, [knee[0] + sg * W, knee[1]], 'dim');
+      L.push(`<line x1="${knee[0].toFixed(2)}" y1="${(knee[1] + 1.4).toFixed(2)}" x2="${(knee[0] + sg * W).toFixed(2)}" y2="${(knee[1] + 1.4).toFixed(2)}" class="dim" stroke-dasharray="1.5 1"/>`);
+      if (dm.around) circle(knee[0], knee[1], 1.4);
+      // the sign stands on the line (arrow side) or hangs under the dashed line (other side)
+      const x0 = right ? knee[0] + 3 + tw2 + 1.5 : knee[0] - W + 3 + tw2 + 1.5, dn = dm.other ? 1 : -1, y0 = knee[1] + (dm.other ? 1.4 : 0);
+      const g = (x1, y1, x2, y2) => line([x0 + x1, y0 + dn * y1], [x0 + x2, y0 + dn * y2], 'dim');
+      switch (dm.sym || 'fillet') {
+        case 'v': g(0, 3.6, 1.8, 0); g(1.8, 0, 3.6, 3.6); break;
+        case 'i': g(1, 0, 1, 3.6); g(2.6, 0, 2.6, 3.6); break;
+        case 'bevel': g(0.6, 0, 0.6, 3.6); g(0.6, 0, 3.2, 3.6); break;
+        case 'plug': g(0, 0, 0, 2.4); g(0, 2.4, 3.6, 2.4); g(3.6, 2.4, 3.6, 0); break;
+        default: g(0, 0, 0, 3.6); g(0, 3.6, 3.6, 0); // fillet weld
+      }
+      text(x0 - 1.5, knee[1] + (dm.other ? 5.2 : -1.2), tx, 'dtx', 'end');
+      return;
+    }
     // note with a leader: arrow at the picked point, text at the end of the leader
     if (dm.kind === 'note') {
       const p = toSheet(dm.view, dm.a), ang = ((+dm.ang || 45) * Math.PI) / 180, ux = Math.cos(ang), uy = -Math.sin(ang), len = +dm.off || 14;
       const knee = [p[0] + ux * len, p[1] + uy * len], right = ux >= 0;
+      const rows = String(dm.text || '').split('\n');
+      // free text: no leader, the first line starts at the point
+      if (dm.plain) { rows.forEach((r, i) => text(p[0], p[1] + 4.2 * i, r, 'dtx', 'start')); if (hitLines) L.push(`<rect x="${p[0].toFixed(2)}" y="${(p[1] - 3.5).toFixed(2)}" width="${Math.max(6, ...rows.map(r => r.length * 1.9)).toFixed(2)}" height="${(rows.length * 4.2 + 1).toFixed(2)}" class="hit" style="fill:#000;fill-opacity:0"/>`); return; }
+      // item number: the leader ends at a circle with the number in it
+      if (dm.bal) {
+        const R = Math.max(3.4, rows[0].length * 1.1 + 1.6), c = [knee[0] + ux * R, knee[1] + uy * R];
+        line(knee, p, 'dim arrow1');
+        circle(c[0], c[1], R);
+        text(c[0], c[1] + 1.3, rows[0], 'dtx');
+        return;
+      }
       line(knee, p, 'dim arrow1');
-      const rows = String(dm.text || '').split('\n'), w = Math.max(6, ...rows.map(r => r.length * 1.9));
+      // slope and taper: their sign (ISO 3040) in front of the ratio, pointing the way the text runs
+      const sy = dm.sym === 'slope' || dm.sym === 'taper' ? 6 : 0, w = Math.max(6, ...rows.map(r => r.length * 1.9)) + sy;
       line(knee, [knee[0] + (right ? w : -w), knee[1]], 'dim');
-      rows.forEach((r, i) => text(knee[0] + (right ? 1 : -1), knee[1] - 1.2 - 4.2 * (rows.length - 1 - i), r, 'dtx', right ? 'start' : 'end'));
+      if (sy) {
+        const x0 = right ? knee[0] + 1 : knee[0] - w + 0.5, y0 = knee[1] - 1.2;
+        if (dm.sym === 'slope') { line([x0, y0], [x0 + 4.6, y0], 'dim'); line([x0 + 4.6, y0], [x0 + 4.6, y0 - 1.6], 'dim'); line([x0 + 4.6, y0 - 1.6], [x0, y0], 'dim'); }
+        else { line([x0, y0 - 1.4], [x0 + 4.6, y0 - 0.7], 'dim'); line([x0, y0 - 1.4], [x0, y0 + 0.0], 'dim'); line([x0, y0], [x0 + 4.6, y0 - 0.7], 'dim'); line([x0 - 0.8, y0 - 0.7], [x0 + 5.4, y0 - 0.7], 'ctr'); }
+      }
+      rows.forEach((r, i) => text(knee[0] + (right ? 1 + sy : -1), knee[1] - 1.2 - 4.2 * (rows.length - 1 - i), r, 'dtx', right ? 'start' : 'end'));
       return;
     }
     // angle between two legs from a common corner: arc with arrows, the number outside the arc
@@ -528,6 +654,7 @@ export function makeDrawing(bodies, opts) {
       let sw = a1 - a0;
       while (sw > Math.PI) sw -= 2 * Math.PI;
       while (sw < -Math.PI) sw += 2 * Math.PI;
+      if (dm.reflex) sw = sw > 0 ? sw - 2 * Math.PI : sw + 2 * Math.PI; // the long way round
       const rad = Math.max(4, +dm.off || 16), at = t => [V[0] + rad * Math.cos(a0 + sw * t), V[1] + rad * Math.sin(a0 + sw * t)];
       // legs out to just beyond the arc where the edge is shorter
       for (const P of [A, B]) { const L0 = Math.hypot(P[0] - V[0], P[1] - V[1]) || 1; if (L0 < rad + 2) line(P, [V[0] + ((P[0] - V[0]) / L0) * (rad + 2), V[1] + ((P[1] - V[1]) / L0) * (rad + 2)], 'ext'); }
@@ -536,7 +663,7 @@ export function makeDrawing(bodies, opts) {
       line(at(1 / n), at(0), 'dim arrow1');
       line(at((n - 1) / n), at(1), 'dim arrow1');
       const m = at(0.5), mx = (m[0] - V[0]) / rad, my = (m[1] - V[1]) / rad;
-      text(m[0] + mx * 3.2, m[1] + my * 3.2 + 1.2, `${f2((Math.abs(sw) * 180) / Math.PI)}°${sfx}`, 'dtx');
+      dimText(m[0] + mx * 3.2, m[1] + my * 3.2 + 1.2, dm, (Math.abs(sw) * 180) / Math.PI, { unit: '°', angle: true, fit: false });
       return;
     }
     // diameter / radius of a circle: leader through the centre at an angle, text outside
@@ -545,13 +672,43 @@ export function makeDrawing(bodies, opts) {
       const ang = ((+dm.ang || 45) * Math.PI) / 180, ux = Math.cos(ang), uy = -Math.sin(ang);
       const outer = [c[0] + ux * (rr + 9), c[1] + uy * (rr + 9)];
       if (dm.kind === 'dia') line([c[0] - ux * rr, c[1] - uy * rr], [c[0] + ux * rr, c[1] + uy * rr], 'dim arrow2');
-      else line(c, [c[0] + ux * rr, c[1] + uy * rr], 'dim arrow1');
+      else if (dm.jog) {
+        // shortened radius (the centre is far away or off the sheet): a short leader with a kink instead of the whole radius
+        const T = [c[0] + ux * rr, c[1] + uy * rr], k = Math.min(5, rr / 3), A = [T[0] - ux * k, T[1] - uy * k], B = [A[0] - ux * 1.5 - uy * 2.5, A[1] - uy * 1.5 + ux * 2.5], C = [B[0] - ux * k, B[1] - uy * k];
+        line(C, B, 'dim'); line(B, A, 'dim'); line(A, T, 'dim arrow1');
+      } else line(c, [c[0] + ux * rr, c[1] + uy * rr], 'dim arrow1');
       line([c[0] + ux * rr, c[1] + uy * rr], outer, 'dim');
       const right = ux >= 0, tl = [outer[0] + (right ? 10 : -10), outer[1]];
       line(outer, tl, 'dim');
-      const lab = `${dm.kind === 'dia' ? 'Ø' : 'R'}${fl(dm.kind === 'dia' ? 2 * dm.r : dm.r)}${dm.kind === 'dia' ? sfxOf(2 * dm.r) : sfx}`;
-      line(tl, [outer[0] + (right ? 1 : -1) * Math.max(10, lab.length * 1.9), outer[1]], 'dim');
-      text(outer[0] + (right ? 1 : -1), outer[1] - 1.2, lab, 'dtx', right ? 'start' : 'end');
+      const W = dimText(outer[0] + (right ? 1 : -1), outer[1] - 1.2, dm, dm.kind === 'dia' ? 2 * dm.r : +dm.r, { pre: dm.kind === 'dia' ? 'Ø' : 'R', anchor: right ? 'start' : 'end', fit: dm.kind === 'dia' });
+      line(tl, [outer[0] + (right ? 1 : -1) * Math.max(10, W), outer[1]], 'dim');
+      return;
+    }
+    // arc length: a dimension arc around the same centre, outside the edge, with the arc sign before the number
+    if (dm.kind === 'arc') {
+      const C = toSheet(dm.view, dm.c), R = +dm.r * viewScale(dm.view), Rd = R + Math.max(2, +dm.off || 10), a0 = +dm.a0, sw = +dm.sweep, a1 = a0 + sw;
+      const at = (t, rr) => [C[0] + rr * Math.cos(t), C[1] - rr * Math.sin(t)], f3 = q => q.map(v => v.toFixed(3)).join(' ');
+      const full = sw > 2 * Math.PI - 1e-3, tm = a0 + sw / 2, len = +dm.r * sw;
+      const dPath = full ? `M${f3(at(0, Rd))}A${Rd.toFixed(3)} ${Rd.toFixed(3)} 0 1 0 ${f3(at(Math.PI, Rd))}A${Rd.toFixed(3)} ${Rd.toFixed(3)} 0 1 0 ${f3(at(0, Rd))}` : `M${f3(at(a0, Rd))}A${Rd.toFixed(3)} ${Rd.toFixed(3)} 0 ${sw > Math.PI ? 1 : 0} 0 ${f3(at(a1, Rd))}`;
+      L.push(`<path d="${dPath}" class="dim${full ? '' : ' arrow2'}" fill="none"/>`);
+      if (hitLines) L.push(`<path d="${dPath}" class="hit"/>`);
+      if (!full) { line(at(a0, R + 1), at(a0, Rd + 2), 'ext'); line(at(a1, R + 1), at(a1, Rd + 2), 'ext'); }
+      const tp = at(tm, Rd + 3), ca = Math.cos(tm);
+      dimText(tp[0], tp[1] + 1.2, dm, len, { pre: '⌒', anchor: ca > 0.3 ? 'start' : ca < -0.3 ? 'end' : 'middle' });
+      return;
+    }
+    // ordinate dimension: the distance to an origin, written at the end of a leader; all of one origin end on one line
+    if (dm.kind === 'ord') {
+      const p = toSheet(dm.view, dm.a), o = toSheet(dm.view, dm.o), off = Number.isFinite(+dm.off) ? +dm.off : 16;
+      if (dm.dir === 'v') {
+        const x = o[0] - off, sg = x < p[0] ? -1 : 1, val = Math.abs(dm.a[1] - dm.o[1]);
+        line([p[0] + sg, p[1]], [x, p[1]], 'ext');
+        dimText(x + sg * 1, p[1] + 1.2, dm, val, { anchor: sg < 0 ? 'end' : 'start' });
+      } else {
+        const y = o[1] - off, sg = y < p[1] ? -1 : 1, val = Math.abs(dm.a[0] - dm.o[0]);
+        line([p[0], p[1] + sg], [p[0], y], 'ext');
+        dimText(p[0] + 1.2, y + sg * 1, dm, val, { anchor: sg < 0 ? 'start' : 'end', rot: -90 });
+      }
       return;
     }
     const a = toSheet(dm.view, dm.a), b = toSheet(dm.view, dm.b);
@@ -562,13 +719,13 @@ export function makeDrawing(bodies, opts) {
       const y = off < 0 ? Math.max(a[1], b[1]) - off : Math.min(a[1], b[1]) - off, sg = off < 0 ? -1 : 1;
       line([a[0], a[1] - sg], [a[0], y - 2 * sg], 'ext'); line([b[0], b[1] - sg], [b[0], y - 2 * sg], 'ext');
       line([a[0], y], [b[0], y], 'dim arrow2');
-      text((a[0] + b[0]) / 2, y - 1.5, fl(len) + sfxOf(len), 'dtx');
+      dimText((a[0] + b[0]) / 2 + (+dm.ts || 0), y - 1.5, dm, len);
     } else if (dm.kind === 'v') {
       // a negative distance puts the dimension line left of the points
       const x = off < 0 ? Math.min(a[0], b[0]) + off : Math.max(a[0], b[0]) + off, sg = off < 0 ? -1 : 1;
       line([a[0] + sg, a[1]], [x + 2 * sg, a[1]], 'ext'); line([b[0] + sg, b[1]], [x + 2 * sg, b[1]], 'ext');
       line([x, a[1]], [x, b[1]], 'dim arrow2');
-      text(x - 1.5, (a[1] + b[1]) / 2, fl(len) + sfxOf(len), 'dtx', 'middle', -90);
+      dimText(x - 1.5, (a[1] + b[1]) / 2 - (+dm.ts || 0), dm, len, { rot: -90 });
     } else {
       const dx = b[0] - a[0], dy = b[1] - a[1], L0 = Math.hypot(dx, dy) || 1;
       let nx = -dy / L0, ny = dx / L0;
@@ -578,7 +735,7 @@ export function makeDrawing(bodies, opts) {
       line(A2, B2, 'dim arrow2');
       let ang = (Math.atan2(dy, dx) * 180) / Math.PI;
       if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
-      text((A2[0] + B2[0]) / 2 + nx * 1.5, (A2[1] + B2[1]) / 2 + ny * 1.5, fl(len) + sfxOf(len), 'dtx', 'middle', ang);
+      { const ts = (+dm.ts || 0) * (dx < 0 ? -1 : 1); dimText((A2[0] + B2[0]) / 2 + nx * 1.5 + (dx / L0) * ts, (A2[1] + B2[1]) / 2 + ny * 1.5 + (dy / L0) * ts, dm, len, { rot: ang }); }
     }
     };
   // inspection plan: a numbered balloon behind the text of each dimension / tolerance frame
@@ -725,6 +882,21 @@ export function makeDrawing(bodies, opts) {
     flatInfo = { x: px - 14, y: py - 6 - ordT, w: bw * fs2 + 22 + ordR, h: bh * fs2 + below + 8 + ordT };
   }
 
+  // ----- hole table: every hole of the top view with a number, its place from the lower left corner and its diameters -----
+  if (opts.holeTable && place.top && holes.length) {
+    const e = E.top, u0 = e.x0, v0 = e.y1 - e.h;
+    const list = holes.map(hh => ({ c: [hh.cx, -hh.cy], rs: [...hh.rs.keys()].map(Number).sort((a, b) => a - b) })).sort((a, b) => a.c[0] - b.c[0] || a.c[1] - b.c[1]).slice(0, 60);
+    cur = 'top';
+    list.forEach((hh, i) => { const p = toSheet('top', hh.c), rr = hh.rs[hh.rs.length - 1] * viewScale('top'); text(p[0] + rr * 0.72 + 1.2, p[1] + rr * 0.72 + 3.2, String(i + 1), 'dtx', 'start'); });
+    cur = 'sheet';
+    const cols = [[10, 'Nr.'], [20, 'X'], [20, 'Y'], [34, 'Ø']], wAll = cols.reduce((a, c) => a + c[0], 0), hx = margin, hy = SH - 10 - 5 * (list.length + 1); // lower left corner: the views start at the top, the title block is at the right
+    const rows = [cols.map(c => c[1]), ...list.map((hh, i) => [String(i + 1), fl(hh.c[0] - u0), fl(hh.c[1] - v0), hh.rs.map(r => 'Ø' + fl(2 * r)).join(' / ')])];
+    rows.forEach((r, ri) => {
+      let x = hx;
+      r.forEach((v, ci) => { L.push(`<rect x="${x}" y="${hy + 5 * ri}" width="${cols[ci][0]}" height="5" class="tb"/>`); text(x + 1.5, hy + 5 * ri + 3.7, v, ri ? 'tbv sm' : 'tbl hd', 'start'); x += cols[ci][0]; });
+    });
+  }
+
   // ----- parts list (Stückliste) above the title block -----
   cur = 'sheet';
   const t = opts.title || {};
@@ -757,25 +929,38 @@ export function makeDrawing(bodies, opts) {
   cell(tx + 160, ty + 16, 20, 16, 'Blatt', '1/1');
   text(tx + tbW - 2, ty - 2 - (opts.parts?.length ? (opts.parts.length + 1) * 6 : 0), opts.inch ? `Projektionsmethode 1 (ISO-E) · Maße in Zoll · Allgemeintoleranz ISO 2768-${['f', 'm', 'c', 'v'].includes(opts.generalTol) ? opts.generalTol : 'm'}` : `Projektionsmethode 1 (ISO-E) · Maße in mm · Allgemeintoleranz ISO 2768-${['f', 'm', 'c', 'v'].includes(opts.generalTol) ? opts.generalTol : 'm'}`, 'tbl', 'end');
 
+  if (opts.dimBreak) for (const k of Object.keys(G)) {
+    if (k === 'sheet') continue;
+    const tops = G[k].filter(x => /^<text [^>]*class="dtx/.test(x)).map(x => x.replace('class="dtx', 'class="brk dtx'));
+    G[k].push(...tops);
+  }
+  // line widths in mm on the sheet (ISO 128: wide for visible edges, narrow for everything else)
+  const lw = (v, def) => (Number.isFinite(+v) && +v > 0 ? Math.min(2, Math.max(0.05, +v)) : def);
+  const LW = { vis: lw(opts.lineVis, 0.5), hid: lw(opts.lineHid, 0.25), thin: lw(opts.lineThin, 0.18) };
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SW}mm" height="${SH}mm" viewBox="0 0 ${SW} ${SH}">
-<defs><marker id="ar" viewBox="0 0 10 4" refX="10" refY="2" markerUnits="userSpaceOnUse" markerWidth="2.5" markerHeight="1" orient="auto-start-reverse"><path d="M0,0 L10,2 L0,4 z" fill="#000"/></marker>
+<defs>${{
+  open: '<marker id="ar" viewBox="0 0 10 4" refX="10" refY="2" markerUnits="userSpaceOnUse" markerWidth="2.5" markerHeight="1" orient="auto-start-reverse" overflow="visible"><path d="M0,0 L10,2 L0,4" fill="none" stroke="#000" stroke-width=".7"/></marker>',
+  tick: '<marker id="ar" viewBox="-3 -3 6 6" refX="0" refY="0" markerUnits="userSpaceOnUse" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M-2,2 L2,-2" stroke="#000" stroke-width=".6"/></marker>',
+  dot: '<marker id="ar" viewBox="-3 -3 6 6" refX="0" refY="0" markerUnits="userSpaceOnUse" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><circle r="1.1" fill="#000"/></marker>',
+}[opts.arrow] || '<marker id="ar" viewBox="0 0 10 4" refX="10" refY="2" markerUnits="userSpaceOnUse" markerWidth="2.5" markerHeight="1" orient="auto-start-reverse"><path d="M0,0 L10,2 L0,4 z" fill="#000"/></marker>'}
 <pattern id="hatch" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width=".18"/></pattern></defs>
 <style>
-.vis{stroke:#000;stroke-width:.5;stroke-linecap:round}
-.hid{stroke:#000;stroke-width:.25;stroke-dasharray:2 1}
-.ctr{stroke:#000;stroke-width:.18;stroke-dasharray:6 1 1 1}
-.dim,.ext{stroke:#000;stroke-width:.18}
-.thr{stroke:#000;stroke-width:.18;stroke-dasharray:2 1}
+.vis{stroke:#000;stroke-width:${LW.vis};stroke-linecap:round}
+.hid{stroke:#000;stroke-width:${LW.hid};stroke-dasharray:2 1}
+.ctr{stroke:#000;stroke-width:${LW.thin};stroke-dasharray:6 1 1 1}
+.dim,.ext{stroke:#000;stroke-width:${LW.thin}}
+.thr{stroke:#000;stroke-width:${LW.thin};stroke-dasharray:2 1}
 .hit{stroke:#000;stroke-opacity:0;stroke-width:3;fill:none}
 .arrow2{marker-start:url(#ar);marker-end:url(#ar)}.arrow1{marker-end:url(#ar)}
 .hatch{fill:url(#hatch);stroke:none}.det line,.det path{vector-effect:non-scaling-stroke}.detc{fill:none;stroke:#000;stroke-width:.35}
 .tbl.hd{font-size:2.6px;font-weight:600;fill:#000}.tbv.sm{font-size:3px}
 .balloon{fill:#fff;stroke:#000;stroke-width:.3}.btx{font-family:'Segoe UI',Arial,sans-serif;font-size:4px;font-weight:600;text-anchor:middle}
-.cut{stroke:#000;stroke-width:.18;stroke-dasharray:8 1.5 1 1.5}.cutend{stroke:#000;stroke-width:.7}
+.cut{stroke:#000;stroke-width:${LW.thin};stroke-dasharray:8 1.5 1 1.5}.cutend{stroke:#000;stroke-width:.7}
 .secl{font-family:'Segoe UI',Arial,sans-serif;font-size:5px;font-weight:600;text-anchor:middle}.lbl.sec{font-size:3.5px;font-weight:600;font-style:normal}
 .txt,.lbl,.dtx,.tbl,.tbv{font-family:'Segoe UI',Arial,sans-serif;fill:#000}
-.lbl{font-size:3px;font-style:italic}.dtx{font-size:3.5px}.gm{font-size:2.7px}.tbl{font-size:2.2px;fill:#444}.tbv{font-size:3.5px}.tbv.big{font-size:5px;font-weight:600}
+.lbl{font-size:3px;font-style:italic}.dtx{font-size:3.5px}.dtx.tol{font-size:2.4px}.dtx.lim{font-size:3px}.gm{font-size:2.7px}.tbl{font-size:2.2px;fill:#444}.tbv{font-size:3.5px}.tbv.big{font-size:5px;font-weight:600}
 .tb,.frame{fill:none;stroke:#000;stroke-width:.35}
+.brk{paint-order:stroke;stroke:#fff;stroke-width:1.6px;stroke-linejoin:round;pointer-events:none}
 </style>
 <rect x="0" y="0" width="${SW}" height="${SH}" fill="#fff"/>
 <rect x="${margin}" y="10" width="${SW - margin - 10}" height="${SH - 20}" class="frame"/>
