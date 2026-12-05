@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "DXF 생성 중 …",
+ "Keine Kanten zum Exportieren.": "내보낼 모서리가 없습니다.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF 내보냄: 본체 {0}개, 선 {1}개",
+ "DXF-Export fehlgeschlagen:": "DXF 내보내기 실패:",
+ "Inhalt": "내용",
+ "Modell (Kanten im Raum)": "모델(공간의 모서리)",
+ "Aktuelle Ansicht (flach)": "현재 뷰(평면)",
+ "Verdeckte Kanten der Ansicht": "뷰의 숨은 모서리",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "체크한 본체가 내보내집니다. 미리 선택한 본체는 이미 체크되어 있습니다. 뷰는 보는 방향으로 원근 없이 계산되며, 숨은 모서리는 파선으로 VERDECKT 레이어에 들어갑니다. 치수는 밀리미터, 호는 짧은 직선입니다."
+}

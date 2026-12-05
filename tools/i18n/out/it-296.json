@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "Creazione del DXF …",
+ "Keine Kanten zum Exportieren.": "Nessuno spigolo da esportare.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF esportato: {0} corpi, {1} linee",
+ "DXF-Export fehlgeschlagen:": "Esportazione DXF non riuscita:",
+ "Inhalt": "Contenuto",
+ "Modell (Kanten im Raum)": "Modello (spigoli nello spazio)",
+ "Aktuelle Ansicht (flach)": "Vista attuale (piana)",
+ "Verdeckte Kanten der Ansicht": "Spigoli nascosti della vista",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "Vengono esportati i corpi spuntati; i corpi selezionati in precedenza sono già spuntati. La vista è calcolata nella direzione dello sguardo, senza prospettiva; gli spigoli nascosti vanno tratteggiati sul layer VERDECKT. Misure in millimetri, archi come brevi segmenti."
+}

@@ -33,7 +33,7 @@ import { describeEntity, entityPolys, translateEntity, rotateEntity, scaleEntity
 import { meshInertia, rotateInertia, zipStore, findCylinders } from './mesh.js';
 import { applyCorners, cornerPlan, curveCorner, filletCurves, chamferCurves, unbridge, bridgeRadius, meetLines } from './sketchcorner.js';
 import { chainOf, offsetEntities, offsetSide } from './sketchoffset.js';
-import { parseDXF, writeDXF } from './dxf.js';
+import { parseDXF, writeDXF, writeDXFLines } from './dxf.js';
 import { inkFromRGBA, traceImage, toSketch, toSVG, toEntities, quantize, inkOfColors, simplify as simplifyLine } from './trace.js';
 import { loadFonts, FONTS } from './fonts.js';
 import { solveSketch, lockedFields, sketchHandles, constraintFor, dimensionFor, dimBase, measure as measureDim, refKind, refEntity, CONSTRAINTS, GLYPH, DIM_KINDS } from './solver.js';
@@ -43,7 +43,7 @@ import { resolveProject, paramScope, evalExpr } from './params.js';
 import { ICONS } from './icons.js';
 import { getSettings, saveSettings, resetSettings, DEFAULTS, MOUSE_PRESETS, ACCENTS, DESIGNS, UI_FONTS, LOOK_KEYS, getProfiles, saveProfile, deleteProfile } from './settings.js';
 import { getBlob, putBlob, blobCount, loadBlobs, withBlobs, takeBlobs, igesToStep, stepToIges, meshToStep, cleanSlivers, onFullKernel, requestFullKernel, fullKernelReady, parseToolLibrary, convertCps } from './interop.js';
-import { makeDrawing, SHEETS, VIEWS as DRAW_VIEWS } from './drawing.js';
+import { makeDrawing, projectView, SHEETS, VIEWS as DRAW_VIEWS } from './drawing.js';
 import { bodyMatrix, hasAssembly, transformShape, JOINT_TYPES, JOINT_DOF, jointValues, jointFrame, jointMotion, LINK_KINDS, linkRatio } from './assembly.js';
 import { parsePointCloud, cloudBounds, cloudHeights } from './pointcloud.js';
 import { GEAR_KINDS, CHAINS, gearInfo } from './gears.js';
@@ -3373,7 +3373,7 @@ function toolbarTabs() {
     ];
     tabs['DIENSTPROGRAMME'] = [
       tgroup('ZEICHNUNG', tbtn('sheet', 'Zeichnung', openDrawing, '', 'Zeichnungsableitung (Ansichten, Bemaßung, Schriftfeld)')),
-      tgroup('EXPORT', tbtn('import', 'STEP', () => menuAction('step')), tbtn('import', 'IGES', () => menuAction('iges')), tbtn('import', 'STL', () => menuAction('stl'))),
+      tgroup('EXPORT', tbtn('import', 'STEP', () => menuAction('step')), tbtn('import', 'IGES', () => menuAction('iges')), tbtn('import', 'DXF', () => menuAction('dxf')), tbtn('import', 'STL', () => menuAction('stl'))),
       tgroup('VERWALTEN', tbtn('params', 'Parameter', () => select('params')), tbtn('spacemouse', 'SpaceMouse kalibrieren', () => openSmCalibration(), '', 'Nullpunkt, Totzone, Empfindlichkeit und Richtung der 3D-Maus'), tbtn('gear', 'Einstellungen', openSettings)),
       ADDINS(),
     ];
@@ -4380,6 +4380,65 @@ async function exportUrdfFile() {
   if (!r) return status('Kein Körper zum Exportieren.');
   download(`${safeName()}-${r.format === 'all' ? 'robot' : r.format}.zip`, zipStore(r.files), 'application/zip');
   status(`Roboterbeschreibung exportiert (${ROBOT_FORMATS[r.format]}): ${r.links} Körper, ${r.joints} bewegliche Gelenke – in Metern, die jetzige Stellung ist die Nullstellung${r.collision === 'hull' ? `; Kollision als konvexe Hülle (${r.hullFaces} statt ${r.meshFaces} Dreiecke)` : r.collision === 'box' ? '; Kollision als Quader' : ''}${r.defaulted ? `; ${r.defaulted} Körper ohne Werkstoff als Aluminium gerechnet` : ''}`);
+}
+
+// The open design as a DXF file: the edges of the model in space, or the view as it is on the screen (flat, seen
+// along the camera). The bodies that go into the file are ticked in the dialog; marked bodies are ticked from the start.
+function dxfLines(bodies, what, hidden) {
+  if (what !== 'view') {
+    const out = [];
+    for (const b of bodies) { const p = b.edges.attributes.position.array; for (let i = 0; i < p.length; i += 6) out.push({ a: [p[i], p[i + 1], p[i + 2]], b: [p[i + 3], p[i + 4], p[i + 5]] }); }
+    return out;
+  }
+  vp.camera.updateMatrixWorld();
+  const col = k => new THREE.Vector3().setFromMatrixColumn(vp.camera.matrixWorld, k).normalize().toArray();
+  const s = projectView(bodies, { dir: col(2), u: col(0), v: col(1) });
+  return [...s.vis.map(([a, b]) => ({ a, b })), ...(hidden ? s.hid.map(([a, b]) => ({ a, b, layer: 'VERDECKT' })) : [])];
+}
+function exportDxfFile() {
+  const asm = assemblyActive() ? state.project.assembly : null;
+  const all = getModel().bodies.filter(x => !state.hiddenBodies.has(x.id));
+  if (!all.length) return status('Kein Körper zum Exportieren.');
+  const marked = new Set(state.selBodies?.length ? state.selBodies : state.sel?.kind === 'body' ? [state.sel.id] : []);
+  const on = new Set(all.filter(b => !marked.size || marked.has(b.id)).map(b => b.id));
+  if (!on.size) all.forEach(b => on.add(b.id));
+  const vals = { what: localStorage.getItem('openfab.dxfWhat') === 'view' ? 'view' : 'model', hidden: localStorage.getItem('openfab.dxfHidden') === '1' };
+  const back = h('div', { class: 'modal-back' }), list = h('div', { style: 'max-height:min(40vh,320px);overflow:auto;display:grid;gap:2px;padding:4px 0' });
+  const close = () => back.remove();
+  const draw = () => list.replaceChildren(...all.map(b => h('label', { style: 'display:flex;gap:8px;align-items:center;cursor:pointer' },
+    h('input', { type: 'checkbox', checked: on.has(b.id), onchange: e => { e.target.checked ? on.add(b.id) : on.delete(b.id); } }), h('span', null, b.name))));
+  draw();
+  const run = () => {
+    const pick = all.filter(b => on.has(b.id));
+    if (!pick.length) return status('Kein Körper zum Exportieren.');
+    close();
+    try { localStorage.setItem('openfab.dxfWhat', vals.what); localStorage.setItem('openfab.dxfHidden', vals.hidden ? '1' : '0'); } catch { /* private mode */ }
+    status('DXF wird erzeugt …');
+    setTimeout(() => {
+      try {
+        const placed = pick.map(b => {
+          const M = asm ? bodyMatrix(asm, b.id, motionValues) : null;
+          return M && !M.equals(new THREE.Matrix4()) ? { ...b, geometry: b.geometry.clone().applyMatrix4(M), edges: b.edges.clone().applyMatrix4(M) } : b;
+        });
+        const lines = dxfLines(placed, vals.what, vals.hidden);
+        if (!lines.length) return status('Keine Kanten zum Exportieren.');
+        download(`${exportName(pick.length === 1 ? pick[0].name : '')}${vals.what === 'view' ? '_Ansicht' : ''}.dxf`, writeDXFLines(lines), 'application/dxf');
+        status(`DXF exportiert: ${pick.length} Körper, ${lines.length} Linien`);
+      } catch (err) { console.warn(err); status('DXF-Export fehlgeschlagen: ' + (err.message || err)); }
+    }, 30);
+  };
+  back.append(h('div', { class: 'modal', style: 'height:auto;width:min(440px,calc(100vw - 32px))' },
+    h('div', { class: 'modal-head' }, 'ALS DXF EXPORTIEREN', h('button', { onclick: close }, '✕')),
+    h('div', { style: 'padding:12px 16px;display:grid;gap:6px' },
+      row('Inhalt', sel([['model', 'Modell (Kanten im Raum)'], ['view', 'Aktuelle Ansicht (flach)']], vals.what, v => (vals.what = v))),
+      row('Verdeckte Kanten der Ansicht', chk(vals.hidden, v => (vals.hidden = v))),
+      h('div', { style: 'display:flex;gap:8px;align-items:center;margin-top:6px' }, h('b', { style: 'flex:1' }, 'Körper'),
+        h('button', { onclick: () => { all.forEach(b => on.add(b.id)); draw(); } }, 'Alle'), h('button', { onclick: () => { on.clear(); draw(); } }, 'Keine')),
+      list,
+      h('p', { class: 'hint' }, 'Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.')),
+    h('div', { class: 'modal-foot' }, h('button', { onclick: close }, 'Abbrechen'), h('button', { class: 'primary', onclick: run }, 'Exportieren'))));
+  back.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.body.append(back);
 }
 
 // A command script: a JSON file with the steps an agent would send, run one after the other –
@@ -15936,6 +15995,7 @@ function menuAction(act) {
   else if (act === 'example-design') loadExample('design');
   else if (act === 'gltf') exportGltfFile();
   else if (act === 'urdf') exportUrdfFile();
+  else if (act === 'dxf') exportDxfFile();
   else if (act === 'share') shareLinkCmd();
   else if (act === 'openlink') openLinkCmd();
   else if (act === 'nccompare') ncCompareFiles();

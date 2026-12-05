@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "DXF luodaan …",
+ "Keine Kanten zum Exportieren.": "Ei vietäviä särmiä.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF viety: {0} kappaletta, {1} viivaa",
+ "DXF-Export fehlgeschlagen:": "DXF-vienti epäonnistui:",
+ "Inhalt": "Sisältö",
+ "Modell (Kanten im Raum)": "Malli (särmät avaruudessa)",
+ "Aktuelle Ansicht (flach)": "Nykyinen näkymä (tasossa)",
+ "Verdeckte Kanten der Ansicht": "Näkymän piilosärmät",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "Valintaruudulla merkityt kappaleet viedään; etukäteen valitut kappaleet on jo merkitty. Näkymä lasketaan katselusuunnassa ilman perspektiiviä, piilosärmät tulevat katkoviivana tasolle VERDECKT. Mitat millimetreinä, kaaret lyhyinä suorina."
+}

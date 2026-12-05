@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "Tworzenie DXF …",
+ "Keine Kanten zum Exportieren.": "Brak krawędzi do eksportu.",
+ "DXF exportiert: {0} Körper, {1} Linien": "Wyeksportowano DXF: bryły: {0}, linie: {1}",
+ "DXF-Export fehlgeschlagen:": "Eksport DXF nie powiódł się:",
+ "Inhalt": "Zawartość",
+ "Modell (Kanten im Raum)": "Model (krawędzie w przestrzeni)",
+ "Aktuelle Ansicht (flach)": "Bieżący widok (płaski)",
+ "Verdeckte Kanten der Ansicht": "Krawędzie niewidoczne widoku",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "Eksportowane są zaznaczone na liście bryły; bryły wybrane wcześniej są już zaznaczone. Widok jest liczony w kierunku patrzenia, bez perspektywy; krawędzie niewidoczne trafiają linią kreskową na warstwę VERDECKT. Wymiary w milimetrach, łuki jako krótkie odcinki."
+}

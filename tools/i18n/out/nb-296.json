@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "DXF opprettes …",
+ "Keine Kanten zum Exportieren.": "Ingen kanter å eksportere.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF eksportert: {0} legemer, {1} linjer",
+ "DXF-Export fehlgeschlagen:": "DXF-eksport mislyktes:",
+ "Inhalt": "Innhold",
+ "Modell (Kanten im Raum)": "Modell (kanter i rommet)",
+ "Aktuelle Ansicht (flach)": "Gjeldende visning (flat)",
+ "Verdeckte Kanten der Ansicht": "Skjulte kanter i visningen",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "De avkryssede legemene eksporteres; legemer som var merket på forhånd, er allerede krysset av. Visningen beregnes i synsretningen uten perspektiv, skjulte kanter kommer stiplet på laget VERDECKT. Mål i millimeter, buer som korte rette linjer."
+}

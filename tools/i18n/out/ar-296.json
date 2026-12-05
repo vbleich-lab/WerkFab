@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "جارٍ إنشاء DXF …",
+ "Keine Kanten zum Exportieren.": "لا توجد حواف للتصدير.",
+ "DXF exportiert: {0} Körper, {1} Linien": "تم تصدير DXF: {0} أجسام، {1} خطوط",
+ "DXF-Export fehlgeschlagen:": "فشل تصدير DXF:",
+ "Inhalt": "المحتوى",
+ "Modell (Kanten im Raum)": "النموذج (الحواف في الفراغ)",
+ "Aktuelle Ansicht (flach)": "العرض الحالي (مسطح)",
+ "Verdeckte Kanten der Ansicht": "الحواف المخفية للعرض",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "تُصدَّر الأجسام المؤشَّر عليها؛ الأجسام المحددة مسبقًا مؤشَّر عليها بالفعل. يُحسب العرض في اتجاه النظر دون منظور، وتوضع الحواف المخفية بخط متقطع على الطبقة VERDECKT. القياسات بالمليمتر، والأقواس كخطوط مستقيمة قصيرة."
+}

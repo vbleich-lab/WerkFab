@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "Izrađuje se DXF …",
+ "Keine Kanten zum Exportieren.": "Nema bridova za izvoz.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF izvezen: tijela: {0}, linija: {1}",
+ "DXF-Export fehlgeschlagen:": "Izvoz DXF-a nije uspio:",
+ "Inhalt": "Sadržaj",
+ "Modell (Kanten im Raum)": "Model (bridovi u prostoru)",
+ "Aktuelle Ansicht (flach)": "Trenutni pogled (ravno)",
+ "Verdeckte Kanten der Ansicht": "Skriveni bridovi pogleda",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "Izvoze se označena tijela; tijela odabrana prije toga već su označena. Pogled se računa u smjeru gledanja bez perspektive, skriveni bridovi dolaze crtkano na sloj VERDECKT. Mjere u milimetrima, lukovi kao kratke dužine."
+}

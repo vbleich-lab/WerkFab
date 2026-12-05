@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "Criando DXF …",
+ "Keine Kanten zum Exportieren.": "Nenhuma aresta para exportar.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF exportado: {0} corpos, {1} linhas",
+ "DXF-Export fehlgeschlagen:": "Falha na exportação DXF:",
+ "Inhalt": "Conteúdo",
+ "Modell (Kanten im Raum)": "Modelo (arestas no espaço)",
+ "Aktuelle Ansicht (flach)": "Vista atual (plana)",
+ "Verdeckte Kanten der Ansicht": "Arestas ocultas da vista",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "São exportados os corpos assinalados; os corpos selecionados antes já estão assinalados. A vista é calculada na direção do olhar, sem perspectiva; as arestas ocultas ficam tracejadas na camada VERDECKT. Medidas em milímetros, arcos como retas curtas."
+}

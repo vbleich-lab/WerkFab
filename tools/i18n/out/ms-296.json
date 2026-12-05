@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "DXF sedang dicipta …",
+ "Keine Kanten zum Exportieren.": "Tiada tepi untuk dieksport.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF dieksport: {0} jasad, {1} garisan",
+ "DXF-Export fehlgeschlagen:": "Eksport DXF gagal:",
+ "Inhalt": "Kandungan",
+ "Modell (Kanten im Raum)": "Model (tepi dalam ruang)",
+ "Aktuelle Ansicht (flach)": "Paparan semasa (rata)",
+ "Verdeckte Kanten der Ansicht": "Tepi tersembunyi paparan",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "Jasad yang ditanda akan dieksport; jasad yang dipilih sebelum ini sudah ditanda. Paparan dikira mengikut arah pandangan tanpa perspektif, tepi tersembunyi diletakkan bergaris putus pada lapisan VERDECKT. Ukuran dalam milimeter, lengkok sebagai garis lurus pendek."
+}

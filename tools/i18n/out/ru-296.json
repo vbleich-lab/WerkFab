@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "Создаётся DXF …",
+ "Keine Kanten zum Exportieren.": "Нет рёбер для экспорта.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF экспортирован: тел: {0}, линий: {1}",
+ "DXF-Export fehlgeschlagen:": "Не удалось экспортировать DXF:",
+ "Inhalt": "Содержимое",
+ "Modell (Kanten im Raum)": "Модель (рёбра в пространстве)",
+ "Aktuelle Ansicht (flach)": "Текущий вид (плоский)",
+ "Verdeckte Kanten der Ansicht": "Невидимые рёбра вида",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "Экспортируются отмеченные тела; тела, выделенные заранее, уже отмечены. Вид рассчитывается по направлению взгляда без перспективы, невидимые рёбра попадают штриховой линией на слой VERDECKT. Размеры в миллиметрах, дуги — короткими отрезками."
+}

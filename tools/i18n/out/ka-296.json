@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "იქმნება DXF …",
+ "Keine Kanten zum Exportieren.": "ექსპორტისთვის წიბოები არ არის.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF ექსპორტირებულია: {0} სხეული, {1} ხაზი",
+ "DXF-Export fehlgeschlagen:": "DXF-ის ექსპორტი ვერ მოხერხდა:",
+ "Inhalt": "შინაარსი",
+ "Modell (Kanten im Raum)": "მოდელი (წიბოები სივრცეში)",
+ "Aktuelle Ansicht (flach)": "მიმდინარე ხედი (ბრტყელი)",
+ "Verdeckte Kanten der Ansicht": "ხედის დაფარული წიბოები",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "ექსპორტირდება მონიშნული სხეულები; წინასწარ არჩეული სხეულები უკვე მონიშნულია. ხედი გამოითვლება ხედვის მიმართულებით პერსპექტივის გარეშე, დაფარული წიბოები წყვეტილი ხაზით ხვდება შრეზე VERDECKT. ზომები მილიმეტრებში, რკალები მოკლე სწორი მონაკვეთებით."
+}

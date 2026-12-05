@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "Création du DXF …",
+ "Keine Kanten zum Exportieren.": "Aucune arête à exporter.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF exporté : {0} corps, {1} lignes",
+ "DXF-Export fehlgeschlagen:": "Échec de l’export DXF :",
+ "Inhalt": "Contenu",
+ "Modell (Kanten im Raum)": "Modèle (arêtes dans l’espace)",
+ "Aktuelle Ansicht (flach)": "Vue actuelle (à plat)",
+ "Verdeckte Kanten der Ansicht": "Arêtes cachées de la vue",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "Les corps cochés sont exportés ; les corps sélectionnés auparavant sont déjà cochés. La vue est calculée dans la direction du regard, sans perspective ; les arêtes cachées sont placées en pointillés sur le calque VERDECKT. Cotes en millimètres, arcs sous forme de courts segments droits."
+}

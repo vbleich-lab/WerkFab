@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "Израђује се DXF …",
+ "Keine Kanten zum Exportieren.": "Нема ивица за извоз.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF извезен: тела: {0}, линија: {1}",
+ "DXF-Export fehlgeschlagen:": "Извоз DXF-а није успео:",
+ "Inhalt": "Садржај",
+ "Modell (Kanten im Raum)": "Модел (ивице у простору)",
+ "Aktuelle Ansicht (flach)": "Тренутни поглед (равно)",
+ "Verdeckte Kanten der Ansicht": "Скривене ивице погледа",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "Извозе се означена тела; тела изабрана пре тога већ су означена. Поглед се рачуна у смеру гледања без перспективе, скривене ивице долазе испрекидано на слој VERDECKT. Мере у милиметрима, лукови као кратке дужи."
+}

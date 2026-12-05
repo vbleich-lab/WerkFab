@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "Tiek veidots DXF …",
+ "Keine Kanten zum Exportieren.": "Nav šķautņu eksportam.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF eksportēts: ķermeņi: {0}, līnijas: {1}",
+ "DXF-Export fehlgeschlagen:": "DXF eksports neizdevās:",
+ "Inhalt": "Saturs",
+ "Modell (Kanten im Raum)": "Modelis (šķautnes telpā)",
+ "Aktuelle Ansicht (flach)": "Pašreizējais skats (plakans)",
+ "Verdeckte Kanten der Ansicht": "Skata neredzamās šķautnes",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "Tiek eksportēti atzīmētie ķermeņi; iepriekš atlasītie ķermeņi jau ir atzīmēti. Skats tiek aprēķināts skatīšanās virzienā bez perspektīvas, neredzamās šķautnes nonāk ar raustītu līniju slānī VERDECKT. Izmēri milimetros, loki kā īsas taisnes."
+}

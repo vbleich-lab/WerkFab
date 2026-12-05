@@ -1,5 +1,9 @@
 # Änderungen
 
+## v1.0.0-rc.54 – 2026-12-05
+
+- **Export als DXF:** Datei → „Als DXF exportieren“ (auch in der Gruppe EXPORT) schreibt das offene Design als DXF-Datei – entweder das Modell mit seinen Kanten im Raum oder die aktuelle Ansicht flach, so wie sie auf dem Bildschirm steht. Bei der Ansicht lassen sich verdeckte Kanten mit ausgeben (gestrichelt, auf der Ebene VERDECKT). Welche Körper in die Datei kommen, wird im Dialog angehakt; vorher markierte Körper sind schon angehakt. Bögen werden als kurze Geraden geschrieben, die Ansicht ohne Perspektive gerechnet.
+
 ## v1.0.0-rc.53 – 2026-12-04
 
 - **3D-Ansicht: keine Nahtlinien mehr:** An Zylindern, Bohrungen, Kegeln und Verrundungen wird die Naht der Fläche nicht mehr als Strich längs über die Fläche gezeichnet. Zu sehen sind nur noch die echten Kanten – an einem Radius der Anfang und das Ende.

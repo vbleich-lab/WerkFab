@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "Vytváří se DXF …",
+ "Keine Kanten zum Exportieren.": "Žádné hrany k exportu.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF exportováno: těles {0}, čar {1}",
+ "DXF-Export fehlgeschlagen:": "Export DXF se nezdařil:",
+ "Inhalt": "Obsah",
+ "Modell (Kanten im Raum)": "Model (hrany v prostoru)",
+ "Aktuelle Ansicht (flach)": "Aktuální pohled (plochý)",
+ "Verdeckte Kanten der Ansicht": "Skryté hrany pohledu",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "Exportují se zaškrtnutá tělesa; tělesa vybraná předem jsou již zaškrtnuta. Pohled se počítá ve směru pohledu bez perspektivy, skryté hrany jdou čárkovaně do hladiny VERDECKT. Rozměry v milimetrech, oblouky jako krátké úsečky."
+}

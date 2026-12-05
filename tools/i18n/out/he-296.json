@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "יוצר DXF …",
+ "Keine Kanten zum Exportieren.": "אין קצוות לייצוא.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF יוצא: {0} גופים, {1} קווים",
+ "DXF-Export fehlgeschlagen:": "ייצוא DXF נכשל:",
+ "Inhalt": "תוכן",
+ "Modell (Kanten im Raum)": "מודל (קצוות במרחב)",
+ "Aktuelle Ansicht (flach)": "התצוגה הנוכחית (שטוחה)",
+ "Verdeckte Kanten der Ansicht": "קצוות נסתרים של התצוגה",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "מיוצאים הגופים המסומנים בתיבה; גופים שנבחרו מראש כבר מסומנים. התצוגה מחושבת בכיוון המבט ללא פרספקטיבה, קצוות נסתרים נכנסים בקו מקווקו לשכבה VERDECKT. מידות במילימטרים, קשתות כקווים ישרים קצרים."
+}

@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "DXF を作成中 …",
+ "Keine Kanten zum Exportieren.": "エクスポートするエッジがありません。",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF をエクスポートしました: ボディ {0}、線 {1}",
+ "DXF-Export fehlgeschlagen:": "DXF のエクスポートに失敗しました:",
+ "Inhalt": "内容",
+ "Modell (Kanten im Raum)": "モデル（空間内のエッジ）",
+ "Aktuelle Ansicht (flach)": "現在のビュー（平面）",
+ "Verdeckte Kanten der Ansicht": "ビューの隠れ線",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "チェックを付けたボディがエクスポートされます。事前に選択したボディには既にチェックが付いています。ビューは視線方向に透視なしで計算され、隠れ線は破線でレイヤー VERDECKT に入ります。寸法はミリメートル、円弧は短い直線になります。"
+}

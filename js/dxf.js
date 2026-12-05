@@ -157,3 +157,19 @@ export function writeDXF(entities) {
   out.push('0', 'ENDSEC', '0', 'EOF');
   return out.join('\n');
 }
+
+// Straight lines in space or in the plane: [{ a: [x, y, z?], b: [x, y, z?], layer }]. Lines on the layer VERDECKT
+// (hidden edges of a view) are dashed and grey.
+export function writeDXFLines(lines) {
+  const out = ['0', 'SECTION', '2', 'HEADER', '9', '$INSUNITS', '70', '4', '0', 'ENDSEC'];
+  const layers = [...new Set(['0', ...lines.map(l => l.layer || '0')])];
+  out.push('0', 'SECTION', '2', 'TABLES', '0', 'TABLE', '2', 'LTYPE', '70', '2',
+    '0', 'LTYPE', '2', 'CONTINUOUS', '70', '0', '3', 'Solid line', '72', '65', '73', '0', '40', '0',
+    '0', 'LTYPE', '2', 'DASHED', '70', '0', '3', 'Dashed __ __ __', '72', '65', '73', '2', '40', '3', '49', '2', '49', '-1',
+    '0', 'ENDTAB', '0', 'TABLE', '2', 'LAYER', '70', String(layers.length));
+  for (const l of layers) out.push('0', 'LAYER', '2', l, '70', '0', '62', l === 'VERDECKT' ? '8' : '7', '6', l === 'VERDECKT' ? 'DASHED' : 'CONTINUOUS');
+  out.push('0', 'ENDTAB', '0', 'ENDSEC', '0', 'SECTION', '2', 'ENTITIES');
+  for (const l of lines) out.push('0', 'LINE', '8', l.layer || '0', '10', r6(l.a[0]), '20', r6(l.a[1]), '30', r6(l.a[2] || 0), '11', r6(l.b[0]), '21', r6(l.b[1]), '31', r6(l.b[2] || 0));
+  out.push('0', 'ENDSEC', '0', 'EOF');
+  return out.join('\n');
+}

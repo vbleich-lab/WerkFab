@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "DXF wordt gemaakt …",
+ "Keine Kanten zum Exportieren.": "Geen randen om te exporteren.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF geëxporteerd: {0} lichamen, {1} lijnen",
+ "DXF-Export fehlgeschlagen:": "DXF-export mislukt:",
+ "Inhalt": "Inhoud",
+ "Modell (Kanten im Raum)": "Model (randen in de ruimte)",
+ "Aktuelle Ansicht (flach)": "Huidige weergave (vlak)",
+ "Verdeckte Kanten der Ansicht": "Verborgen randen van de weergave",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "De aangevinkte lichamen worden geëxporteerd; vooraf geselecteerde lichamen zijn al aangevinkt. De weergave wordt in de kijkrichting zonder perspectief berekend, verborgen randen komen gestreept op de laag VERDECKT. Maten in millimeters, bogen als korte rechte lijnen."
+}

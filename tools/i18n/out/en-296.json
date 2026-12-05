@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "Creating DXF …",
+ "Keine Kanten zum Exportieren.": "No edges to export.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF exported: {0} bodies, {1} lines",
+ "DXF-Export fehlgeschlagen:": "DXF export failed:",
+ "Inhalt": "Content",
+ "Modell (Kanten im Raum)": "Model (edges in space)",
+ "Aktuelle Ansicht (flach)": "Current view (flat)",
+ "Verdeckte Kanten der Ansicht": "Hidden edges of the view",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "The ticked bodies are exported; bodies selected beforehand are already ticked. The view is computed along the viewing direction without perspective, hidden edges go dashed onto the layer VERDECKT. Dimensions in millimetres, arcs as short straight lines."
+}

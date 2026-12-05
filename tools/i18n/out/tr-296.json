@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "DXF oluşturuluyor …",
+ "Keine Kanten zum Exportieren.": "Dışa aktarılacak kenar yok.",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF dışa aktarıldı: {0} gövde, {1} çizgi",
+ "DXF-Export fehlgeschlagen:": "DXF dışa aktarımı başarısız:",
+ "Inhalt": "İçerik",
+ "Modell (Kanten im Raum)": "Model (uzaydaki kenarlar)",
+ "Aktuelle Ansicht (flach)": "Geçerli görünüm (düz)",
+ "Verdeckte Kanten der Ansicht": "Görünümün gizli kenarları",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "İşaretli gövdeler dışa aktarılır; önceden seçilen gövdeler zaten işaretlidir. Görünüm bakış yönünde, perspektifsiz hesaplanır; gizli kenarlar kesikli olarak VERDECKT katmanına gelir. Ölçüler milimetre, yaylar kısa doğrular olarak."
+}

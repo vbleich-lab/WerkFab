@@ -1,0 +1,11 @@
+{
+ "DXF wird erzeugt …": "正在生成 DXF …",
+ "Keine Kanten zum Exportieren.": "没有可导出的边。",
+ "DXF exportiert: {0} Körper, {1} Linien": "DXF 已导出：{0} 个实体，{1} 条线",
+ "DXF-Export fehlgeschlagen:": "DXF 导出失败：",
+ "Inhalt": "内容",
+ "Modell (Kanten im Raum)": "模型（空间中的边）",
+ "Aktuelle Ansicht (flach)": "当前视图（平面）",
+ "Verdeckte Kanten der Ansicht": "视图的隐藏边",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.": "导出已勾选的实体；事先选中的实体已自动勾选。视图沿观察方向按无透视计算，隐藏边以虚线放在图层 VERDECKT 上。尺寸单位为毫米，圆弧以短直线表示。"
+}
