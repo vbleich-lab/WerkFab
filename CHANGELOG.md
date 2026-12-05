@@ -1,5 +1,12 @@
 # Änderungen
 
+## v1.0.0-rc.55 – 2026-12-05
+
+- **Export als DXF genauer:** Gerade Kanten werden als Linien geschrieben, Kreise und Bögen als echte Kreise und Bögen, alles andere als feiner Linienzug. In der Ansicht werden zusammenhängende Kanten zu einer geschlossenen Kontur verbunden (Bögen als Teil der Kontur); doppelte Kanten von Ober- und Unterseite fallen weg. Eine Ansicht, die bis auf einen Viertelgrad entlang einer Hauptachse schaut, gilt als genau diese Ansicht.
+- **Export als DXF: verdeckte Kanten abschaltbar:** Der Haken „Verdeckte Kanten“ gilt für Modell und Ansicht. Ohne Haken bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit Haken kommen die verdeckten Kanten der Ansicht gestrichelt auf die Ebene VERDECKT.
+- **Startseite:** „Zuletzt verwendet“ zeigt nur noch Designs, in denen etwas ist – leere, unbenannte Designs erscheinen nicht mehr.
+- **Schließen mit Nachfrage:** Beim Schließen eines Designs oder des Programms wird bei geänderten Designs gefragt, ob gespeichert werden soll (Speichern, Nicht speichern, Abbrechen). „Nicht speichern“ setzt ein gespeichertes Design auf seinen letzten Stand zurück; ein nie gespeichertes Design wird entfernt, eines ohne Änderungen (ein nur geöffnetes Beispiel) ohne Frage. Beim Bearbeiten wird weiter zwischengespeichert – nach einem Absturz ist der Arbeitsstand noch da. In der Online-Version fragt der Browser mit seiner eigenen Meldung.
+
 ## v1.0.0-rc.54 – 2026-12-05
 
 - **Export als DXF:** Datei → „Als DXF exportieren“ (auch in der Gruppe EXPORT) schreibt das offene Design als DXF-Datei – entweder das Modell mit seinen Kanten im Raum oder die aktuelle Ansicht flach, so wie sie auf dem Bildschirm steht. Bei der Ansicht lassen sich verdeckte Kanten mit ausgeben (gestrichelt, auf der Ebene VERDECKT). Welche Körper in die Datei kommen, wird im Dialog angehakt; vorher markierte Körper sind schon angehakt. Bögen werden als kurze Geraden geschrieben, die Ansicht ohne Perspektive gerechnet.

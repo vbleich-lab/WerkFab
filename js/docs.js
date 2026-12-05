@@ -37,11 +37,18 @@ export async function getDoc(id) {
   return req(d.transaction('docs').objectStore('docs').get(id));
 }
 
-// keeps the current state of a design (no new version)
-export async function storeCurrent(project, thumb) {
+// keeps the current state of a design while it is worked on (no new version). A design that was never saved by the
+// user is "temp"; one with changes since its last saved or opened state is "dirty" and keeps that state as "base",
+// so closing without saving can go back to it. opts.clean: the state the design was opened or saved with (JSON),
+// opts.keep: a new design that counts as saved (a copy made on purpose).
+export async function storeCurrent(project, thumb, opts = {}) {
   if (!project?.docId) return;
-  const old = (await getDoc(project.docId)) || { id: project.docId, versions: [], created: Date.now() };
-  const rec = { ...old, name: project.name, updated: Date.now(), current: JSON.stringify(project), ...(thumb ? { thumb } : {}) };
+  const had = await getDoc(project.docId);
+  const old = had || { id: project.docId, versions: [], created: Date.now(), temp: !opts.keep };
+  const cur = JSON.stringify(project);
+  const rec = { ...old, name: project.name, updated: Date.now(), current: cur, empty: !project.features?.length, ...(thumb ? { thumb } : {}) };
+  if (opts.clean != null && opts.clean !== cur && !rec.dirty) { rec.dirty = true; if (opts.clean) rec.base = opts.clean; }
+  if (rec.dirty && rec.base === cur) { rec.dirty = false; delete rec.base; }
   await tx('docs', 'readwrite', s => s.put(rec));
   mirrorSoon(rec.id, project);
   return rec;
@@ -50,10 +57,32 @@ export async function storeCurrent(project, thumb) {
 // "Speichern": a new version with a description
 export async function saveVersion(project, note, thumb) {
   const rec = await storeCurrent(project, thumb);
+  rec.temp = false; rec.dirty = false; delete rec.base;
   const v = (rec.versions.at(-1)?.v || 0) + 1;
   rec.versions = [...rec.versions, { v, date: Date.now(), note: note || '', thumb: thumb || rec.thumb || '' }];
   await tx(['docs', 'versions'], 'readwrite', (docs, vers) => { docs.put(rec); vers.put(rec.current, `${rec.id}@${v}`); });
   return v;
+}
+
+// closing without saving: a design that was never saved goes, any other one goes back to its last saved or opened
+// state. Answers the project it is back at, or null when the design is gone.
+export async function discardDoc(id) {
+  const rec = await getDoc(id);
+  if (!rec) return null;
+  if (rec.temp) { await deleteDoc(id); return null; }
+  if (rec.dirty && rec.base) {
+    const p = JSON.parse(rec.base);
+    Object.assign(rec, { current: rec.base, name: p.name || rec.name, empty: !p.features?.length, dirty: false });
+    delete rec.base;
+    await tx('docs', 'readwrite', s => s.put(rec));
+    await mirrorNow(id, p);
+  } else if (rec.dirty) { rec.dirty = false; await tx('docs', 'readwrite', s => s.put(rec)); }
+  return JSON.parse(rec.current);
+}
+// has the design anything in it? (designs stored before this was noted are looked into)
+export function hasModel(rec) {
+  if (rec.empty != null) return !rec.empty;
+  try { return JSON.parse(rec.current).features?.length > 0; } catch { return true; }
 }
 
 export async function loadCurrent(id) {

@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF יוצא: {0} גופים, {1} רכיבים",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "מיוצאים הגופים המסומנים בתיבה; גופים שנבחרו מראש כבר מסומנים. מעגלים וקשתות נשארים מעגלים וקשתות אמיתיים, קצוות מחוברים של התצוגה הופכים למתאר סגור אחד. ללא קצוות נסתרים נשאר רק מה שנראה מכיוון המבט הנוכחי; איתם הם נכנסים בתצוגה בקו מקווקו לשכבה VERDECKT. מידות במילימטרים."
+}

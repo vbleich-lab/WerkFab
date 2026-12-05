@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF viety: {0} kappaletta, {1} elementtiä",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "Valintaruudulla merkityt kappaleet viedään; etukäteen valitut kappaleet on jo merkitty. Ympyrät ja kaaret säilyvät oikeina ympyröinä ja kaarina, näkymän toisiinsa liittyvät särmät muodostavat suljetun ääriviivan. Ilman piilosärmiä jää vain se, mikä näkyy nykyisestä katselusuunnasta; piilosärmien kanssa ne tulevat näkymässä katkoviivana tasolle VERDECKT. Mitat millimetreinä."
+}

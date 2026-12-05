@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF 내보냄: 본체 {0}개, 요소 {1}개",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "체크한 본체가 내보내집니다. 미리 선택한 본체는 이미 체크되어 있습니다. 원과 호는 실제 원과 호로 유지되고, 뷰에서 이어진 모서리는 하나의 닫힌 윤곽이 됩니다. 숨은 모서리가 없으면 현재 보는 방향에서 보이는 것만 남고, 있으면 뷰에서 파선으로 VERDECKT 레이어에 들어갑니다. 치수는 밀리미터입니다."
+}

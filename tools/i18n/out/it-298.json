@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF esportato: {0} corpi, {1} elementi",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "Vengono esportati i corpi spuntati; i corpi selezionati in precedenza sono già spuntati. Cerchi e archi restano veri cerchi e archi, gli spigoli contigui della vista diventano un contorno chiuso. Senza spigoli nascosti resta solo ciò che si vede dalla direzione di vista attuale; con essi vanno tratteggiati sul layer VERDECKT nella vista. Misure in millimetri."
+}

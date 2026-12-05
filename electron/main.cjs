@@ -23,6 +23,7 @@ const MIME = {
 // one window only; a second start brings the first one to the front
 if (!app.requestSingleInstanceLock()) app.quit();
 
+let closeNow = false; // an update is being installed: the window closes without questions (changes stay in the store)
 function createWindow() {
   const win = new BrowserWindow({
     width: 1600, height: 960, minWidth: 1000, minHeight: 640,
@@ -31,6 +32,23 @@ function createWindow() {
     webPreferences: { contextIsolation: true, sandbox: true, spellcheck: false, preload: path.join(__dirname, 'preload.cjs') },
   });
   win.once('ready-to-show', () => { win.maximize(); win.show(); });
+  // closing: the page asks about unsaved designs first ('app:closing'), and answers whether the window may go.
+  // A page that does not answer within a moment (still loading, hung) does not keep the window open.
+  let mayClose = false, asking = null;
+  win.on('close', e => {
+    if (mayClose || closeNow || win.webContents.isCrashed()) return;
+    e.preventDefault();
+    if (asking) return;
+    asking = setTimeout(() => { mayClose = true; win.close(); }, 2500);
+    win.webContents.send('app:closing');
+  });
+  ipcMain.on('app:closing-ack', ev => { if (ev.sender === win.webContents && asking) { clearTimeout(asking); asking = true; } });
+  ipcMain.on('app:close', (ev, ok) => {
+    if (ev.sender !== win.webContents) return;
+    if (asking && asking !== true) clearTimeout(asking);
+    asking = null;
+    if (ok) { mayClose = true; win.close(); }
+  });
   // SpaceMouse (WebHID): Electron has no device chooser, so 3Dconnexion devices are
   // picked and allowed automatically; other HID devices stay blocked.
   const ses = win.webContents.session;
@@ -190,7 +208,7 @@ function setupUpdates(win) {
   updater.on('error', e => send('error', { message: String((e && e.message) || e).split('\n')[0].slice(0, 200) }));
   ipcMain.handle('update:check', () => updater.checkForUpdates().then(() => true).catch(() => false));
   ipcMain.handle('update:download', () => updater.downloadUpdate().then(() => true).catch(() => false));
-  ipcMain.handle('update:install', () => { updater.quitAndInstall(false, true); });
+  ipcMain.handle('update:install', () => { closeNow = true; updater.quitAndInstall(false, true); });
 }
 
 // ---------- AI agents: the Model Context Protocol on a local port ----------

@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF をエクスポートしました: ボディ {0}、要素 {1}",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "チェックを付けたボディがエクスポートされます。事前に選択したボディには既にチェックが付いています。円と円弧は本当の円と円弧のまま出力され、ビューのつながったエッジは 1 つの閉じた輪郭になります。隠れ線なしでは現在の視線方向から見える部分だけが残り、隠れ線ありではビューで破線としてレイヤー VERDECKT に入ります。寸法はミリメートルです。"
+}

@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "تم تصدير DXF: {0} أجسام، {1} عناصر",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "تُصدَّر الأجسام المؤشَّر عليها؛ الأجسام المحددة مسبقًا مؤشَّر عليها بالفعل. تبقى الدوائر والأقواس دوائر وأقواسًا حقيقية، وتصبح حواف العرض المتصلة محيطًا مغلقًا واحدًا. بدون الحواف المخفية يبقى فقط ما يُرى من اتجاه النظر الحالي؛ ومعها توضع في العرض بخط متقطع على الطبقة VERDECKT. القياسات بالمليمتر."
+}

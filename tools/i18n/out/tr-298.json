@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF dışa aktarıldı: {0} gövde, {1} öğe",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "İşaretli gövdeler dışa aktarılır; önceden seçilen gövdeler zaten işaretlidir. Daireler ve yaylar gerçek daire ve yay olarak kalır, görünümün birbirine bağlı kenarları kapalı bir kontur olur. Gizli kenarlar olmadan yalnızca şu anki bakış yönünden görünenler kalır; gizli kenarlarla bunlar görünümde kesikli olarak VERDECKT katmanına gelir. Ölçüler milimetre."
+}

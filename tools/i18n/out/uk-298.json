@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF експортовано: тіл: {0}, елементів: {1}",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "Експортуються позначені тіла; тіла, виділені заздалегідь, уже позначені. Кола й дуги залишаються справжніми колами й дугами, суміжні ребра вигляду утворюють замкнений контур. Без невидимих ребер залишається лише те, що видно з поточного напрямку погляду; з ними вони потрапляють у вигляді штриховою лінією на шар VERDECKT. Розміри в міліметрах."
+}

@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF ექსპორტირებულია: {0} სხეული, {1} ელემენტი",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "ექსპორტირდება მონიშნული სხეულები; წინასწარ არჩეული სხეულები უკვე მონიშნულია. წრეწირები და რკალები რჩება ნამდვილ წრეწირებად და რკალებად, ხედის ერთმანეთთან დაკავშირებული წიბოები ერთ ჩაკეტილ კონტურად იქცევა. დაფარული წიბოების გარეშე რჩება მხოლოდ ის, რაც მიმდინარე ხედვის მიმართულებიდან ჩანს; მათთან ერთად ისინი ხედში წყვეტილი ხაზით ხვდება შრეზე VERDECKT. ზომები მილიმეტრებში."
+}

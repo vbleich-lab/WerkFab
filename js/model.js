@@ -2199,8 +2199,9 @@ function viewMesh(shape, K) {
 }
 let meshCopies = 0;
 export const meshCopyCount = () => meshCopies;
-export function meshBody(shape, K = activeKernel()) {
-  const m = viewMesh(shape, K);
+// tess: [linear, angular] tolerance of its own (an export that wants finer curves than the view shows)
+export function meshBody(shape, K = activeKernel(), tess = null) {
+  const m = tess ? K.mesh(shape, ...tess) : viewMesh(shape, K);
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(m.vertices, 3));
   g.setAttribute('normal', new THREE.Float32BufferAttribute(m.normals, 3));
@@ -2590,6 +2591,8 @@ export function edgeRefMatches(body, edgeIndex, refs) {
 }
 
 // the kernel that built a shape (OpenCascade shapes carry `wrapped`)
+// a body with finer triangles and edge points than the view (the shape itself stays)
+export const fineBody = (b, tess = [0.002, 0.05]) => ({ ...b, ...meshBody(b.shape, kernelOf(b.shape), tess) });
 const kernelOf = shape => (shape && !shape.wrapped && shape.kernel ? getKernel(shape.kernel) : occKernel);
 
 // Pairs of bodies whose boxes come closer than tol (mm): a sweep along X over the boxes sorted by their lower

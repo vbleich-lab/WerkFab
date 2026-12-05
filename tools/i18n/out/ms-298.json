@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF dieksport: {0} jasad, {1} elemen",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "Jasad yang ditanda akan dieksport; jasad yang dipilih sebelum ini sudah ditanda. Bulatan dan lengkok kekal sebagai bulatan dan lengkok sebenar, tepi paparan yang bersambung menjadi satu kontur tertutup. Tanpa tepi tersembunyi, hanya yang kelihatan dari arah pandangan semasa yang tinggal; dengan tepi tersembunyi, ia diletakkan bergaris putus pada lapisan VERDECKT dalam paparan. Ukuran dalam milimeter."
+}

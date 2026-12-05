@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF eksportert: {0} legemer, {1} elementer",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "De avkryssede legemene eksporteres; legemer som var merket på forhånd, er allerede krysset av. Sirkler og buer forblir ekte sirkler og buer, sammenhengende kanter i visningen blir én lukket kontur. Uten skjulte kanter blir bare det som kan ses fra gjeldende synsretning; med dem kommer de stiplet på laget VERDECKT i visningen. Mål i millimeter."
+}

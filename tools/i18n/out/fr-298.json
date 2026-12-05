@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF exporté : {0} corps, {1} éléments",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "Les corps cochés sont exportés ; les corps sélectionnés auparavant sont déjà cochés. Les cercles et les arcs restent de vrais cercles et arcs, les arêtes de la vue qui se suivent forment un contour fermé. Sans arêtes cachées, il ne reste que ce qui est visible depuis la direction de vue actuelle ; avec elles, elles sont placées en pointillés sur le calque VERDECKT dans la vue. Cotes en millimètres."
+}

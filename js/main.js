@@ -21,7 +21,7 @@ import * as MS from './measure.js';
 import { meshTopo, meshElement } from './meshmeasure.js';
 import { findHoles } from './holefind.js';
 import { THREAD_SIZES, shapeDistance, meshBody, exportGeometry, setViewTessellation, viewTessellation } from './model.js';
-import { dropMissingFileSnaps, sheetBase, regenerate, regenerateAsync, estimateRegen, featureKey, sketchVisual, edgeMidpoint, edgeRefMatches, exportSTEP, bodyProps, interference, interferenceAsync, boxPairs, contactAsync, FEATURE_TYPES, OPS, SOLID_SOURCES, cylinderInfo, cylinderFaces, projectGeometry, clearTimelineCache, dropWaitingSnaps, profileItems } from './model.js';
+import { dropMissingFileSnaps, sheetBase, regenerate, regenerateAsync, estimateRegen, featureKey, sketchVisual, edgeMidpoint, edgeRefMatches, exportSTEP, bodyProps, interference, interferenceAsync, boxPairs, contactAsync, FEATURE_TYPES, OPS, SOLID_SOURCES, cylinderInfo, cylinderFaces, projectGeometry, clearTimelineCache, dropWaitingSnaps, profileItems, fineBody } from './model.js';
 import { Sketcher } from './sketcher.js';
 import { buildHeightmap, cornerOf } from './heightmap.js';
 import { generateSetup, stockTopAt, stockBotAt, opHeights, originOf, originLabel, orientationLabel, OP_TYPES, DRILL_CYCLES, ORIGINS, MULTI_OPS, AXIS_MODES, SWARF_OPS, multiAxisOn, pivotOf, TOOL_TYPES, ORIENTATIONS, RAPID_FEED, setupMatrix, sketchHorizontalIn, OPS_3D, PROBE_MODES, MANUAL_KINDS, PATTERN_KINDS, orderByTool, opCells, toolBase, STOCK_MODES, STOCK_MATERIALS, BOUNDARY_MODES, setupBodies, heightSpec, HEIGHT_KEYS, HEIGHT_FROM, applyCutData, serialNumbers, serialText, FIT_OPS, fitOffset } from './cam.js';
@@ -33,7 +33,8 @@ import { describeEntity, entityPolys, translateEntity, rotateEntity, scaleEntity
 import { meshInertia, rotateInertia, zipStore, findCylinders } from './mesh.js';
 import { applyCorners, cornerPlan, curveCorner, filletCurves, chamferCurves, unbridge, bridgeRadius, meetLines } from './sketchcorner.js';
 import { chainOf, offsetEntities, offsetSide } from './sketchoffset.js';
-import { parseDXF, writeDXF, writeDXFLines } from './dxf.js';
+import { parseDXF, writeDXF, writeDXFEntities } from './dxf.js';
+import { dxfEntities } from './dxfout.js';
 import { inkFromRGBA, traceImage, toSketch, toSVG, toEntities, quantize, inkOfColors, simplify as simplifyLine } from './trace.js';
 import { loadFonts, FONTS } from './fonts.js';
 import { solveSketch, lockedFields, sketchHandles, constraintFor, dimensionFor, dimBase, measure as measureDim, refKind, refEntity, CONSTRAINTS, GLYPH, DIM_KINDS } from './solver.js';
@@ -43,7 +44,7 @@ import { resolveProject, paramScope, evalExpr } from './params.js';
 import { ICONS } from './icons.js';
 import { getSettings, saveSettings, resetSettings, DEFAULTS, MOUSE_PRESETS, ACCENTS, DESIGNS, UI_FONTS, LOOK_KEYS, getProfiles, saveProfile, deleteProfile } from './settings.js';
 import { getBlob, putBlob, blobCount, loadBlobs, withBlobs, takeBlobs, igesToStep, stepToIges, meshToStep, cleanSlivers, onFullKernel, requestFullKernel, fullKernelReady, parseToolLibrary, convertCps } from './interop.js';
-import { makeDrawing, projectView, SHEETS, VIEWS as DRAW_VIEWS } from './drawing.js';
+import { makeDrawing, SHEETS, VIEWS as DRAW_VIEWS } from './drawing.js';
 import { bodyMatrix, hasAssembly, transformShape, JOINT_TYPES, JOINT_DOF, jointValues, jointFrame, jointMotion, LINK_KINDS, linkRatio } from './assembly.js';
 import { parsePointCloud, cloudBounds, cloudHeights } from './pointcloud.js';
 import { GEAR_KINDS, CHAINS, gearInfo } from './gears.js';
@@ -69,7 +70,7 @@ import { parseSTL, parseOBJ, weld as meshWeld, decodeMesh, encodeMesh, applyMatr
 // analysis results are cached per mesh object
 const meshMemo = (fn, wm = new WeakMap()) => m => { if (!wm.has(m)) wm.set(m, fn(m)); return wm.get(m); };
 const meshStats = meshMemo(meshStatsRaw), meshOpenEdges = meshMemo(meshOpenEdgesRaw);
-import { listDocs, storeCurrent, saveVersion, loadCurrent, loadVersion, renameDoc, deleteDoc, thumbnail, folderSupported, folderInfo, initFolder, unlockFolder, setFolder, syncFolder, flushFolder } from './docs.js';
+import { listDocs, getDoc, discardDoc, hasModel, storeCurrent, saveVersion, loadCurrent, loadVersion, renameDoc, deleteDoc, thumbnail, folderSupported, folderInfo, initFolder, unlockFolder, setFolder, syncFolder, flushFolder } from './docs.js';
 
 const $ = s => document.querySelector(s);
 
@@ -3625,7 +3626,7 @@ async function saveBodyCopyAs(bodies) {
       project.bodyMeta ||= {};
       project.bodyMeta[f.id] = { ...(meta ? JSON.parse(JSON.stringify(meta)) : {}), name: bodyName(b) };
     }
-    await storeCurrent(migrate(project));
+    await storeCurrent(migrate(project), undefined, { keep: true });
     if (dataOpen) renderDataPanel();
     status(`Kopie als Design „${project.name}“ gespeichert – zu öffnen im Datenpanel.`);
   } catch (err) {
@@ -4385,15 +4386,15 @@ async function exportUrdfFile() {
 // The open design as a DXF file: the edges of the model in space, or the view as it is on the screen (flat, seen
 // along the camera). The bodies that go into the file are ticked in the dialog; marked bodies are ticked from the start.
 function dxfLines(bodies, what, hidden) {
-  if (what !== 'view') {
-    const out = [];
-    for (const b of bodies) { const p = b.edges.attributes.position.array; for (let i = 0; i < p.length; i += 6) out.push({ a: [p[i], p[i + 1], p[i + 2]], b: [p[i + 3], p[i + 4], p[i + 5]] }); }
-    return out;
-  }
   vp.camera.updateMatrixWorld();
-  const col = k => new THREE.Vector3().setFromMatrixColumn(vp.camera.matrixWorld, k).normalize().toArray();
-  const s = projectView(bodies, { dir: col(2), u: col(0), v: col(1) });
-  return [...s.vis.map(([a, b]) => ({ a, b })), ...(hidden ? s.hid.map(([a, b]) => ({ a, b, layer: 'VERDECKT' })) : [])];
+  // a view that looks along a main axis to within a quarter of a degree is taken as exactly that view: otherwise
+  // the upper and the lower rim of every wall would lie a hair apart and no outline would close
+  const snap = v => { const i = v.findIndex(c => Math.abs(c) > 0.99999); return i < 0 ? v : v.map((c, j) => (j === i ? Math.sign(c) : 0)); };
+  const col = k => snap(new THREE.Vector3().setFromMatrixColumn(vp.camera.matrixWorld, k).normalize().toArray());
+  // curves finer than the view shows them: the points lie on the edges, circles and arcs are found from them
+  const fine = bodies.map(b => { try { return { ...fineBody(b), M: b.M }; } catch { return b; } })
+    .map(b => (b.M ? { ...b, geometry: b.geometry.clone().applyMatrix4(b.M), edges: b.edges.clone().applyMatrix4(b.M) } : b));
+  return dxfEntities(fine, what === 'view' ? { view: { dir: col(2), u: col(0), v: col(1) }, hidden } : { dir: col(2), hidden });
 }
 function exportDxfFile() {
   const asm = assemblyActive() ? state.project.assembly : null;
@@ -4418,12 +4419,12 @@ function exportDxfFile() {
       try {
         const placed = pick.map(b => {
           const M = asm ? bodyMatrix(asm, b.id, motionValues) : null;
-          return M && !M.equals(new THREE.Matrix4()) ? { ...b, geometry: b.geometry.clone().applyMatrix4(M), edges: b.edges.clone().applyMatrix4(M) } : b;
+          return M && !M.equals(new THREE.Matrix4()) ? { ...b, M } : b;
         });
         const lines = dxfLines(placed, vals.what, vals.hidden);
         if (!lines.length) return status('Keine Kanten zum Exportieren.');
-        download(`${exportName(pick.length === 1 ? pick[0].name : '')}${vals.what === 'view' ? '_Ansicht' : ''}.dxf`, writeDXFLines(lines), 'application/dxf');
-        status(`DXF exportiert: ${pick.length} Körper, ${lines.length} Linien`);
+        download(`${exportName(pick.length === 1 ? pick[0].name : '')}${vals.what === 'view' ? '_Ansicht' : ''}.dxf`, writeDXFEntities(lines), 'application/dxf');
+        status(`DXF exportiert: ${pick.length} Körper, ${lines.length} Elemente`);
       } catch (err) { console.warn(err); status('DXF-Export fehlgeschlagen: ' + (err.message || err)); }
     }, 30);
   };
@@ -4431,11 +4432,11 @@ function exportDxfFile() {
     h('div', { class: 'modal-head' }, 'ALS DXF EXPORTIEREN', h('button', { onclick: close }, '✕')),
     h('div', { style: 'padding:12px 16px;display:grid;gap:6px' },
       row('Inhalt', sel([['model', 'Modell (Kanten im Raum)'], ['view', 'Aktuelle Ansicht (flach)']], vals.what, v => (vals.what = v))),
-      row('Verdeckte Kanten der Ansicht', chk(vals.hidden, v => (vals.hidden = v))),
+      row('Verdeckte Kanten', chk(vals.hidden, v => (vals.hidden = v))),
       h('div', { style: 'display:flex;gap:8px;align-items:center;margin-top:6px' }, h('b', { style: 'flex:1' }, 'Körper'),
         h('button', { onclick: () => { all.forEach(b => on.add(b.id)); draw(); } }, 'Alle'), h('button', { onclick: () => { on.clear(); draw(); } }, 'Keine')),
       list,
-      h('p', { class: 'hint' }, 'Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Die Ansicht wird in Blickrichtung ohne Perspektive gerechnet, verdeckte Kanten kommen gestrichelt auf die Ebene VERDECKT. Maße in Millimetern, Bögen als kurze Geraden.')),
+      h('p', { class: 'hint' }, 'Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.')),
     h('div', { class: 'modal-foot' }, h('button', { onclick: close }, 'Abbrechen'), h('button', { class: 'primary', onclick: run }, 'Exportieren'))));
   back.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   document.body.append(back);
@@ -5378,7 +5379,7 @@ async function importFusionTimeline(doc, fileName) {
     cleanSnap.set(state.project.docId, '');
     fitView();
     renderDocTabs();
-    storeCurrent(state.project, docThumb()).catch(() => {});
+    keepDoc(state.project, docThumb()).catch(() => {});
     fusionReport(doc, rows, drift);
   } catch (err) {
     state.project.features = accepted;
@@ -17591,6 +17592,72 @@ const cleanSnap = new Map(); // docId -> project JSON at the last save/open (for
 let dataOpen = false, dataFilter = '', versionsOf = null;
 
 const docThumb = () => thumbnail(vp.renderer, vp.scene, vp.camera, isDark() ? '#2a323b' : '#e4e9ee');
+// the open design goes to the store while it is worked on; whether it differs from the state it was opened or saved
+// with is noted there (asked about when it is closed). dropped: designs just closed without saving – not stored again.
+const dropped = new Set(), dirtyIds = new Set();
+async function keepDoc(p, thumb) {
+  if (!p?.docId || dropped.has(p.docId)) return;
+  const rec = await storeCurrent(p, thumb, { clean: cleanSnap.get(p.docId) });
+  if (rec) { if (rec.dirty) dirtyIds.add(rec.id); else dirtyIds.delete(rec.id); }
+  return rec;
+}
+// "Save the changes?" – answers 'save', 'no' or 'cancel'
+function askSave(name) {
+  return new Promise(resolve => {
+    const back = h('div', { class: 'modal-back' });
+    const done = v => { back.remove(); resolve(v); };
+    const yes = h('button', { class: 'primary', onclick: () => done('save') }, 'Speichern');
+    back.append(h('div', { class: 'modal', style: 'height:auto;width:min(460px,calc(100vw - 32px))' },
+      h('div', { class: 'modal-head' }, 'Änderungen speichern?'.toUpperCase(), h('button', { onclick: () => done('cancel') }, '✕')),
+      h('div', { style: 'padding:14px 16px' }, h('p', { style: 'margin:0' }, `„${name || 'Unbenannt'}“ wurde geändert. Sollen die Änderungen gespeichert werden?`)),
+      h('div', { class: 'modal-foot' }, h('button', { onclick: () => done('cancel') }, 'Abbrechen'), h('button', { onclick: () => done('no') }, 'Nicht speichern'), yes)));
+    back.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') done('cancel'); });
+    document.body.append(back);
+    yes.focus();
+  });
+}
+// Before a design is closed: changed designs are asked about, a design that was never saved and has no changes goes
+// without a question. Answers false (stay open), true (kept as it is), or { project } – what it went back to
+// (null: the design is gone).
+async function settleDoc(id) {
+  const active = id === state.project.docId;
+  if (active) { clearTimeout(storeTimer); await keepDoc(state.project, docThumb()).catch(() => {}); }
+  const rec = await getDoc(id).catch(() => null);
+  if (!rec) return true;
+  const drop = async () => { dropped.add(id); dirtyIds.delete(id); return { project: await discardDoc(id) }; };
+  if (!rec.dirty || (rec.temp && rec.empty)) return rec.temp ? drop() : true;
+  const a = await askSave(rec.name);
+  if (a === 'cancel') return false;
+  if (a === 'no') return drop();
+  await saveVersion(active ? state.project : JSON.parse(rec.current), '', active ? docThumb() : rec.thumb);
+  dirtyIds.delete(id);
+  if (active) cleanSnap.set(id, JSON.stringify(state.project));
+  return true;
+}
+// Before the program closes: every open design in turn. false: the user cancelled, the program stays open.
+async function settleAll() {
+  for (const t of [...openTabs]) {
+    const active = t.id === state.project.docId, r = await settleDoc(t.id);
+    if (r === false) return false;
+    if (r === true) continue;
+    if (!active) { if (!r.project) { openTabs = openTabs.filter(x => x.id !== t.id); saveTabs(); } dropped.delete(t.id); continue; }
+    // the open design: what the next start finds is the state it went back to, or an empty design
+    if (r.project) { r.project.docId = t.id; cleanSnap.delete(t.id); dropped.delete(t.id); setProject(migrate(r.project)); cleanSnap.set(t.id, JSON.stringify(state.project)); }
+    else { openTabs = openTabs.filter(x => x.id !== t.id); const p = freshProject(); p.docId = uid('doc'); setProject(p); addTab(state.project); cleanSnap.set(p.docId, JSON.stringify(state.project)); }
+    renderDocTabs();
+  }
+  await flushFolder().catch(() => {});
+  return true;
+}
+// the desktop app asks before its window closes; a browser can only show its own question
+window.werkfabApp?.closing?.on(async () => {
+  window.werkfabApp.closing.ack();
+  let ok = true;
+  try { ok = await settleAll(); } catch (err) { console.warn(err); }
+  window.werkfabApp.closing.done(ok);
+});
+if (!window.werkfabApp?.closing) addEventListener('beforeunload', e => { if (dirtyIds.size) { e.preventDefault(); e.returnValue = ''; } });
+
 function ensureDocId(p) { if (!p.docId) p.docId = uid('doc'); return p.docId; }
 function addTab(p) {
   if (!p?.docId) return;
@@ -17604,9 +17671,9 @@ let storeTimer = 0;
 onChange(reason => {
   if (!state.project?.docId) return;
   clearTimeout(storeTimer);
-  storeTimer = setTimeout(() => storeCurrent(state.project).then(() => { if (dataOpen) renderDataPanel(); }).catch(() => {}), reason === 'load' ? 50 : 1200);
+  storeTimer = setTimeout(() => keepDoc(state.project).then(() => { if (dataOpen) renderDataPanel(); }).catch(() => {}), reason === 'load' ? 50 : 1200);
 });
-addEventListener('visibilitychange', () => { if (document.hidden && state.project?.docId) storeCurrent(state.project, docThumb()).then(flushFolder).catch(() => {}); });
+addEventListener('visibilitychange', () => { if (document.hidden && state.project?.docId) keepDoc(state.project, docThumb()).then(flushFolder).catch(() => {}); });
 // ----- where the designs are stored: in the program's own store, or as files in a folder of the computer -----
 const folderReady = initFolder().then(async f => { if (f.state === 'ok') await syncFolder(state.project?.docId).catch(() => {}); if (dataOpen) renderDataPanel(); });
 function folderReport(r) {
@@ -17617,7 +17684,7 @@ async function chooseFolder() {
   if (!folderSupported()) return status('Dieser Browser kann keinen Ordner als Speicherort verwenden – in der WerkFab-App, in Chrome oder in Edge geht es.');
   let hd;
   try { hd = await window.showDirectoryPicker({ mode: 'readwrite', id: 'werkfab-designs' }); } catch { return; }
-  if (state.project?.docId) await storeCurrent(state.project, docThumb()).catch(() => {});
+  if (state.project?.docId) await keepDoc(state.project, docThumb()).catch(() => {});
   await setFolder(hd);
   const r = await syncFolder(state.project?.docId);
   await renderDataPanel();
@@ -17637,7 +17704,7 @@ async function reconnectFolder() {
   folderReport(r);
 }
 async function refreshFolder() {
-  if (state.project?.docId) await storeCurrent(state.project, docThumb()).catch(() => {});
+  if (state.project?.docId) await keepDoc(state.project, docThumb()).catch(() => {});
   const r = await syncFolder(state.project?.docId);
   await renderDataPanel();
   folderReport(r);
@@ -17660,7 +17727,7 @@ function storageRow() {
 
 async function openAsNewDoc(project) {
   closeStart();
-  if (state.project?.docId) await storeCurrent(state.project, docThumb()).catch(() => {});
+  if (state.project?.docId) await keepDoc(state.project, docThumb()).catch(() => {});
   project.docId = uid('doc');
   closeModes();
   setProject(project);
@@ -17675,11 +17742,13 @@ function newDoc() { openAsNewDoc(freshProject()); }
 async function switchDoc(id) {
   if (!id || id === state.project.docId) return;
   closeStart();
-  await storeCurrent(state.project, docThumb()).catch(() => {});
+  await keepDoc(state.project, docThumb()).catch(() => {});
   const p = await loadCurrent(id);
   if (!p) { openTabs = openTabs.filter(t => t.id !== id); saveTabs(); renderDocTabs(); return status('Design nicht gefunden.'); }
   closeModes();
   p.docId = id;
+  dropped.delete(id);
+  cleanSnap.delete(id);
   setProject(migrate(p));
   addTab(state.project);
   cleanSnap.set(id, JSON.stringify(state.project));
@@ -17735,14 +17804,15 @@ addEventListener('hashchange', () => openSharedFromAddress());
 
 async function closeDoc(id) {
   const t = openTabs.find(x => x.id === id);
-  if (id === state.project.docId) await storeCurrent(state.project, docThumb()).catch(() => {});
+  const kept = await settleDoc(id);
+  if (kept === false) return;
   openTabs = openTabs.filter(x => x.id !== id);
   saveTabs();
   if (id === state.project.docId) {
     if (openTabs.length) await switchDoc(openTabs[openTabs.length - 1].id); else newDoc();
   }
   renderDocTabs();
-  if (t) status(`„${t.name}“ geschlossen – im Datenpanel weiterhin vorhanden`);
+  if (t) status(kept === true || kept.project ? `„${t.name}“ geschlossen – im Datenpanel weiterhin vorhanden` : `„${t.name}“ geschlossen`);
 }
 
 async function saveVersionCmd() {
@@ -17776,7 +17846,7 @@ function renderDocTabs() {
   const nameEl = $('#projectName');
   wrap.replaceChildren(...openTabs.map(t => {
     const active = t.id === state.project.docId;
-    const dirty = active && cleanSnap.has(t.id) && cleanSnap.get(t.id) !== JSON.stringify(state.project);
+    const dirty = dirtyIds.has(t.id) || (active && cleanSnap.has(t.id) && cleanSnap.get(t.id) !== JSON.stringify(state.project));
     const tab = h('div', { class: 'doc-tab' + (active ? ' on' : ''), title: active ? 'Aktives Design (Name anklicken zum Umbenennen)' : t.name, onclick: () => switchDoc(t.id),
       onauxclick: e => { if (e.button === 1) closeDoc(t.id); } },
     h('span', { class: 'doc-dot' + (dirty ? ' dirty' : '') }),
@@ -17798,7 +17868,7 @@ function ago(ts) {
 async function toggleData(on = !dataOpen) {
   dataOpen = on;
   $('#dataBtn').classList.toggle('on', on);
-  if (on && state.project?.docId) await storeCurrent(state.project, docThumb()).catch(() => {});
+  if (on && state.project?.docId) await keepDoc(state.project, docThumb()).catch(() => {});
   renderDataPanel();
 }
 
@@ -17817,7 +17887,7 @@ async function renderDataPanel() {
     const menu = e => { e.preventDefault(); e.stopPropagation(); ctxMenu(e.clientX, e.clientY, [
       { label: 'Öffnen', onclick: () => openTabFor(d.id) },
       { label: 'Umbenennen', onclick: async () => { const v = await askValue('Neuer Name', d.name); if (!v?.trim()) return; if (active) commit(p => (p.name = v.trim()), 'meta'); else await renameDoc(d.id, v.trim()); const t = openTabs.find(x => x.id === d.id); if (t) { t.name = v.trim(); saveTabs(); } renderDocTabs(); renderDataPanel(); } },
-      { label: 'Duplizieren', onclick: async () => { const p = await loadCurrent(d.id); if (!p) return; p.docId = uid('doc'); p.name += ' (Kopie)'; await storeCurrent(p, d.thumb); renderDataPanel(); } },
+      { label: 'Duplizieren', onclick: async () => { const p = await loadCurrent(d.id); if (!p) return; p.docId = uid('doc'); p.name += ' (Kopie)'; await storeCurrent(p, d.thumb, { keep: true }); renderDataPanel(); } },
       { label: `Versionen (${d.versions?.length || 0})`, disabled: !d.versions?.length, onclick: () => { versionsOf = versionsOf === d.id ? null : d.id; renderDataPanel(); } },
       { label: 'Exportieren (.ofab)', onclick: async () => { const p = await loadCurrent(d.id); if (p) download(`${(p.name || 'design').replace(/[^\w\-äöüÄÖÜß ]+/g, '_')}.ofab`, JSON.stringify(withBlobs(p), null, 1), 'application/json'); } },
       { sep: true },
@@ -17919,9 +17989,10 @@ async function openStart() {
   page.append(left, right);
   $('#app').append(page);
   page.focus();
-  if (state.project?.docId) await storeCurrent(state.project, docThumb()).catch(() => {});
+  if (state.project?.docId) await keepDoc(state.project, docThumb()).catch(() => {});
   let docs = [];
-  try { docs = await listDocs(); } catch { /* IndexedDB unavailable */ }
+  // only designs with something in them: an empty design that was merely opened is not worth a card
+  try { docs = (await listDocs()).filter(hasModel); } catch { /* IndexedDB unavailable */ }
   if (startEl !== page) return;
   const draw = () => {
     const q = search.value.trim().toLowerCase();
@@ -20179,7 +20250,7 @@ function openPostDialog(saved = null) {
   addTab(state.project);
   cleanSnap.set(state.project.docId, JSON.stringify(state.project));
   renderDocTabs();
-  storeCurrent(state.project).catch(() => {});
+  keepDoc(state.project).catch(() => {});
   if (getSettings().startWorkspace === 'cam' && state.workspace !== 'cam') { $('#workspace').value = 'cam'; $('#workspace').dispatchEvent(new Event('change')); }
   applyTheme();
   fitView();

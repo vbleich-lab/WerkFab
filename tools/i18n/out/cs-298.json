@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF exportováno: těles {0}, prvků {1}",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "Exportují se zaškrtnutá tělesa; tělesa vybraná předem jsou již zaškrtnuta. Kružnice a oblouky zůstávají skutečnými kružnicemi a oblouky, navazující hrany pohledu tvoří uzavřený obrys. Bez skrytých hran zůstane jen to, co je vidět z aktuálního směru pohledu; s nimi jdou v pohledu čárkovaně do hladiny VERDECKT. Rozměry v milimetrech."
+}

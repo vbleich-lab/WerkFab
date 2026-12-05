@@ -105,9 +105,6 @@ function viewSegments(prep, view) {
   return { vis: vis.map(([a, b]) => [proj(a), proj(b)]), hid: hid.map(([a, b]) => [proj(a), proj(b)]) };
 }
 
-// The edges of bodies seen along view.dir (towards the viewer), in the axes view.u / view.v: { vis, hid }.
-export const projectView = (bodies, view) => viewSegments(prepare(bodies), view);
-
 // Planar faces have no silhouettes; only test faces whose triangles are not coplanar.
 const curvedCache = new WeakMap();
 function curvedFace(b, t) {

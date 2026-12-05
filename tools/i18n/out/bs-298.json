@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF izvezen: tijela: {0}, elemenata: {1}",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "Izvoze se označena tijela; tijela odabrana prije toga već su označena. Kružnice i lukovi ostaju prave kružnice i lukovi, povezane ivice pogleda postaju zatvorena kontura. Bez skrivenih ivica ostaje samo ono što se vidi iz trenutnog smjera gledanja; s njima one u pogledu dolaze crtkano na sloj VERDECKT. Mjere u milimetrima."
+}

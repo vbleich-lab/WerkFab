@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF exportado: {0} corpos, {1} elementos",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "Expórtanse os corpos marcados; os corpos seleccionados antes xa están marcados. Os círculos e os arcos seguen sendo círculos e arcos verdadeiros, as arestas contiguas da vista forman un contorno pechado. Sen arestas ocultas só queda o que se ve desde a dirección de vista actual; con elas van a trazos na capa VERDECKT da vista. Medidas en milímetros."
+}

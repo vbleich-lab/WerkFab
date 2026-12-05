@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF 已导出：{0} 个实体，{1} 个图元",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "导出已勾选的实体；事先选中的实体已自动勾选。圆和圆弧保持为真正的圆和圆弧，视图中相连的边合并为一条闭合轮廓。不含隐藏边时只保留从当前观察方向能看到的部分；包含时，它们在视图中以虚线放在图层 VERDECKT 上。尺寸单位为毫米。"
+}

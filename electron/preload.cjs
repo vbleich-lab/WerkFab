@@ -12,6 +12,12 @@ contextBridge.exposeInMainWorld('werkfabApp', {
     take: () => ipcRenderer.invoke('file:take'),
     onOpen: fn => { ipcRenderer.on('file:open', () => fn()); },
   },
+  // closing the window: on(fn) is called before it closes, ack() says the page is asking, done(ok) lets it close or not
+  closing: {
+    on: fn => { ipcRenderer.on('app:closing', () => fn()); },
+    ack: () => ipcRenderer.send('app:closing-ack'),
+    done: ok => ipcRenderer.send('app:close', !!ok),
+  },
   // full screen of the window (on: true / false, nothing = the other state); answers the state it is in then
   fullscreen: on => ipcRenderer.invoke('win:fullscreen', on),
   // AI agents (Einstellungen → KI-Agenten): the local port of the desktop app and the calls it passes on

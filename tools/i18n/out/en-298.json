@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF exported: {0} bodies, {1} entities",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "The ticked bodies are exported; bodies selected beforehand are already ticked. Circles and arcs stay true circles and arcs, connected edges of the view become one closed outline. Without hidden edges only what can be seen from the present viewing direction remains; with them they go dashed onto the layer VERDECKT in the view. Dimensions in millimetres."
+}

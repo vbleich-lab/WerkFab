@@ -158,18 +158,36 @@ export function writeDXF(entities) {
   return out.join('\n');
 }
 
-// Straight lines in space or in the plane: [{ a: [x, y, z?], b: [x, y, z?], layer }]. Lines on the layer VERDECKT
-// (hidden edges of a view) are dashed and grey.
-export function writeDXFLines(lines) {
+// Edges of a model or of a view (js/dxfout.js): { t: 'line', a, b } · { t: 'circle', c, r, n? } · { t: 'arc', c, r,
+// a0, a1, n? } (degrees, counter-clockwise; with n the centre is given in the plane's own axes) · { t: 'pline', v:
+// [[x, y, bulge]], closed } · { t: 'pline3', pts, closed }, each with a layer. The layer VERDECKT (hidden edges of a
+// view) is dashed and grey.
+export function writeDXFEntities(ents) {
   const out = ['0', 'SECTION', '2', 'HEADER', '9', '$INSUNITS', '70', '4', '0', 'ENDSEC'];
-  const layers = [...new Set(['0', ...lines.map(l => l.layer || '0')])];
+  const layers = [...new Set(['0', ...ents.map(l => l.layer || '0')])];
   out.push('0', 'SECTION', '2', 'TABLES', '0', 'TABLE', '2', 'LTYPE', '70', '2',
     '0', 'LTYPE', '2', 'CONTINUOUS', '70', '0', '3', 'Solid line', '72', '65', '73', '0', '40', '0',
     '0', 'LTYPE', '2', 'DASHED', '70', '0', '3', 'Dashed __ __ __', '72', '65', '73', '2', '40', '3', '49', '2', '49', '-1',
     '0', 'ENDTAB', '0', 'TABLE', '2', 'LAYER', '70', String(layers.length));
   for (const l of layers) out.push('0', 'LAYER', '2', l, '70', '0', '62', l === 'VERDECKT' ? '8' : '7', '6', l === 'VERDECKT' ? 'DASHED' : 'CONTINUOUS');
   out.push('0', 'ENDTAB', '0', 'ENDSEC', '0', 'SECTION', '2', 'ENTITIES');
-  for (const l of lines) out.push('0', 'LINE', '8', l.layer || '0', '10', r6(l.a[0]), '20', r6(l.a[1]), '30', r6(l.a[2] || 0), '11', r6(l.b[0]), '21', r6(l.b[1]), '31', r6(l.b[2] || 0));
+  const r8 = v => +(+v).toFixed(8);
+  const nrm = n => (n && !(Math.abs(n[0]) < 1e-9 && Math.abs(n[1]) < 1e-9 && n[2] > 0) ? ['210', r8(n[0]), '220', r8(n[1]), '230', r8(n[2])] : []);
+  for (const e of ents) {
+    const ly = e.layer || '0';
+    if (e.t === 'line') out.push('0', 'LINE', '8', ly, '10', r6(e.a[0]), '20', r6(e.a[1]), '30', r6(e.a[2] || 0), '11', r6(e.b[0]), '21', r6(e.b[1]), '31', r6(e.b[2] || 0));
+    else if (e.t === 'circle') out.push('0', 'CIRCLE', '8', ly, '10', r6(e.c[0]), '20', r6(e.c[1]), '30', r6(e.c[2] || 0), '40', r6(e.r), ...nrm(e.n));
+    else if (e.t === 'arc') out.push('0', 'ARC', '8', ly, '10', r6(e.c[0]), '20', r6(e.c[1]), '30', r6(e.c[2] || 0), '40', r6(e.r), '50', r6(e.a0), '51', r6(e.a1), ...nrm(e.n));
+    else if (e.t === 'pline') {
+      out.push('0', 'POLYLINE', '8', ly, '66', '1', '10', '0', '20', '0', '30', '0', '70', e.closed ? '1' : '0');
+      for (const [x, y, b] of e.v) out.push('0', 'VERTEX', '8', ly, '10', r6(x), '20', r6(y), '30', '0', ...(b ? ['42', r8(b)] : []));
+      out.push('0', 'SEQEND', '8', ly);
+    } else if (e.t === 'pline3') {
+      out.push('0', 'POLYLINE', '8', ly, '66', '1', '10', '0', '20', '0', '30', '0', '70', e.closed ? '9' : '8');
+      for (const [x, y, z] of e.pts) out.push('0', 'VERTEX', '8', ly, '10', r6(x), '20', r6(y), '30', r6(z), '70', '32');
+      out.push('0', 'SEQEND', '8', ly);
+    }
+  }
   out.push('0', 'ENDSEC', '0', 'EOF');
   return out.join('\n');
 }

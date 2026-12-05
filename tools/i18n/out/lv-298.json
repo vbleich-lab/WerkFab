@@ -1,0 +1,4 @@
+{
+ "DXF exportiert: {0} Körper, {1} Elemente": "DXF eksportēts: ķermeņi: {0}, elementi: {1}",
+ "Exportiert werden die angehakten Körper; vorher markierte Körper sind schon angehakt. Kreise und Bögen bleiben echte Kreise und Bögen, zusammenhängende Kanten der Ansicht werden eine geschlossene Kontur. Ohne verdeckte Kanten bleibt nur, was aus der jetzigen Blickrichtung zu sehen ist; mit ihnen kommen sie in der Ansicht gestrichelt auf die Ebene VERDECKT. Maße in Millimetern.": "Tiek eksportēti atzīmētie ķermeņi; iepriekš atlasītie ķermeņi jau ir atzīmēti. Riņķi un loki paliek īsti riņķi un loki, savienotās skata šķautnes kļūst par noslēgtu kontūru. Bez neredzamajām šķautnēm paliek tikai tas, kas redzams no pašreizējā skatīšanās virziena; ar tām tās skatā nonāk ar raustītu līniju slānī VERDECKT. Izmēri milimetros."
+}
