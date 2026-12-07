@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "Narezivanje navoja s lomljenjem strugotine",
+ "Rückwärtssenken": "Unazadno upuštanje",
+ "Gleichen Durchmesser wählen": "Odaberi isti promjer",
+ "Rohteilversatz": "Pomak sirovca",
+ "Übergangstyp": "Vrsta prijelaza",
+ "Glatt (Halbkreis)": "Glatko (polukrug)",
+ "Senktiefe von unten": "Dubina upuštanja odozdo",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "Upust je na donjoj strani: alat prolazi kroz provrt s zaustavljenim, orijentiranim vretenom i oštricom odmaknutom od stijenke, postavlja se u središte ispod dijela i reže prema gore. Sa „Ciklusi bušenja“ u NC programu kao G87; bez ovog ciklusa izlaze samo pokreti – tada ne pokretati bez provjere.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "Krug na mjeru programira se na samoj stijenci, upravljanje kompenzira polumjerom alata (G41/G42 odnosno RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "Ulaz i izlaz u luku",
+ "Ausfahrt im Bogen": "Izlaz u luku",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "Kod unutarnjih navoja glodalo ulazi u navoj po polukrugu iz središta i isto tako izlazi – bez traga na mjestu ulaska.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "Nakon posljednjeg okretaja alat napušta stijenku u luku umjesto ravno prema središtu – bez traga na stijenci.",
+ "Helix-Rampendurchmesser": "Promjer spiralne rampe",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "Ciklus narezivanja navoja s lomljenjem strugotine, desni",
+ "Zyklus Gewindebohren mit Spanbruch links": "Ciklus narezivanja navoja s lomljenjem strugotine, lijevi",
+ "Zyklus Rückwärtssenken": "Ciklus unazadnog upuštanja",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: unazadno upuštanje bez ciklusa upravljanja – izlazi kao pokreti. Vreteno pritom mora biti zaustavljeno i orijentirano: ne pokretati bez provjere!"
+}

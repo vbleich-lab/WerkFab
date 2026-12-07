@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Zamień narzędzie",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Zamień narzędzie: we wszystkich operacjach zamocowania lub całego dokumentu wymień jedno narzędzie na inne",
+ "Werkzeug ersetzen …": "Zamień narzędzie …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Mostki ręcznie: klikaj punkty na konturze – w tych miejscach pozostanie mostek.",
+ "Haltesteg-Form": "Kształt mostka",
+ "Dreieckig": "Trójkątny",
+ "Haltesteg-Positionierung": "Rozmieszczenie mostków",
+ "Anzahl der Haltestege": "Liczba mostków",
+ "Nach Abstand": "Według odstępu",
+ "Nur von Hand gesetzte": "Tylko ustawione ręcznie",
+ "Haltesteg-Abstand": "Odstęp mostków",
+ "Haltestege von Hand": "Mostki ręcznie",
+ "Ersetzen": "Zamień",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Zamieniono narzędzie w operacjach: {0}.",
+ "Durch": "Na",
+ "Schnittdaten des neuen Werkzeugs": "Dane skrawania nowego narzędzia",
+ "Betrifft {0} Operation(en): {1}": "Dotyczy operacji ({0}): {1}",
+ "Keine Operation mit diesem Werkzeug.": "Brak operacji z tym narzędziem.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Bez zaznaczenia operacje zachowują własne prędkości obrotowe i posuwy. Ścieżki są przeliczane ponownie z nowym narzędziem."
+}

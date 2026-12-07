@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "ხელსაწყო პირდაპირ შედის წინასწარ გაბურღულ ხვრელში და იქიდან ასუფთავებს მასალას. თუ არეში ხვრელი არ არის, გამოიყენება სპირალური შესვლა.",
+ "Spanausdünnung": "ბურბუშელას გათხელება",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "როცა გვერდითი ბიჯი დიამეტრის ნახევარზე ნაკლებია, ბურბუშელა კბილზე მიწოდებაზე თხელი ხდება. ტრაექტორიების მიწოდება იმდენად იზრდება, რომ ბურბუშელის სისქე შენარჩუნდეს (მაქსიმუმ სამჯერ).",
+ "Tieflochbohren mit Einlippenbohrer": "ღრმა ხვრელის გაბურღვა ერთპირიანი ბურღით",
+ "Tiefe der Pilotbohrung": "პილოტური ხვრელის სიღრმე",
+ "Vorschub in der Pilotbohrung": "მიწოდება პილოტურ ხვრელში",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "ერთპირიანი ბურღი ნელა შედის პილოტურ ხვრელში, რომელიც მას წარმართავს, შემდეგ სრული მიწოდებით ბურღავს სიღრმემდე და მიწოდებით კვლავ გამოდის. NC პროგრამაში იწერება მოძრაობებად; შესვლისა და გამოსვლისთვის ღერძის ბრუნვები და გამაცივებლის წნევა დააყენეთ დანადგარზე."
+}

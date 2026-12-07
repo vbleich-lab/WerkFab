@@ -1,0 +1,4 @@
+{
+ "Anzahl der Tiefenschnitte": "深さ方向の切込み回数",
+ "Die ganze Bahn wird mehrmals gefahren: zuerst um die Zustellung höher, zuletzt auf Maß – wenn vor dem Schlichten noch viel Material steht.": "工具パス全体を複数回加工します。最初は切込み量の分だけ高い位置から、最後に仕上げ寸法で加工します。仕上げ前にまだ多くの材料が残っている場合に使用します。"
+}

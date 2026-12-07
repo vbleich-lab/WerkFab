@@ -1,0 +1,9 @@
+{
+ "Kürzeste Bahn: keine Bahn ist so lang": "最短パス：これより長いパスはない",
+ "Nach Inseln sortieren": "アイランド順に並べ替え",
+ "Anzahl der Bahnen begrenzen": "パス数を制限",
+ "Anzahl der Bahnen": "パス数",
+ "aus Bahnabstand": "ピッチから",
+ "Kürzeste Bahn": "最短パス",
+ "Verlängerung: offene Bahnen laufen an beiden Enden um dieses Maß in ihrer Richtung weiter und folgen dabei der Fläche. Kürzeste Bahn: kürzere Bahnstücke werden weggelassen.": "延長：開いたパスは両端でこの量だけ自身の方向へ延長され、面に沿います。最短パス：これより短いパス部分は省略されます。"
+}

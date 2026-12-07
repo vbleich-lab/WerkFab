@@ -1,0 +1,15 @@
+{
+ "Deckenfläche: daneben und darunter bleibt keine Bahn": "天井面:その横と下にはパスが残らない",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden. Neben den Flächen gilt die Höhe ihres nächstgelegenen Rands.": "工具はこれらの面(加えて軸方向の間隔)より深くは入りません。傾斜した底や湾曲した底でも同様です。面の横では、最も近い縁の高さが適用されます。",
+ "Auf und über diesen Flächen wird nichts gefräst: Beim Schruppen beginnt das Räumen erst darunter, alle anderen 3D-Strategien lassen die Flächen aus.": "これらの面とその上は何も切削されません。荒加工では、荒取りは面より下から始まり、他のすべての3D戦略はこれらの面を除外します。",
+ "Seitliche Zustellung in mm": "横方向の切込み(mm)",
+ "Kleine Bereiche ausschließen": "小さな領域を除外",
+ "Bahnabstand in mm": "パス間隔(mm)",
+ "Stellen, die mit dem Werkzeug zusammen schmaler sind als dieses Maß (kleine Taschen, Bohrungen), werden nicht geräumt.": "工具と合わせてこの寸法より狭くなる箇所(小さなポケット、穴)は荒取りされません。",
+ "Kantenform": "エッジの形状",
+ "Konstante Tiefe": "一定の深さ",
+ "Konstante Breite": "一定の幅",
+ "Kantenbreite": "エッジの幅",
+ "Die Fase wird an jeder Kante gleich breit; die Tiefe richtet sich nach dem Winkel der Kante (an einer 90°-Kante die halbe Breite).": "面取りはどのエッジでも同じ幅になります。深さはエッジの角度で決まります(90°のエッジでは幅の半分)。",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über; wo sich eine Fläche nach innen teilt oder Inseln hat, beginnt dort eine neue Spirale oder es bleibt bei einzelnen Ringen. Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "スパイラル:面のリングは段差なくつながります。面が内側で分かれる場所や島がある場所では、新しいスパイラルが始まるか、個別のリングのままになります。平滑化の偏差:内側のリングは角でこの半径により丸められます。"
+}

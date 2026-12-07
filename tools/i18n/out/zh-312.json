@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "加工平坦区域",
+ "Spitzenhöhe": "残留高度",
+ "Bahnabstand gilt": "按行距加工",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "使用此刀具得到的行距为 {0} mm – 它将替换已输入的值。",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "残留高度仅适用于球头铣刀和带圆角半径的铣刀(且必须小于该圆角半径) – 此处按行距加工。",
+ "Von außen nach innen": "由外向内"
+}

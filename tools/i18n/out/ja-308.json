@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "補正は、寸法を仕上げる最後のヘリカル軌跡に適用されます。",
+ "Aufwärts-/Abwärtsfräsen": "上り/下りフライス加工",
+ "Beides": "両方",
+ "Nur aufwärts": "上りのみ",
+ "Nur abwärts": "下りのみ",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "各パスは最高点と最低点で分割され、分割された部分は選択した方向で1つずつ切削され、その間ツールは持ち上がります。",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "制御装置での補正または摩耗補正を使用する場合、ねじ加工はツールパスとしてのみ利用できます",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "制御装置での補正または摩耗補正を使用する場合、ヘリカルボーリングはツールパスとしてのみ利用できます"
+}

@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Позиции предварительного сверления: щёлкните по центру предварительно просверленных отверстий – там инструмент врезается.",
+ "Vorbohrpositionen": "Позиции предварительного сверления",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "В предварительно просверлённые отверстия инструмент врезается прямо и оттуда переходит на траекторию. Если траектория не достигает отверстия по прямой, действуют настройки входа в материал.",
+ "Bahn stutzen": "Обрезать траекторию",
+ "Nur Bahnen ab Z": "Только проходы от Z",
+ "Nur Bahnen bis Z": "Только проходы до Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "От рассчитанной траектории остаются только рабочие перемещения между этими высотами (измеренными в наладке). Где что-то отпадает, инструмент поднимается, переходит дальше и снова врезается с подачей врезания – там материала оставаться не должно.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Обрезать траекторию: от траектории выбранной операции оставить только часть между двумя высотами",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Сначала выберите операцию, траекторию которой нужно обрезать.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "У этой операции нет траектории, которую можно обрезать.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Папка (пусто = извлечь из папки):",
+ "Name des Ordners:": "Название папки:",
+ "Alle aktivieren": "Включить все",
+ "Alle deaktivieren": "Отключить все",
+ "Ordner auflösen": "Расформировать папку",
+ "Bahn stutzen …": "Обрезать траекторию …",
+ "Ordner ändern …": "Изменить папку …",
+ "In Ordner legen …": "Поместить в папку …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Обрезать траекторию: между этими высотами нет траектории",
+ "Unten offen": "Открыто снизу",
+ "Oben offen": "Открыто сверху"
+}

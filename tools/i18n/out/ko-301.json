@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "균등한 절입",
+ "Bearbeitungsrichtung": "가공 방향",
+ "Durchgangserweiterung": "패스 연장",
+ "Von der anderen Seite": "반대편에서",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "패스는 가공 방향의 각도(0° = X 방향)로 진행하며 패스 연장만큼 소재 밖으로 나갑니다. 하향 절삭 또는 상향 절삭에서는 모든 패스가 같은 방향으로 절삭하고, 그 사이에 공구가 들어 올려집니다.",
+ "Reihenfolge umkehren": "순서 뒤집기",
+ "Rampensicherheitshöhe": "램프 안전 높이",
+ "Mehrere Durchgänge": "여러 패스",
+ "Anzahl der Durchgänge": "패스 수",
+ "Zustellung je Durchgang": "패스당 절입",
+ "Flankendurchmesser-Versatz": "유효경 오프셋",
+ "Startwinkel": "시작 각도"
+}

@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "ხელსაწყოს ჩანაცვლება",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "ხელსაწყოს ჩანაცვლება: სეტაპის ან მთელი დოკუმენტის ყველა ოპერაციაში ერთი ხელსაწყოს მეორით შეცვლა",
+ "Werkzeug ersetzen …": "ხელსაწყოს ჩანაცვლება …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "ხელით დამჭერი ხიდურები: დააწკაპუნეთ კონტურის წერტილებზე – იქ დამჭერი ხიდური დარჩება.",
+ "Haltesteg-Form": "დამჭერი ხიდურის ფორმა",
+ "Dreieckig": "სამკუთხა",
+ "Haltesteg-Positionierung": "დამჭერი ხიდურების განლაგება",
+ "Anzahl der Haltestege": "დამჭერი ხიდურების რაოდენობა",
+ "Nach Abstand": "მანძილის მიხედვით",
+ "Nur von Hand gesetzte": "მხოლოდ ხელით დადებული",
+ "Haltesteg-Abstand": "დამჭერი ხიდურების მანძილი",
+ "Haltestege von Hand": "ხელით დამჭერი ხიდურები",
+ "Ersetzen": "ჩანაცვლება",
+ "Werkzeug in {0} Operation(en) ersetzt.": "ხელსაწყო ჩანაცვლდა {0} ოპერაციაში.",
+ "Durch": "ჩანაცვლებით",
+ "Schnittdaten des neuen Werkzeugs": "ახალი ხელსაწყოს ჭრის მონაცემები",
+ "Betrifft {0} Operation(en): {1}": "შეეხება ოპერაციებს ({0}): {1}",
+ "Keine Operation mit diesem Werkzeug.": "ამ ხელსაწყოს არც ერთი ოპერაცია არ იყენებს.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "ნიშნულის გარეშე ოპერაციები ინარჩუნებენ საკუთარ ბრუნვის სიჩქარეებსა და მიწოდებებს. ტრაექტორიები ახალი ხელსაწყოთი ხელახლა გამოითვლება."
+}

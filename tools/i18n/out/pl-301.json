@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "Równomierne dosuwy w głąb",
+ "Bearbeitungsrichtung": "Kierunek obróbki",
+ "Durchgangserweiterung": "Wydłużenie przejścia",
+ "Von der anderen Seite": "Z drugiej strony",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "Ścieżki biegną pod kątem kierunku obróbki (0° = wzdłuż X) i wychodzą poza półfabrykat o wydłużenie przejścia. Przy frezowaniu współbieżnym lub przeciwbieżnym każda ścieżka skrawa w tym samym kierunku; między nimi narzędzie się unosi.",
+ "Reihenfolge umkehren": "Odwróć kolejność",
+ "Rampensicherheitshöhe": "Wysokość bezpieczna rampy",
+ "Mehrere Durchgänge": "Wiele przebiegów",
+ "Anzahl der Durchgänge": "Liczba przebiegów",
+ "Zustellung je Durchgang": "Dosuw na przebieg",
+ "Flankendurchmesser-Versatz": "Przesunięcie średnicy podziałowej",
+ "Startwinkel": "Kąt początkowy"
+}

@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "ფსკერის ზედაპირი",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "ხელსაწყო ამ ზედაპირებზე (დამატებული ღერძული დაშორებით) უფრო ღრმად არსად მიდის – დახრილი ან მოხრილი ფსკერების დროსაც.",
+ "Deckenfläche": "ჭერის ზედაპირი",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "ხაოიან დამუშავებაზე არაფერი იფრეზება, რაც ამ ზედაპირებზე ან მათ ზემოთ დევს – გაწმენდა მხოლოდ მათ ქვემოთ იწყება.",
+ "Feinzustellung": "წვრილი ჩაღრმავება",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "ყოველი დონის შემდეგ დახრილ კედლებზე საფეხურები იხსნება: ერთი გავლა კედლის გასწვრივ ყოველ შუალედურ წვრილ დონეზე, ქვემოდან ზემოთ.",
+ "Schlichtdurchgang am Umriss": "საბოლოო გავლა კონტურზე",
+ "Übermaß für die Erkennung": "მარაგი აღმოსაჩენად",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "მოტეხილობა იზომება ამ სიდიდით უფრო განიერ მონაკვეთზე – ასე ისეთი მომრგვალებებიც მოიძებნება, რომლებიც ხელსაწყოზე ოდნავ დიდია.",
+ "Scharfe Außenecken": "ბასრი გარე კუთხეები",
+ "Dünnwand-Modus": "თხელი კედლის რეჟიმი",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "თხელი კედლის ორივე მხარე მონაცვლეობით იფრეზება, ჩაღრმავების ნახევრით წანაცვლებით – გარედან მასალის გარშემო დონეებზე, მის ღიობებში ყოველ ჯერზე ნახევარი საფეხურით მაღლა.",
+ "Als Spirale verbinden": "სპირალად შეერთება",
+ "Glättungsabweichung": "გაგლუვების გადახრა",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "სპირალი: ზედაპირის რგოლები ერთმანეთში საფეხურის გარეშე გადადის (მხოლოდ იქ, სადაც ყოველი საფეხური ერთი რგოლისგან შედგება). გაგლუვების გადახრა: შიდა რგოლები კუთხეებში ამ რადიუსით მრგვალდება."
+}

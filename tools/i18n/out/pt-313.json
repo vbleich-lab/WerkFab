@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Nenhuma área inclinada encontrada – verifique o ângulo limite",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Nenhuma área plana encontrada – verifique o ângulo limite",
+ "Keine Flächen zum Schlichten": "Nenhuma superfície para acabamento",
+ "Bereiche": "Áreas",
+ "Bereiche bearbeiten": "Áreas a usinar",
+ "Nur steile Bereiche": "Somente áreas inclinadas",
+ "Nur flache Bereiche": "Somente áreas planas",
+ "Überlappung": "Sobreposição",
+ "Steile Bereiche zuerst": "Áreas inclinadas primeiro",
+ "Flache Bereiche zuerst": "Áreas planas primeiro",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "As superfícies mais inclinadas que o ângulo limite (medido a partir da horizontal) são usinadas em curvas de nível, as restantes em passes planos. Com uma sobreposição, as duas áreas avançam uma sobre a outra – assim não sobra degrau no limite.",
+ "Steile Durchgänge": "Passes inclinados",
+ "Flache Durchgänge": "Passes planos",
+ "Art der Bahnen": "Tipo de passes",
+ "Spitzenhöhe (flach)": "Altura da crista (plano)",
+ "Horizontaler Ein-/Ausfahrradius": "Raio horizontal de entrada/saída",
+ "Vertikaler Ein-/Ausfahrradius": "Raio vertical de entrada/saída",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Cada corte começa e termina num quarto de círculo pela área já desbastada, em vez de numa quebra. Com o raio vertical, a ferramenta também levanta e percorre o caminho até o próximo corte a essa altura acima do fundo. Onde não há espaço para o arco, mantém-se a transição reta."
+}

@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "Gjengeskjæring med sponbrudd",
+ "Rückwärtssenken": "Bakoversenking",
+ "Gleichen Durchmesser wählen": "Velg samme diameter",
+ "Rohteilversatz": "Råemneforskyvning",
+ "Übergangstyp": "Overgangstype",
+ "Glatt (Halbkreis)": "Glatt (halvsirkel)",
+ "Senktiefe von unten": "Senkedybde nedenfra",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "Senkingen ligger på undersiden: verktøyet kjører gjennom hullet med stoppet, orientert spindel og eggen trukket vekk fra veggen, stiller seg i midten under delen og skjærer oppover. Med «Boresykluser» i NC-programmet som G87; uten denne syklusen kommer bare bevegelsene ut – da må det ikke kjøres uten kontroll.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "Sirkelen til mål programmeres på selve veggen, styringen korrigerer med verktøyradius (G41/G42 hhv. RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "Inn- og utkjøring i bue",
+ "Ausfahrt im Bogen": "Utkjøring i bue",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "Ved innvendig gjenge kjører fresen inn i gjengen på en halvsirkel fra midten og ut igjen på samme måte – uten merke ved innkjøringsstedet.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "Etter siste omgang forlater verktøyet veggen i en bue i stedet for rett mot midten – uten merke på veggen.",
+ "Helix-Rampendurchmesser": "Diameter på spiralrampe",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "Syklus gjengeskjæring med sponbrudd, høyre",
+ "Zyklus Gewindebohren mit Spanbruch links": "Syklus gjengeskjæring med sponbrudd, venstre",
+ "Zyklus Rückwärtssenken": "Syklus bakoversenking",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: bakoversenking uten styringssyklus – gitt ut som bevegelser. Spindelen må stå stille og være orientert: ikke kjør uten kontroll!"
+}

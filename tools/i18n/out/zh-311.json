@@ -1,0 +1,10 @@
+{
+ "Innere Begrenzung liegt außerhalb der äußeren": "内部边界位于外部边界之外",
+ "Reihenfolge von unten nach oben": "由下而上的顺序",
+ "Die tiefste Ebene zuerst – nur für Wände, die schon geschruppt sind: unten steht sonst das ganze Material an.": "先加工最深的层 – 仅适用于已粗加工的壁:否则刀具在底部会遇到全部材料。",
+ "Im Uhrzeigersinn": "顺时针",
+ "Endwinkel": "终止角度",
+ "Innere Begrenzung (Radius)": "内部边界(半径)",
+ "Äußere Begrenzung (Radius)": "外部边界(半径)",
+ "Zusätzlich um 90° gedrehte Bahnen": "额外旋转 90° 的刀路"
+}

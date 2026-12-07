@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Bundflade",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "Værktøjet går ingen steder dybere end disse flader (plus aksial afstand) – også ved skrå eller buede bunde.",
+ "Deckenfläche": "Loftflade",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "Ved skrubning fræses intet, der ligger på eller over disse flader – oprømningen begynder først under dem.",
+ "Feinzustellung": "Fininfødning",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Efter hvert niveau fjernes trinene på skrå vægge: ét gennemløb langs væggen på hvert fint niveau derimellem, nedefra og op.",
+ "Schlichtdurchgang am Umriss": "Slutgennemløb langs konturen",
+ "Übermaß für die Erkennung": "Overmål til registrering",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "Knækket måles over et stykke, der er så meget bredere – så findes også hulkehler, som er lidt større end værktøjet.",
+ "Scharfe Außenecken": "Skarpe udvendige hjørner",
+ "Dünnwand-Modus": "Tyndvægstilstand",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "De to sider af en tynd væg fræses skiftevis, forskudt med en halv fremføring – udvendigt om materialet på niveauerne, i dets åbninger hver gang et halvt trin højere.",
+ "Als Spirale verbinden": "Forbind som spiral",
+ "Glättungsabweichung": "Udjævningsafvigelse",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spiral: fladens ringe går over i hinanden uden trin (kun hvor hvert trin består af én ring). Udjævningsafvigelse: de indre ringe afrundes i hjørnerne med denne radius."
+}

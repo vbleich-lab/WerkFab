@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "Machine flat areas",
+ "Spitzenhöhe": "Cusp height",
+ "Bahnabstand gilt": "Stepover applies",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "With this tool this gives a stepover of {0} mm – it replaces the one entered.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "The cusp height only applies to ball-nose cutters and cutters with a corner radius (and must be smaller than that radius) – here the stepover applies.",
+ "Von außen nach innen": "From outside to inside"
+}

@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Крутые области не найдены – проверьте предельный угол",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Пологие области не найдены – проверьте предельный угол",
+ "Keine Flächen zum Schlichten": "Нет поверхностей для чистовой обработки",
+ "Bereiche": "Области",
+ "Bereiche bearbeiten": "Обрабатываемые области",
+ "Nur steile Bereiche": "Только крутые области",
+ "Nur flache Bereiche": "Только пологие области",
+ "Überlappung": "Перекрытие",
+ "Steile Bereiche zuerst": "Сначала крутые области",
+ "Flache Bereiche zuerst": "Сначала пологие области",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Поверхности круче предельного угла (измеряется от горизонтали) обрабатываются по линиям уровня, остальные – плоскими проходами. При перекрытии обе области заходят друг в друга – на границе не остаётся уступа.",
+ "Steile Durchgänge": "Крутые проходы",
+ "Flache Durchgänge": "Пологие проходы",
+ "Art der Bahnen": "Тип проходов",
+ "Spitzenhöhe (flach)": "Высота гребешка (пологие)",
+ "Horizontaler Ein-/Ausfahrradius": "Горизонтальный радиус врезания/выхода",
+ "Vertikaler Ein-/Ausfahrradius": "Вертикальный радиус врезания/выхода",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Каждый рез начинается и заканчивается на четверти окружности через уже расчищенную область, а не с изломом. При вертикальном радиусе инструмент дополнительно приподнимается и проходит путь к следующему резу на этой высоте над дном. Где для дуги нет места, остаётся прямой переход."
+}

@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "Lavora le aree piane",
+ "Spitzenhöhe": "Altezza della cresta",
+ "Bahnabstand gilt": "Vale il passo laterale",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "Con questo utensile risulta un passo laterale di {0} mm – sostituisce quello inserito.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "L'altezza della cresta vale solo per frese a testa sferica e frese con raggio d'angolo (e deve essere minore di tale raggio) – qui vale il passo laterale.",
+ "Von außen nach innen": "Dall'esterno verso l'interno"
+}

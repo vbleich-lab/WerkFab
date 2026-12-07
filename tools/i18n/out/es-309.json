@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "La herramienta se sumerge recta en el agujero previamente taladrado y desbasta desde allí. Si no hay ningún agujero en la zona, se usa la entrada helicoidal.",
+ "Spanausdünnung": "Adelgazamiento de viruta",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "Con un paso lateral inferior a la mitad del diámetro, la viruta resulta más fina que el avance por diente. El avance de las pasadas se aumenta lo suficiente para mantener el espesor de viruta (como máximo hasta el triple).",
+ "Tieflochbohren mit Einlippenbohrer": "Taladrado profundo con broca de un solo filo",
+ "Tiefe der Pilotbohrung": "Profundidad del agujero piloto",
+ "Vorschub in der Pilotbohrung": "Avance en el agujero piloto",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "La broca de un solo filo entra despacio en el agujero piloto que la guía, luego taladra hasta la profundidad con avance completo y vuelve a salir con avance. En el programa NC como movimientos; ajuste en la máquina las revoluciones y la presión del refrigerante para entrar y salir."
+}

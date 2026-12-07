@@ -1,0 +1,9 @@
+{
+ "Führungskurven: die Skizze gibt es nicht mehr": "Curvas guía: o esbozo xa non existe",
+ "Führungskurven: die Skizze enthält keine Kurven": "Curvas guía: o esbozo non contén curvas",
+ "Keine Wände an den Führungskurven – Abstand prüfen": "Non hai paredes ao longo das curvas guía – comprobe a distancia",
+ "Führungskurven": "Curvas guía",
+ "Größter Abstand zur Kurve": "Maior distancia á curva",
+ "Gefräst werden nur die Wände, die – von oben gesehen – an den Kurven dieser Skizze liegen: die Durchgänge bleiben, wo sie neben einer Kurve laufen (Werkzeugradius plus dieser Abstand).": "Só se fresan as paredes que, vistas desde arriba, están ao longo das curvas deste esbozo: as pasadas manteñense onde discorren xunto a unha curva (raio da ferramenta máis esta distancia).",
+ "Durchgänge, die an der Bearbeitungsbegrenzung oder am Ende einer Führungskurve enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "As pasadas que rematan no límite de mecanizado ou no final dunha curva guía continúan en liña recta esta medida, mentres a ferramenta estea libre alí. Os percorridos pechados quedan como están."
+}

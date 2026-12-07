@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "Usiner les zones planes",
+ "Spitzenhöhe": "Hauteur de crête",
+ "Bahnabstand gilt": "L'entre-passes s'applique",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "Avec cet outil, cela donne un entre-passes de {0} mm – il remplace celui saisi.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "La hauteur de crête ne s'applique qu'aux fraises à bout sphérique et aux fraises avec rayon de coin (et doit être inférieure à ce rayon) – ici, c'est l'entre-passes qui s'applique.",
+ "Von außen nach innen": "De l'extérieur vers l'intérieur"
+}

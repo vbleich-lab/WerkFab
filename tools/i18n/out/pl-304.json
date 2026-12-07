@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "Gwintowanie z łamaniem wióra",
+ "Rückwärtssenken": "Pogłębianie od tyłu",
+ "Gleichen Durchmesser wählen": "Wybierz tę samą średnicę",
+ "Rohteilversatz": "Przesunięcie materiału wyjściowego",
+ "Übergangstyp": "Rodzaj przejścia",
+ "Glatt (Halbkreis)": "Gładkie (półkole)",
+ "Senktiefe von unten": "Głębokość pogłębienia od dołu",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "Pogłębienie znajduje się od spodu: narzędzie przechodzi przez otwór z zatrzymanym, zorientowanym wrzecionem i krawędzią skrawającą odsuniętą od ścianki, ustawia się pośrodku pod częścią i skrawa ku górze. Z „Cykle wiercenia” w programie NC jako G87; bez tego cyklu wychodzą tylko ruchy – wtedy nie uruchamiać bez sprawdzenia.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "Okrąg na wymiar programuje się na samej ściance, sterowanie koryguje promieniem narzędzia (G41/G42 lub RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "Najazd i zjazd po łuku",
+ "Ausfahrt im Bogen": "Zjazd po łuku",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "Przy gwintach wewnętrznych frez wchodzi w gwint po półkolu ze środka i tak samo wychodzi – bez śladu w miejscu najazdu.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "Po ostatnim obiegu narzędzie opuszcza ściankę po łuku zamiast prosto do środka – bez śladu na ściance.",
+ "Helix-Rampendurchmesser": "Średnica rampy śrubowej",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "Cykl gwintowania z łamaniem wióra, prawy",
+ "Zyklus Gewindebohren mit Spanbruch links": "Cykl gwintowania z łamaniem wióra, lewy",
+ "Zyklus Rückwärtssenken": "Cykl pogłębiania od tyłu",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: pogłębianie od tyłu bez cyklu sterowania – wyprowadzone jako ruchy. Wrzeciono musi przy tym stać i być zorientowane: nie uruchamiać bez sprawdzenia!"
+}

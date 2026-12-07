@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Поверхность дна",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "Инструмент нигде не опускается глубже этих поверхностей (плюс осевой зазор) – также при наклонных или выпуклых днах.",
+ "Deckenfläche": "Поверхность потолка",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "При черновой обработке не фрезеруется ничего, что лежит на этих поверхностях или выше – выборка начинается только ниже них.",
+ "Feinzustellung": "Тонкая подача по глубине",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "После каждого уровня удаляются ступени на наклонных стенках: один проход вдоль стенки на каждом промежуточном тонком уровне, снизу вверх.",
+ "Schlichtdurchgang am Umriss": "Чистовой проход по контуру",
+ "Übermaß für die Erkennung": "Припуск для распознавания",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "Излом измеряется на участке, более широком на эту величину – так находятся и галтели, немного большие, чем инструмент.",
+ "Scharfe Außenecken": "Острые внешние углы",
+ "Dünnwand-Modus": "Режим тонких стенок",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "Две стороны тонкой стенки фрезеруются поочерёдно со смещением на половину подачи – снаружи вокруг материала на уровнях, в его отверстиях каждый раз на полступени выше.",
+ "Als Spirale verbinden": "Соединять спиралью",
+ "Glättungsabweichung": "Отклонение сглаживания",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Спираль: кольца поверхности переходят друг в друга без ступени (только там, где каждая ступень состоит из одного кольца). Отклонение сглаживания: внутренние кольца в углах скругляются этим радиусом."
+}

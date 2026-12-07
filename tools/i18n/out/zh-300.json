@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "替换刀具",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "替换刀具：在某个装夹或整个文档的所有工序中，将一把刀具换成另一把",
+ "Werkzeug ersetzen …": "替换刀具 …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "手动连接桥：单击轮廓上的点——该处会保留一个连接桥。",
+ "Haltesteg-Form": "连接桥形状",
+ "Dreieckig": "三角形",
+ "Haltesteg-Positionierung": "连接桥定位",
+ "Anzahl der Haltestege": "连接桥数量",
+ "Nach Abstand": "按间距",
+ "Nur von Hand gesetzte": "仅手动设置的",
+ "Haltesteg-Abstand": "连接桥间距",
+ "Haltestege von Hand": "手动连接桥",
+ "Ersetzen": "替换",
+ "Werkzeug in {0} Operation(en) ersetzt.": "已在 {0} 个工序中替换刀具。",
+ "Durch": "替换为",
+ "Schnittdaten des neuen Werkzeugs": "新刀具的切削参数",
+ "Betrifft {0} Operation(en): {1}": "涉及 {0} 个工序：{1}",
+ "Keine Operation mit diesem Werkzeug.": "没有使用此刀具的工序。",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "不勾选时，各工序保留自己的转速和进给。刀路将用新刀具重新计算。"
+}

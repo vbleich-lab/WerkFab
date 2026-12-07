@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Растачивание с выдержкой (отвод на подаче)",
+ "Feinbohren mit Abheben": "Тонкое растачивание с отводом",
+ "Durchbruch (langsamer Austritt)": "Сквозное сверление (медленный выход)",
+ "Abheben von der Wand": "Отвод от стенки",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "С включённой опцией «Циклы сверления» в УП как G76: шпиндель останавливается внизу с ориентацией, режущая кромка отходит от стенки и выходит на ускоренном перемещении. Без циклов сверления и на системах ЧПУ без этого цикла инструмент отводится без отхода от стенки.",
+ "Strecke vor dem Austritt": "Путь до выхода",
+ "Vorschub beim Austritt": "Подача при выходе",
+ "Zyklus Ausdrehen mit Verweilen": "Цикл растачивания с выдержкой",
+ "Zyklus Feinbohren mit Abheben": "Цикл тонкого растачивания с отводом"
+}

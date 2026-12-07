@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "Kompensasjonen gjelder for den siste skruelinjen, som freser målet ferdig.",
+ "Aufwärts-/Abwärtsfräsen": "Opp-/nedfresing",
+ "Beides": "Begge",
+ "Nur aufwärts": "Bare oppover",
+ "Nur abwärts": "Bare nedover",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "Hver bane deles ved sine høye og lave punkter; delene freses enkeltvis i den valgte retningen, og verktøyet løfter seg imellom.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "Med kompensasjon i styringen eller slitasjekompensasjon finnes gjengen bare som verktøybane",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "Med kompensasjon i styringen eller slitasjekompensasjon finnes spiralboringen bare som verktøybane"
+}

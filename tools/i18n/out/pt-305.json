@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Posições de pré-furação: clique no centro dos furos pré-furados – aí a ferramenta penetra.",
+ "Vorbohrpositionen": "Posições de pré-furação",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "Nos furos pré-furados a ferramenta penetra na vertical e daí passa para a trajetória. Se uma trajetória não alcançar um furo em linha reta, aplicam-se aí as definições de entrada no material.",
+ "Bahn stutzen": "Aparar trajetória",
+ "Nur Bahnen ab Z": "Só passagens a partir de Z",
+ "Nur Bahnen bis Z": "Só passagens até Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Da trajetória calculada ficam apenas os movimentos de corte entre estas alturas (medidas no setup). Onde algo é eliminado, a ferramenta levanta, avança e volta a penetrar com o avanço de penetração – aí já não pode ficar material.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Aparar trajetória: da trajetória da operação selecionada manter apenas a parte entre duas alturas",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Selecione primeiro uma operação cuja trajetória deva ser aparada.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Esta operação não tem uma trajetória que possa ser aparada.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Pasta (vazio = retirar da pasta):",
+ "Name des Ordners:": "Nome da pasta:",
+ "Alle aktivieren": "Ativar tudo",
+ "Alle deaktivieren": "Desativar tudo",
+ "Ordner auflösen": "Dissolver pasta",
+ "Bahn stutzen …": "Aparar trajetória …",
+ "Ordner ändern …": "Alterar pasta …",
+ "In Ordner legen …": "Colocar em pasta …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Aparar trajetória: entre estas alturas não há trajetória",
+ "Unten offen": "Aberto em baixo",
+ "Oben offen": "Aberto em cima"
+}

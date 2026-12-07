@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "切りくず破砕付きタップ加工",
+ "Rückwärtssenken": "裏座ぐり",
+ "Gleichen Durchmesser wählen": "同じ直径を選択",
+ "Rohteilversatz": "素材オフセット",
+ "Übergangstyp": "遷移の種類",
+ "Glatt (Halbkreis)": "滑らか(半円)",
+ "Senktiefe von unten": "下からの座ぐり深さ",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "座ぐりは下面にあります。工具は主軸を停止・角度決めし、刃先を壁から離した状態で穴を通り抜け、ワークの下で中心に移動して上向きに切削します。NCプログラムでは「穴あけサイクル」を使い G87 として出力されます。このサイクルがないと動作だけが出力されます – その場合は確認せずに実行しないでください。",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "寸法どおりの円は壁そのものにプログラムされ、制御装置が工具半径で補正します(G41/G42 または RL/RR)。",
+ "Ein- und Ausfahrt im Bogen": "円弧でのアプローチと退避",
+ "Ausfahrt im Bogen": "円弧での退避",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "内ねじでは、カッターは中心から半円を描いてねじに入り、同様に出ます – 進入位置に跡が残りません。",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "最後の周回の後、工具は中心へ直進せず円弧を描いて壁から離れます – 壁に跡が残りません。",
+ "Helix-Rampendurchmesser": "ヘリカルランプの直径",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "切りくず破砕付きタップサイクル(右ねじ)",
+ "Zyklus Gewindebohren mit Spanbruch links": "切りくず破砕付きタップサイクル(左ねじ)",
+ "Zyklus Rückwärtssenken": "裏座ぐりサイクル",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: 制御装置のサイクルなしの裏座ぐり – 動作として出力されました。その際、主軸は停止して角度決めされている必要があります。確認せずに実行しないでください!"
+}

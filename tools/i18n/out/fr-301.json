@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "Passes en profondeur égales",
+ "Bearbeitungsrichtung": "Direction d'usinage",
+ "Durchgangserweiterung": "Extension de passe",
+ "Von der anderen Seite": "Depuis l'autre côté",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "Les trajectoires suivent l'angle de la direction d'usinage (0° = le long de X) et dépassent le brut de l'extension de passe. En avalant ou en opposition, chaque trajectoire coupe dans le même sens et l'outil se relève entre elles.",
+ "Reihenfolge umkehren": "Inverser l'ordre",
+ "Rampensicherheitshöhe": "Hauteur de sécurité de la rampe",
+ "Mehrere Durchgänge": "Plusieurs passes",
+ "Anzahl der Durchgänge": "Nombre de passes",
+ "Zustellung je Durchgang": "Passe en profondeur par passe",
+ "Flankendurchmesser-Versatz": "Décalage du diamètre sur flancs",
+ "Startwinkel": "Angle de départ"
+}

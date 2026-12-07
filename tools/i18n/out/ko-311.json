@@ -1,0 +1,10 @@
+{
+ "Innere Begrenzung liegt außerhalb der äußeren": "내부 경계가 외부 경계 밖에 있습니다",
+ "Reihenfolge von unten nach oben": "아래에서 위로의 순서",
+ "Die tiefste Ebene zuerst – nur für Wände, die schon geschruppt sind: unten steht sonst das ganze Material an.": "가장 깊은 레벨을 먼저 – 이미 황삭된 벽에만 사용하십시오. 그렇지 않으면 공구가 아래쪽에서 모든 재료를 만나게 됩니다.",
+ "Im Uhrzeigersinn": "시계 방향",
+ "Endwinkel": "끝 각도",
+ "Innere Begrenzung (Radius)": "내부 경계(반경)",
+ "Äußere Begrenzung (Radius)": "외부 경계(반경)",
+ "Zusätzlich um 90° gedrehte Bahnen": "90° 회전된 추가 패스"
+}

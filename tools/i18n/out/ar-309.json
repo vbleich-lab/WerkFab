@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "يغوص القطر مباشرة في الثقب المسبق الحفر ويقوم بالتخشين انطلاقًا منه. إذا لم يوجد ثقب داخل المنطقة، يُستخدم الدخول الحلزوني.",
+ "Spanausdünnung": "ترقيق الرقاقة",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "عندما تكون المسافة بين المسارات أقل من نصف القطر، تصبح الرقاقة أرق من التغذية لكل سن. تُرفع تغذية المسارات بما يكفي للحفاظ على سماكة الرقاقة (بحد أقصى ثلاثة أضعاف).",
+ "Tieflochbohren mit Einlippenbohrer": "الحفر العميق بمثقاب ذي حافة واحدة",
+ "Tiefe der Pilotbohrung": "عمق الثقب الإرشادي",
+ "Vorschub in der Pilotbohrung": "التغذية في الثقب الإرشادي",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "يتحرك المثقاب ذو الحافة الواحدة ببطء داخل الثقب الإرشادي الذي يوجّهه، ثم يحفر حتى العمق بتغذية كاملة ويخرج مجددًا بالتغذية. يُكتب في برنامج NC على شكل حركات؛ اضبط سرعة الدوران وضغط سائل التبريد للدخول والخروج على الآلة."
+}

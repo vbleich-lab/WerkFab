@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "מיקומי קידוח מקדים: לחצו על מרכז החורים המקודחים מראש – שם הכלי צולל.",
+ "Vorbohrpositionen": "מיקומי קידוח מקדים",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "בחורים המקודחים מראש הכלי צולל ישר ומשם עובר למסלול. אם מסלול אינו מגיע לחור בדרך ישרה, חלות שם הגדרות הכניסה לחומר.",
+ "Bahn stutzen": "קיצוץ מסלול",
+ "Nur Bahnen ab Z": "רק מסלולים מ-Z",
+ "Nur Bahnen bis Z": "רק מסלולים עד Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "מהמסלול המחושב נשארות רק תנועות החיתוך בין הגבהים האלה (נמדדים בסטאפ). איפה שמשהו נופל, הכלי עולה, ממשיך וצולל שוב בקצב הצלילה – שם כבר אסור שיישאר חומר.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "קיצוץ מסלול: לשמור ממסלול הפעולה שנבחרה רק את החלק שבין שני גבהים",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "בחרו קודם פעולה שאת מסלולה יש לקצץ.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "לפעולה זו אין מסלול שאפשר לקצץ.",
+ "Ordner (leer = aus dem Ordner nehmen):": "תיקייה (ריק = הוצאה מהתיקייה):",
+ "Name des Ordners:": "שם התיקייה:",
+ "Alle aktivieren": "הפעלת הכול",
+ "Alle deaktivieren": "השבתת הכול",
+ "Ordner auflösen": "פירוק תיקייה",
+ "Bahn stutzen …": "קיצוץ מסלול …",
+ "Ordner ändern …": "שינוי תיקייה …",
+ "In Ordner legen …": "הכנסה לתיקייה …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "קיצוץ מסלול: אין מסלול בין הגבהים האלה",
+ "Unten offen": "פתוח למטה",
+ "Oben offen": "פתוח למעלה"
+}

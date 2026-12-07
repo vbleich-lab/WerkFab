@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "يسري التعويض على آخر مسار حلزوني، وهو الذي ينتج القياس النهائي.",
+ "Aufwärts-/Abwärtsfräsen": "التفريز صعودًا/نزولًا",
+ "Beides": "كلاهما",
+ "Nur aufwärts": "صعودًا فقط",
+ "Nur abwärts": "نزولًا فقط",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "يُقسَّم كل مسار عند نقاطه العليا والسفلى؛ وتُفرَّز القطع واحدة تلو الأخرى في الاتجاه المختار، ويرتفع العدّة بينها.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "مع التعويض في وحدة التحكم أو تعويض البلى، يتوفر الملف اللولبي كمسار أداة فقط",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "مع التعويض في وحدة التحكم أو تعويض البلى، يتوفر التثقيب الحلزوني كمسار أداة فقط"
+}

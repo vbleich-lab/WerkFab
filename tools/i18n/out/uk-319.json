@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Поверхня дна",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "Інструмент ніде не опускається глибше за ці поверхні (плюс осьовий зазор) – також при похилих або вигнутих днах.",
+ "Deckenfläche": "Поверхня стелі",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "Під час чорнової обробки не фрезерується нічого, що лежить на цих поверхнях або вище – вибирання починається лише нижче них.",
+ "Feinzustellung": "Тонка подача по глибині",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Після кожного рівня видаляються сходинки на похилих стінках: один прохід уздовж стінки на кожному проміжному тонкому рівні, знизу вгору.",
+ "Schlichtdurchgang am Umriss": "Чистовий прохід по контуру",
+ "Übermaß für die Erkennung": "Припуск для розпізнавання",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "Злам вимірюється на ділянці, ширшій на цю величину – так знаходяться й галтелі, трохи більші за інструмент.",
+ "Scharfe Außenecken": "Гострі зовнішні кути",
+ "Dünnwand-Modus": "Режим тонких стінок",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "Дві сторони тонкої стінки фрезеруються по черзі зі зміщенням на половину подачі – ззовні навколо матеріалу на рівнях, у його отворах щоразу на півсходинки вище.",
+ "Als Spirale verbinden": "З’єднувати спіраллю",
+ "Glättungsabweichung": "Відхилення згладжування",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Спіраль: кільця поверхні переходять одне в одне без сходинки (лише там, де кожна сходинка складається з одного кільця). Відхилення згладжування: внутрішні кільця в кутах заокруглюються цим радіусом."
+}

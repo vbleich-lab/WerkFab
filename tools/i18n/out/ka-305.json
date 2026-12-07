@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "წინასწარი გაბურღვის პოზიციები: დააწკაპუნეთ წინასწარ გაბურღული ხვრელების ცენტრზე – იქ ჩაყვინთავს ხელსაწყო.",
+ "Vorbohrpositionen": "წინასწარი გაბურღვის პოზიციები",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "წინასწარ გაბურღულ ხვრელებში ხელსაწყო პირდაპირ ჩაყვინთავს და იქიდან გადადის ტრაექტორიაზე. თუ ტრაექტორია ხვრელამდე სწორი გზით ვერ აღწევს, იქ მოქმედებს მასალაში შესვლის პარამეტრები.",
+ "Bahn stutzen": "ტრაექტორიის შეკვეცა",
+ "Nur Bahnen ab Z": "მხოლოდ გავლები Z-დან",
+ "Nur Bahnen bis Z": "მხოლოდ გავლები Z-მდე",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "გამოთვლილი ტრაექტორიიდან რჩება მხოლოდ ამ სიმაღლეებს შორის ჭრის მოძრაობები (გაზომილი სეტაპში). სადაც რაღაც ამოვარდება, ხელსაწყო იწევს, გადადის და ჩაყვინთვის მიწოდებით კვლავ ჩაყვინთავს – იქ მასალა აღარ უნდა დარჩეს.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "ტრაექტორიის შეკვეცა: არჩეული ოპერაციის ტრაექტორიიდან დარჩეს მხოლოდ ორ სიმაღლეს შორის ნაწილი",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "ჯერ აირჩიეთ ოპერაცია, რომლის ტრაექტორიაც უნდა შეიკვეცოს.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "ამ ოპერაციას არ აქვს შესაკვეცი ტრაექტორია.",
+ "Ordner (leer = aus dem Ordner nehmen):": "საქაღალდე (ცარიელი = საქაღალდიდან ამოღება):",
+ "Name des Ordners:": "საქაღალდის სახელი:",
+ "Alle aktivieren": "ყველას ჩართვა",
+ "Alle deaktivieren": "ყველას გამორთვა",
+ "Ordner auflösen": "საქაღალდის დაშლა",
+ "Bahn stutzen …": "ტრაექტორიის შეკვეცა …",
+ "Ordner ändern …": "საქაღალდის შეცვლა …",
+ "In Ordner legen …": "საქაღალდეში ჩადება …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "ტრაექტორიის შეკვეცა: ამ სიმაღლეებს შორის ტრაექტორია არ არის",
+ "Unten offen": "ქვემოდან ღია",
+ "Oben offen": "ზემოდან ღია"
+}

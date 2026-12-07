@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "ドウェル付き中ぐり(戻り送り)",
+ "Feinbohren mit Abheben": "シフト付き精密中ぐり",
+ "Durchbruch (langsamer Austritt)": "貫通(低速で抜ける)",
+ "Abheben von der Wand": "壁からのシフト",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "NCプログラムで「穴あけサイクル」を使用すると G76 として出力されます。主軸は底で定位置停止し、刃先が壁から退避して早送りで抜け出します。穴あけサイクルを使用しない場合や、このサイクルのない制御装置では、工具はシフトせずに戻ります。",
+ "Strecke vor dem Austritt": "抜ける手前の距離",
+ "Vorschub beim Austritt": "抜ける時の送り速度",
+ "Zyklus Ausdrehen mit Verweilen": "ドウェル付き中ぐりサイクル",
+ "Zyklus Feinbohren mit Abheben": "シフト付き精密中ぐりサイクル"
+}

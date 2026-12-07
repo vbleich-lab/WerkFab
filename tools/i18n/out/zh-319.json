@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "底面",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "刀具不会比这些面(加上轴向间隙)切得更深——斜底或曲面底也一样。",
+ "Deckenfläche": "顶面",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "粗加工时,位于这些面上或其上方的部分不会被切削——清除从它们下方才开始。",
+ "Feinzustellung": "精细步距",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "每层之后会去除斜壁上的台阶:在其间的每个精细层上沿壁走一刀,自下而上。",
+ "Schlichtdurchgang am Umriss": "沿轮廓精加工",
+ "Übermaß für die Erkennung": "识别余量",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "折角在比此值更宽的跨度上测量——这样也能找到比刀具略大的圆角。",
+ "Scharfe Außenecken": "尖锐外角",
+ "Dünnwand-Modus": "薄壁模式",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "薄壁的两侧交替铣削,错开半个步距——在层上围绕材料外侧,在其开口内每次高半级。",
+ "Als Spirale verbinden": "以螺旋连接",
+ "Glättungsabweichung": "平滑偏差",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "螺旋:曲面的环之间无台阶地相连(仅当每一级只由一个环构成时)。平滑偏差:内环在拐角处按此半径倒圆。"
+}

@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Esiporausasemat: napsauta esiporattujen reikien keskikohtaa – työkalu upottautuu siihen.",
+ "Vorbohrpositionen": "Esiporausasemat",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "Esiporatuissa rei'issä työkalu upottautuu suoraan ja siirtyy sieltä rataan. Jos rata ei tavoita reikää suoraa tietä, käytetään materiaaliinmenon asetuksia.",
+ "Bahn stutzen": "Typistä rata",
+ "Nur Bahnen ab Z": "Vain radat Z:stä alkaen",
+ "Nur Bahnen bis Z": "Vain radat Z:aan asti",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Lasketusta radasta jäävät vain leikkausliikkeet näiden korkeuksien välillä (mitattu setupissa). Missä jotain jää pois, työkalu nousee, siirtyy eteenpäin ja uppoaa uudelleen uppoamissyötöllä – siinä ei saa olla enää materiaalia.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Typistä rata: säilytä valitun operaation radasta vain kahden korkeuden välinen osa",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Valitse ensin operaatio, jonka rata typistetään.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Tällä operaatiolla ei ole typistettävää rataa.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Kansio (tyhjä = ota pois kansiosta):",
+ "Name des Ordners:": "Kansion nimi:",
+ "Alle aktivieren": "Ota kaikki käyttöön",
+ "Alle deaktivieren": "Poista kaikki käytöstä",
+ "Ordner auflösen": "Pura kansio",
+ "Bahn stutzen …": "Typistä rata …",
+ "Ordner ändern …": "Muuta kansiota …",
+ "In Ordner legen …": "Aseta kansioon …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Typistä rata: näiden korkeuksien välissä ei ole rataa",
+ "Unten offen": "Avoin alhaalta",
+ "Oben offen": "Avoin ylhäältä"
+}

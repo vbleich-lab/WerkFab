@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Круті ділянки не знайдено – перевірте граничний кут",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Пологі ділянки не знайдено – перевірте граничний кут",
+ "Keine Flächen zum Schlichten": "Немає поверхонь для чистової обробки",
+ "Bereiche": "Ділянки",
+ "Bereiche bearbeiten": "Ділянки для обробки",
+ "Nur steile Bereiche": "Лише круті ділянки",
+ "Nur flache Bereiche": "Лише пологі ділянки",
+ "Überlappung": "Перекриття",
+ "Steile Bereiche zuerst": "Спочатку круті ділянки",
+ "Flache Bereiche zuerst": "Спочатку пологі ділянки",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Поверхні, крутіші за граничний кут (вимірюється від горизонталі), обробляються по лініях рівня, решта – плоскими проходами. При перекритті обидві ділянки заходять одна в одну – на межі не лишається уступу.",
+ "Steile Durchgänge": "Круті проходи",
+ "Flache Durchgänge": "Пологі проходи",
+ "Art der Bahnen": "Тип проходів",
+ "Spitzenhöhe (flach)": "Висота гребінця (пологі)",
+ "Horizontaler Ein-/Ausfahrradius": "Горизонтальний радіус врізання/виходу",
+ "Vertikaler Ein-/Ausfahrradius": "Вертикальний радіус врізання/виходу",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Кожен різ починається і закінчується на чверті кола через уже розчищену ділянку, а не з зламом. При вертикальному радіусі інструмент додатково підіймається і проходить шлях до наступного різу на цій висоті над дном. Де для дуги немає місця, лишається прямий перехід."
+}

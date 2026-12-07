@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "等分切深",
+ "Bearbeitungsrichtung": "加工方向",
+ "Durchgangserweiterung": "通过延伸量",
+ "Von der anderen Seite": "从另一侧",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "刀路按加工方向的角度(0° = 沿 X)走刀,并超出毛坯一个通过延伸量。采用顺铣或逆铣时,每条刀路都沿同一方向切削,中间刀具抬起。",
+ "Reihenfolge umkehren": "反转顺序",
+ "Rampensicherheitshöhe": "斜坡安全高度",
+ "Mehrere Durchgänge": "多次走刀",
+ "Anzahl der Durchgänge": "走刀次数",
+ "Zustellung je Durchgang": "每次走刀的进给量",
+ "Flankendurchmesser-Versatz": "中径偏移",
+ "Startwinkel": "起始角"
+}

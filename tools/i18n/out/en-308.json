@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "The compensation applies to the last helix, the one that cuts the hole to size.",
+ "Aufwärts-/Abwärtsfräsen": "Up/down milling",
+ "Beides": "Both",
+ "Nur aufwärts": "Upwards only",
+ "Nur abwärts": "Downwards only",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "Each pass is split at its high and low points; the pieces are milled one by one in the chosen direction, and the tool lifts in between.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "With compensation in the control or wear compensation the thread is only available as a toolpath",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "With compensation in the control or wear compensation helical boring is only available as a toolpath"
+}

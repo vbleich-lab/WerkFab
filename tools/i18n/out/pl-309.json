@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "Narzędzie zanurza się prosto w nawiercony otwór i stamtąd usuwa materiał. Jeśli w obszarze nie ma otworu, stosuje się wejście śrubowe.",
+ "Spanausdünnung": "Ścienianie wióra",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "Przy odsunięciu ścieżek mniejszym niż połowa średnicy wiór jest cieńszy niż posuw na ząb. Posuw ścieżek zwiększa się tak, aby grubość wióra została zachowana (maksymalnie do trzykrotności).",
+ "Tieflochbohren mit Einlippenbohrer": "Wiercenie głębokich otworów wiertłem jednoostrzowym",
+ "Tiefe der Pilotbohrung": "Głębokość otworu pilotowego",
+ "Vorschub in der Pilotbohrung": "Posuw w otworze pilotowym",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "Wiertło jednoostrzowe wjeżdża powoli w otwór pilotowy, który je prowadzi, następnie wierci z pełnym posuwem na głębokość i wyjeżdża z posuwem. W programie NC jako ruchy; obroty i ciśnienie chłodziwa na wjazd i wyjazd ustaw na maszynie."
+}

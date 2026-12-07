@@ -76,7 +76,7 @@ function edt2(src, nx, ny) {
  * allowed:  Clipper paths of where the tool CENTRE may go (region shrunk by radius + stock to leave)
  * material: Clipper paths of where material exists at this level
  */
-export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDeg = 2, climb = true, finishPass = true }) {
+export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDeg = 2, climb = true, finishPass = true, predrill = null, leadR = 0, leadV = 0 }) {
   if (!allowed.length) return;
   const r = tool.dia / 2;
   const res = Math.min(0.4, Math.max(0.08, tool.dia / 20));
@@ -408,18 +408,18 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
     }
     return true;
   };
-  const goTo = q => {
+  const goTo = (q, zq = z) => {
     // the free part of a return move runs at the transition feed (cut data of the operation), the last bit into
     // the material at the cutting feed
     const fl = tool.transitionFeed ?? tool.feed;
     const freeTo = (a, c) => {
       const L = Math.hypot(c[0] - a[0], c[1] - a[1]), keep = r + 2 * res;
-      if (fl !== tool.feed && L > 2 * keep) { const t = 1 - keep / L; feedTo(a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t, z, fl); }
-      feedTo(c[0], c[1], z, tool.feed);
+      if (fl !== tool.feed && L > 2 * keep) { const t = 1 - keep / L; feedTo(a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t, zq, fl); }
+      feedTo(c[0], c[1], zq, tool.feed);
     };
     if (atDepth && linkClear(pos, q)) { freeTo(pos, q); return; }
     // back to where the last pass started (free: just cut), then the short step to the new start
-    if (atDepth && ref && pathClear(pos, ref) && engagement(ref[0], ref[1]) === 0 && linkClear(ref, q)) { feedTo(ref[0], ref[1], z, fl); feedTo(q[0], q[1], z, tool.feed); return; }
+    if (atDepth && ref && pathClear(pos, ref) && engagement(ref[0], ref[1]) === 0 && linkClear(ref, q)) { feedTo(ref[0], ref[1], zq, fl); feedTo(q[0], q[1], zq, tool.feed); return; }
     // come down in free space next to the start, if there is some
     let fp = null, fd = Infinity;
     const [qi, qj] = cell(q[0], q[1]), w = Math.ceil((2.5 * r) / res);
@@ -436,8 +436,39 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
     if (fp) feedTo(q[0], q[1], z, tool.feed);
     atDepth = true;
   };
+  // "Horizontaler Ein-/Ausfahrradius": a pass is entered and left on a quarter arc that meets it in its own
+  // direction and runs through what is already cut (tried on both sides, then with half the radius; where neither
+  // fits the pass starts and ends as without). "Vertikaler Ein-/Ausfahrradius": the arc out also rises by this
+  // amount, the way to the next pass stays that much above the floor and the arc in comes down again.
+  const NL = 6;
+  const arcPts = (p, d, s, R, a0, a1) => Array.from({ length: NL + 1 }, (_, i) => {
+    const th = a0 + ((a1 - a0) * i) / NL, c = 1 - Math.cos(th), sn = Math.sin(th);
+    return [p[0] + R * (-d[1] * s * c + d[0] * sn), p[1] + R * (d[0] * s * c + d[1] * sn)];
+  });
+  const dirOf = (a, b) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); return L > 1e-9 ? [(b[0] - a[0]) / L, (b[1] - a[1]) / L] : null; };
+  const leadArc = (p, d, isIn) => {
+    if (!(leadR > 0) || !d) return null;
+    const eT = isIn ? engagement(p[0], p[1]) : 0;
+    for (const R of [leadR, leadR / 2]) for (const s of [1, -1]) {
+      const pts = isIn ? arcPts(p, d, s, R, -Math.PI / 2, 0) : arcPts(p, d, s, R, 0, Math.PI / 2);
+      if ((isIn ? pts.slice(0, -1) : pts.slice(1)).every(([x, y], i) => allowedAt(x, y) && engagement(x, y) <= (isIn && i > 0 ? eT : 0))) return pts;
+    }
+    return null;
+  };
   // closed pocket: helix at the widest place inside the material
+  let preUsed = false;
   const centreEntry = () => {
+    // "Vorbohrpositionen": straight down in a hole drilled before instead of the helix
+    const pre = !preUsed && predrill ? predrill.find(q => allowedAt(q[0], q[1])) : null;
+    if (pre) {
+      preUsed = true;
+      P.moveAbove(pre[0], pre[1]);
+      if (zFrom < P.clear) P.rapid(pre[0], pre[1], zFrom);
+      P.feed(pre[0], pre[1], z, tool.plunge);
+      clearDisc(pre[0], pre[1]);
+      pos = [pre[0], pre[1]]; atDepth = true;
+      return true;
+    }
     let best = -1, bd = 0;
     for (let k = 0; k < N; k++) if (mat[k] && allow[k] && dA2[k] > bd) { bd = dA2[k]; best = k; }
     if (best < 0) return false;
@@ -459,16 +490,27 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
   };
   const matLeft = () => { let n = 0; for (let k = 0; k < N; k++) n += mat[k]; return n; };
 
-  let afterHelix = false, stalled = 0, left = matLeft();
+  let afterHelix = false, stalled = 0, left = matLeft(), nLead = 0;
   for (let entries = 0, passes = 0; entries < 400 && passes < 20000 && left > 0;) {
     const pass = nextPass();
     if (pass) {
       passes++;
-      goTo(pass.pts[0]);
+      const li = pass.pts.length > 1 ? leadArc(pass.pts[0], dirOf(pass.pts[0], pass.pts[1]), true) : null;
+      goTo(li ? li[0] : pass.pts[0], li && leadV > 0 ? z + leadV : z);
+      if (li) {
+        const zs = P.p.z;
+        li.slice(1).forEach(([x, y], i) => { feedTo(x, y, i === NL - 1 ? z : z + (zs - z) * (1 - Math.sin(((i + 1) / NL) * (Math.PI / 2))), tool.leadInFeed ?? tool.feed); clearDisc(x, y); });
+        nLead++;
+      }
       clearDisc(pass.pts[0][0], pass.pts[0][1]);
       for (let i = 1; i < pass.pts.length; i++) { feedTo(pass.pts[i][0], pass.pts[i][1], z, tool.feed); clearDisc(pass.pts[i][0], pass.pts[i][1]); }
       ref = pass.pts[0];
       pos = pass.pts[pass.pts.length - 1];
+      const lo = pass.pts.length > 1 ? leadArc(pos, dirOf(pass.pts[pass.pts.length - 2], pos), false) : null;
+      if (lo) {
+        lo.slice(1).forEach(([x, y], i) => feedTo(x, y, z + leadV * (1 - Math.cos(((i + 1) / NL) * (Math.PI / 2))), tool.leadOutFeed ?? tool.feed));
+        pos = lo[NL];
+      }
       afterHelix = false;
       const now = matLeft();
       stalled = now < left ? 0 : stalled + 1;
@@ -549,4 +591,5 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
     }
   }
   P.retract();
+  return { leads: nLead };
 }

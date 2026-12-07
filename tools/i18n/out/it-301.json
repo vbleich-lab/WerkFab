@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "Passate in profondità uniformi",
+ "Bearbeitungsrichtung": "Direzione di lavorazione",
+ "Durchgangserweiterung": "Estensione della passata",
+ "Von der anderen Seite": "Dall'altro lato",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "Le passate corrono con l'angolo della direzione di lavorazione (0° = lungo X) e oltrepassano il grezzo della estensione della passata. Con fresatura concordante o discordante ogni passata taglia nella stessa direzione; nel frattempo l'utensile si solleva.",
+ "Reihenfolge umkehren": "Inverti ordine",
+ "Rampensicherheitshöhe": "Altezza di sicurezza della rampa",
+ "Mehrere Durchgänge": "Più passate",
+ "Anzahl der Durchgänge": "Numero di passate",
+ "Zustellung je Durchgang": "Incremento per passata",
+ "Flankendurchmesser-Versatz": "Offset del diametro sui fianchi",
+ "Startwinkel": "Angolo iniziale"
+}

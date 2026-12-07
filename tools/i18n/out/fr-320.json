@@ -1,0 +1,15 @@
+{
+ "Deckenfläche: daneben und darunter bleibt keine Bahn": "Face de plafond : aucune passe ne reste à côté ni en dessous",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden. Neben den Flächen gilt die Höhe ihres nächstgelegenen Rands.": "L'outil ne descend nulle part plus bas que ces faces (plus la distance axiale), même avec des fonds inclinés ou bombés. À côté des faces, c'est la hauteur de leur bord le plus proche qui s'applique.",
+ "Auf und über diesen Flächen wird nichts gefräst: Beim Schruppen beginnt das Räumen erst darunter, alle anderen 3D-Strategien lassen die Flächen aus.": "Rien n'est fraisé sur ces faces ni au-dessus : à l'ébauche, le dégagement ne commence qu'en dessous ; toutes les autres stratégies 3D laissent ces faces de côté.",
+ "Seitliche Zustellung in mm": "Pas latéral en mm",
+ "Kleine Bereiche ausschließen": "Exclure les petites zones",
+ "Bahnabstand in mm": "Écartement des passes en mm",
+ "Stellen, die mit dem Werkzeug zusammen schmaler sind als dieses Maß (kleine Taschen, Bohrungen), werden nicht geräumt.": "Les endroits qui, avec l'outil, sont plus étroits que cette valeur (petites poches, perçages) ne sont pas dégagés.",
+ "Kantenform": "Forme de l'arête",
+ "Konstante Tiefe": "Profondeur constante",
+ "Konstante Breite": "Largeur constante",
+ "Kantenbreite": "Largeur de l'arête",
+ "Die Fase wird an jeder Kante gleich breit; die Tiefe richtet sich nach dem Winkel der Kante (an einer 90°-Kante die halbe Breite).": "Le chanfrein a la même largeur sur chaque arête ; la profondeur dépend de l'angle de l'arête (la moitié de la largeur sur une arête à 90°).",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über; wo sich eine Fläche nach innen teilt oder Inseln hat, beginnt dort eine neue Spirale oder es bleibt bei einzelnen Ringen. Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spirale : les anneaux d'une face se fondent les uns dans les autres sans palier ; là où une face se divise vers l'intérieur ou comporte des îlots, une nouvelle spirale commence ou il reste des anneaux isolés. Écart de lissage : les anneaux intérieurs sont arrondis aux angles de ce rayon."
+}

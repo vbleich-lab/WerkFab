@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Priekšurbuma pozīcijas: noklikšķiniet uz priekšurbto caurumu centra – tur instruments iegremdējas.",
+ "Vorbohrpositionen": "Priekšurbuma pozīcijas",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "Priekšurbtajos caurumos instruments iegremdējas taisni un no turienes pāriet uz trajektoriju. Ja trajektorija caurumu pa taisnu ceļu nesasniedz, tur darbojas ieiešanas materiālā iestatījumi.",
+ "Bahn stutzen": "Apgriezt trajektoriju",
+ "Nur Bahnen ab Z": "Tikai gājieni no Z",
+ "Nur Bahnen bis Z": "Tikai gājieni līdz Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "No aprēķinātās trajektorijas paliek tikai griešanas kustības starp šiem augstumiem (mērīti setupā). Kur kaut kas izkrīt, instruments paceļas, pārvietojas tālāk un atkal iegremdējas ar iegremdēšanas padevi – tur materiālam vairs nedrīkst palikt.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Apgriezt trajektoriju: no izvēlētās operācijas trajektorijas paturēt tikai daļu starp diviem augstumiem",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Vispirms izvēlieties operāciju, kuras trajektorija jāapgriež.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Šai operācijai nav trajektorijas, ko varētu apgriezt.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Mape (tukšs = izņemt no mapes):",
+ "Name des Ordners:": "Mapes nosaukums:",
+ "Alle aktivieren": "Aktivizēt visu",
+ "Alle deaktivieren": "Deaktivizēt visu",
+ "Ordner auflösen": "Izjaukt mapi",
+ "Bahn stutzen …": "Apgriezt trajektoriju …",
+ "Ordner ändern …": "Mainīt mapi …",
+ "In Ordner legen …": "Ievietot mapē …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Apgriezt trajektoriju: starp šiem augstumiem trajektorijas nav",
+ "Unten offen": "Atvērts apakšā",
+ "Oben offen": "Atvērts augšā"
+}

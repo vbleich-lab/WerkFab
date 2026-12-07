@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Izzobošana ar aizturi (atvilkšana ar padevi)",
+ "Feinbohren mit Abheben": "Smalkā izzobošana ar atvirzi",
+ "Durchbruch (langsamer Austritt)": "Izurbšana cauri (lēna iziešana)",
+ "Abheben von der Wand": "Atvirze no sienas",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "Ar „Urbšanas cikliem“ NC programmā kā G76: vārpsta apstājas apakšā orientēta, griezējmala atvirzās no sienas un izkustas ārā ātrgaitā. Bez urbšanas cikliem un vadības sistēmās bez šī cikla instruments atvelkas bez atvirzes.",
+ "Strecke vor dem Austritt": "Attālums pirms iziešanas",
+ "Vorschub beim Austritt": "Padeve iziešanas brīdī",
+ "Zyklus Ausdrehen mit Verweilen": "Izzobošanas cikls ar aizturi",
+ "Zyklus Feinbohren mit Abheben": "Smalkās izzobošanas cikls ar atvirzi"
+}

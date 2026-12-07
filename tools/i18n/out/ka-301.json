@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "თანაბარი სიღრმული მიწოდებები",
+ "Bearbeitungsrichtung": "დამუშავების მიმართულება",
+ "Durchgangserweiterung": "გავლის გაგრძელება",
+ "Von der anderen Seite": "მეორე მხრიდან",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "ტრაექტორიები მიდის დამუშავების მიმართულების კუთხით (0° = X-ის გასწვრივ) და გავლის გაგრძელების ოდენობით სცდება ნაწარმს. თანამიმართული ან საპირისპირო დაფრეზვისას თითოეული ტრაექტორია ერთსა და იმავე მიმართულებით ჭრის, ხოლო ინსტრუმენტი მათ შორის იწევს.",
+ "Reihenfolge umkehren": "თანმიმდევრობის შებრუნება",
+ "Rampensicherheitshöhe": "რამპის უსაფრთხო სიმაღლე",
+ "Mehrere Durchgänge": "რამდენიმე გავლა",
+ "Anzahl der Durchgänge": "გავლების რაოდენობა",
+ "Zustellung je Durchgang": "მიწოდება თითო გავლაზე",
+ "Flankendurchmesser-Versatz": "ხრახნის შუა დიამეტრის წანაცვლება",
+ "Startwinkel": "საწყისი კუთხე"
+}

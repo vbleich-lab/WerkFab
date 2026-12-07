@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Faccia di fondo",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "L'utensile non scende mai più in profondità di queste facce (più la distanza assiale), anche con fondi inclinati o curvi.",
+ "Deckenfläche": "Faccia di soffitto",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "Nella sgrossatura non si fresa nulla che stia su queste facce o sopra di esse: lo svuotamento inizia solo sotto.",
+ "Feinzustellung": "Passata fine",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Dopo ogni livello si tolgono i gradini sulle pareti inclinate: una passata lungo la parete a ogni livello fine intermedio, dal basso verso l'alto.",
+ "Schlichtdurchgang am Umriss": "Passata di finitura sul contorno",
+ "Übermaß für die Erkennung": "Sovrametallo per il rilevamento",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "Lo spigolo viene misurato su un tratto più largo di questo valore, così si trovano anche i raccordi un po' più grandi dell'utensile.",
+ "Scharfe Außenecken": "Spigoli esterni vivi",
+ "Dünnwand-Modus": "Modalità parete sottile",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "I due lati di una parete sottile vengono fresati alternativamente, sfalsati di mezza profondità di passata: all'esterno intorno al materiale sui livelli, nelle sue aperture ogni volta mezzo gradino più in alto.",
+ "Als Spirale verbinden": "Collega a spirale",
+ "Glättungsabweichung": "Deviazione di lisciatura",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spirale: gli anelli di una faccia si fondono senza gradino (solo dove ogni gradino è formato da un unico anello). Deviazione di lisciatura: gli anelli interni vengono arrotondati agli spigoli con questo raggio."
+}

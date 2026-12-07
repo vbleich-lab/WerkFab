@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "Ravnomjerna dubina rezanja",
+ "Bearbeitungsrichtung": "Smjer obrade",
+ "Durchgangserweiterung": "Proširenje prolaza",
+ "Von der anderen Seite": "Sa druge strane",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "Putanje idu pod uglom smjera obrade (0° = duž X) i prelaze pripremak za proširenje prolaza. Kod istosmjernog ili protusmjernog glodanja svaka putanja reže u istom smjeru, a alat se između njih podiže.",
+ "Reihenfolge umkehren": "Obrni redoslijed",
+ "Rampensicherheitshöhe": "Sigurnosna visina rampe",
+ "Mehrere Durchgänge": "Više prolaza",
+ "Anzahl der Durchgänge": "Broj prolaza",
+ "Zustellung je Durchgang": "Dubina rezanja po prolazu",
+ "Flankendurchmesser-Versatz": "Pomak srednjeg prečnika navoja",
+ "Startwinkel": "Početni ugao"
+}

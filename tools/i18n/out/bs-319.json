@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Površina dna",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "Alat ne ide dublje od ovih površina (plus aksijalni razmak) – ni kod kosih ili zakrivljenih dna.",
+ "Deckenfläche": "Površina stropa",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "Pri grubom obradi ne glođe se ništa što leži na ovim površinama ili iznad njih – odstranjivanje počinje tek ispod njih.",
+ "Feinzustellung": "Fini korak dubine",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Nakon svakog nivoa uklanjaju se stepenice na kosim zidovima: jedan prolaz uz zid na svakom finom nivou između, odozdo prema gore.",
+ "Schlichtdurchgang am Umriss": "Završni prolaz po konturi",
+ "Übermaß für die Erkennung": "Dodatak za prepoznavanje",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "Pregib se mjeri na rasponu širem za ovu mjeru – tako se pronalaze i žlijebovi (zaobljenja) nešto veći od alata.",
+ "Scharfe Außenecken": "Oštri vanjski uglovi",
+ "Dünnwand-Modus": "Način tankih zidova",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "Dvije strane tankog zida glođu se naizmjenično, pomaknute za pola koraka dubine – izvana oko materijala na nivoima, u njegovim otvorima svaki put pola stepenice više.",
+ "Als Spirale verbinden": "Spoji kao spiralu",
+ "Glättungsabweichung": "Odstupanje glačanja",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spirala: prstenovi površine prelaze jedan u drugi bez stepenice (samo gdje se svaki nivo sastoji od jednog prstena). Odstupanje glačanja: unutrašnji prstenovi se na uglovima zaobljavaju ovim radijusom."
+}

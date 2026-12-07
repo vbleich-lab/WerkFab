@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "Kompensācija attiecas uz pēdējo spirāles trajektoriju, kas izfrēzē izmēru.",
+ "Aufwärts-/Abwärtsfräsen": "Frēzēšana uz augšu/uz leju",
+ "Beides": "Abi",
+ "Nur aufwärts": "Tikai uz augšu",
+ "Nur abwärts": "Tikai uz leju",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "Katra trajektorija tiek sadalīta tās augšējos un apakšējos punktos; gabali tiek frēzēti pa vienam izvēlētajā virzienā, un starp tiem instruments paceļas.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "Ar kompensāciju vadības sistēmā vai nodiluma kompensāciju vītne ir pieejama tikai kā instrumenta trajektorija",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "Ar kompensāciju vadības sistēmā vai nodiluma kompensāciju spirālveida urbšana ir pieejama tikai kā instrumenta trajektorija"
+}

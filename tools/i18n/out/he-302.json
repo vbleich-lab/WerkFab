@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "חריטת קדח עם השהיה (הזנה חזרה)",
+ "Feinbohren mit Abheben": "חריטת קדח עדינה עם הסטה",
+ "Durchbruch (langsamer Austritt)": "פריצה (יציאה איטית)",
+ "Abheben von der Wand": "הסטה מהדופן",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "עם „מחזורי קידוח“ בתוכנית NC בתור G76: הציר נעצר למטה במצב מכוון, להב החיתוך מוסט מהדופן ונסוג בתנועה מהירה. ללא מחזורי קידוח ובבקרים ללא מחזור זה הכלי חוזר ללא הסטה.",
+ "Strecke vor dem Austritt": "מרחק לפני היציאה",
+ "Vorschub beim Austritt": "קצב הזנה ביציאה",
+ "Zyklus Ausdrehen mit Verweilen": "מחזור חריטת קדח עם השהיה",
+ "Zyklus Feinbohren mit Abheben": "מחזור חריטת קדח עדינה עם הסטה"
+}

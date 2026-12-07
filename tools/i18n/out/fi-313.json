@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Jyrkkiä alueita ei löytynyt – tarkista rajakulma",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Tasaisia alueita ei löytynyt – tarkista rajakulma",
+ "Keine Flächen zum Schlichten": "Ei viimeisteltäviä pintoja",
+ "Bereiche": "Alueet",
+ "Bereiche bearbeiten": "Työstettävät alueet",
+ "Nur steile Bereiche": "Vain jyrkät alueet",
+ "Nur flache Bereiche": "Vain tasaiset alueet",
+ "Überlappung": "Limitys",
+ "Steile Bereiche zuerst": "Jyrkät alueet ensin",
+ "Flache Bereiche zuerst": "Tasaiset alueet ensin",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Pinnat, jotka ovat rajakulmaa jyrkempiä (mitattuna vaakatasosta), jyrsitään korkeuskäyrinä ja loput tasaisina ratoina. Limityksellä molemmat alueet ulottuvat näin pitkälle toiseen – rajalle ei jää porrasta.",
+ "Steile Durchgänge": "Jyrkät ajot",
+ "Flache Durchgänge": "Tasaiset ajot",
+ "Art der Bahnen": "Ratojen tyyppi",
+ "Spitzenhöhe (flach)": "Särmäkorkeus (tasainen)",
+ "Horizontaler Ein-/Ausfahrradius": "Vaakasuora sisään-/ulosajosäde",
+ "Vertikaler Ein-/Ausfahrradius": "Pystysuora sisään-/ulosajosäde",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Jokainen leikkaus alkaa ja päättyy neljännesympyrälle jo tyhjennetyn alueen kautta teräväkulmaisen sijaan. Pystysäteellä työkalu lisäksi nousee ja kulkee matkan seuraavaan leikkaukseen tämän verran pohjan yläpuolella. Missä kaarelle ei ole tilaa, suora siirtymä säilyy."
+}

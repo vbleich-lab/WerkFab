@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "La compensazione vale per l'ultima elica, quella che porta la quota a misura.",
+ "Aufwärts-/Abwärtsfräsen": "Fresatura in salita/discesa",
+ "Beides": "Entrambe",
+ "Nur aufwärts": "Solo in salita",
+ "Nur abwärts": "Solo in discesa",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "Ogni percorso viene diviso nei suoi punti alti e bassi; i tratti vengono fresati uno per uno nella direzione scelta e l'utensile si solleva tra l'uno e l'altro.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "Con compensazione nel controllo o compensazione dell'usura, la filettatura è disponibile solo come percorso utensile",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "Con compensazione nel controllo o compensazione dell'usura, la foratura elicoidale è disponibile solo come percorso utensile"
+}

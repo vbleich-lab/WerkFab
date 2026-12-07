@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "დახრილი უბნები ვერ მოიძებნა – შეამოწმეთ ზღვრული კუთხე",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "ბრტყელი უბნები ვერ მოიძებნა – შეამოწმეთ ზღვრული კუთხე",
+ "Keine Flächen zum Schlichten": "დასასრულებელი ზედაპირები არ არის",
+ "Bereiche": "უბნები",
+ "Bereiche bearbeiten": "დასამუშავებელი უბნები",
+ "Nur steile Bereiche": "მხოლოდ დახრილი უბნები",
+ "Nur flache Bereiche": "მხოლოდ ბრტყელი უბნები",
+ "Überlappung": "გადაფარვა",
+ "Steile Bereiche zuerst": "ჯერ დახრილი უბნები",
+ "Flache Bereiche zuerst": "ჯერ ბრტყელი უბნები",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "ზღვრულ კუთხეზე (ჰორიზონტალიდან გაზომილი) უფრო დახრილი ზედაპირები მუშავდება კონტურული ხაზებით, დანარჩენი – ბრტყელი გავლებით. გადაფარვისას ორივე უბანი ამდენით შედის მეორეში – საზღვარზე საფეხური აღარ რჩება.",
+ "Steile Durchgänge": "დახრილი გავლები",
+ "Flache Durchgänge": "ბრტყელი გავლები",
+ "Art der Bahnen": "გავლების ტიპი",
+ "Spitzenhöhe (flach)": "ბურცის სიმაღლე (ბრტყელი)",
+ "Horizontaler Ein-/Ausfahrradius": "ჰორიზონტალური შესვლის/გამოსვლის რადიუსი",
+ "Vertikaler Ein-/Ausfahrradius": "ვერტიკალური შესვლის/გამოსვლის რადიუსი",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "ყოველი ჭრა იწყება და მთავრდება უკვე გაწმენდილ უბანში გამავალ მეოთხედ წრეზე, მახვილი კუთხის ნაცვლად. ვერტიკალური რადიუსით ხელსაწყო დამატებით იწევა და შემდეგ ჭრამდე გზას ფსკერიდან ამ სიმაღლეზე გადის. სადაც რკალისთვის ადგილი არ არის, პირდაპირი გადასვლა რჩება."
+}

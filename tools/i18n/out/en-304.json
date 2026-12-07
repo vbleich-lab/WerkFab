@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "Tapping with chip breaking",
+ "Rückwärtssenken": "Back boring",
+ "Gleichen Durchmesser wählen": "Select same diameter",
+ "Rohteilversatz": "Stock offset",
+ "Übergangstyp": "Transition type",
+ "Glatt (Halbkreis)": "Smooth (half circle)",
+ "Senktiefe von unten": "Counterbore depth from below",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "The counterbore is on the underside: the tool passes through the hole with the spindle stopped and oriented and the cutting edge moved away from the wall, moves to the centre below the part and cuts upwards. With “Drilling cycles” in the NC program as G87; without this cycle only the moves are output – then do not run it unchecked.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "The circle on size is programmed on the wall itself; the control compensates with the tool radius (G41/G42 or RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "Lead-in and lead-out on an arc",
+ "Ausfahrt im Bogen": "Lead-out on an arc",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "For internal threads the cutter enters the thread on a half circle from the centre and leaves it the same way – without a mark at the entry point.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "After the last revolution the tool leaves the wall on an arc instead of straight to the centre – without a mark on the wall.",
+ "Helix-Rampendurchmesser": "Helical ramp diameter",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "Cycle tapping with chip breaking, right-hand",
+ "Zyklus Gewindebohren mit Spanbruch links": "Cycle tapping with chip breaking, left-hand",
+ "Zyklus Rückwärtssenken": "Cycle back boring",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: back boring without a cycle of the control – output as moves. The spindle must be stopped and oriented for this: do not run it unchecked!"
+}

@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Aucune zone raide trouvée – vérifier l'angle limite",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Aucune zone plate trouvée – vérifier l'angle limite",
+ "Keine Flächen zum Schlichten": "Aucune surface à finir",
+ "Bereiche": "Zones",
+ "Bereiche bearbeiten": "Zones à usiner",
+ "Nur steile Bereiche": "Zones raides uniquement",
+ "Nur flache Bereiche": "Zones plates uniquement",
+ "Überlappung": "Chevauchement",
+ "Steile Bereiche zuerst": "Zones raides d'abord",
+ "Flache Bereiche zuerst": "Zones plates d'abord",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Les surfaces plus raides que l'angle limite (mesuré depuis l'horizontale) sont usinées en passes de niveau, les autres en passes plates. Avec un chevauchement, chaque zone empiète sur l'autre – aucun ressaut ne reste à la limite.",
+ "Steile Durchgänge": "Passes raides",
+ "Flache Durchgänge": "Passes plates",
+ "Art der Bahnen": "Type de passes",
+ "Spitzenhöhe (flach)": "Hauteur de crête (plat)",
+ "Horizontaler Ein-/Ausfahrradius": "Rayon d'approche/de dégagement horizontal",
+ "Vertikaler Ein-/Ausfahrradius": "Rayon d'approche/de dégagement vertical",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Chaque coupe commence et finit sur un quart de cercle dans la zone déjà dégagée, au lieu d'un angle vif. Avec le rayon vertical, l'outil se relève en plus et passe à cette hauteur au-dessus du fond jusqu'à la coupe suivante. Là où il n'y a pas de place pour l'arc, la transition reste droite."
+}

@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "未找到陡峭区域 – 请检查临界角",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "未找到平坦区域 – 请检查临界角",
+ "Keine Flächen zum Schlichten": "没有需要精加工的曲面",
+ "Bereiche": "区域",
+ "Bereiche bearbeiten": "加工区域",
+ "Nur steile Bereiche": "仅陡峭区域",
+ "Nur flache Bereiche": "仅平坦区域",
+ "Überlappung": "重叠",
+ "Steile Bereiche zuerst": "先加工陡峭区域",
+ "Flache Bereiche zuerst": "先加工平坦区域",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "比临界角(从水平面起测)更陡的曲面按等高线加工,其余按平坦刀路加工。设置重叠后,两个区域会相互延伸该距离 – 分界处就不会留下台阶。",
+ "Steile Durchgänge": "陡峭刀路",
+ "Flache Durchgänge": "平坦刀路",
+ "Art der Bahnen": "刀路类型",
+ "Spitzenhöhe (flach)": "残留高度(平坦)",
+ "Horizontaler Ein-/Ausfahrradius": "水平切入/切出半径",
+ "Vertikaler Ein-/Ausfahrradius": "垂直切入/切出半径",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "每刀切削都从穿过已清除区域的四分之一圆弧开始和结束,而不是带折角。设置垂直半径后,刀具还会抬起,并在高出底面该距离处移动到下一刀。弧线没有空间的地方,仍保持直线过渡。"
+}

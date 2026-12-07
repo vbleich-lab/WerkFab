@@ -1,0 +1,9 @@
+{
+ "Führungskurven: die Skizze gibt es nicht mehr": "Curve guida: lo schizzo non esiste più",
+ "Führungskurven: die Skizze enthält keine Kurven": "Curve guida: lo schizzo non contiene curve",
+ "Keine Wände an den Führungskurven – Abstand prüfen": "Nessuna parete lungo le curve guida – controllare la distanza",
+ "Führungskurven": "Curve guida",
+ "Größter Abstand zur Kurve": "Distanza massima dalla curva",
+ "Gefräst werden nur die Wände, die – von oben gesehen – an den Kurven dieser Skizze liegen: die Durchgänge bleiben, wo sie neben einer Kurve laufen (Werkzeugradius plus dieser Abstand).": "Vengono fresate solo le pareti che, viste dall'alto, si trovano lungo le curve di questo schizzo: i passaggi restano dove corrono accanto a una curva (raggio utensile più questa distanza).",
+ "Durchgänge, die an der Bearbeitungsbegrenzung oder am Ende einer Führungskurve enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "I passaggi che terminano al limite di lavorazione o alla fine di una curva guida proseguono in linea retta di questa misura, finché l'utensile è libero. I percorsi chiusi restano come sono."
+}

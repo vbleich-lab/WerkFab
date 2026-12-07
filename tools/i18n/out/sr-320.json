@@ -1,0 +1,15 @@
+{
+ "Deckenfläche: daneben und darunter bleibt keine Bahn": "Stropna ploha: pored i ispod nje ne ostaje nijedna putanja",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden. Neben den Flächen gilt die Höhe ihres nächstgelegenen Rands.": "Alat nigde ne ide dublje od ovih ploha (plus aksijalni razmak) – i kod kosih ili zakrivljenih dna. Pored ploha važi visina njihove najbliže ivice.",
+ "Auf und über diesen Flächen wird nichts gefräst: Beim Schruppen beginnt das Räumen erst darunter, alle anderen 3D-Strategien lassen die Flächen aus.": "Na ovim plohama i iznad njih ništa se ne glođe: kod grubog obrađivanja čišćenje počinje tek ispod njih, sve ostale 3D strategije izostavljaju te plohe.",
+ "Seitliche Zustellung in mm": "Bočni pomak u mm",
+ "Kleine Bereiche ausschließen": "Isključi mala područja",
+ "Bahnabstand in mm": "Razmak putanja u mm",
+ "Stellen, die mit dem Werkzeug zusammen schmaler sind als dieses Maß (kleine Taschen, Bohrungen), werden nicht geräumt.": "Mesta koja su zajedno sa alatom uža od ove mere (mali džepovi, otvori) ne čiste se.",
+ "Kantenform": "Oblik ivice",
+ "Konstante Tiefe": "Konstantna dubina",
+ "Konstante Breite": "Konstantna širina",
+ "Kantenbreite": "Širina ivice",
+ "Die Fase wird an jeder Kante gleich breit; die Tiefe richtet sich nach dem Winkel der Kante (an einer 90°-Kante die halbe Breite).": "Skošenje na svakoj ivici dobija istu širinu; dubina zavisi od ugla ivice (na ivici od 90° polovina širine).",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über; wo sich eine Fläche nach innen teilt oder Inseln hat, beginnt dort eine neue Spirale oder es bleibt bei einzelnen Ringen. Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spirala: prstenovi jedne plohe prelaze jedan u drugi bez stepenice; gde se ploha deli ka unutra ili ima ostrva, tu počinje nova spirala ili ostaju pojedinačni prstenovi. Odstupanje glačanja: unutrašnji prstenovi zaobljuju se u uglovima ovim poluprečnikom."
+}

@@ -1,0 +1,9 @@
+{
+ "Führungskurven: die Skizze gibt es nicht mehr": "Krzywe prowadzące: szkic już nie istnieje",
+ "Führungskurven: die Skizze enthält keine Kurven": "Krzywe prowadzące: szkic nie zawiera krzywych",
+ "Keine Wände an den Führungskurven – Abstand prüfen": "Brak ścianek wzdłuż krzywych prowadzących – sprawdź odstęp",
+ "Führungskurven": "Krzywe prowadzące",
+ "Größter Abstand zur Kurve": "Największa odległość od krzywej",
+ "Gefräst werden nur die Wände, die – von oben gesehen – an den Kurven dieser Skizze liegen: die Durchgänge bleiben, wo sie neben einer Kurve laufen (Werkzeugradius plus dieser Abstand).": "Frezowane są tylko ścianki, które – patrząc z góry – leżą wzdłuż krzywych tego szkicu: przejścia pozostają tam, gdzie biegną obok krzywej (promień narzędzia plus ta odległość).",
+ "Durchgänge, die an der Bearbeitungsbegrenzung oder am Ende einer Führungskurve enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "Przejścia kończące się na granicy obróbki lub na końcu krzywej prowadzącej biegną dalej prosto o tę wartość – o ile narzędzie jest tam wolne. Zamknięte obiegi pozostają bez zmian."
+}

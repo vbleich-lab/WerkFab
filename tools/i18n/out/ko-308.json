@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "보정은 치수를 완성하는 마지막 나선 경로에 적용됩니다.",
+ "Aufwärts-/Abwärtsfräsen": "상향/하향 밀링",
+ "Beides": "둘 다",
+ "Nur aufwärts": "상향만",
+ "Nur abwärts": "하향만",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "각 경로는 최고점과 최저점에서 분할되며, 분할된 구간은 선택한 방향으로 하나씩 가공되고 그 사이에 공구가 들어 올려집니다.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "컨트롤러 보정 또는 마모 보정을 사용하면 나사는 공구 경로로만 사용할 수 있습니다",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "컨트롤러 보정 또는 마모 보정을 사용하면 나선 보링은 공구 경로로만 사용할 수 있습니다"
+}

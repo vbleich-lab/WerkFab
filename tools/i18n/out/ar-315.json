@@ -1,0 +1,9 @@
+{
+ "Führungskurven: die Skizze gibt es nicht mehr": "منحنيات التوجيه: الرسم لم يعد موجودًا",
+ "Führungskurven: die Skizze enthält keine Kurven": "منحنيات التوجيه: الرسم لا يحتوي على منحنيات",
+ "Keine Wände an den Führungskurven – Abstand prüfen": "لا توجد جدران على طول منحنيات التوجيه – تحقق من المسافة",
+ "Führungskurven": "منحنيات التوجيه",
+ "Größter Abstand zur Kurve": "أكبر مسافة إلى المنحنى",
+ "Gefräst werden nur die Wände, die – von oben gesehen – an den Kurven dieser Skizze liegen: die Durchgänge bleiben, wo sie neben einer Kurve laufen (Werkzeugradius plus dieser Abstand).": "تُفرَز بالتفريز فقط الجدران التي تقع – عند النظر من الأعلى – على طول منحنيات هذا الرسم: تبقى الممرات حيث تمتد بجوار منحنى (نصف قطر الأداة زائد هذه المسافة).",
+ "Durchgänge, die an der Bearbeitungsbegrenzung oder am Ende einer Führungskurve enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "الممرات التي تنتهي عند حد التشغيل أو عند نهاية منحنى توجيه تستمر بخط مستقيم بهذا المقدار – بقدر ما تكون الأداة حرة هناك. المسارات المغلقة تبقى كما هي."
+}

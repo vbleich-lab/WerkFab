@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Non se atoparon zonas pendentes – comprobe o ángulo límite",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Non se atoparon zonas planas – comprobe o ángulo límite",
+ "Keine Flächen zum Schlichten": "Non hai superficies para acabado",
+ "Bereiche": "Zonas",
+ "Bereiche bearbeiten": "Zonas a mecanizar",
+ "Nur steile Bereiche": "Só zonas pendentes",
+ "Nur flache Bereiche": "Só zonas planas",
+ "Überlappung": "Solapamento",
+ "Steile Bereiche zuerst": "Primeiro zonas pendentes",
+ "Flache Bereiche zuerst": "Primeiro zonas planas",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "As superficies máis pendentes que o ángulo límite (medido desde a horizontal) mecanízanse en curvas de nivel, o resto en pasadas planas. Cun solapamento, ambas zonas entran na outra – así non queda chanzo no límite.",
+ "Steile Durchgänge": "Pasadas pendentes",
+ "Flache Durchgänge": "Pasadas planas",
+ "Art der Bahnen": "Tipo de pasadas",
+ "Spitzenhöhe (flach)": "Altura de crista (plano)",
+ "Horizontaler Ein-/Ausfahrradius": "Raio horizontal de entrada/saída",
+ "Vertikaler Ein-/Ausfahrradius": "Raio vertical de entrada/saída",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Cada corte comeza e remata nun cuarto de círculo pola zona xa desbastada, en lugar de cun quebro. Co raio vertical, a ferramenta ademais érguese e percorre o camiño ao seguinte corte a esa altura sobre o fondo. Onde non hai sitio para o arco, mantense a transición recta."
+}

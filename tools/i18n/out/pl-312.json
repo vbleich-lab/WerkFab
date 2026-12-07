@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "Obrabiaj powierzchnie płaskie",
+ "Spitzenhöhe": "Wysokość grzbietu",
+ "Bahnabstand gilt": "Obowiązuje rozstaw przejść",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "Z tym narzędziem daje to rozstaw przejść {0} mm – zastępuje on wpisany.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "Wysokość grzbietu dotyczy tylko frezów kulistych i frezów z promieniem naroża (i musi być mniejsza od tego promienia) – tutaj obowiązuje rozstaw przejść.",
+ "Von außen nach innen": "Od zewnątrz do wewnątrz"
+}

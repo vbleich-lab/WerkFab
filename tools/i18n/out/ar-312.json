@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "تفريز المناطق المسطحة",
+ "Spitzenhöhe": "ارتفاع الحز (Cusp)",
+ "Bahnabstand gilt": "تُطبَّق المسافة بين المسارات",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "مع هذه الأداة تنتج مسافة بين المسارات قدرها {0} مم – وهي تحل محل القيمة المدخلة.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "ارتفاع الحز ينطبق فقط على القواطع الكروية والقواطع ذات نصف قطر الزاوية (ويجب أن يكون أصغر من نصف القطر هذا) – هنا تُطبَّق المسافة بين المسارات.",
+ "Von außen nach innen": "من الخارج إلى الداخل"
+}

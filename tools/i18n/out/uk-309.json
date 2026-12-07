@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "Інструмент занурюється прямо в попередньо просвердлений отвір і звідти вибирає матеріал. Якщо в зоні немає отвору, використовується гвинтовий вхід.",
+ "Spanausdünnung": "Потоншення стружки",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "Якщо крок між проходами менший за половину діаметра, стружка стає тоншою за подачу на зуб. Подачу проходів підвищують настільки, щоб товщина стружки зберігалася (щонайбільше втричі).",
+ "Tieflochbohren mit Einlippenbohrer": "Глибоке свердління одноперим свердлом",
+ "Tiefe der Pilotbohrung": "Глибина пілотного отвору",
+ "Vorschub in der Pilotbohrung": "Подача в пілотному отворі",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "Однопере свердло повільно входить у пілотний отвір, який його напрямляє, потім свердлить на глибину з повною подачею і виходить назад з подачею. У програмі ЧПК записується як переміщення; частоту обертання та тиск МОР для входу й виходу задайте на верстаті."
+}

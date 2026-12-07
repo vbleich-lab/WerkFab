@@ -1,0 +1,15 @@
+{
+ "Deckenfläche: daneben und darunter bleibt keine Bahn": "Face de teto: ao lado e por baixo não resta nenhuma passagem",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden. Neben den Flächen gilt die Höhe ihres nächstgelegenen Rands.": "A ferramenta não desce mais do que estas faces (mais a distância axial), também em fundos inclinados ou curvos. Ao lado das faces aplica-se a altura da sua aresta mais próxima.",
+ "Auf und über diesen Flächen wird nichts gefräst: Beim Schruppen beginnt das Räumen erst darunter, alle anderen 3D-Strategien lassen die Flächen aus.": "Nada é fresado sobre estas faces nem acima delas: no desbaste, o esvaziamento só começa abaixo; todas as outras estratégias 3D deixam as faces de fora.",
+ "Seitliche Zustellung in mm": "Passo lateral em mm",
+ "Kleine Bereiche ausschließen": "Excluir áreas pequenas",
+ "Bahnabstand in mm": "Distância entre passagens em mm",
+ "Stellen, die mit dem Werkzeug zusammen schmaler sind als dieses Maß (kleine Taschen, Bohrungen), werden nicht geräumt.": "Os locais que, juntamente com a ferramenta, são mais estreitos do que esta medida (bolsas pequenas, furos) não são esvaziados.",
+ "Kantenform": "Forma da aresta",
+ "Konstante Tiefe": "Profundidade constante",
+ "Konstante Breite": "Largura constante",
+ "Kantenbreite": "Largura da aresta",
+ "Die Fase wird an jeder Kante gleich breit; die Tiefe richtet sich nach dem Winkel der Kante (an einer 90°-Kante die halbe Breite).": "O chanfro fica com a mesma largura em cada aresta; a profundidade depende do ângulo da aresta (numa aresta de 90°, metade da largura).",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über; wo sich eine Fläche nach innen teilt oder Inseln hat, beginnt dort eine neue Spirale oder es bleibt bei einzelnen Ringen. Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Espiral: os anéis de uma face passam uns para os outros sem degrau; onde uma face se divide para dentro ou tem ilhas, começa aí uma nova espiral ou ficam anéis isolados. Desvio de suavização: os anéis interiores são arredondados nos cantos com este raio."
+}

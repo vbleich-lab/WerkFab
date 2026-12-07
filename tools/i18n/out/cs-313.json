@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Nenalezeny žádné strmé oblasti – zkontrolujte mezní úhel",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Nenalezeny žádné ploché oblasti – zkontrolujte mezní úhel",
+ "Keine Flächen zum Schlichten": "Žádné plochy k dokončení",
+ "Bereiche": "Oblasti",
+ "Bereiche bearbeiten": "Obráběné oblasti",
+ "Nur steile Bereiche": "Pouze strmé oblasti",
+ "Nur flache Bereiche": "Pouze ploché oblasti",
+ "Überlappung": "Přesah",
+ "Steile Bereiche zuerst": "Nejprve strmé oblasti",
+ "Flache Bereiche zuerst": "Nejprve ploché oblasti",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Plochy strmější než mezní úhel (měřený od vodorovné roviny) se frézují po vrstevnicích, ostatní plochými drahami. S přesahem zasahují obě oblasti do sebe – na hranici pak nezůstane stupeň.",
+ "Steile Durchgänge": "Strmé průchody",
+ "Flache Durchgänge": "Ploché průchody",
+ "Art der Bahnen": "Druh drah",
+ "Spitzenhöhe (flach)": "Výška hřebínku (plochá)",
+ "Horizontaler Ein-/Ausfahrradius": "Vodorovný rádius nájezdu/výjezdu",
+ "Vertikaler Ein-/Ausfahrradius": "Svislý rádius nájezdu/výjezdu",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Každý řez začíná a končí na čtvrtkruhu přes již vyčištěnou oblast, místo zlomu. U svislého rádiusu navíc nástroj vyjede a cestu k dalšímu řezu urazí v této výšce nad dnem. Kde pro oblouk není místo, zůstává přímý přechod."
+}

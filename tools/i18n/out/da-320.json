@@ -1,0 +1,15 @@
+{
+ "Deckenfläche: daneben und darunter bleibt keine Bahn": "Loftsflade: ved siden af og under er der ingen bane tilbage",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden. Neben den Flächen gilt die Höhe ihres nächstgelegenen Rands.": "Værktøjet går ingen steder dybere end disse flader (plus aksial afstand) – også ved skrå eller buede bunde. Ved siden af fladerne gælder højden af deres nærmeste kant.",
+ "Auf und über diesen Flächen wird nichts gefräst: Beim Schruppen beginnt das Räumen erst darunter, alle anderen 3D-Strategien lassen die Flächen aus.": "På og over disse flader fræses der intet: ved sletning begynder oprømningen først under dem, alle andre 3D-strategier udelader fladerne.",
+ "Seitliche Zustellung in mm": "Sidelæns tilspænding i mm",
+ "Kleine Bereiche ausschließen": "Udeluk små områder",
+ "Bahnabstand in mm": "Banenes afstand i mm",
+ "Stellen, die mit dem Werkzeug zusammen schmaler sind als dieses Maß (kleine Taschen, Bohrungen), werden nicht geräumt.": "Steder, som sammen med værktøjet er smallere end dette mål (små lommer, huller), bliver ikke ryddet.",
+ "Kantenform": "Kantform",
+ "Konstante Tiefe": "Konstant dybde",
+ "Konstante Breite": "Konstant bredde",
+ "Kantenbreite": "Kantbredde",
+ "Die Fase wird an jeder Kante gleich breit; die Tiefe richtet sich nach dem Winkel der Kante (an einer 90°-Kante die halbe Breite).": "Affasningen bliver lige bred ved hver kant; dybden retter sig efter kantens vinkel (ved en 90°-kant den halve bredde).",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über; wo sich eine Fläche nach innen teilt oder Inseln hat, beginnt dort eine neue Spirale oder es bleibt bei einzelnen Ringen. Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spiral: ringene i en flade går uden trin over i hinanden; hvor en flade deler sig indad eller har øer, begynder der en ny spiral, eller det bliver ved enkelte ringe. Udjævningsafvigelse: de indre ringe afrundes i hjørnerne med denne radius."
+}

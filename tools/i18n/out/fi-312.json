@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "Työstä tasaiset alueet",
+ "Spitzenhöhe": "Harjanteen korkeus",
+ "Bahnabstand gilt": "Ratavälä on voimassa",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "Tällä työkalulla ratavälin arvoksi tulee {0} mm – se korvaa syötetyn arvon.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "Harjanteen korkeus koskee vain pallopäisiä jyrsimiä ja jyrsimiä, joissa on kulmasäde (ja sen on oltava pienempi kuin tämä säde) – tässä on voimassa ratavälä.",
+ "Von außen nach innen": "Ulkoa sisäänpäin"
+}

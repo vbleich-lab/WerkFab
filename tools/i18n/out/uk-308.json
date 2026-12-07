@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "Корекція діє для останньої гвинтової траєкторії, яка обробляє розмір начисто.",
+ "Aufwärts-/Abwärtsfräsen": "Фрезерування вгору/вниз",
+ "Beides": "Обидва",
+ "Nur aufwärts": "Лише вгору",
+ "Nur abwärts": "Лише вниз",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "Кожна траєкторія ділиться у своїх верхніх і нижніх точках; ділянки фрезеруються окремо у вибраному напрямку, а інструмент між ними відводиться.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "З корекцією в системі керування або корекцією зносу різьба доступна лише як траєкторія",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "З корекцією в системі керування або корекцією зносу гвинтове свердління доступне лише як траєкторія"
+}

@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "Alat ulazi pravo u prethodno izbušenu rupu i odatle uklanja materijal. Ako u oblasti nema rupe, koristi se spiralni ulaz.",
+ "Spanausdünnung": "Stanjivanje strugotine",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "Pri bočnom koraku manjem od polovine prečnika strugotina postaje tanja od pomaka po zubu. Pomak putanja se povećava toliko da debljina strugotine ostane očuvana (najviše do trostruke vrednosti).",
+ "Tieflochbohren mit Einlippenbohrer": "Duboko bušenje burgijom sa jednom oštricom",
+ "Tiefe der Pilotbohrung": "Dubina pilot rupe",
+ "Vorschub in der Pilotbohrung": "Pomak u pilot rupi",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "Burgija sa jednom oštricom polako ulazi u pilot rupu koja je vodi, zatim buši do dubine punim pomakom i izlazi uz pomak. U NC programu zapisano kao kretanja; broj obrtaja i pritisak rashladnog sredstva za ulaz i izlaz podesite na mašini."
+}

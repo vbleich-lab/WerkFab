@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Forboringsposisjoner: klikk på midten av de forborede hullene – der stikker verktøyet ned.",
+ "Vorbohrpositionen": "Forboringsposisjoner",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "I de forborede hullene stikker verktøyet rett ned og kjører derfra inn på banen. Når en bane ikke når et hull i rett linje, gjelder innstillingene for materialinngang.",
+ "Bahn stutzen": "Beskjær bane",
+ "Nur Bahnen ab Z": "Bare baner fra Z",
+ "Nur Bahnen bis Z": "Bare baner til Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Av den beregnede banen blir bare skjærebevegelsene mellom disse høydene igjen (målt i setup). Der noe faller bort, løfter verktøyet, kjører videre og stikker ned igjen med nedstikksmatingen – der skal det ikke stå igjen materiale.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Beskjær bane: behold bare delen mellom to høyder av banen til den valgte operasjonen",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Velg først en operasjon som banen skal beskjæres for.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Denne operasjonen har ingen bane som kan beskjæres.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Mappe (tom = ta ut av mappen):",
+ "Name des Ordners:": "Navn på mappen:",
+ "Alle aktivieren": "Aktiver alle",
+ "Alle deaktivieren": "Deaktiver alle",
+ "Ordner auflösen": "Løs opp mappe",
+ "Bahn stutzen …": "Beskjær bane …",
+ "Ordner ändern …": "Endre mappe …",
+ "In Ordner legen …": "Legg i mappe …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Beskjær bane: det er ingen bane mellom disse høydene",
+ "Unten offen": "Åpen nederst",
+ "Oben offen": "Åpen øverst"
+}

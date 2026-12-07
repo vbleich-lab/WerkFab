@@ -1,0 +1,10 @@
+{
+ "Innere Begrenzung liegt außerhalb der äußeren": "内側の境界が外側の境界の外にあります",
+ "Reihenfolge von unten nach oben": "下から上への順序",
+ "Die tiefste Ebene zuerst – nur für Wände, die schon geschruppt sind: unten steht sonst das ganze Material an.": "最も深いレベルを最初に – すでに荒加工済みの壁にのみ使用してください。そうでないと、工具は下部で材料全体に当たります。",
+ "Im Uhrzeigersinn": "時計回り",
+ "Endwinkel": "終了角度",
+ "Innere Begrenzung (Radius)": "内側の境界(半径)",
+ "Äußere Begrenzung (Radius)": "外側の境界(半径)",
+ "Zusätzlich um 90° gedrehte Bahnen": "90°回転させた追加パス"
+}

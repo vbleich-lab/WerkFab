@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "La compensation s'applique à la dernière hélice, celle qui usine la cote.",
+ "Aufwärts-/Abwärtsfräsen": "Fraisage montant/descendant",
+ "Beides": "Les deux",
+ "Nur aufwärts": "Montant uniquement",
+ "Nur abwärts": "Descendant uniquement",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "Chaque trajectoire est découpée à ses points hauts et bas ; les tronçons sont fraisés un par un dans le sens choisi, et l'outil se dégage entre eux.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "Avec compensation dans la commande ou compensation d'usure, le filetage n'est disponible que sous forme de trajectoire",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "Avec compensation dans la commande ou compensation d'usure, le perçage hélicoïdal n'est disponible que sous forme de trajectoire"
+}

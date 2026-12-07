@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "补偿适用于最后一条螺旋线，即加工到尺寸的那一条。",
+ "Aufwärts-/Abwärtsfräsen": "向上/向下铣削",
+ "Beides": "两者",
+ "Nur aufwärts": "仅向上",
+ "Nur abwärts": "仅向下",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "每条路径在其最高点和最低点处被分割；各段按所选方向逐段铣削，刀具在段与段之间抬起。",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "使用控制器补偿或磨损补偿时，螺纹只能作为刀具路径提供",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "使用控制器补偿或磨损补偿时，螺旋铣孔只能作为刀具路径提供"
+}

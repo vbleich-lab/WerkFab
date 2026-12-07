@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "Schroefdraad tappen met spaanbreking",
+ "Rückwärtssenken": "Terugwaarts verzinken",
+ "Gleichen Durchmesser wählen": "Dezelfde diameter kiezen",
+ "Rohteilversatz": "Ruwdeelverschuiving",
+ "Übergangstyp": "Overgangstype",
+ "Glatt (Halbkreis)": "Vloeiend (halve cirkel)",
+ "Senktiefe von unten": "Verzinkdiepte van onderaf",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "De verzinking ligt aan de onderzijde: het gereedschap gaat met stilstaande, georiënteerde spindel en van de wand afgetrokken snijkant door de boring, plaatst zich onder het onderdeel in het midden en snijdt naar boven. Met “Boorcycli” in het NC-programma als G87; zonder deze cyclus komen alleen de bewegingen eruit – dan niet ongecontroleerd laten draaien.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "De cirkel op maat wordt op de wand zelf geprogrammeerd, de besturing corrigeert met de gereedschapsstraal (G41/G42 resp. RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "In- en uitrijden in een boog",
+ "Ausfahrt im Bogen": "Uitrijden in een boog",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "Bij binnendraad rijdt de frees vanuit het midden op een halve cirkel de draad in en op dezelfde manier weer uit – zonder markering bij de intrede.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "Na de laatste omloop verlaat het gereedschap de wand in een boog in plaats van recht naar het midden – zonder markering op de wand.",
+ "Helix-Rampendurchmesser": "Diameter helixhelling",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "Cyclus schroefdraad tappen met spaanbreking, rechts",
+ "Zyklus Gewindebohren mit Spanbruch links": "Cyclus schroefdraad tappen met spaanbreking, links",
+ "Zyklus Rückwärtssenken": "Cyclus terugwaarts verzinken",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: terugwaarts verzinken zonder cyclus van de besturing – als bewegingen uitgevoerd. De spindel moet stilstaan en georiënteerd zijn: niet ongecontroleerd laten draaien!"
+}

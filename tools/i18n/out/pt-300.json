@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Substituir ferramenta",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Substituir ferramenta: trocar uma ferramenta por outra em todas as operações de um setup ou do documento inteiro",
+ "Werkzeug ersetzen …": "Substituir ferramenta …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Pontes manuais: clique em pontos do contorno – ali permanece uma ponte de fixação.",
+ "Haltesteg-Form": "Forma da ponte",
+ "Dreieckig": "Triangular",
+ "Haltesteg-Positionierung": "Posicionamento das pontes",
+ "Anzahl der Haltestege": "Número de pontes",
+ "Nach Abstand": "Por distância",
+ "Nur von Hand gesetzte": "Somente as colocadas manualmente",
+ "Haltesteg-Abstand": "Distância entre pontes",
+ "Haltestege von Hand": "Pontes manuais",
+ "Ersetzen": "Substituir",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Ferramenta substituída em {0} operação(ões).",
+ "Durch": "Por",
+ "Schnittdaten des neuen Werkzeugs": "Dados de corte da nova ferramenta",
+ "Betrifft {0} Operation(en): {1}": "Afeta {0} operação(ões): {1}",
+ "Keine Operation mit diesem Werkzeug.": "Nenhuma operação com esta ferramenta.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Sem a marca, as operações mantêm suas próprias rotações e avanços. As trajetórias são recalculadas com a nova ferramenta."
+}

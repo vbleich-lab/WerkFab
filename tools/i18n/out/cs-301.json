@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "Rovnoměrná hloubka řezu",
+ "Bearbeitungsrichtung": "Směr obrábění",
+ "Durchgangserweiterung": "Přesah průchodu",
+ "Von der anderen Seite": "Z druhé strany",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "Dráhy probíhají pod úhlem směru obrábění (0° = podél X) a přesahují polotovar o přesah průchodu. Při sousledném nebo nesousledném frézování řeže každá dráha stejným směrem a nástroj se mezi nimi zvedá.",
+ "Reihenfolge umkehren": "Obrátit pořadí",
+ "Rampensicherheitshöhe": "Bezpečná výška rampy",
+ "Mehrere Durchgänge": "Více průchodů",
+ "Anzahl der Durchgänge": "Počet průchodů",
+ "Zustellung je Durchgang": "Hloubka řezu na průchod",
+ "Flankendurchmesser-Versatz": "Posun středního průměru závitu",
+ "Startwinkel": "Počáteční úhel"
+}

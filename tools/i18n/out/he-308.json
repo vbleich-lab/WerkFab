@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "הפיצוי חל על הסליל האחרון, זה שמייצר את המידה הסופית.",
+ "Aufwärts-/Abwärtsfräsen": "כרסום כלפי מעלה/מטה",
+ "Beides": "שניהם",
+ "Nur aufwärts": "כלפי מעלה בלבד",
+ "Nur abwärts": "כלפי מטה בלבד",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "כל מסלול מחולק בנקודות הגבוהות והנמוכות שלו; הקטעים נכרסמים בנפרד בכיוון שנבחר, והכלי נעלה ביניהם.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "עם פיצוי בבקר או פיצוי שחיקה, ההברגה זמינה רק כמסלול כלי",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "עם פיצוי בבקר או פיצוי שחיקה, קידוח סלילי זמין רק כמסלול כלי"
+}

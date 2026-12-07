@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "공구는 드릴로 뚫어 둔 구멍으로 곧게 진입하여 그곳에서부터 가공합니다. 영역 안에 구멍이 없으면 헬리컬 진입을 사용합니다.",
+ "Spanausdünnung": "칩 박화",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "스텝오버가 직경의 절반보다 작으면 칩이 날당 이송보다 얇아집니다. 칩 두께가 유지되도록 패스의 이송을 높입니다(최대 3배까지).",
+ "Tieflochbohren mit Einlippenbohrer": "싱글 립 드릴을 이용한 심공 드릴링",
+ "Tiefe der Pilotbohrung": "파일럿 구멍 깊이",
+ "Vorschub in der Pilotbohrung": "파일럿 구멍에서의 이송",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "싱글 립 드릴은 자신을 안내하는 파일럿 구멍으로 천천히 진입한 다음 전체 이송으로 깊이까지 드릴링하고 이송을 유지한 채 다시 빠져나옵니다. NC 프로그램에는 동작으로 기록됩니다. 진입 및 퇴출 시 주축 회전수와 절삭유 압력은 기계에서 설정하십시오."
+}

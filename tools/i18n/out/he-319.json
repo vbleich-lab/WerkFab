@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "משטח תחתית",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "הכלי לא יורד עמוק יותר מהמשטחים האלה (בתוספת מרווח צירי) – גם בתחתיות משופעות או מקומרות.",
+ "Deckenfläche": "משטח תקרה",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "בגסיסה לא נחתך דבר שנמצא על המשטחים האלה או מעליהם – הפינוי מתחיל רק מתחתיהם.",
+ "Feinzustellung": "העמקה עדינה",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "אחרי כל מפלס מוסרות המדרגות בקירות משופעים: מעבר אחד לאורך הקיר בכל מפלס עדין שביניהם, מלמטה למעלה.",
+ "Schlichtdurchgang am Umriss": "מעבר גימור על קו המתאר",
+ "Übermaß für die Erkennung": "תוספת לזיהוי",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "הקפל נמדד על פני טווח רחב יותר בערך זה – כך נמצאים גם חריצי מעבר (פילטים) הגדולים מעט מהכלי.",
+ "Scharfe Außenecken": "פינות חיצוניות חדות",
+ "Dünnwand-Modus": "מצב דופן דקה",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "שני צדי דופן דקה נחתכים לסירוגין, בהיסט של חצי העמקה – מבחוץ סביב החומר במפלסים, בפתחיו תמיד חצי מדרגה גבוה יותר.",
+ "Als Spirale verbinden": "חיבור כספירלה",
+ "Glättungsabweichung": "סטיית החלקה",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "ספירלה: טבעות המשטח עוברות זו לזו ללא מדרגה (רק היכן שכל מדרגה מורכבת מטבעת אחת). סטיית החלקה: הטבעות הפנימיות מעוגלות בפינות ברדיוס זה."
+}

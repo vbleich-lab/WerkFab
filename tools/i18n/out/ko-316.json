@@ -1,0 +1,9 @@
+{
+ "Kürzeste Bahn: keine Bahn ist so lang": "최단 패스: 이보다 긴 패스는 없음",
+ "Nach Inseln sortieren": "아일랜드별 정렬",
+ "Anzahl der Bahnen begrenzen": "패스 수 제한",
+ "Anzahl der Bahnen": "패스 수",
+ "aus Bahnabstand": "패스 간격에서",
+ "Kürzeste Bahn": "최단 패스",
+ "Verlängerung: offene Bahnen laufen an beiden Enden um dieses Maß in ihrer Richtung weiter und folgen dabei der Fläche. Kürzeste Bahn: kürzere Bahnstücke werden weggelassen.": "연장: 열린 패스는 양쪽 끝에서 이 값만큼 자신의 방향으로 계속 이어지며 표면을 따릅니다. 최단 패스: 더 짧은 패스 구간은 생략됩니다."
+}

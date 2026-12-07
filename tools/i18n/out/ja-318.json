@@ -1,0 +1,6 @@
+{
+ "Durchgangsüberlappung": "パスの重なり",
+ "Kleinster Umlauf": "最小ループ",
+ "Umläufe, die kleiner sind als dieses Maß (Bahn der Werkzeugmitte), werden weggelassen – zum Beispiel kleine Bohrungen.": "この寸法(工具中心の軌跡)より小さいループは省略されます。たとえば小さな穴です。",
+ "Reihenfolge der Bahnen umkehren": "パスの順序を逆にする"
+}

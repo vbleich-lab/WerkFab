@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Mandrilado con espera (avance de retorno)",
+ "Feinbohren mit Abheben": "Mandrilado fino con desprazamento",
+ "Durchbruch (langsamer Austritt)": "Perforación pasante (saída lenta)",
+ "Abheben von der Wand": "Separación da parede",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "Con «Ciclos de furado» no programa NC como G76: o fuso detense abaixo orientado, o fío de corte sepárase da parede e sae en avance rápido. Sen ciclos de furado e en controis sen este ciclo, a ferramenta retrocede sen separarse.",
+ "Strecke vor dem Austritt": "Percorrido antes da saída",
+ "Vorschub beim Austritt": "Avance na saída",
+ "Zyklus Ausdrehen mit Verweilen": "Ciclo de mandrilado con espera",
+ "Zyklus Feinbohren mit Abheben": "Ciclo de mandrilado fino con desprazamento"
+}

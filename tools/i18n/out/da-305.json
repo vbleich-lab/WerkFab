@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Forborringspositioner: klik på midten af de forborede huller – her dykker værktøjet ned.",
+ "Vorbohrpositionen": "Forborringspositioner",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "I de forborede huller dykker værktøjet lige ned og kører derfra ind på banen. Når en bane ikke kan nå et hul i lige linje, gælder indstillingerne for materialeindgang.",
+ "Bahn stutzen": "Beskær bane",
+ "Nur Bahnen ab Z": "Kun baner fra Z",
+ "Nur Bahnen bis Z": "Kun baner til Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Af den beregnede bane bliver kun skærebevægelserne mellem disse højder tilbage (målt i setup). Hvor noget udgår, løfter værktøjet, kører videre og dykker igen med nedstikningsfremføringen – her må der ikke være materiale tilbage.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Beskær bane: behold kun delen mellem to højder af den valgte operations bane",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Vælg først en operation, hvis bane skal beskæres.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Denne operation har ingen bane, der kan beskæres.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Mappe (tom = tag ud af mappen):",
+ "Name des Ordners:": "Mappens navn:",
+ "Alle aktivieren": "Aktivér alle",
+ "Alle deaktivieren": "Deaktivér alle",
+ "Ordner auflösen": "Opløs mappe",
+ "Bahn stutzen …": "Beskær bane …",
+ "Ordner ändern …": "Ændr mappe …",
+ "In Ordner legen …": "Læg i mappe …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Beskær bane: der er ingen bane mellem disse højder",
+ "Unten offen": "Åben forneden",
+ "Oben offen": "Åben foroven"
+}

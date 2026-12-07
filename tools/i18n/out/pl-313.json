@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Nie znaleziono stromych obszarów – sprawdź kąt graniczny",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Nie znaleziono płaskich obszarów – sprawdź kąt graniczny",
+ "Keine Flächen zum Schlichten": "Brak powierzchni do wykańczania",
+ "Bereiche": "Obszary",
+ "Bereiche bearbeiten": "Obszary do obróbki",
+ "Nur steile Bereiche": "Tylko strome obszary",
+ "Nur flache Bereiche": "Tylko płaskie obszary",
+ "Überlappung": "Zakładka",
+ "Steile Bereiche zuerst": "Najpierw strome obszary",
+ "Flache Bereiche zuerst": "Najpierw płaskie obszary",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Powierzchnie bardziej strome niż kąt graniczny (mierzony od poziomu) są obrabiane po warstwicach, pozostałe płaskimi przejściami. Przy zakładce oba obszary zachodzą na siebie – na granicy nie zostaje wtedy stopień.",
+ "Steile Durchgänge": "Strome przejścia",
+ "Flache Durchgänge": "Płaskie przejścia",
+ "Art der Bahnen": "Rodzaj przejść",
+ "Spitzenhöhe (flach)": "Wysokość grzebienia (płasko)",
+ "Horizontaler Ein-/Ausfahrradius": "Poziomy promień wejścia/wyjścia",
+ "Vertikaler Ein-/Ausfahrradius": "Pionowy promień wejścia/wyjścia",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Każde skrawanie zaczyna się i kończy na ćwierćokręgu przez już oczyszczony obszar, zamiast załamaniem. Przy promieniu pionowym narzędzie dodatkowo unosi się i pokonuje drogę do następnego skrawania na tej wysokości nad dnem. Tam, gdzie nie ma miejsca na łuk, pozostaje prosty przejazd."
+}

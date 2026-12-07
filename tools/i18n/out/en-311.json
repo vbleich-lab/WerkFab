@@ -1,0 +1,10 @@
+{
+ "Innere Begrenzung liegt außerhalb der äußeren": "The inner limit lies outside the outer one",
+ "Reihenfolge von unten nach oben": "Order from bottom to top",
+ "Die tiefste Ebene zuerst – nur für Wände, die schon geschruppt sind: unten steht sonst das ganze Material an.": "The lowest level first – only for walls that are already roughed: otherwise the cutter meets all of the material at the bottom.",
+ "Im Uhrzeigersinn": "Clockwise",
+ "Endwinkel": "End angle",
+ "Innere Begrenzung (Radius)": "Inner limit (radius)",
+ "Äußere Begrenzung (Radius)": "Outer limit (radius)",
+ "Zusätzlich um 90° gedrehte Bahnen": "Additional passes turned by 90°"
+}

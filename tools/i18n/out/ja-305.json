@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "下穴位置: 下穴の中心をクリックします – そこへ工具が切り込みます。",
+ "Vorbohrpositionen": "下穴位置",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "下穴では工具はまっすぐ切り込み、そこから経路へ移ります。経路が直線で穴に届かない場合は、材料へのアプローチ設定が適用されます。",
+ "Bahn stutzen": "経路をトリム",
+ "Nur Bahnen ab Z": "Z以上の経路のみ",
+ "Nur Bahnen bis Z": "Z以下の経路のみ",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "計算された経路のうち、これらの高さの間の切削動作だけが残ります(セットアップで測定)。何かが除かれる箇所では、工具は持ち上がって移動し、切り込み送りで再び切り込みます – そこには材料が残っていてはいけません。",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "経路をトリム: 選択した工程の経路のうち、2つの高さの間の部分だけを残す",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "まず、経路をトリムする工程を選択してください。",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "この工程にはトリムできる経路がありません。",
+ "Ordner (leer = aus dem Ordner nehmen):": "フォルダ(空 = フォルダから取り出す):",
+ "Name des Ordners:": "フォルダ名:",
+ "Alle aktivieren": "すべて有効にする",
+ "Alle deaktivieren": "すべて無効にする",
+ "Ordner auflösen": "フォルダを解除",
+ "Bahn stutzen …": "経路をトリム …",
+ "Ordner ändern …": "フォルダを変更 …",
+ "In Ordner legen …": "フォルダに入れる …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "経路をトリム: これらの高さの間に経路がありません",
+ "Unten offen": "下が開放",
+ "Oben offen": "上が開放"
+}

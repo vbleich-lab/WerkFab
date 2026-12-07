@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Avarrus viipymällä (syöttö takaisin)",
+ "Feinbohren mit Abheben": "Hienoavarrus irtinostolla",
+ "Durchbruch (langsamer Austritt)": "Läpimurto (hidas ulostulo)",
+ "Abheben von der Wand": "Irtinosto seinämästä",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "Kun „Poraussyklit“ on käytössä NC-ohjelmassa, tulostuu G76: karan pysähtyy alhaalla orientoituna, terä nousee irti seinämästä ja ajaa ulos pikaliikkeellä. Ilman poraussyklejä ja ohjauksissa, joissa tätä sykliä ei ole, työkalu palaa takaisin ilman irtinostoa.",
+ "Strecke vor dem Austritt": "Matka ennen ulostuloa",
+ "Vorschub beim Austritt": "Syöttö ulostulossa",
+ "Zyklus Ausdrehen mit Verweilen": "Sykli avarrus viipymällä",
+ "Zyklus Feinbohren mit Abheben": "Sykli hienoavarrus irtinostolla"
+}

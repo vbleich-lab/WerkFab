@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Nahradit nástroj",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Nahradit nástroj: ve všech operacích jednoho nastavení nebo celého dokumentu vyměnit jeden nástroj za jiný",
+ "Werkzeug ersetzen …": "Nahradit nástroj …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Ruční můstky: klikněte na body na kontuře – v každém zůstane můstek.",
+ "Haltesteg-Form": "Tvar můstku",
+ "Dreieckig": "Trojúhelníkový",
+ "Haltesteg-Positionierung": "Rozmístění můstků",
+ "Anzahl der Haltestege": "Počet můstků",
+ "Nach Abstand": "Podle vzdálenosti",
+ "Nur von Hand gesetzte": "Pouze ručně umístěné",
+ "Haltesteg-Abstand": "Vzdálenost můstků",
+ "Haltestege von Hand": "Ruční můstky",
+ "Ersetzen": "Nahradit",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Nástroj nahrazen v {0} operacích.",
+ "Durch": "Čím",
+ "Schnittdaten des neuen Werkzeugs": "Řezné podmínky nového nástroje",
+ "Betrifft {0} Operation(en): {1}": "Týká se operací ({0}): {1}",
+ "Keine Operation mit diesem Werkzeug.": "Žádná operace nepoužívá tento nástroj.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Bez zaškrtnutí si operace ponechají vlastní otáčky a posuvy. Dráhy se přepočítají s novým nástrojem."
+}

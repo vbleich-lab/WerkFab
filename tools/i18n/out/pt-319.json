@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Face de fundo",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "A ferramenta não desce mais fundo do que estas faces (mais a distância axial), também em fundos inclinados ou curvos.",
+ "Deckenfläche": "Face de teto",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "No desbaste não se fresa nada que esteja sobre estas faces ou acima delas – o desbaste só começa abaixo.",
+ "Feinzustellung": "Passo de profundidade fino",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Após cada nível, os degraus das paredes inclinadas são removidos: uma passagem ao longo da parede em cada nível fino intermédio, de baixo para cima.",
+ "Schlichtdurchgang am Umriss": "Passagem de acabamento no contorno",
+ "Übermaß für die Erkennung": "Sobremetal para a deteção",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "A dobra é medida num trecho mais largo por este valor – assim também se encontram raios de concordância um pouco maiores que a ferramenta.",
+ "Scharfe Außenecken": "Cantos externos vivos",
+ "Dünnwand-Modus": "Modo de parede fina",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "Os dois lados de uma parede fina são fresados alternadamente, deslocados meio passo de profundidade – por fora, em torno do material nos níveis, nas suas aberturas sempre meio degrau mais acima.",
+ "Als Spirale verbinden": "Ligar em espiral",
+ "Glättungsabweichung": "Desvio de suavização",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Espiral: os anéis de uma face passam um para o outro sem degrau (apenas onde cada degrau consiste num único anel). Desvio de suavização: os anéis interiores são arredondados nos cantos com este raio."
+}

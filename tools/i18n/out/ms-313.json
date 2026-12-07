@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Tiada kawasan curam ditemui – semak sudut had",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Tiada kawasan rata ditemui – semak sudut had",
+ "Keine Flächen zum Schlichten": "Tiada permukaan untuk penyudahan",
+ "Bereiche": "Kawasan",
+ "Bereiche bearbeiten": "Kawasan untuk dimesin",
+ "Nur steile Bereiche": "Kawasan curam sahaja",
+ "Nur flache Bereiche": "Kawasan rata sahaja",
+ "Überlappung": "Pertindihan",
+ "Steile Bereiche zuerst": "Kawasan curam dahulu",
+ "Flache Bereiche zuerst": "Kawasan rata dahulu",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Permukaan yang lebih curam daripada sudut had (diukur dari ufuk) dimesin dalam garis aras, selebihnya dalam laluan rata. Dengan pertindihan, kedua-dua kawasan menjangkau sejauh itu ke dalam yang satu lagi – tiada anak tangga tertinggal di sempadan.",
+ "Steile Durchgänge": "Laluan curam",
+ "Flache Durchgänge": "Laluan rata",
+ "Art der Bahnen": "Jenis laluan",
+ "Spitzenhöhe (flach)": "Ketinggian cusp (rata)",
+ "Horizontaler Ein-/Ausfahrradius": "Jejari masuk/keluar mendatar",
+ "Vertikaler Ein-/Ausfahrradius": "Jejari masuk/keluar menegak",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Setiap potongan bermula dan berakhir pada suku bulatan melalui kawasan yang sudah dibersihkan, bukannya dengan sudut tajam. Dengan jejari menegak, alat juga terangkat dan bergerak ke potongan seterusnya pada ketinggian itu di atas dasar. Jika tiada ruang untuk lengkung, peralihan lurus kekal."
+}

@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Taban yüzeyi",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "Takım bu yüzeylerden (artı eksenel mesafe) daha derine inmez – eğik veya kavisli tabanlarda da.",
+ "Deckenfläche": "Tavan yüzeyi",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "Kaba talaşta bu yüzeylerin üzerinde veya üstünde kalan hiçbir şey frezelenmez – boşaltma ancak bunların altında başlar.",
+ "Feinzustellung": "İnce kademe derinliği",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Her seviyeden sonra eğik duvarlardaki basamaklar alınır: aradaki her ince seviyede duvar boyunca bir geçiş, alttan yukarıya doğru.",
+ "Schlichtdurchgang am Umriss": "Konturda finişleme geçişi",
+ "Übermaß für die Erkennung": "Algılama için pay",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "Kırılma, bu kadar daha geniş bir aralıkta ölçülür – böylece takımdan biraz büyük olan yuvarlatmalar da bulunur.",
+ "Scharfe Außenecken": "Keskin dış köşeler",
+ "Dünnwand-Modus": "İnce duvar modu",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "İnce bir duvarın iki yüzü, yarım kademe kaydırılarak sırayla frezelenir – seviyelerde malzemenin dışında, açıklıklarında her seferinde yarım basamak daha yukarıda.",
+ "Als Spirale verbinden": "Spiral olarak bağla",
+ "Glättungsabweichung": "Yumuşatma sapması",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spiral: bir yüzeyin halkaları basamaksız birbirine geçer (yalnızca her basamak tek halkadan oluşuyorsa). Yumuşatma sapması: iç halkalar köşelerde bu yarıçapla yuvarlatılır."
+}

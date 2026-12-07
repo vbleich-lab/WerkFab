@@ -1,0 +1,6 @@
+{
+ "Durchgangsüberlappung": "刀路重叠",
+ "Kleinster Umlauf": "最小环",
+ "Umläufe, die kleiner sind als dieses Maß (Bahn der Werkzeugmitte), werden weggelassen – zum Beispiel kleine Bohrungen.": "小于此尺寸(刀具中心轨迹)的环将被省略,例如小孔。",
+ "Reihenfolge der Bahnen umkehren": "反转刀路顺序"
+}

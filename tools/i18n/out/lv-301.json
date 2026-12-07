@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "Vienmērīgi dziļuma gājieni",
+ "Bearbeitungsrichtung": "Apstrādes virziens",
+ "Durchgangserweiterung": "Gājiena pagarinājums",
+ "Von der anderen Seite": "No otras puses",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "Gājieni iet apstrādes virziena leņķī (0° = pa X) un pagarinājuma garumā izvirzās aiz sagataves. Ar sakrītošo vai pretējo frēzēšanu katrs gājiens griež vienā virzienā, starp tiem instruments pacelas.",
+ "Reihenfolge umkehren": "Apgriezt secību",
+ "Rampensicherheitshöhe": "Rampas drošības augstums",
+ "Mehrere Durchgänge": "Vairāki gājieni",
+ "Anzahl der Durchgänge": "Gājienu skaits",
+ "Zustellung je Durchgang": "Pievade uz gājienu",
+ "Flankendurchmesser-Versatz": "Vītnes vidējā diametra nobīde",
+ "Startwinkel": "Sākuma leņķis"
+}

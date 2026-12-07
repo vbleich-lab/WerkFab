@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "سطح القاع",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "لا تنزل الأداة أعمق من هذه الأسطح (مع المسافة المحورية) – حتى مع القيعان المائلة أو المنحنية.",
+ "Deckenfläche": "سطح السقف",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "في التخشين لا يتم قطع أي شيء يقع على هذه الأسطح أو فوقها – يبدأ الإزالة من تحتها فقط.",
+ "Feinzustellung": "خطوة نزول دقيقة",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "بعد كل مستوى تُزال الدرجات على الجدران المائلة: مرور واحد على طول الجدار عند كل مستوى دقيق بينهما، من الأسفل إلى الأعلى.",
+ "Schlichtdurchgang am Umriss": "مرور تشطيب على الكفاف",
+ "Übermaß für die Erkennung": "هامش زائد للكشف",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "يُقاس الانكسار على امتداد أعرض بهذا المقدار – وبذلك تُكتشف أيضاً الحزوز المقعرة الأكبر قليلاً من الأداة.",
+ "Scharfe Außenecken": "زوايا خارجية حادة",
+ "Dünnwand-Modus": "وضع الجدار الرقيق",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "يُقطع جانبا الجدار الرقيق بالتناوب، بإزاحة نصف خطوة نزول – في الخارج حول المادة عند المستويات، وفي فتحاتها أعلى بنصف درجة في كل مرة.",
+ "Als Spirale verbinden": "ربط كحلزون",
+ "Glättungsabweichung": "انحراف التنعيم",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "حلزون: تنتقل حلقات السطح بعضها إلى بعض بلا درجة (فقط حيث تتكون كل درجة من حلقة واحدة). انحراف التنعيم: تُدوَّر الحلقات الداخلية عند الزوايا بهذا نصف القطر."
+}

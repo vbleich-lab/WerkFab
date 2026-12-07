@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "드웰 포함 보링(이송으로 후퇴)",
+ "Feinbohren mit Abheben": "후퇴 이동 포함 정밀 보링",
+ "Durchbruch (langsamer Austritt)": "관통(느린 이탈)",
+ "Abheben von der Wand": "벽에서 후퇴 이동",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "'드릴링 사이클'을 사용하면 NC 프로그램에 G76으로 출력됩니다. 주축이 바닥에서 정위치 정지하고, 절삭날이 벽에서 물러난 뒤 급속 이송으로 빠져나옵니다. 드릴링 사이클을 사용하지 않거나 이 사이클이 없는 제어기에서는 공구가 후퇴 이동 없이 복귀합니다.",
+ "Strecke vor dem Austritt": "이탈 전 거리",
+ "Vorschub beim Austritt": "이탈 시 이송 속도",
+ "Zyklus Ausdrehen mit Verweilen": "드웰 포함 보링 사이클",
+ "Zyklus Feinbohren mit Abheben": "후퇴 이동 포함 정밀 보링 사이클"
+}

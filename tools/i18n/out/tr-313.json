@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Dik bölge bulunamadı – sınır açısını kontrol edin",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Düz bölge bulunamadı – sınır açısını kontrol edin",
+ "Keine Flächen zum Schlichten": "Finisaj yapılacak yüzey yok",
+ "Bereiche": "Bölgeler",
+ "Bereiche bearbeiten": "İşlenecek bölgeler",
+ "Nur steile Bereiche": "Yalnızca dik bölgeler",
+ "Nur flache Bereiche": "Yalnızca düz bölgeler",
+ "Überlappung": "Örtüşme",
+ "Steile Bereiche zuerst": "Önce dik bölgeler",
+ "Flache Bereiche zuerst": "Önce düz bölgeler",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Sınır açısından (yataydan ölçülür) daha dik yüzeyler eş yükselti hatlarıyla, diğerleri düz pasolarla frezelenir. Örtüşme ile iki bölge de birbirinin içine bu kadar uzanır – sınırda basamak kalmaz.",
+ "Steile Durchgänge": "Dik pasolar",
+ "Flache Durchgänge": "Düz pasolar",
+ "Art der Bahnen": "Paso türü",
+ "Spitzenhöhe (flach)": "Tepe yüksekliği (düz)",
+ "Horizontaler Ein-/Ausfahrradius": "Yatay giriş/çıkış yarıçapı",
+ "Vertikaler Ein-/Ausfahrradius": "Dikey giriş/çıkış yarıçapı",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Her kesim, keskin bir kırılma yerine, önceden boşaltılmış bölgeden geçen bir çeyrek daire üzerinde başlar ve biter. Dikey yarıçapla takım ayrıca kalkar ve bir sonraki kesime giden yolu tabanın bu kadar üzerinde alır. Yay için yer olmayan yerde düz geçiş kalır."
+}

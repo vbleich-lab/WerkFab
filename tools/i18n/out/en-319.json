@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Floor face",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "The tool goes nowhere deeper than these faces (plus the axial clearance) – also with sloping or curved floors.",
+ "Deckenfläche": "Ceiling face",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "In roughing nothing is cut that lies on or above these faces – clearing only starts below them.",
+ "Feinzustellung": "Fine stepdown",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "After each level the steps on sloping walls are taken off: one pass along the wall at every fine level in between, from the bottom up.",
+ "Schlichtdurchgang am Umriss": "Finishing pass along the outline",
+ "Übermaß für die Erkennung": "Allowance for detection",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "The kink is measured over a span wider by this amount – so fillets a little larger than the tool are found as well.",
+ "Scharfe Außenecken": "Sharp outside corners",
+ "Dünnwand-Modus": "Thin-wall mode",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "The two sides of a thin wall are cut in turn, offset by half a stepdown – around the outside of the material at the levels, inside its openings half a step higher each time.",
+ "Als Spirale verbinden": "Link as a spiral",
+ "Glättungsabweichung": "Smoothing deviation",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spiral: the rings of a face run into one another without a step (only where every stage consists of a single ring). Smoothing deviation: the inner rings are rounded at their corners by this radius."
+}

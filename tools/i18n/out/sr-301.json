@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "Равномерни кораци по дубини",
+ "Bearbeitungsrichtung": "Смер обраде",
+ "Durchgangserweiterung": "Продужетак пролаза",
+ "Von der anderen Seite": "Са друге стране",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "Путање иду под углом смера обраде (0° = дуж X) и излазе изван припремка за продужетак пролаза. Код истосмерног или супротносмерног глодања свака путања сече у истом смеру; између њих се алат подиже.",
+ "Reihenfolge umkehren": "Обрни редослед",
+ "Rampensicherheitshöhe": "Сигурносна висина рампе",
+ "Mehrere Durchgänge": "Више пролаза",
+ "Anzahl der Durchgänge": "Број пролаза",
+ "Zustellung je Durchgang": "Корак по пролазу",
+ "Flankendurchmesser-Versatz": "Померај средњег пречника",
+ "Startwinkel": "Почетни угао"
+}

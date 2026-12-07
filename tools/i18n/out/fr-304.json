@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "Taraudage avec brise-copeaux",
+ "Rückwärtssenken": "Alésage en tirant",
+ "Gleichen Durchmesser wählen": "Choisir le même diamètre",
+ "Rohteilversatz": "Décalage de la pièce brute",
+ "Übergangstyp": "Type de transition",
+ "Glatt (Halbkreis)": "Lisse (demi-cercle)",
+ "Senktiefe von unten": "Profondeur du lamage par le dessous",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "Le lamage se trouve sur la face inférieure : l'outil traverse l'alésage broche arrêtée et orientée, l'arête de coupe écartée de la paroi, se place au centre sous la pièce et coupe vers le haut. Avec « Cycles de perçage » dans le programme CN sous forme de G87 ; sans ce cycle, seuls les mouvements sont émis – alors ne pas lancer sans vérification.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "Le cercle à la cote est programmé sur la paroi même ; la commande compense avec le rayon de l'outil (G41/G42 ou RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "Entrée et sortie en arc",
+ "Ausfahrt im Bogen": "Sortie en arc",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "Pour les filetages intérieurs, la fraise entre dans le filetage sur un demi-cercle depuis le centre et en ressort de même – sans marque au point d'entrée.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "Après le dernier tour, l'outil quitte la paroi en arc au lieu d'aller droit vers le centre – sans marque sur la paroi.",
+ "Helix-Rampendurchmesser": "Diamètre de la rampe hélicoïdale",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "Cycle de taraudage avec brise-copeaux, à droite",
+ "Zyklus Gewindebohren mit Spanbruch links": "Cycle de taraudage avec brise-copeaux, à gauche",
+ "Zyklus Rückwärtssenken": "Cycle d'alésage en tirant",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0} : alésage en tirant sans cycle de la commande – émis sous forme de mouvements. La broche doit être arrêtée et orientée : ne pas lancer sans vérification !"
+}

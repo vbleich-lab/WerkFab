@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "مواضع الحفر المسبق: انقر على مركز الثقوب المحفورة مسبقاً – هناك تغوص الأداة.",
+ "Vorbohrpositionen": "مواضع الحفر المسبق",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "تغوص الأداة عمودياً في الثقوب المحفورة مسبقاً وتنتقل منها إلى المسار. إذا لم يصل مسار إلى ثقب بخط مستقيم، تسري هناك إعدادات الدخول في المادة.",
+ "Bahn stutzen": "قص المسار",
+ "Nur Bahnen ab Z": "المسارات من Z فقط",
+ "Nur Bahnen bis Z": "المسارات حتى Z فقط",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "من المسار المحسوب تبقى فقط حركات القطع بين هذين الارتفاعين (مقيسة في الإعداد). حيث يُحذف شيء، ترتفع الأداة وتنتقل وتغوص مجدداً بتغذية الغوص – يجب ألا تبقى هناك مادة.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "قص المسار: الاحتفاظ فقط بالجزء الواقع بين ارتفاعين من مسار العملية المحددة",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "اختر أولاً عملية يراد قص مسارها.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "ليس لهذه العملية مسار يمكن قصه.",
+ "Ordner (leer = aus dem Ordner nehmen):": "المجلد (فارغ = إخراج من المجلد):",
+ "Name des Ordners:": "اسم المجلد:",
+ "Alle aktivieren": "تفعيل الكل",
+ "Alle deaktivieren": "تعطيل الكل",
+ "Ordner auflösen": "حل المجلد",
+ "Bahn stutzen …": "قص المسار …",
+ "Ordner ändern …": "تعديل المجلد …",
+ "In Ordner legen …": "وضع في مجلد …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "قص المسار: لا يوجد مسار بين هذين الارتفاعين",
+ "Unten offen": "مفتوح من الأسفل",
+ "Oben offen": "مفتوح من الأعلى"
+}

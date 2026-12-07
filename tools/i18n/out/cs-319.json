@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Plocha dna",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "Nástroj nejde nikde hlouběji než tyto plochy (plus axiální odstup) – ani u šikmých nebo klenutých den.",
+ "Deckenfläche": "Plocha stropu",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "Při hrubování se nefrézuje nic, co leží na těchto plochách nebo nad nimi – odebírání začíná až pod nimi.",
+ "Feinzustellung": "Jemný přísuv",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Po každé úrovni se odeberou stupně na šikmých stěnách: jeden průchod podél stěny na každé jemné úrovni mezi nimi, zdola nahoru.",
+ "Schlichtdurchgang am Umriss": "Dokončovací průchod po obrysu",
+ "Übermaß für die Erkennung": "Přídavek pro rozpoznání",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "Zlom se měří na rozpětí o tuto hodnotu širším – tak se najdou i zaoblení, která jsou o něco větší než nástroj.",
+ "Scharfe Außenecken": "Ostré vnější rohy",
+ "Dünnwand-Modus": "Režim tenkých stěn",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "Obě strany tenké stěny se frézují střídavě, posunuté o půl přísuvu – zvenku kolem materiálu na úrovních, v jeho otvorech vždy o půl stupně výš.",
+ "Als Spirale verbinden": "Spojit jako spirálu",
+ "Glättungsabweichung": "Odchylka vyhlazení",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spirála: kruhy plochy do sebe přecházejí bez stupně (jen tam, kde se každý stupeň skládá z jednoho kruhu). Odchylka vyhlazení: vnitřní kruhy se v rozích zaoblí tímto poloměrem."
+}

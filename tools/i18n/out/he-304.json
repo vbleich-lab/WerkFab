@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "הברגה עם שבירת שבבים",
+ "Rückwärtssenken": "קידוח לאחור",
+ "Gleichen Durchmesser wählen": "בחירת אותו קוטר",
+ "Rohteilversatz": "הסטת חומר גלם",
+ "Übergangstyp": "סוג מעבר",
+ "Glatt (Halbkreis)": "חלק (חצי עיגול)",
+ "Senktiefe von unten": "עומק הרחבה מלמטה",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "ההרחבה נמצאת בצד התחתון: הכלי עובר דרך החור כשהציר עומד ומכוון וקצה החיתוך מורחק מהדופן, מתמרכז מתחת לחלק וחותך כלפי מעלה. עם “מחזורי קידוח” בתוכנית ה-NC כ-G87; בלי המחזור הזה יוצאות רק התנועות – אז אין להריץ ללא בדיקה.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "המעגל במידה מתוכנת על הדופן עצמה, והבקר מפצה ברדיוס הכלי (G41/G42 או RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "כניסה ויציאה בקשת",
+ "Ausfahrt im Bogen": "יציאה בקשת",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "בהברגות פנימיות הסכין נכנס להברגה על חצי עיגול מהמרכז ויוצא באותו אופן – בלי סימן בנקודת הכניסה.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "אחרי הסיבוב האחרון הכלי עוזב את הדופן בקשת במקום ישר אל המרכז – בלי סימן על הדופן.",
+ "Helix-Rampendurchmesser": "קוטר רמפה סלילית",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "מחזור הברגה עם שבירת שבבים, ימני",
+ "Zyklus Gewindebohren mit Spanbruch links": "מחזור הברגה עם שבירת שבבים, שמאלי",
+ "Zyklus Rückwärtssenken": "מחזור קידוח לאחור",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: קידוח לאחור ללא מחזור של הבקר – מוצא כתנועות. הציר חייב לעמוד ולהיות מכוון: אין להריץ ללא בדיקה!"
+}

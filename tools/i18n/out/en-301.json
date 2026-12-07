@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "Even stepdowns",
+ "Bearbeitungsrichtung": "Pass direction",
+ "Durchgangserweiterung": "Pass extension",
+ "Von der anderen Seite": "From the other side",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "The passes run at the angle of the pass direction (0° = along X) and beyond the stock by the pass extension. With climb or conventional milling every pass cuts in the same direction; the tool lifts in between.",
+ "Reihenfolge umkehren": "Reverse order",
+ "Rampensicherheitshöhe": "Ramp clearance height",
+ "Mehrere Durchgänge": "Multiple passes",
+ "Anzahl der Durchgänge": "Number of passes",
+ "Zustellung je Durchgang": "Stepover per pass",
+ "Flankendurchmesser-Versatz": "Pitch diameter offset",
+ "Startwinkel": "Start angle"
+}

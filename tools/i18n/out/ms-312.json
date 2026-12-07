@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "Mesin kawasan rata",
+ "Spitzenhöhe": "Ketinggian puncak (cusp)",
+ "Bahnabstand gilt": "Jarak laluan digunakan",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "Dengan alat ini ia memberikan jarak laluan {0} mm – ia menggantikan nilai yang dimasukkan.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "Ketinggian puncak hanya terpakai untuk pemotong hujung bebola dan pemotong dengan jejari sudut (dan mesti lebih kecil daripada jejari ini) – di sini jarak laluan yang digunakan.",
+ "Von außen nach innen": "Dari luar ke dalam"
+}

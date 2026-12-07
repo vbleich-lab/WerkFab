@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Posizioni di preforatura: fare clic sul centro dei fori preforati – lì l'utensile si immerge.",
+ "Vorbohrpositionen": "Posizioni di preforatura",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "Nei fori preforati l'utensile si immerge in verticale e da lì passa al percorso. Se un percorso non raggiunge un foro in linea retta, valgono le impostazioni di ingresso nel materiale.",
+ "Bahn stutzen": "Accorcia percorso",
+ "Nur Bahnen ab Z": "Solo passate da Z",
+ "Nur Bahnen bis Z": "Solo passate fino a Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Del percorso calcolato restano solo i movimenti di taglio tra queste quote (misurate nel setup). Dove qualcosa viene eliminato, l'utensile si solleva, avanza e si immerge di nuovo con l'avanzamento di immersione – lì non deve restare materiale.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Accorcia percorso: del percorso dell'operazione scelta mantieni solo la parte tra due quote",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Scegliere prima un'operazione il cui percorso va accorciato.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Questa operazione non ha un percorso che si possa accorciare.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Cartella (vuoto = togli dalla cartella):",
+ "Name des Ordners:": "Nome della cartella:",
+ "Alle aktivieren": "Attiva tutto",
+ "Alle deaktivieren": "Disattiva tutto",
+ "Ordner auflösen": "Sciogli cartella",
+ "Bahn stutzen …": "Accorcia percorso …",
+ "Ordner ändern …": "Modifica cartella …",
+ "In Ordner legen …": "Metti in cartella …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Accorcia percorso: tra queste quote non c'è alcun percorso",
+ "Unten offen": "Aperto in basso",
+ "Oben offen": "Aperto in alto"
+}

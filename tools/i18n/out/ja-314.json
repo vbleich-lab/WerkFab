@@ -1,0 +1,6 @@
+{
+ "Starterweiterung": "開始延長",
+ "Enderweiterung": "終了延長",
+ "Durchgänge, die an der Bearbeitungsbegrenzung enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "加工境界で終わるパスは、工具が干渉しない範囲で、この量だけ真っ直ぐ延長されます。閉じたループはそのままです。",
+ "Oben zuerst": "上から先に"
+}

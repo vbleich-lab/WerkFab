@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "Maschiatura con rottura del truciolo",
+ "Rückwärtssenken": "Lamatura inversa",
+ "Gleichen Durchmesser wählen": "Scegli lo stesso diametro",
+ "Rohteilversatz": "Offset del grezzo",
+ "Übergangstyp": "Tipo di transizione",
+ "Glatt (Halbkreis)": "Dolce (semicerchio)",
+ "Senktiefe von unten": "Profondità di lamatura dal basso",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "La lamatura si trova sul lato inferiore: l'utensile attraversa il foro con mandrino fermo e orientato e con il tagliente allontanato dalla parete, si porta al centro sotto il pezzo e taglia verso l'alto. Con «Cicli di foratura» nel programma NC come G87; senza questo ciclo escono solo i movimenti – allora non eseguire senza controllo.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "Il cerchio a misura viene programmato sulla parete stessa; il controllo compensa con il raggio utensile (G41/G42 ovvero RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "Ingresso e uscita ad arco",
+ "Ausfahrt im Bogen": "Uscita ad arco",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "Nelle filettature interne la fresa entra nel filetto su un semicerchio dal centro e ne esce allo stesso modo – senza segno nel punto di ingresso.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "Dopo l'ultimo giro l'utensile lascia la parete con un arco invece di andare dritto al centro – senza segno sulla parete.",
+ "Helix-Rampendurchmesser": "Diametro della rampa elicoidale",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "Ciclo di maschiatura con rottura del truciolo, destra",
+ "Zyklus Gewindebohren mit Spanbruch links": "Ciclo di maschiatura con rottura del truciolo, sinistra",
+ "Zyklus Rückwärtssenken": "Ciclo di lamatura inversa",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: lamatura inversa senza ciclo del controllo – emessa come movimenti. Il mandrino deve essere fermo e orientato: non eseguire senza controllo!"
+}

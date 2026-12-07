@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Positions de préperçage : cliquez sur le centre des trous préperçés – l'outil y plonge.",
+ "Vorbohrpositionen": "Positions de préperçage",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "Dans les trous préperçés, l'outil plonge verticalement et passe de là sur la trajectoire. Si une trajectoire n'atteint pas un trou en ligne droite, les réglages d'entrée dans la matière s'appliquent.",
+ "Bahn stutzen": "Raccourcir la trajectoire",
+ "Nur Bahnen ab Z": "Seulement passes à partir de Z",
+ "Nur Bahnen bis Z": "Seulement passes jusqu'à Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "De la trajectoire calculée, seuls les mouvements de coupe entre ces hauteurs sont conservés (mesurées dans le setup). Là où quelque chose est supprimé, l'outil se dégage, avance et replonge à l'avance de plongée – il ne doit plus y rester de matière.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Raccourcir la trajectoire : ne garder de la trajectoire de l'opération choisie que la partie entre deux hauteurs",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Choisissez d'abord une opération dont la trajectoire doit être raccourcie.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Cette opération n'a pas de trajectoire pouvant être raccourcie.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Dossier (vide = sortir du dossier) :",
+ "Name des Ordners:": "Nom du dossier :",
+ "Alle aktivieren": "Tout activer",
+ "Alle deaktivieren": "Tout désactiver",
+ "Ordner auflösen": "Dissoudre le dossier",
+ "Bahn stutzen …": "Raccourcir la trajectoire …",
+ "Ordner ändern …": "Modifier le dossier …",
+ "In Ordner legen …": "Mettre dans un dossier …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Raccourcir la trajectoire : aucune trajectoire entre ces hauteurs",
+ "Unten offen": "Ouvert en bas",
+ "Oben offen": "Ouvert en haut"
+}

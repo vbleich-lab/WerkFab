@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Pozicije predbušenja: kliknite središte predbušenih rupa – tamo alat uranja.",
+ "Vorbohrpositionen": "Pozicije predbušenja",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "U predbušene rupe alat uranja ravno i iz njih ulazi u putanju. Ako putanja ne dosegne rupu ravnim putem, vrijede postavke ulaska u materijal.",
+ "Bahn stutzen": "Skrati putanju",
+ "Nur Bahnen ab Z": "Samo putanje od Z",
+ "Nur Bahnen bis Z": "Samo putanje do Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Od izračunate putanje ostaju samo rezni pokreti između ovih visina (mjereno u setupu). Gdje nešto otpadne, alat se podiže, prelazi dalje i ponovno uranja posmakom uranjanja – tamo više ne smije biti materijala.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Skrati putanju: od putanje odabrane operacije zadržati samo dio između dvije visine",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Prvo odaberite operaciju čiju putanju treba skratiti.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Ova operacija nema putanju koja se može skratiti.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Mapa (prazno = izvući iz mape):",
+ "Name des Ordners:": "Naziv mape:",
+ "Alle aktivieren": "Aktiviraj sve",
+ "Alle deaktivieren": "Deaktiviraj sve",
+ "Ordner auflösen": "Raspusti mapu",
+ "Bahn stutzen …": "Skrati putanju …",
+ "Ordner ändern …": "Promijeni mapu …",
+ "In Ordner legen …": "Stavi u mapu …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Skrati putanju: između ovih visina nema putanje",
+ "Unten offen": "Otvoreno dolje",
+ "Oben offen": "Otvoreno gore"
+}

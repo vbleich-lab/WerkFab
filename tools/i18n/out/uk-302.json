@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Розточування з витримкою (відведення на подачі)",
+ "Feinbohren mit Abheben": "Тонке розточування з відведенням",
+ "Durchbruch (langsamer Austritt)": "Наскрізне свердління (повільний вихід)",
+ "Abheben von der Wand": "Відведення від стінки",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "З увімкненими «Циклами свердління» в NC-програмі як G76: шпиндель зупиняється внизу з орієнтацією, ріжуча кромка відходить від стінки і виходить на швидкому ході. Без циклів свердління та на системах керування без цього циклу інструмент відводиться без відходу від стінки.",
+ "Strecke vor dem Austritt": "Відстань до виходу",
+ "Vorschub beim Austritt": "Подача при виході",
+ "Zyklus Ausdrehen mit Verweilen": "Цикл розточування з витримкою",
+ "Zyklus Feinbohren mit Abheben": "Цикл тонкого розточування з відведенням"
+}

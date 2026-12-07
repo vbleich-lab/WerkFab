@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Fant ingen bratte områder – kontroller grensevinkelen",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Fant ingen flate områder – kontroller grensevinkelen",
+ "Keine Flächen zum Schlichten": "Ingen flater til slutthøvling",
+ "Bereiche": "Områder",
+ "Bereiche bearbeiten": "Områder som skal bearbeides",
+ "Nur steile Bereiche": "Kun bratte områder",
+ "Nur flache Bereiche": "Kun flate områder",
+ "Überlappung": "Overlapp",
+ "Steile Bereiche zuerst": "Bratte områder først",
+ "Flache Bereiche zuerst": "Flate områder først",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Flater som er brattere enn grensevinkelen (målt fra horisontalen) freses i høydekurver, resten i flate baner. Med en overlapp rekker begge områdene så langt inn i hverandre – da blir det ingen kant igjen ved grensen.",
+ "Steile Durchgänge": "Bratte gjennomganger",
+ "Flache Durchgänge": "Flate gjennomganger",
+ "Art der Bahnen": "Banetype",
+ "Spitzenhöhe (flach)": "Kamhøyde (flat)",
+ "Horizontaler Ein-/Ausfahrradius": "Horisontal inn-/utkjøringsradius",
+ "Vertikaler Ein-/Ausfahrradius": "Vertikal inn-/utkjøringsradius",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Hvert snitt begynner og slutter på en kvartsirkel gjennom det allerede ryddede området i stedet for med et knekk. Med den vertikale radiusen løfter verktøyet seg dessuten og kjører veien til neste snitt i denne høyden over bunnen. Der det ikke er plass til buen, blir det med den rette overgangen."
+}

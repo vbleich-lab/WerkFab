@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Korvaa työkalu",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Korvaa työkalu: vaihda yksi työkalu toiseen kaikissa asetuksen tai koko dokumentin operaatioissa",
+ "Werkzeug ersetzen …": "Korvaa työkalu …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Pidikestegit käsin: napsauta ääriviivan pisteitä – kuhunkin jää pidikesteg.",
+ "Haltesteg-Form": "Pidikestegin muoto",
+ "Dreieckig": "Kolmiomainen",
+ "Haltesteg-Positionierung": "Pidikestegien sijoittelu",
+ "Anzahl der Haltestege": "Pidikestegien määrä",
+ "Nach Abstand": "Etäisyyden mukaan",
+ "Nur von Hand gesetzte": "Vain käsin asetetut",
+ "Haltesteg-Abstand": "Pidikestegien etäisyys",
+ "Haltestege von Hand": "Pidikestegit käsin",
+ "Ersetzen": "Korvaa",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Työkalu korvattu {0} operaatiossa.",
+ "Durch": "Uusi työkalu",
+ "Schnittdaten des neuen Werkzeugs": "Uuden työkalun leikkuuarvot",
+ "Betrifft {0} Operation(en): {1}": "Koskee {0} operaatiota: {1}",
+ "Keine Operation mit diesem Werkzeug.": "Mikään operaatio ei käytä tätä työkalua.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Ilman rastia operaatiot säilyttävät omat kierrosnopeutensa ja syöttönsä. Työkalupolut lasketaan uudelleen uudella työkalulla."
+}

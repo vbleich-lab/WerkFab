@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "Nástroj zajede přímo do předvrtaného otvoru a odtud odebírá materiál. Pokud v oblasti žádný otvor neleží, použije se šroubovicový nájezd.",
+ "Spanausdünnung": "Ztenčení třísky",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "Při bočním kroku menším než polovina průměru je tříska tenčí než posuv na zub. Posuv drah se zvýší natolik, aby tloušťka třísky zůstala zachována (nejvýše na trojnásobek).",
+ "Tieflochbohren mit Einlippenbohrer": "Hluboké vrtání jednobřitým vrtákem",
+ "Tiefe der Pilotbohrung": "Hloubka pilotního otvoru",
+ "Vorschub in der Pilotbohrung": "Posuv v pilotním otvoru",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "Jednobřitý vrták pomalu zajíždí do pilotního otvoru, který ho vede, poté vrtá plným posuvem do hloubky a s posuvem opět vyjíždí. V NC programu zapsáno jako pohyby; otáčky a tlak chladicí kapaliny pro zajíždění a vyjíždění nastavte na stroji."
+}

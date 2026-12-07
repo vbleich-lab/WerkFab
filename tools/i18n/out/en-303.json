@@ -1,0 +1,9 @@
+{
+ "Mehrgängige Gewinde gibt es nur als Bahn": "Multi-start threads are only available as a toolpath",
+ "Schlichtdurchgänge": "Finishing passes",
+ "Nur auf der Endtiefe": "Only at the final depth",
+ "Das Ausräumen lässt an den Wänden die Schlichtzustellung je Durchgang stehen; danach fährt das Werkzeug die Wände und Inseln ab. Ein- und Ausfahrt dafür stehen unter „Verknüpfung“.": "Clearing leaves the finishing stepover per pass on the walls; then the tool runs along the walls and islands. Lead-in and lead-out for this are under “Linking”.",
+ "Anzahl der Gänge": "Number of starts",
+ "Verlängerung offener Kurven": "Extension of open curves",
+ "Das Werkzeug läuft um seinen Radius (plus radiales Aufmaß) neben der Kurve – links oder rechts, in ihrer Richtung gesehen.": "The tool runs beside the curve by its radius (plus radial stock to leave) – left or right, seen in its direction."
+}

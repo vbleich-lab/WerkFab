@@ -1,0 +1,6 @@
+{
+ "Starterweiterung": "Extensión de inicio",
+ "Enderweiterung": "Extensión de final",
+ "Durchgänge, die an der Bearbeitungsbegrenzung enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "Las pasadas que terminan en el límite de mecanizado continúan en línea recta esta distancia, siempre que la herramienta esté libre allí. Los lazos cerrados permanecen como están.",
+ "Oben zuerst": "Primero arriba"
+}

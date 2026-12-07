@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "Roscado con rotura de viruta",
+ "Rückwärtssenken": "Mandrinado inverso",
+ "Gleichen Durchmesser wählen": "Elegir el mismo diámetro",
+ "Rohteilversatz": "Desplazamiento de la pieza en bruto",
+ "Übergangstyp": "Tipo de transición",
+ "Glatt (Halbkreis)": "Suave (semicírculo)",
+ "Senktiefe von unten": "Profundidad del avellanado desde abajo",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "El avellanado está en la cara inferior: la herramienta atraviesa el agujero con el husillo parado y orientado y con el filo apartado de la pared, se centra bajo la pieza y corta hacia arriba. Con «Ciclos de taladrado» en el programa NC como G87; sin este ciclo solo salen los movimientos – entonces no ejecutar sin comprobar.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "El círculo a medida se programa sobre la propia pared; el control compensa con el radio de la herramienta (G41/G42 o RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "Entrada y salida en arco",
+ "Ausfahrt im Bogen": "Salida en arco",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "En roscas interiores la fresa entra en la rosca describiendo un semicírculo desde el centro y sale igual – sin marca en el punto de entrada.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "Tras la última vuelta la herramienta abandona la pared en arco en lugar de ir recta al centro – sin marca en la pared.",
+ "Helix-Rampendurchmesser": "Diámetro de la rampa helicoidal",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "Ciclo de roscado con rotura de viruta, a derechas",
+ "Zyklus Gewindebohren mit Spanbruch links": "Ciclo de roscado con rotura de viruta, a izquierdas",
+ "Zyklus Rückwärtssenken": "Ciclo de mandrinado inverso",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: mandrinado inverso sin ciclo del control – emitido como movimientos. El husillo debe estar parado y orientado: ¡no ejecutar sin comprobar!"
+}

@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Pengorekan dengan masa henti (tarik balik dengan suapan)",
+ "Feinbohren mit Abheben": "Pengorekan halus dengan anjakan",
+ "Durchbruch (langsamer Austritt)": "Tembusan (keluar perlahan)",
+ "Abheben von der Wand": "Anjak dari dinding",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "Dengan „Kitaran penggerudian“ dalam program NC sebagai G76: gelendong berhenti terarah di bahagian bawah, mata pemotong beranjak dari dinding dan keluar dengan gerak pantas. Tanpa kitaran penggerudian dan pada sistem kawalan tanpa kitar ini, alat ditarik balik tanpa anjakan.",
+ "Strecke vor dem Austritt": "Jarak sebelum keluar",
+ "Vorschub beim Austritt": "Kadar suapan semasa keluar",
+ "Zyklus Ausdrehen mit Verweilen": "Kitar pengorekan dengan masa henti",
+ "Zyklus Feinbohren mit Abheben": "Kitar pengorekan halus dengan anjakan"
+}

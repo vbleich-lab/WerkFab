@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "Kierteitys lastunkatkolla",
+ "Rückwärtssenken": "Takaisinupotus",
+ "Gleichen Durchmesser wählen": "Valitse sama halkaisija",
+ "Rohteilversatz": "Aihion siirto",
+ "Übergangstyp": "Siirtymän tyyppi",
+ "Glatt (Halbkreis)": "Pehmeä (puoliympyrä)",
+ "Senktiefe von unten": "Upotussyvyys alapuolelta",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "Upotus on alapuolella: työkalu kulkee reiän läpi pysäytetyllä, suunnatulla karalla ja terä irti seinämästä, siirtyy kappaleen alla keskelle ja leikkaa ylöspäin. Kun ”Poraussyklit” on käytössä NC-ohjelmassa G87:nä; ilman tätä sykliä tulostuvat vain liikkeet – silloin ei saa ajaa ilman tarkistusta.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "Mittaan oleva ympyrä ohjelmoidaan itse seinämälle, ohjaus kompensoi työkalun säteellä (G41/G42 tai RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "Sisääntulo ja poistuminen kaarella",
+ "Ausfahrt im Bogen": "Poistuminen kaarella",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "Sisäkierteissä jyrsin siirtyy kierteeseen puoliympyrällä keskeltä ja poistuu samoin – ilman jälkeä sisääntulokohdassa.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "Viimeisen kierroksen jälkeen työkalu poistuu seinämältä kaarella suoran keskelle ajon sijaan – ilman jälkeä seinämässä.",
+ "Helix-Rampendurchmesser": "Kierukkarampin halkaisija",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "Sykli kierteitys lastunkatkolla, oikeakätinen",
+ "Zyklus Gewindebohren mit Spanbruch links": "Sykli kierteitys lastunkatkolla, vasenkätinen",
+ "Zyklus Rückwärtssenken": "Sykli takaisinupotus",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: takaisinupotus ilman ohjauksen sykliä – tulostettu liikkeinä. Karan on oltava pysäytetty ja suunnattu: älä aja ilman tarkistusta!"
+}

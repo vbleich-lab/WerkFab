@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Udskift værktøj",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Udskift værktøj: byt ét værktøj ud med et andet i alle operationer i en opsætning eller i hele dokumentet",
+ "Werkzeug ersetzen …": "Udskift værktøj …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Manuelle holdestege: klik på punkter på konturen – dér bliver en holdesteg stående.",
+ "Haltesteg-Form": "Holdestegens form",
+ "Dreieckig": "Trekantet",
+ "Haltesteg-Positionierung": "Placering af holdestege",
+ "Anzahl der Haltestege": "Antal holdestege",
+ "Nach Abstand": "Efter afstand",
+ "Nur von Hand gesetzte": "Kun manuelt placerede",
+ "Haltesteg-Abstand": "Holdestegenes afstand",
+ "Haltestege von Hand": "Manuelle holdestege",
+ "Ersetzen": "Udskift",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Værktøj udskiftet i {0} operation(er).",
+ "Durch": "Med",
+ "Schnittdaten des neuen Werkzeugs": "Skæredata for det nye værktøj",
+ "Betrifft {0} Operation(en): {1}": "Berører {0} operation(er): {1}",
+ "Keine Operation mit diesem Werkzeug.": "Ingen operation bruger dette værktøj.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Uden markeringen beholder operationerne deres egne omdrejningstal og tilspændinger. Værktøjsbanerne genberegnes med det nye værktøj."
+}

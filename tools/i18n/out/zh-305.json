@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "预钻位置:点击预钻孔的中心 – 刀具在此处下刀。",
+ "Vorbohrpositionen": "预钻位置",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "在预钻孔中,刀具垂直下刀,并从那里进入路径。如果路径无法沿直线到达某个孔,则该处适用进刀设置。",
+ "Bahn stutzen": "修剪路径",
+ "Nur Bahnen ab Z": "仅从Z起的路径",
+ "Nur Bahnen bis Z": "仅到Z为止的路径",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "计算出的路径中只保留这些高度之间的切削运动(在设置中测量)。凡有省略之处,刀具会抬起、移动,并以下刀进给再次下刀 – 该处不得再留有材料。",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "修剪路径:只保留所选工序路径中两个高度之间的部分",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "请先选择要修剪其路径的工序。",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "此工序没有可修剪的路径。",
+ "Ordner (leer = aus dem Ordner nehmen):": "文件夹(留空 = 从文件夹中取出):",
+ "Name des Ordners:": "文件夹名称:",
+ "Alle aktivieren": "全部启用",
+ "Alle deaktivieren": "全部停用",
+ "Ordner auflösen": "解散文件夹",
+ "Bahn stutzen …": "修剪路径 …",
+ "Ordner ändern …": "更改文件夹 …",
+ "In Ordner legen …": "放入文件夹 …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "修剪路径:这些高度之间没有路径",
+ "Unten offen": "下方开放",
+ "Oben offen": "上方开放"
+}

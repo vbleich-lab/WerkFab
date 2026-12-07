@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Ön delme konumları: ön delinmiş deliklerin merkezine tıklayın – takım oraya dalar.",
+ "Vorbohrpositionen": "Ön delme konumları",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "Ön delinmiş deliklere takım dik dalar ve oradan yola geçer. Bir yol deliğe düz gidişle ulaşmıyorsa orada malzemeye giriş ayarları geçerlidir.",
+ "Bahn stutzen": "Yolu kırp",
+ "Nur Bahnen ab Z": "Yalnızca Z'den başlayan paso yolları",
+ "Nur Bahnen bis Z": "Yalnızca Z'ye kadar olan paso yolları",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Hesaplanan yoldan yalnızca bu yükseklikler arasındaki kesme hareketleri kalır (setup'ta ölçülür). Bir şeyin düştüğü yerde takım kalkar, ilerler ve dalma ilerlemesiyle yeniden dalar – orada artık malzeme kalmamalıdır.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Yolu kırp: seçilen işlemin yolundan yalnızca iki yükseklik arasındaki kısmı tut",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Önce yolu kırpılacak bir işlem seçin.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Bu işlemin kırpılabilecek bir yolu yok.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Klasör (boş = klasörden çıkar):",
+ "Name des Ordners:": "Klasör adı:",
+ "Alle aktivieren": "Tümünü etkinleştir",
+ "Alle deaktivieren": "Tümünü devre dışı bırak",
+ "Ordner auflösen": "Klasörü çöz",
+ "Bahn stutzen …": "Yolu kırp …",
+ "Ordner ändern …": "Klasörü değiştir …",
+ "In Ordner legen …": "Klasöre koy …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Yolu kırp: bu yükseklikler arasında yol yok",
+ "Unten offen": "Altı açık",
+ "Oben offen": "Üstü açık"
+}

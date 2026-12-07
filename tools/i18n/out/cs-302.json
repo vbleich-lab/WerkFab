@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Vyvrtávání s prodlevou (posuv zpět)",
+ "Feinbohren mit Abheben": "Jemné vyvrtávání s odsunem",
+ "Durchbruch (langsamer Austritt)": "Průvrt (pomalý výjezd)",
+ "Abheben von der Wand": "Odsun od stěny",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "S volbou „Vrtací cykly“ v NC programu jako G76: vřeteno se dole zastaví v orientované poloze, břit se odsune od stěny a vyjede rychloposuvem. Bez vrtacích cyklů a na řídicích systémech bez tohoto cyklu se nástroj vrací bez odsunu.",
+ "Strecke vor dem Austritt": "Dráha před výjezdem",
+ "Vorschub beim Austritt": "Posuv při výjezdu",
+ "Zyklus Ausdrehen mit Verweilen": "Cyklus vyvrtávání s prodlevou",
+ "Zyklus Feinbohren mit Abheben": "Cyklus jemného vyvrtávání s odsunem"
+}

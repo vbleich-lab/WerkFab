@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Ganti alat",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Ganti alat: tukar satu alat dengan alat lain dalam semua operasi satu setup atau seluruh dokumen",
+ "Werkzeug ersetzen …": "Ganti alat …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Tab manual: klik titik pada kontur – tab penahan ditinggalkan di situ.",
+ "Haltesteg-Form": "Bentuk tab",
+ "Dreieckig": "Segi tiga",
+ "Haltesteg-Positionierung": "Kedudukan tab",
+ "Anzahl der Haltestege": "Bilangan tab",
+ "Nach Abstand": "Mengikut jarak",
+ "Nur von Hand gesetzte": "Hanya yang ditetapkan secara manual",
+ "Haltesteg-Abstand": "Jarak tab",
+ "Haltestege von Hand": "Tab manual",
+ "Ersetzen": "Ganti",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Alat diganti dalam {0} operasi.",
+ "Durch": "Dengan",
+ "Schnittdaten des neuen Werkzeugs": "Data pemotongan alat baharu",
+ "Betrifft {0} Operation(en): {1}": "Melibatkan {0} operasi: {1}",
+ "Keine Operation mit diesem Werkzeug.": "Tiada operasi menggunakan alat ini.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Tanpa tanda semak, operasi mengekalkan kelajuan gelendong dan kadar suapan masing-masing. Laluan alat dikira semula dengan alat baharu."
+}

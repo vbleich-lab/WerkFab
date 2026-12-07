@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "Obrada ravnih površina",
+ "Spitzenhöhe": "Visina grebena",
+ "Bahnabstand gilt": "Vrijedi razmak putanja",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "S ovim alatom to daje razmak putanja od {0} mm – on zamjenjuje uneseni.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "Visina grebena vrijedi samo za kuglaste glodala i glodala s radijusom kuta (i mora biti manja od tog radijusa) – ovdje vrijedi razmak putanja.",
+ "Von außen nach innen": "Izvana prema unutra"
+}

@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Erstatt verktøy",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Erstatt verktøy: bytt ett verktøy mot et annet i alle operasjoner i et oppsett eller i hele dokumentet",
+ "Werkzeug ersetzen …": "Erstatt verktøy …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Holdestegger for hånd: klikk på punkter på konturen – der blir det stående en holdebro.",
+ "Haltesteg-Form": "Holdebroform",
+ "Dreieckig": "Trekantet",
+ "Haltesteg-Positionierung": "Plassering av holdebroer",
+ "Anzahl der Haltestege": "Antall holdebroer",
+ "Nach Abstand": "Etter avstand",
+ "Nur von Hand gesetzte": "Bare manuelt plasserte",
+ "Haltesteg-Abstand": "Holdebroavstand",
+ "Haltestege von Hand": "Holdestegger for hånd",
+ "Ersetzen": "Erstatt",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Verktøy erstattet i {0} operasjon(er).",
+ "Durch": "Med",
+ "Schnittdaten des neuen Werkzeugs": "Skjæredata for det nye verktøyet",
+ "Betrifft {0} Operation(en): {1}": "Gjelder {0} operasjon(er): {1}",
+ "Keine Operation mit diesem Werkzeug.": "Ingen operasjon bruker dette verktøyet.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Uten hake beholder operasjonene sine egne turtall og matinger. Banene beregnes på nytt med det nye verktøyet."
+}

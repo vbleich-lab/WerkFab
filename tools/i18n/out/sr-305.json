@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Pozicije prethodnog bušenja: kliknite na središte prethodno izbušenih rupa – tamo alat uranja.",
+ "Vorbohrpositionen": "Pozicije prethodnog bušenja",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "U prethodno izbušene rupe alat uranja pravo i odatle prelazi na putanju. Ako putanja ne dosegne rupu pravim putem, važe podešavanja ulaska u materijal.",
+ "Bahn stutzen": "Skrati putanju",
+ "Nur Bahnen ab Z": "Samo putanje od Z",
+ "Nur Bahnen bis Z": "Samo putanje do Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Od izračunate putanje ostaju samo rezni pokreti između ovih visina (mereno u setupu). Gde nešto otpadne, alat se podiže, prelazi dalje i ponovo uranja posmakom uranjanja – tamo više ne sme biti materijala.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Skrati putanju: od putanje izabrane operacije zadrži samo deo između dve visine",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Prvo izaberite operaciju čiju putanju treba skratiti.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Ova operacija nema putanju koja se može skratiti.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Fascikla (prazno = izvaditi iz fascikle):",
+ "Name des Ordners:": "Naziv fascikle:",
+ "Alle aktivieren": "Aktiviraj sve",
+ "Alle deaktivieren": "Deaktiviraj sve",
+ "Ordner auflösen": "Raspusti fasciklu",
+ "Bahn stutzen …": "Skrati putanju …",
+ "Ordner ändern …": "Promeni fasciklu …",
+ "In Ordner legen …": "Stavi u fasciklu …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Skrati putanju: između ovih visina nema putanje",
+ "Unten offen": "Otvoreno dole",
+ "Oben offen": "Otvoreno gore"
+}

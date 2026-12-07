@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "Profundidad de pasada uniforme",
+ "Bearbeitungsrichtung": "Dirección de mecanizado",
+ "Durchgangserweiterung": "Extensión de pasada",
+ "Von der anderen Seite": "Desde el otro lado",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "Las trayectorias siguen el ángulo de la dirección de mecanizado (0° = a lo largo de X) y sobrepasan el material en bruto según la extensión de pasada. Con fresado en concordancia o en oposición, cada trayectoria corta en la misma dirección y la herramienta se levanta entre ellas.",
+ "Reihenfolge umkehren": "Invertir el orden",
+ "Rampensicherheitshöhe": "Altura de seguridad de rampa",
+ "Mehrere Durchgänge": "Varias pasadas",
+ "Anzahl der Durchgänge": "Número de pasadas",
+ "Zustellung je Durchgang": "Profundidad de pasada por pasada",
+ "Flankendurchmesser-Versatz": "Desfase del diámetro de flanco",
+ "Startwinkel": "Ángulo inicial"
+}

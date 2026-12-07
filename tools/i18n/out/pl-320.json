@@ -1,0 +1,15 @@
+{
+ "Deckenfläche: daneben und darunter bleibt keine Bahn": "Powierzchnia sufitowa: obok i pod nią nie zostaje żadna ścieżka",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden. Neben den Flächen gilt die Höhe ihres nächstgelegenen Rands.": "Narzędzie nigdzie nie schodzi głębiej niż te powierzchnie (plus odstęp osiowy) – także przy skośnych lub wypukłych dnach. Obok powierzchni obowiązuje wysokość ich najbliższej krawędzi.",
+ "Auf und über diesen Flächen wird nichts gefräst: Beim Schruppen beginnt das Räumen erst darunter, alle anderen 3D-Strategien lassen die Flächen aus.": "Na tych powierzchniach i nad nimi nic nie jest frezowane: przy obróbce zgrubnej usuwanie materiału zaczyna się dopiero pod nimi, wszystkie inne strategie 3D pomijają te powierzchnie.",
+ "Seitliche Zustellung in mm": "Dosuw boczny w mm",
+ "Kleine Bereiche ausschließen": "Wyklucz małe obszary",
+ "Bahnabstand in mm": "Odstęp ścieżek w mm",
+ "Stellen, die mit dem Werkzeug zusammen schmaler sind als dieses Maß (kleine Taschen, Bohrungen), werden nicht geräumt.": "Miejsca, które razem z narzędziem są węższe niż ta wartość (małe kieszenie, otwory), nie są wybierane.",
+ "Kantenform": "Kształt krawędzi",
+ "Konstante Tiefe": "Stała głębokość",
+ "Konstante Breite": "Stała szerokość",
+ "Kantenbreite": "Szerokość krawędzi",
+ "Die Fase wird an jeder Kante gleich breit; die Tiefe richtet sich nach dem Winkel der Kante (an einer 90°-Kante die halbe Breite).": "Fazowanie ma przy każdej krawędzi tę samą szerokość; głębokość zależy od kąta krawędzi (przy krawędzi 90° połowa szerokości).",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über; wo sich eine Fläche nach innen teilt oder Inseln hat, beginnt dort eine neue Spirale oder es bleibt bei einzelnen Ringen. Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spirala: pierścienie powierzchni przechodzą jeden w drugi bez uskoku; tam, gdzie powierzchnia dzieli się do środka lub ma wyspy, zaczyna się nowa spirala albo zostają pojedyncze pierścienie. Odchyłka wygładzania: wewnętrzne pierścienie są zaokrąglane w narożnikach tym promieniem."
+}

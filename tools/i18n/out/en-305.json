@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Pre-drill positions: click the centre of the pre-drilled holes – the tool plunges there.",
+ "Vorbohrpositionen": "Pre-drill positions",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "The tool plunges straight into the pre-drilled holes and moves from there into the toolpath. Where a pass cannot reach a hole on a straight way, the ramp settings apply.",
+ "Bahn stutzen": "Trim toolpath",
+ "Nur Bahnen ab Z": "Only passes from Z",
+ "Nur Bahnen bis Z": "Only passes up to Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Of the calculated toolpath only the cutting moves between these heights remain (measured in the setup). Where something is dropped, the tool lifts, moves on and plunges again at the plunge feed – no material may be left there.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Trim toolpath: keep only the part of the selected operation’s toolpath between two heights",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "First select an operation whose toolpath is to be trimmed.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "This operation has no toolpath that can be trimmed.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Folder (empty = take out of the folder):",
+ "Name des Ordners:": "Folder name:",
+ "Alle aktivieren": "Enable all",
+ "Alle deaktivieren": "Disable all",
+ "Ordner auflösen": "Dissolve folder",
+ "Bahn stutzen …": "Trim toolpath …",
+ "Ordner ändern …": "Change folder …",
+ "In Ordner legen …": "Put in folder …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Trim toolpath: there is no toolpath between these heights",
+ "Unten offen": "Open below",
+ "Oben offen": "Open above"
+}

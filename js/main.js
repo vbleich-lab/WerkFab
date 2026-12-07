@@ -21,10 +21,11 @@ import * as MS from './measure.js';
 import { meshTopo, meshElement } from './meshmeasure.js';
 import { findHoles } from './holefind.js';
 import { THREAD_SIZES, shapeDistance, meshBody, exportGeometry, setViewTessellation, viewTessellation } from './model.js';
+import { silhouette } from './projection.js';
 import { dropMissingFileSnaps, sheetBase, regenerate, regenerateAsync, estimateRegen, featureKey, sketchVisual, edgeMidpoint, edgeRefMatches, exportSTEP, bodyProps, interference, interferenceAsync, boxPairs, contactAsync, FEATURE_TYPES, OPS, SOLID_SOURCES, cylinderInfo, cylinderFaces, projectGeometry, clearTimelineCache, dropWaitingSnaps, profileItems, fineBody } from './model.js';
 import { Sketcher } from './sketcher.js';
 import { buildHeightmap, cornerOf } from './heightmap.js';
-import { generateSetup, stockTopAt, stockBotAt, opHeights, originOf, originLabel, orientationLabel, OP_TYPES, DRILL_CYCLES, ORIGINS, MULTI_OPS, AXIS_MODES, SWARF_OPS, multiAxisOn, pivotOf, TOOL_TYPES, ORIENTATIONS, RAPID_FEED, setupMatrix, sketchHorizontalIn, OPS_3D, PROBE_MODES, MANUAL_KINDS, PATTERN_KINDS, orderByTool, opCells, toolBase, STOCK_MODES, STOCK_MATERIALS, BOUNDARY_MODES, setupBodies, heightSpec, HEIGHT_KEYS, HEIGHT_FROM, applyCutData, serialNumbers, serialText, FIT_OPS, fitOffset } from './cam.js';
+import { generateSetup, stockTopAt, stockBotAt, opHeights, originOf, originLabel, orientationLabel, OP_TYPES, DRILL_CYCLES, ORIGINS, MULTI_OPS, RUN_OPS, CUSP_OPS, cuspStepover, cuspRadius, AXIS_MODES, SWARF_OPS, multiAxisOn, pivotOf, TOOL_TYPES, ORIENTATIONS, RAPID_FEED, setupMatrix, sketchHorizontalIn, OPS_3D, PROBE_MODES, MANUAL_KINDS, PATTERN_KINDS, orderByTool, opCells, toolBase, STOCK_MODES, STOCK_MATERIALS, BOUNDARY_MODES, setupBodies, heightSpec, HEIGHT_KEYS, HEIGHT_FROM, applyCutData, serialNumbers, serialText, FIT_OPS, fitOffset } from './cam.js';
 import { postProcess, runPost, allPosts, findPost, postForKind, copyPost, setPostLibrary, SECTIONS, VARIABLES, POST_PROPS, POST_PROP_GROUPS, postProps, propApplies, propType, COOLANT_MODES, mCodeLabel, postMCodes, postFamily } from './post.js';
 import { allMachines, findMachine, copyMachine, newMachine, machineChecks, KIN_TYPES, kinAngles } from './machines.js';
 import { StockSim, tiltedEdgeZ, defaultFluteLen, defaultHolderDia, defaultStickout } from './sim.js';
@@ -771,6 +772,28 @@ function regenProgress(st, est) {
 const modelBusy = () => !!regenJob;
 
 let camGen = { key: null };
+// "Fertigungsmodell": the bodies of a setup with some features of the design left out (holes that are drilled
+// later, fillets, engravings …). The design itself stays as it is. null = the design model.
+const mfgMemo = new Map();
+const MFG_SKIP = ['sketch', 'plane', 'axis', 'point', 'curve3d', 'pointcloud'];
+function mfgModel(rp, m, st) {
+  const ids = (st.mfgSuppress || []).filter(id => rp.features.some(f => f.id === id && !f.suppressed));
+  if (!ids.length) return null;
+  const key = m.key + '|' + ids.join(',');
+  let c = mfgMemo.get(st.id);
+  if (!c || c.key !== key) {
+    c = { key, bodies: null, err: null };
+    try {
+      const r = regenerate({ ...rp, features: rp.features.map(f => (ids.includes(f.id) ? { ...f, suppressed: true } : f)) }, replayCount());
+      for (const b of r.bodies) b.geometry.computeBoundingBox();
+      c.bodies = r.bodies;
+      if (!r.bodies.length) { c.bodies = null; c.err = 'ohne diese Features bleibt kein Körper übrig'; }
+    } catch (e) { c.err = e.message || String(e); }
+    mfgMemo.get(st.id)?.bodies?.forEach(b => { try { b.geometry.dispose(); b.edges?.dispose(); } catch { /* gone already */ } });
+    mfgMemo.set(st.id, c);
+  }
+  return c;
+}
 // The operation whose dialog is open is computed when the dialog is confirmed, not after every change: until then
 // the toolpaths show its state from when the dialog opened (a new operation has none yet). "Vorschau berechnen"
 // in the dialog takes over the current values without closing it.
@@ -799,7 +822,7 @@ function getCam() {
     const extra = [];
     const ops = rp.cam.ops.map(o => {
       if (o.geomSource !== 'model' || !FACE_OPS.includes(o.type)) return o;
-      if (!o.faces?.length && !o.edges?.length) { faceErr.set(o.id, 'Keine Geometrie gewählt – Flächen oder Kanten im Modell anklicken'); return { ...o, sketch: '' }; }
+      if (!o.faces?.length && !o.edges?.length && !(o.type === 'contour' && o.sels?.length)) { faceErr.set(o.id, 'Keine Geometrie gewählt – Flächen oder Kanten im Modell anklicken'); return { ...o, sketch: '' }; }
       try {
         const sk = camFaceSketch(o, rp.cam.setups.find(x => x.id === o.setup) || rp.cam.setups[0], m.bodies);
         extra.push(sk);
@@ -837,7 +860,9 @@ function getCam() {
   let prevG = null;
   for (const st of rp.cam.setups) {
     // the previous setup's result: its remaining material can be this setup's stock
-    const g = generateSetup(rpc, camBodies, st, prevG, m.key + '|' + meshes.key + '|' + JSON.stringify([...state.hiddenBodies]));
+    const mfg = mfgModel(rp, m, st);
+    const g = generateSetup(rpc, mfg?.bodies ? [...mfg.bodies, ...meshes.bodies.map(mb => ({ id: mb.id, geometry: mb.geometry }))] : camBodies, st, prevG, (mfg?.bodies ? mfg.key : m.key) + '|' + meshes.key + '|' + JSON.stringify([...state.hiddenBodies]));
+    g.mfg = mfg ? { n: mfg.bodies ? (st.mfgSuppress || []).length : 0, err: mfg.err } : null;
     prevG = g;
     for (const [id, msg] of faceErr) { const r = g.results.get(id); if (r) { r.error = msg; r.moves = []; } }
     g.setup = st;
@@ -1375,9 +1400,281 @@ const SURF_FACE_OPS = ['flow3d', 'morph3d']; // any face (curved too), machined 
 const FACE_OPS = ['pocket', 'adaptive', 'contour', 'chamfer', 'trace', 'vcarve', 'probe', ...SURF_FACE_OPS, ...HOLE_OPS];
 const setupUp = setup => new THREE.Vector3(0, 0, 1).transformDirection(setupMatrix(setup).clone().invert()).normalize();
 
+// ---------- contour selection in the model ("Konturauswahl" of the 2D contour) ----------
+// op.sels: selection sets, each of one kind
+//   { kind: 'chain', ref, side: 'out' | 'in' }             closed chain of the clicked edge
+//   { kind: 'chain', open: true, refs: [...], rev }        open chain of the clicked edges, tool on its left
+//   { kind: 'faces', faces, same, loops, side }            outlines of flat faces
+//   { kind: 'pockets', faces }                             pocket floors: along the walls, around the islands
+//   { kind: 'recog' }                                      all closed pockets of the setup's bodies
+//   { kind: 'sil', bodies, loops, side }                   outline of the bodies seen along the tool
+const SEL_KINDS = { chain: 'Geschlossene Kette', open: 'Offene Kette', faces: 'Flächenkonturen', pockets: 'Taschen', recog: 'Taschenerkennung', sil: 'Silhouette' };
+const SEL_SIDES = [['startOut', 'Außen beginnen'], ['startIn', 'Innen beginnen'], ['out', 'Immer außen'], ['in', 'Immer innen']];
+const SEL_LOOPS = [['all', 'Alle Schleifen'], ['outer', 'Nur äußere Schleifen'], ['inner', 'Nur innere Schleifen']];
+const selKind = q => (q.kind === 'chain' && q.open ? 'open' : q.kind);
+let selKindUI = 'chain', selOpenUI = null;
+// the sets of an operation; older projects (op.edges, op.faces with one side for all) are read as sets
+function opSels(op) {
+  if (Array.isArray(op.sels)) return op.sels;
+  const inn = op.side === 'inside', out = [];
+  for (const ref of op.edges || []) out.push({ kind: 'chain', ref, side: inn ? 'in' : 'out' });
+  for (const p of op.faces || []) {
+    const fa = faceAt(p);
+    out.push({ kind: 'faces', faces: [p], loops: inn && fa && faceLoops3D(fa.body, fa.fid).length > 1 ? 'inner' : 'outer', side: inn ? 'in' : 'out' });
+  }
+  return out;
+}
+let selCache = { key: null, map: new Map() };
+function selMemo(k, fn) {
+  const m = getModel();
+  if (selCache.key !== m.key) selCache = { key: m.key, map: new Map() };
+  if (!selCache.map.has(k)) selCache.map.set(k, fn());
+  return selCache.map.get(k);
+}
+const upKey = up => up.toArray().map(v => v.toFixed(4)).join(',');
+// flat faces of a body that look towards the tool: fid -> height
+function flatFaces(body, up) {
+  return selMemo('flat|' + body.id + '|' + upKey(up), () => {
+    const idx = body.geometry.index.array, pos = body.geometry.attributes.position, st = new Map();
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3();
+    for (let t = 0; t < (body.faceOf?.length || 0); t++) {
+      const fid = body.faceOf[t];
+      if (st.get(fid) === false) continue;
+      a.fromBufferAttribute(pos, idx[t * 3]); b.fromBufferAttribute(pos, idx[t * 3 + 1]); c.fromBufferAttribute(pos, idx[t * 3 + 2]);
+      n.crossVectors(b.sub(a), c.sub(a));
+      if (n.lengthSq() < 1e-14) continue;
+      if (n.normalize().dot(up) < 0.9999) { st.set(fid, false); continue; }
+      if (!st.has(fid)) st.set(fid, a.dot(up));
+    }
+    return new Map([...st].filter(([, v]) => v !== false));
+  });
+}
+// pieces (point lists) joined at their ends into as few lines as possible; the first piece keeps its direction
+function joinPieces(pieces, tol = 0.02) {
+  const rest = pieces.map(p => p.slice()), out = [];
+  while (rest.length) {
+    let line = rest.shift();
+    for (let grown = true; grown; ) {
+      grown = false;
+      for (let i = 0; i < rest.length; i++) {
+        const p = rest[i], s0 = line[0], s1 = line[line.length - 1], p0 = p[0], p1 = p[p.length - 1];
+        if (p0.distanceTo(s1) < tol) line = [...line, ...p.slice(1)];
+        else if (p1.distanceTo(s1) < tol) line = [...line, ...p.slice(0, -1).reverse()];
+        else if (p1.distanceTo(s0) < tol) line = [...p.slice(0, -1), ...line];
+        else if (p0.distanceTo(s0) < tol) line = [...p.slice(1).reverse(), ...line];
+        else continue;
+        rest.splice(i, 1); grown = true; break;
+      }
+    }
+    out.push(line);
+  }
+  return out;
+}
+// the points of the body edge a reference point lies on
+function edgePtsAt(ref) {
+  return selMemo('edge|' + ref.join(','), () => {
+    const m = getModel(), P = new THREE.Vector3(...ref), A = new THREE.Vector3(), B = new THREE.Vector3(), q = new THREE.Vector3(), ln = new THREE.Line3();
+    let best = null, bd = 0.3;
+    m.bodies.forEach((body, bi) => {
+      const bb = body.geometry.boundingBox;
+      if ((bb && bb.distanceToPoint(P) > 0.5) || !body.edges || !body.segEdge) return;
+      const pos = body.edges.attributes.position.array;
+      for (let k = 0; k < body.segEdge.length; k++) {
+        A.set(pos[k * 6], pos[k * 6 + 1], pos[k * 6 + 2]); B.set(pos[k * 6 + 3], pos[k * 6 + 4], pos[k * 6 + 5]);
+        const d = ln.set(A, B).closestPointToPoint(P, true, q).distanceTo(P);
+        if (d < bd) { bd = d; best = { bi, ei: body.segEdge[k] }; }
+      }
+    });
+    if (!best) return null;
+    const body = m.bodies[best.bi], pos = body.edges.attributes.position.array, segs = [];
+    body.segEdge.forEach((e, k) => { if (e === best.ei) segs.push([new THREE.Vector3(pos[k * 6], pos[k * 6 + 1], pos[k * 6 + 2]), new THREE.Vector3(pos[k * 6 + 3], pos[k * 6 + 4], pos[k * 6 + 5])]); });
+    return { ...best, pts: joinPieces(segs, 1e-4)[0] };
+  });
+}
+// does material stand above the height h right beside the loop, on the side away from the face (a wall)?
+function loopWalled(body, loop, up, h, outer) {
+  const mesh = selMemo('mesh|' + body.id, () => { const mm = new THREE.Mesh(body.geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })); mm.updateMatrixWorld(); return mm; });
+  const nw = new THREE.Vector3(), n = loop.length;
+  for (let i = 0; i < n; i++) nw.add(new THREE.Vector3().crossVectors(loop[i], loop[(i + 1) % n]));
+  const sgn = (nw.dot(up) > 0 ? 1 : -1) * (outer ? 1 : -1), rc = new THREE.Raycaster(), down = up.clone().negate();
+  const step = Math.max(1, Math.floor(n / 24)), dir = new THREE.Vector3();
+  let tot = 0, wall = 0;
+  for (let i = 0; i < n; i += step) {
+    const a = loop[i], b = loop[(i + 1) % n];
+    if (a.distanceTo(b) < 1e-6) continue;
+    dir.subVectors(b, a).normalize().cross(up).multiplyScalar(sgn * 0.05);
+    const p = a.clone().add(b).multiplyScalar(0.5).add(dir);
+    rc.set(p.clone().addScaledVector(up, 1e4), down);
+    const hit = rc.intersectObject(mesh)[0];
+    tot++;
+    if (hit && hit.point.dot(up) > h + 0.02) wall++;
+  }
+  return tot > 0 && wall >= tot * 0.95;
+}
+// The hidden sketch of a contour selection: closed profiles with their side, open chains, and what to show.
+function camSelSketch(op, setup, bodies) {
+  const up = setupUp(setup);
+  const x = Math.abs(up.z) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1).cross(up).normalize();
+  const y = new THREE.Vector3().crossVectors(up, x);
+  const loc = v => [+v.dot(x).toFixed(4), +v.dot(y).toFixed(4)];
+  const area = pts => { let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; };
+  const ents = [], sides = {}, open = [], shown = [], low = {}, openLow = [];
+  let bottom = Infinity, toBottom = false;
+  const addLoop = (l3, side, deep) => {
+    const pts = l3.map(loc).filter((q, i, arr) => {
+      const a = arr[(i - 1 + arr.length) % arr.length], c = arr[(i + 1) % arr.length];
+      return Math.abs((q[0] - a[0]) * (c[1] - a[1]) - (q[1] - a[1]) * (c[0] - a[0])) > 1e-6;
+    });
+    if (pts.length < 3) return;
+    const id = 'f' + ents.length;
+    ents.push({ id, type: 'poly', closed: true, pts });
+    sides[id] = side;
+    const lz = Math.min(...l3.map(v => v.dot(up)));
+    bottom = Math.min(bottom, lz);
+    low[id] = side === 'out' && deep ? 'deep' : lz;
+    if (side === 'out' && deep) toBottom = true;
+    shown.push({ pts: l3, closed: true });
+  };
+  const sideOf = (mode, outer) => (mode === 'out' ? 'out' : mode === 'in' ? 'in' : (mode === 'startIn') === outer ? 'in' : 'out');
+  const seen = new Set();
+  const addFace = (body, fid, loops, mode, pocket) => {
+    if (seen.has(body.id + ':' + fid + ':' + pocket)) return;
+    seen.add(body.id + ':' + fid + ':' + pocket);
+    const L = faceLoops3D(body, fid);
+    if (!L.length) return;
+    const ar = L.map(l => Math.abs(area(l.map(loc)))), oi = ar.indexOf(Math.max(...ar)), h = L[oi][0].dot(up);
+    L.forEach((l, i) => {
+      const outer = i === oi;
+      if ((loops === 'outer' && !outer) || (loops === 'inner' && outer)) return;
+      // (in a pocket an inner loop counts only when it is an island – not the mouth of a hole in the floor)
+      if (pocket && !outer && !loopWalled(body, l, up, h, false)) return;
+      addLoop(l, sideOf(mode, outer), !pocket);
+    });
+  };
+  const mine = setupBodies(bodies, setup);
+  for (const q of opSels(op)) {
+    if (q.kind === 'chain' && !q.open) {
+      const ch = edgeChain(q.ref, up);
+      if (ch) addLoop(ch.loop, q.side === 'in' ? 'in' : 'out', true);
+    } else if (q.kind === 'chain') {
+      const parts = (q.refs || []).map(edgePtsAt).filter(Boolean).filter((e, i, arr) => arr.findIndex(o => o.bi === e.bi && o.ei === e.ei) === i);
+      if (!parts.length) continue;
+      const lines = joinPieces(parts.map(e => e.pts));
+      if (lines.length > 1) throw new Error('Offene Kette: die gewählten Kanten hängen nicht zusammen');
+      let l3 = lines[0];
+      if (l3.length > 3 && l3[0].distanceTo(l3[l3.length - 1]) < 0.02) { addLoop(l3.slice(0, -1), q.rev ? 'in' : 'out', true); continue; }
+      if (q.rev) l3 = l3.slice().reverse();
+      const pts = l3.map(loc).filter((p, i, arr) => !i || Math.hypot(p[0] - arr[i - 1][0], p[1] - arr[i - 1][1]) > 1e-4);
+      if (pts.length < 2) throw new Error('Offene Kette: die Kante steht in diesem Setup senkrecht');
+      open.push(pts);
+      openLow.push(Math.min(...l3.map(v => v.dot(up))));
+      bottom = Math.min(bottom, openLow[openLow.length - 1]);
+      shown.push({ pts: l3, closed: false });
+    } else if (q.kind === 'faces' || q.kind === 'pockets') {
+      for (const p of q.faces || []) {
+        const fa = faceAt(p), flat = fa && flatFaces(fa.body, up);
+        if (!fa || !flat.has(fa.fid)) continue;
+        const fids = q.kind === 'faces' && q.same ? [...flat].filter(([, h]) => Math.abs(h - flat.get(fa.fid)) < 1e-3).map(([fid]) => fid) : [fa.fid];
+        for (const fid of fids) q.kind === 'pockets' ? addFace(fa.body, fid, 'all', 'startIn', true) : addFace(fa.body, fid, q.loops || 'all', q.side || 'startOut', false);
+      }
+    } else if (q.kind === 'recog') {
+      for (const body of mine) {
+        if (!body.faceOf || !body.shape?.faces) continue;
+        const flat = flatFaces(body, up), topH = Math.max(...flat.values());
+        for (const [fid, h] of flat) {
+          if (h > topH - 1e-3) continue;
+          const pocket = selMemo('pk|' + body.id + '|' + fid + '|' + upKey(up), () => {
+            const L = faceLoops3D(body, fid);
+            if (!L.length) return false;
+            const ar = L.map(l => Math.abs(area(l.map(loc))));
+            return loopWalled(body, L[ar.indexOf(Math.max(...ar))], up, h, true);
+          });
+          if (pocket) addFace(body, fid, 'all', 'startIn', true);
+        }
+      }
+    } else if (q.kind === 'sil') {
+      const bs = q.bodies?.length ? bodies.filter(b => q.bodies.includes(b.id)) : mine;
+      if (!bs.length) continue;
+      const res = selMemo('sil|' + bs.map(b => b.id).join(',') + '|' + upKey(up), () => {
+        const T = [], v = new THREE.Vector3();
+        let lo = Infinity;
+        for (const b of bs) {
+          const idx = b.geometry.index.array, pos = b.geometry.attributes.position;
+          for (let t = 0; t < idx.length / 3; t++) T.push([pos, idx[t * 3], idx[t * 3 + 1], idx[t * 3 + 2]]);
+          for (let i = 0; i < pos.count; i++) lo = Math.min(lo, v.fromBufferAttribute(pos, i).dot(up));
+        }
+        return { lo, polys: silhouette(T.length, (t, k) => v.fromBufferAttribute(T[t][0], T[t][k + 1]), w => [w.dot(x), w.dot(y)]).map(p => p.pts) };
+      });
+      if (!res.polys.length) continue;
+      const ar = res.polys.map(area), sg = Math.sign(ar.reduce((a, b) => (Math.abs(b) > Math.abs(a) ? b : a), 0));
+      res.polys.forEach((p, i) => {
+        const outer = Math.sign(ar[i]) === sg, loops = q.loops || 'outer';
+        if ((loops === 'outer' && !outer) || (loops === 'inner' && outer)) return;
+        addLoop(p.map(([u, w]) => new THREE.Vector3().addScaledVector(x, u).addScaledVector(y, w).addScaledVector(up, res.lo)), sideOf(q.side || 'startOut', outer), true);
+      });
+    }
+  }
+  if (!ents.length && !open.length) throw new Error('Keine Kontur gewählt – Auswahlart wählen und im Modell anklicken');
+  const sk = { id: '__faces_' + op.id, type: 'sketch', name: 'Konturauswahl', plane: { o: up.clone().multiplyScalar(bottom).toArray(), x: x.toArray(), n: up.toArray() }, entities: ents, camSides: sides, camOpen: open, cam3d: shown,
+    camRise: Object.fromEntries(Object.entries(low).map(([k, v]) => [k, v === 'deep' ? v : +(v - bottom).toFixed(4)])), camOpenRise: openLow.map(v => +(v - bottom).toFixed(4)), camDeep: toBottom };
+  if (toBottom) sk.camToModelBottom = true;
+  return sk;
+}
+// what the contour selection of an operation resolves to, for the display (3D lines)
+function selShown(op, setup) {
+  const m = getModel();
+  return selMemo('shown|' + op.id + '|' + JSON.stringify([op.sels, setup]), () => { try { return camSelSketch(op, setup, m.bodies).cam3d; } catch { return []; } });
+}
+// A click in the model while the contour selection is open (see the click handler).
+function camSelClick(op, e, hit, m) {
+  const setup = state.project.cam.setups.find(s0 => s0.id === op.setup) || state.project.cam.setups[0], up = setupUp(setup);
+  const sub = state.pick.sub || 'chain', cur = opSels(op), n0 = cur.length;
+  const upd = fn => editOp(op.id, o => { o.geomSource = 'model'; o.sels = opSels(o).map(q => ({ ...q })); delete o.faces; delete o.edges; fn(o.sels); });
+  const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1e-3;
+  if (sub === 'chain' || sub === 'open') {
+    const eh = vp.raycast(e, edgePickObjects(), 6)[0];
+    if (eh && (!hit || eh.distance <= hit.distance + vp.worldPerPixel() * 6)) {
+      const eb = m.bodies[eh.object.userData.body], ref = edgeMidpoint(eb, eb.segEdge[Math.floor(eh.index / 2)]);
+      if (sub === 'open') {
+        const ti = cur[state.pick.sel]?.kind === 'chain' && cur[state.pick.sel].open ? state.pick.sel : -1;
+        if (ti < 0) { state.pick.sel = n0; return upd(S => S.push({ kind: 'chain', open: true, refs: [ref], rev: false })); }
+        if (cur[ti].refs.length === 1 && near(cur[ti].refs[0], ref)) state.pick.sel = null;
+        return upd(S => { const q = S[ti]; q.refs = q.refs.slice(); const k = q.refs.findIndex(r => near(r, ref)); if (k >= 0) q.refs.splice(k, 1); else q.refs.push(ref); if (!q.refs.length) S.splice(ti, 1); });
+      }
+      // a click anywhere on a chain that is already chosen takes it out again
+      const my = edgeChain(ref, up);
+      const same = r => { const c = edgeChain(r, up); return !!c && !!my && c.bi === my.bi && c.fid === my.fid && c.loop.length === my.loop.length && c.loop[0].distanceTo(my.loop[0]) < 1e-6; };
+      if (!my) return status('Diese Kante gehört zu keiner geschlossenen Kette – als „Offene Kette“ wählen.');
+      return upd(S => { const k = S.findIndex(q => q.kind === 'chain' && !q.open && (near(q.ref, ref) || same(q.ref))); if (k >= 0) S.splice(k, 1); else S.push({ kind: 'chain', ref, side: 'out' }); });
+    }
+    if (sub === 'open') return;
+  }
+  if (!hit) return;
+  const bi = hit.object.userData.body, body = m.bodies[bi], fid = body.faceOf?.[hit.faceIndex];
+  if (sub === 'sil') {
+    const ti = cur[state.pick.sel]?.kind === 'sil' ? state.pick.sel : cur.findIndex(q => q.kind === 'sil');
+    if (ti < 0) { state.pick.sel = n0; return upd(S => S.push({ kind: 'sil', bodies: [body.id], loops: 'outer', side: 'startOut' })); }
+    state.pick.sel = ti;
+    return upd(S => { const q = S[ti]; q.bodies = (q.bodies || []).includes(body.id) ? q.bodies.filter(b => b !== body.id) : [...(q.bodies || []), body.id]; });
+  }
+  if (fid == null || !flatFaces(body, up).has(fid)) return status('Nur ebene Flächen, die nach oben zum Werkzeug zeigen (waagerecht in diesem Setup).');
+  const kind = sub === 'pockets' ? 'pockets' : 'faces', p = faceRefPoint(body, hit.faceIndex);
+  const isMe = r => { const fa = faceAt(r); return fa && fa.bi === bi && fa.fid === fid; };
+  // a face that is already in a set of this kind goes out of it; otherwise into the set that is being filled
+  let ti = cur.findIndex(q => q.kind === kind && (q.faces || []).some(isMe));
+  if (ti < 0) ti = cur[state.pick.sel]?.kind === kind ? state.pick.sel : -1;
+  if (ti < 0) { state.pick.sel = n0; return upd(S => S.push(kind === 'pockets' ? { kind, faces: [p] } : { kind, faces: [p], same: false, loops: 'all', side: 'startOut' })); }
+  const last = cur[ti].faces.length === 1 && isMe(cur[ti].faces[0]);
+  state.pick.sel = last ? null : ti;
+  return upd(S => { const q = S[ti]; q.faces = q.faces.slice(); const k = q.faces.findIndex(isMe); if (k >= 0) q.faces.splice(k, 1); else q.faces.push(p); if (!q.faces.length) S.splice(ti, 1); });
+}
+// edges can be clicked for this operation (chains) – not while faces, pockets or bodies are being chosen
+const camEdgePick = op => !!op && EDGE_OPS.includes(op.type) && !isHoleOp(op) && !(op.type === 'contour' && ['faces', 'pockets', 'sil'].includes(state.pick?.sub));
+
 // Builds a hidden sketch (in the setup's XY plane) from the picked faces so the
 // 2D strategies can use it like a drawn sketch.
 function camFaceSketch(op, setup, bodies) {
+  if (op.type === 'contour' && Array.isArray(op.sels)) return camSelSketch(op, setup, bodies);
   const up = setupUp(setup);
   const x = Math.abs(up.z) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1).cross(up).normalize();
   const y = new THREE.Vector3().crossVectors(up, x);
@@ -1411,6 +1708,22 @@ function camFaceSketch(op, setup, bodies) {
           return Math.abs((q[0] - a[0]) * (c[1] - a[1]) - (q[1] - a[1]) * (c[0] - a[0])) > 1e-6;
         });
         if (pts.length >= 3) ents.push({ id: 'f' + ents.length, type: 'poly', closed: true, pts });
+      }
+    }
+  }
+  // "Gleichen Durchmesser wählen": every other upright hole of the setup's bodies with the diameter of a picked one
+  if (hole && op.sameDia && ents.length) {
+    const radii = [...new Set(ents.map(e => e.r))];
+    for (const body of setupBodies(bodies, setup)) {
+      if (!body.shape?.faces) continue;
+      let cyls = [];
+      try { cyls = bodyHoles(body).cyls; } catch { cyls = []; }
+      for (const c of cyls) {
+        if (!c.concave || !radii.some(r => Math.abs(r - c.r) < 0.005) || Math.abs(new THREE.Vector3(...c.dir).dot(up)) < 0.999) continue;
+        const [cx, cy] = loc(new THREE.Vector3(...c.loc));
+        if (ents.some(e => Math.hypot(e.cx - cx, e.cy - cy) < 1e-3 && Math.abs(e.r - c.r) < 5e-3)) continue;
+        for (const q of c.pts) { const hz = new THREE.Vector3(...q).dot(up); top = Math.max(top, hz); bottom = Math.min(bottom, hz); }
+        ents.push({ id: 'f' + ents.length, type: 'circle', cx, cy, r: +c.r.toFixed(4) });
       }
     }
   }
@@ -1459,9 +1772,14 @@ function holeAtRay(e, up, smallest = false) {
 
 function toggleCamPick(id) {
   const on = !(state.pick?.mode === 'camfaces' && state.pick.id === id);
-  state.pick = on ? { mode: 'camfaces', id } : null;
+  state.pick = on ? { mode: 'camfaces', id, sub: selKindUI, sel: null } : null;
   if (on) tabState.op = 'geo';
   const op = on && camOp(id);
+  if (op?.type === 'contour') {
+    const txt = { chain: 'Kante im Modell anklicken – ihre geschlossene Kette wird gewählt; erneut klicken entfernt sie.', open: 'Kanten nacheinander anklicken – sie bilden eine offene Kette; der Fräser läuft links von ihr (grüner Punkt = Anfang).', faces: 'Ebene Flächen anklicken – ihre Umrisse werden gefahren; erneut klicken entfernt.', pockets: 'Taschenböden anklicken – gefahren wird innen an den Wänden und um die Inseln.', sil: 'Körper anklicken – gefahren wird ihr Umriss aus Sicht des Werkzeugs.' }[selKindUI] || '';
+    showBanner([txt, h('button', { onclick: () => toggleCamPick(id) }, 'Fertig')]);
+    return renderAll();
+  }
   const what = op && isHoleOp(op) ? (op.type === 'probe' ? 'Bohrung oder Zapfen (Zylinderfläche)' : 'Bohrungen (Zylinderflächen)') : op?.type === 'probe' ? (op.probeMode === 'z' ? 'Fläche zum Antasten in Z' : 'Oberseite des Rechtecks bzw. Taschenboden') : op?.type === 'contour' ? 'Flächen, deren Umriss gefahren wird' : 'Taschenböden / ebene Flächen';
   const edgeTxt = op && EDGE_OPS.includes(op.type) && !isHoleOp(op) ? ' oder Kanten (wählt die geschlossene Kette)' : '';
   showBanner(on ? [`${what}${edgeTxt} im Modell anklicken – erneut klicken entfernt.`, h('button', { onclick: () => toggleCamPick(id) }, 'Fertig')] : null);
@@ -1475,6 +1793,7 @@ function highlightedFaces() {
   if (state.workspace === 'cam') {
     const id = state.pick?.mode === 'camfaces' ? state.pick.id : state.sel?.kind === 'op' ? state.sel.id : null;
     const op = id && camOp(id);
+    if (op?.geomSource === 'model' && op.type === 'contour' && Array.isArray(op.sels)) return op.sels.filter(q => q.kind === 'faces' || q.kind === 'pockets').flatMap(q => q.faces || []);
     return op && op.geomSource === 'model' ? op.faces || [] : [];
   }
   const pre = preFaceList();
@@ -1587,7 +1906,7 @@ function updateFaceHover(e) {
   if (bi == null) {
     const meshHit = vp.raycast(e, vp.model.children.filter(o => o.isMesh))[0];
     // edges win when the mouse is on them (and they are not hidden behind a face)
-    const edgeOk = mode === 'opbound' || (mode === 'camfaces' && EDGE_OPS.includes(camOp(state.pick.id)?.type) && !isHoleOp(camOp(state.pick.id)));
+    const edgeOk = mode === 'opbound' || (mode === 'camfaces' && camEdgePick(camOp(state.pick.id)));
     const faceOnly = ['faces', 'camfaces', 'plane', 'setupBodies', 'fixtures'].includes(mode) && !edgeOk;
     if (!faceOnly) {
       const setupPicking = SETUP_PICKS.includes(mode) || mode === 'edges' || mode === 'measure' || edgeOk;
@@ -1684,7 +2003,17 @@ function rebuildScene() {
     const cop = cid && camOp(cid);
     const st0 = cop && (state.project.cam.setups.find(x => x.id === cop.setup) || state.project.cam.setups[0]);
     const chainRefs = state.pick?.mode === 'opbound' ? cop?.boundaryEdges || [] : cop?.geomSource === 'model' ? cop.edges || [] : [];
-    for (const ref of chainRefs) { const ch = edgeChain(ref, setupUp(st0)); if (ch) vp.paths.add(polyTubes(ch.loop, matEdgeSelMesh)); }
+    if (cop?.type === 'contour' && cop.geomSource === 'model' && Array.isArray(cop.sels) && state.pick?.mode !== 'opbound') {
+      // the contour selection as it is resolved: every outline that will be run, open chains with a point at their start
+      for (const c of selShown(cop, st0)) {
+        vp.paths.add(polyTubes(c.pts, matEdgeSelMesh, c.closed));
+        if (!c.closed) {
+          const dot = new THREE.Points(new THREE.BufferGeometry().setFromPoints([c.pts[0]]), new THREE.PointsMaterial({ color: 0x40c057, size: 11, sizeAttenuation: false, depthTest: false, transparent: true }));
+          dot.renderOrder = 13;
+          vp.paths.add(dot);
+        }
+      }
+    } else for (const ref of chainRefs) { const ch = edgeChain(ref, setupUp(st0)); if (ch) vp.paths.add(polyTubes(ch.loop, matEdgeSelMesh)); }
   }
   // origin references of the open setup dialog: X red, Y green, Z blue
   const dstp = state.workspace === 'cam' && dialogTarget()?.kind === 'setup' && state.project.cam.setups.find(x => x.id === activeSetupId());
@@ -3395,7 +3724,7 @@ function toolbarTabs() {
       A('revolve', 'Spirale', 'spiral3d'), A('patternCirc', 'Radial', 'radial3d'), A('morphspiral3d', 'Morph-Spirale', 'morphspiral3d'), A('project', 'Projizieren', 'project3d'),
       A('blend3d', 'Leitkurven-Blend', 'blend3d'), A('guidemorph3d', 'Leitkurven-Morph', 'guidemorph3d'), A('corner3d', 'Ecke', 'corner3d'), A('flow3d', 'Fluss', 'flow3d'),
       A('morph3d', 'Flächen-Morph', 'morph3d'), A('deburr3d', 'Entgraten', 'deburr3d'), A('geodesic3d', 'Geodätische Linie', 'geodesic3d')),
-    tgroup('MEHRACHSEN', A('rough3d', '4-Achs-Schruppen', 'rotaryRough'), A('revolve', '4-Achs-Rotation', 'rotary'), A('trace', '4-Achs-Abwickeln', 'rotaryWrap'),
+    tgroup('MEHRACHSEN', A('rough3d', '4-Achs-Schruppen', 'rotaryRough'), A('revolve', '4-Achs-Rotation', 'rotary'), tbtn('contour', 'Rotationskontur', () => addOp('rotary', { pattern: 'rings', opName: 'Rotationskontur' }), '', 'Rotationskontur: an jeder Stelle längs der Drehachse ein voller Umlauf um das Teil – für Wellen mit Absätzen, Nocken und Profile'), A('trace', '4-Achs-Abwickeln', 'rotaryWrap'),
       tbtn('rough32', '5-Achs-Anstellen (3+2)', add32Rough, '', '5-Achs-Anstellen (3+2): neues Setup mit geschwenkter Werkzeugachse – die Maschine schwenkt einmal, dann wird 3-achsig gefräst'),
       tbtn('parallel3d', '5-Achs-Simultan Parallel', () => addOp('parallel3d', { five: true }), '', '5-Achs-Simultan Parallel: Schlichten in parallelen Bahnen, der Kugelfräser neigt sich zur Fläche'),
       tbtn('pocket', '5-Achs-Simultan HSC-Kontur', () => addOp('scallop3d', { five: true }), '', '5-Achs-Simultan HSC-Kontur: gleichmäßiger Bahnabstand auf der Fläche, der Kugelfräser neigt sich zur Fläche'),
@@ -3403,10 +3732,13 @@ function toolbarTabs() {
       tbtn('revolve', '5-Achs-Simultan Spirale', () => addOp('spiral3d', { five: true })), tbtn('patternCirc', '5-Achs-Simultan Radial', () => addOp('radial3d', { five: true })),
       tbtn('contour', '5-Achs-Simultan Kontur', () => addOp('contour3d', { five: true })), tbtn('pencil3d', '5-Achs-Simultan Hohlkehle', () => addOp('pencil3d', { five: true })),
       tbtn('project', '5-Achs-Simultan Projizieren', () => addOp('project3d', { five: true })), tbtn('morph3d', '5-Achs-Simultan Flächen-Morph', () => addOp('morph3d', { five: true })),
-      tbtn('draft', '5-Achs-Wälzfräsen', () => addOp('contour3d', { five: 'swarf' }), '', '5-Achs-Wälzfräsen: die Flanke des Fräsers liegt an der Wand an – schräge Wände in einem Schnitt schlichten')),
+      tbtn('draft', '5-Achs-Wälzfräsen', () => addOp('contour3d', { five: 'swarf' }), '', '5-Achs-Wälzfräsen: die Flanke des Fräsers liegt an der Wand an – schräge Wände in einem Schnitt schlichten'),
+      tbtn('draft', 'Wälzfräsen in mehreren Durchgängen', () => addOp('contour3d', { five: 'swarf', swarfMulti: true, opName: 'Wälzfräsen mehrfach' }), '', 'Wälzfräsen in mehreren Durchgängen: die Wand wird mit der Flanke in mehreren Zustellungen angefahren, auf Wunsch mit axialem Versatz über dem Boden'),
+      tbtn('pocket', 'Mehrachs-Schruppen', () => addOp('rough3d', { five: true, opName: 'Mehrachs-Schruppen' }), '', 'Mehrachs-Schruppen: Schruppen in Ebenen mit geneigtem Werkzeug – die Achse folgt der Fläche, einem Punkt oder einer Linie')),
     tgroup('BOHREN', A('drill', 'Bohren', 'drill'), A('bore', 'Helix-Bohren', 'bore'), A('thread', 'Gewindefräsen', 'thread'),
       tbtn('measure', 'Bohrungen erkennen', recognizeHoles, '', 'Bohrungen erkennen: alle Bohrungen des Modells nach Durchmesser gruppieren und Anbohren, Bohren, Gewinde und Senkungen in einem Zug anlegen')),
     tgroup('ANTASTEN', A('measure', 'WKS antasten', 'probe')),
+    tgroup('ÄNDERN', tbtn('trim', 'Bahn stutzen', () => trimOpPath(), '', 'Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten'), tbtn('tools', 'Werkzeug ersetzen', () => openReplaceTool(), '', 'Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen')),
     AKTIONEN(), VERWALTEN(),
   ];
   tabs['DREHEN'] = [
@@ -3668,6 +4000,9 @@ function opMenu(e, op) {
     { label: 'Notiz bearbeiten', onclick: async () => { const v = await askValue('Notiz', op.note || ''); if (v != null) editOp(op.id, x => (x.note = v)); } },
     { label: 'Als Vorlage speichern', onclick: async () => { const n = await askValue('Name der Vorlage:', op.name); if (!n) return; saveJ('openfab.templates.v1', [...templates(), { id: uid('tp'), name: n, ops: [opTemplate(op, state.project.cam.tools)] }]); status(`Vorlage „${n}“ gespeichert`); } },
     { label: 'Werkzeugbibliothek', onclick: openToolLibrary },
+    { label: 'Werkzeug ersetzen …', disabled: !op.tool, onclick: () => openReplaceTool(op.tool) },
+    { label: 'Bahn stutzen …', onclick: () => trimOpPath(op.id) },
+    { label: op.folder ? 'Ordner ändern …' : 'In Ordner legen …', onclick: () => opToFolder(op) },
     { sep: true },
     { label: 'Simulieren', icon: '▶', onclick: () => { select('op', op.id); openSim(); } },
     { label: 'NC-Programm erzeugen', onclick: () => select('post') },
@@ -3886,11 +4221,20 @@ function renderTree() {
         }), null, st.id));
         if (!open) continue;
         const ops = p.cam.ops.filter(o => o.setup === st.id);
+        let lastFolder = null;
         for (const op of ops) {
           const r = g.results.get(op.id);
+          // operations next to each other with the same folder name stand under one folder row
+          const fk = op.folder ? 'closed:fold:' + st.id + ':' + op.folder : null;
+          if (op.folder && op.folder !== lastFolder) {
+            const mine = ops.filter(o => o.folder === op.folder);
+            t.append(node({ svg: SVG.folder, name: `${op.folder} (${mine.length})`, depth: 2, open: !treeOpen.has(fk), okey: fk, oncontext: e => folderMenu(e, st, op.folder) }));
+          }
+          lastFolder = op.folder || null;
+          if (fk && treeOpen.has(fk)) continue;
           t.append(opDragRow(node({
             svg: opTreeIcon(op, r),
-            name: op.name, depth: 2, cls: op.enabled === false ? 'disabled' : '',
+            name: op.name, depth: op.folder ? 3 : 2, cls: op.enabled === false ? 'disabled' : '',
             selected: isSel('op', op.id), onclick: () => select('op', op.id), oncontext: e => opMenu(e, op),
             extra: r?.moves?.length && !r.error ? h('span', { class: 'op-meta', title: 'Bahnlänge (der Punkt zeigt die Farbe der Bahn)' }, h('i', { class: 'op-color', style: `background:#${opColor(op).toString(16).padStart(6, '0')}` }), `${Math.round(pathLength(r.moves))} mm`) : null,
           }), op, st.id));
@@ -6317,6 +6661,23 @@ const testApi = {
   // the offset command with the mouse at a point of the sketch (done: as a click)
   sketchOffsetDrag: (p, done = false) => skOffsetDrag(p, done, null),
   hideBody(id) { state.hiddenBodies.add(id); rebuildScene(); },
+  // manufacturing: the operations, a change to one, its result in short, and the contour selection
+  camOps: () => JSON.parse(JSON.stringify(state.project.cam.ops)),
+  camEdit: (id, patch) => editOp(id, o => Object.assign(o, patch)),
+  camPatch: fn => commit(fn),
+  camNc: postId => agentApi.nc(null, postId),
+  camResult(id) {
+    const r = [...getCam().setups.values()].map(g => g.results.get(id)).find(Boolean);
+    if (!r) return null;
+    const fm = (r.moves || []).filter(q => q.t === 'f' && Number.isFinite(q.x)), mm = k => [Math.min(...fm.map(q => q[k])), Math.max(...fm.map(q => q[k]))].map(v => +v.toFixed(3));
+    return { error: r.error || null, warning: r.warning || null, feeds: fm.length, x: mm('x'), y: mm('y'), z: mm('z'), openChains: r.openChains || 0 };
+  },
+  camMoves(id) { const r = [...getCam().setups.values()].map(g => g.results.get(id)).find(Boolean); return (r?.moves || []).filter(q => q.t === 'f' && Number.isFinite(q.x)).map(q => [+q.x.toFixed(2), +q.y.toFixed(2), +q.z.toFixed(3)]); },
+  replaceTool: id => openReplaceTool(id),
+  camSelect(id) { state.workspace = 'cam'; tabState.op = 'geo'; select('op', id); },
+  camSelPick(id, kind) { selKindUI = kind; if (state.pick) toggleCamPick(state.pick.id); toggleCamPick(id); },
+  camSelShown(id) { const op = camOp(id), st = state.project.cam.setups.find(x => x.id === op.setup) || state.project.cam.setups[0]; return selShown(op, st).map(c => ({ closed: c.closed, n: c.pts.length, z: +c.pts[0].z.toFixed(3) })); },
+  flatFaces(bi = 0) { const b = getModel().bodies[bi], up = new THREE.Vector3(0, 0, 1), out = []; for (const [fid, hgt] of flatFaces(b, up)) { const t = b.faceOf.indexOf(fid); out.push({ fid, h: +hgt.toFixed(3), ref: faceRefPoint(b, t), loops: faceLoops3D(b, fid).length }); } return out; },
 };
 function initAgent() {
   window.werkfabTest = testApi;
@@ -7948,6 +8309,16 @@ function propsSetup(b) {
   b.append(fsec('Modell'),
     row('Modell', pickButton('setupBodies', s, nb, `${nb} Körper`, () => ed(x => (x.bodies = [])))),
     nb ? null : h('p', { class: 'hint' }, 'Keine Auswahl = alle Körper (außer Spannmitteln) werden bearbeitet.'));
+  {
+    const feats = state.project.features.filter(f => !MFG_SKIP.includes(f.type) && !f.suppressed), sup = (s.mfgSuppress || []).filter(q => feats.some(f => f.id === q));
+    const toggle = fid => ed(x => { const cur = new Set(x.mfgSuppress || []); if (cur.has(fid)) cur.delete(fid); else cur.add(fid); x.mfgSuppress = [...cur]; });
+    b.append(fsec('Fertigungsmodell'),
+      row('Ohne Features', h('div', { class: 'gsel' },
+        h('button', { class: 'pickbtn wide', onclick: ev => ctxMenu(ev.clientX, ev.clientY, feats.length ? feats.map(f => ({ label: f.name, checked: sup.includes(f.id), onclick: () => toggle(f.id) })) : [{ label: 'Keine Features vorhanden', onclick: () => {} }], 'Fertigungsmodell') }, sup.length ? `${sup.length} unterdrückt` : 'Auswählen…'),
+        sup.length ? h('button', { class: 'gx', title: 'Alle wieder einschließen', onclick: () => ed(x => delete x.mfgSuppress) }, '✕') : null)),
+      g?.mfg?.err ? h('p', { class: 'err' }, `⚠ Fertigungsmodell: ${tr(g.mfg.err)} – gerechnet wird mit dem Konstruktionsmodell.`) : null,
+      h('p', { class: 'hint' }, sup.length ? `Dieses Setup rechnet mit einer Kopie des Modells ohne die gewählten Features (${sup.map(q => feats.find(f => f.id === q).name).join(', ')}). Die Konstruktion bleibt unverändert; angezeigt wird weiter das Konstruktionsmodell. Auswahlen an Flächen, die es ohne diese Features nicht gibt, greifen nicht.` : 'Für die Fertigung lassen sich Features der Konstruktion weglassen – etwa Bohrungen, die erst später gebohrt werden, damit die 3D-Bahnen nicht hineinfahren. Die Konstruktion bleibt unverändert.'));
+  }
   b.append(fsec('Spannmittel'),
     row('Spannmittel', pickButton('fixtures', s, nf, `${nf} Körper`, () => ed(x => (x.fixtures = [])))),
     turn ? null : h('div', { class: 'btns' }, btn('Spannmittel einfügen …', () => insertFixtures(id), '', 'Schraubstock, Spannpratzen oder Unterlage passend zum Rohteil als Körper anlegen und hier eintragen')),
@@ -8337,7 +8708,7 @@ function opFacePick(e, meshes, m) {
 function toggleOpPick(mode, id, key) {
   const on = !(state.pick?.mode === mode && state.pick.id === id && state.pick.key === key);
   state.pick = on ? { mode, id, key } : null;
-  const msg = { opheight: `${H_LABEL[key]}: Fläche oder Kante im Modell anklicken.`, oppoints: 'Bevorzugte Einfahrpositionen: Punkte am Modell anklicken.', opbound: 'Bearbeitungsbegrenzung: Flächen oder Kanten (Kette) anklicken – erneut klicken entfernt.', facegroup: 'Flächengruppe: Flächen anklicken – erneut klicken entfernt.' }[mode];
+  const msg = { opheight: `${H_LABEL[key]}: Fläche oder Kante im Modell anklicken.`, oppoints: key === 'tabs' ? 'Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.' : key === 'predrill' ? 'Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.' : 'Bevorzugte Einfahrpositionen: Punkte am Modell anklicken.', opbound: 'Bearbeitungsbegrenzung: Flächen oder Kanten (Kette) anklicken – erneut klicken entfernt.', facegroup: 'Flächengruppe: Flächen anklicken – erneut klicken entfernt.' }[mode];
   showBanner(on ? [msg, h('button', { onclick: () => toggleOpPick(mode, id, key) }, 'Fertig')] : null);
   renderAll();
 }
@@ -8355,6 +8726,8 @@ function opPointPick(e, meshes) {
     editOp(op.id, o => { o.heights = { ...(o.heights || {}) }; o.heights[key] = { ...heightSpec(o, setup)[key], from: 'pick', z: +q.z.toFixed(4) }; if (key === 'bottom') { delete o.bottom; delete o.bottomOffset; } });
     return;
   }
+  if (state.pick.key === 'tabs') return editOp(op.id, o => { o.tabPts = [...(o.tabPts || []), [+q.x.toFixed(3), +q.y.toFixed(3)]]; });
+  if (state.pick.key === 'predrill') return editOp(op.id, o => { o.predrillPts = [...(o.predrillPts || []), [+q.x.toFixed(3), +q.y.toFixed(3)]]; });
   editOp(op.id, o => { o.entryPts = [...(o.entryPts || []), [+q.x.toFixed(3), +q.y.toFixed(3)]]; });
 }
 
@@ -8395,6 +8768,8 @@ const FG_ACTIONS = {
   avoid: ['Vermeiden', 'Das Werkzeug vermeidet diese Flächen, während es in der Nähe liegende Flächen bearbeitet, und hält die Sicherheitsabstände ein.', '<svg viewBox="0 0 20 20"><rect x="2" y="13" width="16" height="4" fill="#e03131"/><path d="M12 2h3v7h-3z" fill="#ced4da"/><path d="M12 9h3l-1.5 2z" fill="#adb5bd"/></svg>'],
   machine: ['Bearbeiten', 'Das Werkzeug schneidet in Richtung der ausgewählten Flächen, bis es die angegebenen Aufmaße erreicht.', '<svg viewBox="0 0 20 20"><rect x="2" y="13" width="16" height="4" fill="#40c057"/><path d="M8.5 2h3v8h-3z" fill="#ced4da"/><path d="M8.5 10h3L10 12z" fill="#adb5bd"/></svg>'],
   ignore: ['Ignorieren', 'Diese Flächen werden weder vermieden noch bearbeitet; liegen sie im Weg, werden sie geschnitten (Kollision möglich).', '<svg viewBox="0 0 20 20"><path d="M3 17V9h4v8zM7 17v-4h10v4z" fill="#dee2e6"/><path d="M12 2h3v8h-3z" fill="#ced4da"/></svg>'],
+  floor: ['Bodenfläche', 'Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden. Neben den Flächen gilt die Höhe ihres nächstgelegenen Rands.', '<svg viewBox="0 0 20 20"><path d="M2 16l16-4v5H2z" fill="#4dabf7"/><path d="M8.5 2h3v7h-3z" fill="#ced4da"/><path d="M8.5 9h3L10 11z" fill="#adb5bd"/></svg>'],
+  ceiling: ['Deckenfläche', 'Auf und über diesen Flächen wird nichts gefräst: Beim Schruppen beginnt das Räumen erst darunter, alle anderen 3D-Strategien lassen die Flächen aus.', '<svg viewBox="0 0 20 20"><path d="M2 3h16v3L2 8z" fill="#4dabf7"/><path d="M8.5 10h3v6h-3z" fill="#ced4da"/><path d="M8.5 16h3L10 18z" fill="#adb5bd"/></svg>'],
   fixture: ['Spannmittel', 'Das Werkzeug vermeidet diese Flächen unter Berücksichtigung der angegebenen Sicherheitsabstände (Spanner, Schraubstock).', '<svg viewBox="0 0 20 20"><rect x="3" y="12" width="14" height="5" fill="#fab005"/><rect x="6" y="9" width="8" height="3" fill="#868e96"/><path d="M8.5 2h3v6h-3z" fill="#ced4da"/></svg>'],
 };
 const fmUi = {};
@@ -8448,6 +8823,79 @@ function faceManager(put, op, ed, N) {
   }
 }
 
+// "Konturauswahl" of the 2D contour: the kind of selection, the list of selection sets and the options of the open one
+const SEL_IC = {
+  chain: '<svg viewBox="0 0 16 16"><path d="M3 12V5l4-2 6 3v6l-5 2z" fill="none" stroke="#2f9e44" stroke-width="1.6"/></svg>',
+  open: '<svg viewBox="0 0 16 16"><path d="M2 12V6l5-3 6 3" fill="none" stroke="#2f9e44" stroke-width="1.6"/><circle cx="2" cy="12" r="1.6" fill="#2f9e44"/></svg>',
+  faces: '<svg viewBox="0 0 16 16"><path d="M2 6l6-3 6 3-6 3z" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1.2"/><path d="M2 6v5l6 3 6-3V6" fill="none" stroke="#868e96"/></svg>',
+  pockets: '<svg viewBox="0 0 16 16"><path d="M1.5 4h13v9h-13z" fill="none" stroke="#868e96"/><path d="M4 6.5h8v4H4z" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1.2"/></svg>',
+  recog: '<svg viewBox="0 0 16 16"><path d="M1.5 4h13v9h-13z" fill="none" stroke="#868e96"/><path d="M3.5 6h4v3h-4zM9 8h3.5v3H9z" fill="#b2f2bb" stroke="#2f9e44"/></svg>',
+  sil: '<svg viewBox="0 0 16 16"><path d="M5 10l3-5 3 5z" fill="#cfd4da"/><path d="M2 13l4-9h4l4 9z" fill="none" stroke="#2f9e44" stroke-width="1.4"/></svg>',
+};
+function contourSelUI(put, op, ed, model) {
+  const picking = state.pick?.mode === 'camfaces' && state.pick.id === op.id;
+  const pickKind = (k, i = null) => { selKindUI = k; if (state.pick?.mode === 'camfaces' && state.pick.id === op.id) toggleCamPick(op.id); toggleCamPick(op.id); state.pick.sel = i; };
+  put('geo', row('Auswahlart', sel([...Object.entries(SEL_KINDS), ['sketch', 'Skizzenprofile']], model ? selKindUI : 'sketch', v => {
+    if (v === 'sketch') { if (picking) toggleCamPick(op.id); return ed(x => { x.geomSource = 'sketch'; }); }
+    selKindUI = v;
+    if (picking) toggleCamPick(op.id);
+    if (v === 'recog' || v === 'sil') {
+      // nothing has to be clicked: all closed pockets, or the outline of the setup's model (bodies can be clicked for it)
+      const has = opSels(op).some(q => q.kind === v);
+      ed(x => { x.geomSource = 'model'; x.sels = opSels(x).map(q => ({ ...q })); delete x.faces; delete x.edges; if (!has) x.sels.push(v === 'recog' ? { kind: 'recog' } : { kind: 'sil', bodies: [], loops: 'outer', side: 'startOut' }); });
+      if (v === 'recog') return;
+    } else if (!model) ed(x => { x.geomSource = 'model'; });
+    toggleCamPick(op.id);
+  })));
+  if (!model) return;
+  const sels = opSels(op);
+  const upd = fn => ed(x => { x.sels = opSels(x).map(q => ({ ...q })); delete x.faces; delete x.edges; fn(x.sels); });
+  const drop = () => { if (state.pick?.mode === 'camfaces') state.pick.sel = null; selOpenUI = null; };
+  const count = q => (q.kind === 'faces' || q.kind === 'pockets' ? (q.faces || []).length : q.kind === 'sil' ? (q.bodies || []).length : q.kind === 'chain' && q.open ? (q.refs || []).length : 0);
+  put('geo',
+    h('div', { class: 'gsel' }, h('span', null, 'Konturauswahl'),
+      h('button', { class: 'pickbtn' + (picking ? ' on' : ''), html: PICK_IC + ' Auswählen', onclick: () => { if (selKindUI === 'recog') selKindUI = 'chain'; toggleCamPick(op.id); } }),
+      sels.length ? h('button', { class: 'gx', title: 'Auswahl leeren', onclick: () => { drop(); upd(S => { S.length = 0; }); } }, '✕') : null),
+    h('div', { class: 'glist' }, ...(sels.length ? sels.map((q, i) => {
+      const k = selKind(q), n = count(q), swap = j => { drop(); upd(S => { [S[i], S[j]] = [S[j], S[i]]; }); };
+      return h('div', { class: 'gitem' + (selOpenUI === i ? ' on' : '') }, h('span', { class: 'gic', html: SEL_IC[k] }),
+        h('span', { style: 'cursor:pointer', title: 'Einstellungen dieser Auswahl', onclick: () => { selOpenUI = selOpenUI === i ? null : i; renderProps(); } }, h('span', null, SEL_KINDS[k]), ' ' + (i + 1) + (n ? ' (' + n + ')' : '')),
+        q.kind === 'chain' ? h('button', { class: 'gx', title: 'Richtung umkehren', onclick: () => upd(S => { if (S[i].open) S[i].rev = !S[i].rev; else S[i].side = S[i].side === 'in' ? 'out' : 'in'; }) }, '⇄') : null,
+        i > 0 ? h('button', { class: 'gx', title: 'Nach oben', onclick: () => swap(i - 1) }, '↑') : null,
+        i < sels.length - 1 ? h('button', { class: 'gx', title: 'Nach unten', onclick: () => swap(i + 1) }, '↓') : null,
+        h('button', { class: 'gx', title: 'Entfernen', onclick: () => { drop(); upd(S => { S.splice(i, 1); }); } }, '✕'));
+    }) : [h('div', { class: 'gempty' }, 'Nichts gewählt – Auswahlart wählen, dann im Modell anklicken.')])));
+  const q = sels[selOpenUI];
+  if (q) {
+    const i = selOpenUI, k = selKind(q), set = (key, v) => upd(S => { S[i][key] = v; });
+    const again = lbl => h('div', { class: 'btns' }, btn(lbl, () => pickKind(k, i)));
+    put('geo', sec(SEL_KINDS[k]));
+    if (q.kind === 'chain') {
+      put('geo', row('Modus', sel([['closed', 'Geschlossene Kette'], ['open', 'Offene Kette']], q.open ? 'open' : 'closed', v => upd(S => { S[i] = v === 'open' ? { kind: 'chain', open: true, refs: q.open ? q.refs : [q.ref], rev: false } : { kind: 'chain', ref: q.open ? q.refs[0] : q.ref, side: 'out' }; }))));
+      if (q.open) put('geo', row('Umkehren', chk(!!q.rev, v => set('rev', v))), again('Kanten wählen'),
+        h('p', { class: 'hint' }, 'Der Fräser läuft links von der Kette, in ihrer Richtung gesehen – der grüne Punkt ist ihr Anfang. „Umkehren“ dreht die Richtung und legt den Fräser auf die andere Seite.'));
+      else put('geo', row('Seite', sel([['out', 'Außen'], ['in', 'Innen']], q.side === 'in' ? 'in' : 'out', v => set('side', v))));
+    } else if (q.kind === 'faces') {
+      put('geo', row('Gleiche Ebene', chk(!!q.same, v => set('same', v))), row('Schleifen', sel(SEL_LOOPS, q.loops || 'all', v => set('loops', v))), row('Seite', sel(SEL_SIDES, q.side || 'startOut', v => set('side', v))), again('Flächen wählen'),
+        h('p', { class: 'hint' }, '„Gleiche Ebene“ nimmt alle ebenen Flächen des Körpers auf derselben Höhe dazu. „Außen beginnen“: der Fräser läuft außen um den Umriss der Fläche und innen in ihren Öffnungen; „Innen beginnen“ umgekehrt.'));
+    } else if (q.kind === 'pockets') {
+      put('geo', again('Flächen wählen'), h('p', { class: 'hint' }, 'Der Fräser läuft innen an den Wänden der Tasche und außen um ihre Inseln, bis auf den Taschenboden.'));
+    } else if (q.kind === 'recog') {
+      put('geo', h('p', { class: 'hint' }, 'Alle geschlossenen Taschen der Körper dieses Setups: ebene Böden, die ringsum von Wänden umgeben sind. Durchbrüche ohne Boden und zur Seite offene Taschen werden nicht erkannt – diese als Kette wählen.'));
+    } else if (q.kind === 'sil') {
+      put('geo', row('Schleifen', sel(SEL_LOOPS, q.loops || 'outer', v => set('loops', v))), row('Seite', sel(SEL_SIDES, q.side || 'startOut', v => set('side', v))), again('Körper wählen'),
+        h('p', { class: 'hint' }, 'Der Umriss der Körper aus Sicht des Werkzeugs, gefahren bis zur Modellunterkante. Ohne gewählte Körper gilt das Modell des Setups.'));
+    }
+  }
+  if (sels.some(o => o.kind === 'chain' && o.open)) {
+    put('geo', sec('Offene Konturen'),
+      row('Tangentiale Verlängerung', num(op.openExt ?? 0, v => ed(x => (x.openExt = v)), { unit: 'mm', min: 0 })),
+      row('Verlängerung am Ende getrennt', chk(!!op.openExtSep, v => ed(x => (x.openExtSep = v)))),
+      op.openExtSep ? row('Verlängerung am Ende', num(op.openExtEnd ?? 0, v => ed(x => (x.openExtEnd = v)), { unit: 'mm', min: 0 })) : null,
+      row('Beide Richtungen', chk(!!op.bothWays, v => ed(x => (x.bothWays = v)))));
+  }
+}
+
 function propsOp(b, op) {
   setTitle(`${OP_TYPES[op.type].toUpperCase()} : ${String(op.name).toUpperCase()}`);
   const p = state.project;
@@ -8469,7 +8917,7 @@ function propsOp(b, op) {
   const contourish = op.type === 'contour' || op.type === 'chamfer';
   const hh = g.stock && r && !r.error && r.heights ? r.heights : null;
   const T = { tool: [], orient: [], geo: [], heights: [], passes: [], link: [] };
-  const put = (tab, ...kids) => T[tab].push(...kids.filter(k => k != null && k !== false));
+  const put = (tab, ...kids) => T[tab].push(...kids.flat().filter(k => k != null && k !== false));
 
   // ===== Werkzeug =====
   put('tool', sec('Werkzeug'),
@@ -8520,8 +8968,9 @@ function propsOp(b, op) {
     const faces = op.faces || [], chains = op.edges || [];
     put('geo', sec('Geometrie'),
       probe ? row('Antasten', sel(Object.entries(PROBE_MODES), op.probeMode || 'z', v => ed(x => { x.probeMode = v; x.faces = []; }))) : null,
-      row('Auswahl aus', sel([['model', hole ? 'Bohrungen im Modell' : 'Flächen im Modell'], ['sketch', 'Skizze']], op.geomSource || 'sketch', v => ed(x => { x.geomSource = v; x.faces ||= []; }))));
-    if (faceMode) {
+      op.type === 'contour' ? null : row('Auswahl aus', sel([['model', hole ? 'Bohrungen im Modell' : 'Flächen im Modell'], ['sketch', 'Skizze']], op.geomSource || 'sketch', v => ed(x => { x.geomSource = v; x.faces ||= []; }))));
+    if (op.type === 'contour') contourSelUI(put, op, ed, faceMode);
+    else if (faceMode) {
       const what = hole ? 'Bohrungsauswahl' : op.type === 'contour' ? 'Konturauswahl' : 'Flächenauswahl';
       const item = (i) => hole ? `Bohrung ${i + 1}` : op.type === 'contour' ? `Geschlossene Kette ${i + 1}` : `Fläche ${i + 1}`;
       put('geo',
@@ -8533,7 +8982,8 @@ function propsOp(b, op) {
             h('button', { class: 'gx', title: 'Entfernen', onclick: () => ed(x => x.edges.splice(i, 1)) }, '✕'))),
           ...faces.map((_, i) => h('div', { class: 'gitem' }, h('span', { class: 'gic', html: SVG.body }), h('span', null, item(i)),
             h('button', { class: 'gx', title: 'Entfernen', onclick: () => ed(x => x.faces.splice(i, 1)) }, '✕')))]
-          : [h('div', { class: 'gempty' }, EDGE_OPS.includes(op.type) && !hole ? 'Nichts gewählt – „Auswählen“, dann Flächen oder Kanten im Modell anklicken.' : 'Nichts gewählt – „Auswählen“ und im Modell anklicken.')])));
+          : [h('div', { class: 'gempty' }, EDGE_OPS.includes(op.type) && !hole ? 'Nichts gewählt – „Auswählen“, dann Flächen oder Kanten im Modell anklicken.' : 'Nichts gewählt – „Auswählen“ und im Modell anklicken.')])),
+        hole && op.type !== 'probe' ? C('Gleichen Durchmesser wählen', 'sameDia') : null);
     }
   }
   if (op.type !== 'face' && !is3d && !faceMode) {
@@ -8543,7 +8993,8 @@ function propsOp(b, op) {
         profileChecks(op.sketch, op.entities, v => ed(x => (x.entities = v)),
           ['drill', 'bore', 'thread', 'circular'].includes(op.type) ? e => e.type === 'circle'
             : op.type === 'slot' ? e => e.type === 'slot' || (e.type === 'poly' && !e.closed)
-              : ['trace', 'project3d', 'rotaryWrap'].includes(op.type) ? () => true : undefined)));
+              : ['trace', 'project3d', 'rotaryWrap'].includes(op.type) ? () => true : undefined)),
+      ['drill', 'bore', 'thread', 'circular'].includes(op.type) && Array.isArray(op.entities) ? C('Gleichen Durchmesser wählen', 'sameDia') : null);
   }
   if (['blend3d', 'guidemorph3d', 'geodesic3d'].includes(op.type) || (SURF_FACE_OPS.includes(op.type) && !faceMode)) {
     const curves = !SURF_FACE_OPS.includes(op.type);
@@ -8555,7 +9006,7 @@ function propsOp(b, op) {
           : op.type === 'guidemorph3d' ? 'Die ersten zwei gewählten Kurven sind die Leitkurven; die Bahnen laufen quer von der einen zur anderen.' : 'Geschlossene Profile begrenzen den Bereich.'));
   }
   if (op.type === 'project3d') put('geo', sec('Geometrie'), row('Skizze', sel([['', '– wählen –'], ...sketchOptions(M)], op.sketch || '', v => ed(x => { x.sketch = v; x.entities = 'all'; }))));
-  if (['contour', 'chamfer', 'thread'].includes(op.type) && op.type !== 'face') put('geo', row(op.type === 'thread' ? 'Gewinde' : 'Seite', sel(op.type === 'thread' ? [['inside', 'Innengewinde'], ['outside', 'Außengewinde']] : [['outside', 'Außen'], ['inside', 'Innen']], op.side, v => ed(x => (x.side = v)))));
+  if (['contour', 'chamfer', 'thread'].includes(op.type) && !(op.type === 'contour' && faceMode)) put('geo', row(op.type === 'thread' ? 'Gewinde' : 'Seite', sel(op.type === 'thread' ? [['inside', 'Innengewinde'], ['outside', 'Außengewinde']] : [['outside', 'Außen'], ['inside', 'Innen']], op.side, v => ed(x => (x.side = v)))));
   if (op.type === 'face') put('geo', sec('Geometrie'), h('p', { class: 'hint' }, 'Planfräsen bearbeitet die gesamte Rohteiloberfläche bis zur Modelloberkante (Endhöhe).'));
   if (is3d && !isTurn) put('geo', sec('Modell'), h('p', { class: 'hint' }, `Alle Körper des Setups („${setup.name}“). Körper auswählen: im Setup unter „Modell“.`));
   const BOUND_OPS = ['rough3d', 'adaptive3d', 'pocket3d', 'parallel3d', 'contour3d', 'horizontal3d', 'steep3d', 'scallop3d', 'spiral3d', 'radial3d', 'flat3d', 'morphspiral3d', 'geodesic3d', 'corner3d'];
@@ -8592,7 +9043,16 @@ function propsOp(b, op) {
   if (op.type === 'spiral3d' || op.type === 'radial3d' || op.type === 'morphspiral3d') put('geo', sec('Mittelpunkt'), N('Mittelpunkt X', 'cx', { allowEmpty: true, ph: 'Rohteilmitte' }), N('Mittelpunkt Y', 'cy', { allowEmpty: true, ph: 'Rohteilmitte' }), op.type === 'radial3d' ? N('Innenradius', 'innerR', { allowEmpty: true, ph: 'Bahnabstand' }) : null);
   if (op.type === 'contour') {
     put('geo', csec('Haltestege', op.tabs, v => ed(x => (x.tabs = v))));
-    if (op.tabs) put('geo', N('Anzahl', 'tabCount', { unit: null, min: 1, int: true }), N('Haltestegbreite', 'tabWidth', { min: 0.1 }), N('Haltesteghöhe', 'tabHeight', { min: 0.1 }));
+    if (op.tabs) {
+      const tp = op.tabPos || 'count', nt = (op.tabPts || []).length, pickT = state.pick?.mode === 'oppoints' && state.pick.id === op.id && state.pick.key === 'tabs';
+      put('geo', row('Haltesteg-Form', sel([['rect', 'Rechteckig'], ['tri', 'Dreieckig']], op.tabShape || 'rect', v => ed(x => (x.tabShape = v)))),
+        N('Haltestegbreite', 'tabWidth', { min: 0.1 }), N('Haltesteghöhe', 'tabHeight', { min: 0.1 }),
+        row('Haltesteg-Positionierung', sel([['count', 'Anzahl der Haltestege'], ['distance', 'Nach Abstand'], ['manual', 'Nur von Hand gesetzte']], tp, v => ed(x => { x.tabPos = v; if (v === 'distance' && !(+x.tabDistance > 0)) x.tabDistance = 50; }))),
+        tp === 'count' ? N('Anzahl', 'tabCount', { unit: null, min: 1, int: true }) : tp === 'distance' ? N('Haltesteg-Abstand', 'tabDistance', { min: 1 }) : null,
+        h('div', { class: 'gsel' }, h('span', null, 'Haltestege von Hand'),
+          h('button', { class: 'pickbtn' + (pickT ? ' on' : ''), html: PICK_IC + (nt ? ` ${nt} Punkt${nt > 1 ? 'e' : ''}` : ' Auswählen'), onclick: () => toggleOpPick('oppoints', op.id, 'tabs') }),
+          nt ? h('button', { class: 'gx', title: 'Auswahl leeren', onclick: () => ed(x => (x.tabPts = [])) }, '✕') : null));
+    }
   }
   if (op.type === 'adaptive' || op.type === 'pocket' || op.type === 'contour') {
     const on = op.restDia != null && op.restDia !== '';
@@ -8623,19 +9083,26 @@ function propsOp(b, op) {
   // ===== Durchgänge =====
   const tdPh = t ? `${t.stepdown} (Werkzeug)` : '';
   const toPh = t ? `${Math.round(t.stepover * 100)} (Werkzeug)` : '';
-  const stepoverPct = (label = 'Max. seitliche Zustellung') => row(label, num(op.stepover ? f2(op.stepover * 100) : null, v => ed(x => (x.stepover = v == null ? null : v / 100)), { unit: '% Ø', allowEmpty: true, ph: toPh }));
+  // the stepover as a share of the tool diameter and in mm: two fields for the same value
+  const stepoverPct = (label = 'Max. seitliche Zustellung', ph = toPh, mmLabel = 'Seitliche Zustellung in mm') => {
+    const phN = parseFloat(ph);
+    return [row(label, num(op.stepover ? f2(op.stepover * 100) : null, v => ed(x => (x.stepover = v == null ? null : v / 100)), { unit: '% Ø', allowEmpty: true, ph })),
+      t && +t.dia > 0 ? row(mmLabel, num(op.stepover ? f2(op.stepover * t.dia) : null, v => ed(x => (x.stepover = v == null ? null : v / t.dia)), { unit: 'mm', allowEmpty: true, min: 0.001, ph: Number.isFinite(phN) ? String(f2((phN / 100) * t.dia)) : '' })) : null];
+  };
+  const smallRow = () => N('Kleine Bereiche ausschließen', 'minRegion', { min: 0, allowEmpty: true, ph: 'aus' });
   const tol = () => milling && op.type !== 'drill' ? row('Toleranz', num(op.tolerance ?? 0.01, v => ed(x => (x.tolerance = v)), { unit: 'mm', min: 0.001 })) : null;
   // order of the holes (drilling, boring, thread / circular milling): shortest rapid path by default
   const holeOrderRow = () => {
     const ho = r?.holeOrder, mm = v => (v >= 1000 ? `${f2(v / 1000)} m` : `${Math.round(v)} mm`);
     put('passes', row('Reihenfolge', sel([['shortest', 'Kürzester Weg (optimiert)'], ['keep', 'Wie ausgewählt'], ['x', 'Zeilenweise in X (Zickzack)'], ['y', 'Spaltenweise in Y (Zickzack)']], op.holeOrder || 'shortest', v => ed(x => (x.holeOrder = v)))),
+      C('Reihenfolge umkehren', 'holeReverse'),
       ho && ho.n > 2 ? h('p', { class: 'hint' }, `${ho.n} Positionen, Leerweg in XY ${mm(ho.len)}${ho.before > ho.len + 1 ? ` (in Auswahlreihenfolge ${mm(ho.before)}, −${Math.round((100 * (ho.before - ho.len)) / ho.before)} %)` : ''}.`) : null);
   };
   const dirRow = () => row('Fräsrichtung', sel([['climb', 'Gleichlauf'], ['conventional', 'Gegenlauf']], op.direction || 'climb', v => ed(x => (x.direction = v))));
   const depthSec = (label = 'Max. Tiefenzustellung', ph = tdPh) => {
     const on = op.multiDepth !== false;
     put('passes', csec('Tiefenschnitte', on, v => ed(x => (x.multiDepth = v))));
-    if (on) put('passes', N(label, 'stepdown', { allowEmpty: true, ph, min: 0.01 }));
+    if (on) put('passes', N(label, 'stepdown', { allowEmpty: true, ph, min: 0.01 }), C('Gleichmäßige Tiefenzustellung', 'evenStepdown'));
     return on;
   };
   const stockSec = (axial = true) => {
@@ -8653,7 +9120,16 @@ function propsOp(b, op) {
   put('passes', sec(op.type === 'drill' ? 'Zyklus' : 'Durchgänge'), tol());
   switch (op.type) {
     case 'face':
-      put('passes', stepoverPct('Bahnabstand'));
+      put('passes', stepoverPct('Bahnabstand', toPh, 'Bahnabstand in mm'),
+        row('Bearbeitungsrichtung', num(op.faceAngle ?? 0, v => ed(x => (x.faceAngle = v ?? 0)), { unit: '°' })),
+        row('Durchgangserweiterung', num(op.passExt ?? 2, v => ed(x => (x.passExt = v ?? 2)), { unit: 'mm', min: 0 })),
+        row('Richtung', sel([['zigzag', 'Beide Richtungen'], ['climb', 'Gleichlauf'], ['conventional', 'Gegenlauf']], op.faceDir || 'zigzag', v => ed(x => (x.faceDir = v)))),
+        C('Von der anderen Seite', 'fromOther'),
+        N('Rohteilversatz', 'faceStockOffset', { min: 0 }),
+        C('Spanausdünnung', 'chipThin'),
+        op.chipThin ? h('p', { class: 'hint' }, 'Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).') : null,
+        row('Übergangstyp', sel([['straight', 'Gerade'], ['smooth', 'Glatt (Halbkreis)']], op.faceLink || 'straight', v => ed(x => (x.faceLink = v)))),
+        h('p', { class: 'hint' }, 'Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.'));
       depthSec('Max. Zustellung');
       stockSec();
       millCycleRow('Planfräsen über das ganze Rohteil – Heidenhain: CYCL DEF 232 (mäanderförmig).');
@@ -8700,20 +9176,45 @@ function propsOp(b, op) {
     case 'pocket':
       put('passes', dirRow(), stepoverPct(), C('Als Steuerungszyklus ausgeben', 'ctrlCycle'),
         op.ctrlCycle ? h('p', { class: 'hint' }, r?.pocketCycle ? `Rechteck-/Kreistasche erkannt (${r.pocketCycle.pockets.length}) – Heidenhain: CYCL DEF 251/252 an der Taschenmitte. Die Steuerung fräst mit ihrer eigenen Strategie; Simulation und Bahn hier sind die WerkFab-Bahn.` : r?.slCycle ? `Freie Tasche (${r.slCycle.regions.length}, ${r.slCycle.regions.reduce((n, g) => n + g.islands.length, 0)} Inseln) – Heidenhain: SL-Zyklen 14/20/22, Taschen- und Inselkonturen als Unterprogramme (LBL). Andere Steuerungen bekommen die Bahn.` : r?.pocketCycleWhy ? `⚠ ${r.pocketCycleWhy} – wird als Bahn ausgegeben.` : 'Rechteck- und Kreistaschen gehen als Taschenzyklus (Heidenhain 251/252), freie Taschen und Taschen mit Inseln als SL-Zyklus (Heidenhain 14/20/22).') : null);
+      if (!(+op.restDia > 0)) {
+        put('passes', N('Minimaler Schneidradius', 'minCutRadius', { min: 0 }));
+        put('passes', csec('Schlichtdurchgänge', op.wallFinish, v => ed(x => (x.wallFinish = v))));
+        if (op.wallFinish) put('passes',
+          row('Anzahl der Schlichtdurchgänge', num(op.wallFinishCount ?? 1, v => ed(x => (x.wallFinishCount = Math.max(1, Math.round(v ?? 1)))), { unit: null, min: 1, int: true })),
+          N('Schlichtzustellung', 'wallFinishStep', { allowEmpty: true, ph: '0,3', min: 0.01 }),
+          row('Schlichtvorschub', num(op.finishFeed ?? (eff ? f2(eff.feed) : null), v => ed(x => (x.finishFeed = v)), { unit: 'mm/min', allowEmpty: true, min: 1 })),
+          C('Nur auf der Endtiefe', 'wallFinishFinal'),
+          h('p', { class: 'hint' }, 'Das Ausräumen lässt an den Wänden die Schlichtzustellung je Durchgang stehen; danach fährt das Werkzeug die Wände und Inseln ab. Ein- und Ausfahrt dafür stehen unter „Verknüpfung“.'));
+      }
       depthSec();
       stockSec();
+      put('passes', csec('Glättungsfilter', op.smoothing, v => ed(x => { x.smoothing = v; if (v && !(+x.smoothTol > 0)) x.smoothTol = 0.05; })));
+      if (op.smoothing) put('passes', N('Glättungstoleranz', 'smoothTol', { min: 0.001 }));
       break;
     case 'chamfer':
       put('passes', row('Seitliche Kompensation', sel([['climb', 'Links'], ['conventional', 'Rechts']], op.direction || 'climb', v => ed(x => (x.direction = v)))),
-        N('Fasenbreite', 'width', { min: 0.01 }), N('Zusatztiefe Spitze', 'extraDepth', { min: 0 }), C('Reihenfolge beibehalten', 'keepOrder'),
+        N('Fasenbreite', 'width', { min: 0.01 }), N('Zusatztiefe Spitze', 'extraDepth', { min: 0 }), C('Reihenfolge beibehalten', 'keepOrder'), C('Scharfe Ecken erzeugen', 'sharpCorners'),
+        row('Kompensationstyp', sel(COMP_TYPES.filter(q => ['computer', 'wear', 'inverseWear'].includes(q[0])), ['wear', 'inverseWear'].includes(op.compType) ? op.compType : 'computer', v => ed(x => (x.compType = v)))),
         hh ? h('div', { class: 'stats' }, h('span', null, 'Kantenhöhe'), h('b', null, `Z ${f2(hh.edge)}`)) : null);
+      put('passes', csec('Glättungsfilter', op.smoothing, v => ed(x => { x.smoothing = v; if (v && !(+x.smoothTol > 0)) x.smoothTol = 0.05; })));
+      if (op.smoothing) put('passes', N('Glättungstoleranz', 'smoothTol', { min: 0.001 }));
       break;
     case 'drill': {
       const cyc = op.cycle || (+op.peck > 0 ? 'peck' : 'drill');
-      put('passes', row('Zyklustyp', sel(Object.entries(DRILL_CYCLES), cyc, v => ed(x => { x.cycle = v; if (v === 'tap') { const tap = p.cam.tools.find(q => q.type === 'tap'); if (tap) x.tool = tap.id; } }))));
-      if (cyc === 'peck' || cyc === 'chip') put('passes', N('Zustelltiefe', 'peck', { min: 0.1 }));
-      if (cyc === 'dwell' || cyc === 'ream' || cyc === 'bore') put('passes', N('Verweilzeit', 'dwell', { unit: 's', min: 0 }));
-      if (cyc === 'tap') {
+      put('passes', row('Zyklustyp', sel(Object.entries(DRILL_CYCLES), cyc, v => ed(x => { x.cycle = v; if (v === 'tap' || v === 'tapbreak') { const tap = p.cam.tools.find(q => q.type === 'tap'); if (tap) x.tool = tap.id; } }))));
+      if (cyc === 'peck' || cyc === 'chip' || cyc === 'tapbreak') put('passes', N('Zustelltiefe', 'peck', { min: 0.1 }));
+      if (cyc === 'backbore') put('passes', row('Senktiefe von unten', num(op.backDepth ?? 2, v => ed(x => (x.backDepth = v ?? 2)), { unit: 'mm', min: 0.01 })),
+        row('Abheben von der Wand', num(op.boreShift ?? 0.2, v => ed(x => (x.boreShift = v ?? 0.2)), { unit: 'mm', min: 0.01 })),
+        h('p', { class: 'hint' }, 'Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.'));
+      if (['dwell', 'ream', 'bore', 'boredwell', 'finebore', 'backbore', 'gun'].includes(cyc)) put('passes', N('Verweilzeit', 'dwell', { unit: 's', min: 0 }));
+      if (cyc === 'finebore') put('passes', row('Abheben von der Wand', num(op.boreShift ?? 0.2, v => ed(x => (x.boreShift = v ?? 0.2)), { unit: 'mm', min: 0.01 })),
+        h('p', { class: 'hint' }, 'Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.'));
+      if (cyc === 'gun') put('passes', row('Tiefe der Pilotbohrung', num(op.gunPilot ?? (t ? f2(1.5 * t.dia) : 5), v => ed(x => (x.gunPilot = v ?? null)), { unit: 'mm', min: 0.01 })),
+        row('Vorschub in der Pilotbohrung', num(op.gunFeedPct ?? 30, v => ed(x => (x.gunFeedPct = v ?? 30)), { unit: '%', min: 5 })),
+        h('p', { class: 'hint' }, 'Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.'));
+      if (cyc === 'breakthrough') put('passes', row('Strecke vor dem Austritt', num(op.breakDist ?? 1, v => ed(x => (x.breakDist = v ?? 1)), { unit: 'mm', min: 0.01 })),
+        row('Vorschub beim Austritt', num(op.breakFeedPct ?? 50, v => ed(x => (x.breakFeedPct = v ?? 50)), { unit: '%', min: 5 })));
+      if (cyc === 'tap' || cyc === 'tapbreak') {
         put('passes', N('Steigung', 'pitch', { allowEmpty: true, ph: t?.pitch ? `${t.pitch} (Werkzeug)` : '1' }),
           row('Gewinde', sel([['right', 'Rechtsgewinde'], ['left', 'Linksgewinde']], op.hand || 'right', v => ed(x => (x.hand = v)))),
           h('p', { class: 'hint' }, `Vorschub = Drehzahl × Steigung${t ? ` = ${f2(t.rpm * (+op.pitch || +t.pitch || 1))} mm/min` : ''}. Ausgabe als G84/G74, CYCL 207 bzw. CYCLE84.`));
@@ -8727,23 +9228,41 @@ function propsOp(b, op) {
       break;
     }
     case 'bore':
-      put('passes', dirRow(), N('Steigung je Umdrehung', 'stepdown', { allowEmpty: true, ph: tdPh }));
+      put('passes', dirRow(), N('Steigung je Umdrehung', 'stepdown', { allowEmpty: true, ph: tdPh }),
+        C('Mehrere Durchgänge', 'boreMulti'),
+        op.boreMulti ? row('Anzahl der Durchgänge', num(op.borePasses ?? 2, v => ed(x => (x.borePasses = Math.max(1, Math.round(v ?? 2)))), { min: 1, int: true })) : null,
+        op.boreMulti ? N('Zustellung je Durchgang', 'boreStepover', { allowEmpty: true, ph: t ? `${f2(t.dia * 0.1)} (10 % Ø)` : '', min: 0.01 }) : null,
+        op.boreMulti ? C('Schlichtdurchgang wiederholen', 'repeatFinish') : null,
+        row('Kompensationstyp', sel(COMP_TYPES.filter(q => q[0] !== 'off'), op.compType || 'computer', v => ed(x => (x.compType = v)))),
+        op.compType && op.compType !== 'computer' ? h('p', { class: 'hint' }, 'Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.') : null);
       holeOrderRow();
-      stockSec(false);
+      stockSec();
       millCycleRow('Bohrfräsen auf der Schraubenlinie – Heidenhain: CYCL DEF 208, aufgerufen an jeder Bohrung.');
       break;
     case 'thread':
       put('passes', N('Nenn-Ø (Außen-Ø)', 'majorDia', { allowEmpty: true, ph: 'aus Kreis' }), N('Steigung', 'pitch', { min: 0.1 }),
         row('Drehrichtung', sel([['right', 'Rechtsgewinde'], ['left', 'Linksgewinde']], op.hand || 'right', v => ed(x => (x.hand = v)))),
+        row('Flankendurchmesser-Versatz', num(op.pitchDiaOffset ?? 0, v => ed(x => (x.pitchDiaOffset = v ?? 0)), { unit: 'mm' })),
+        row('Startwinkel', num(op.startAngle ?? 0, v => ed(x => (x.startAngle = v ?? 0)), { unit: '°' })),
+        row('Anzahl der Gänge', num(op.threadStarts ?? 1, v => ed(x => (x.threadStarts = Math.max(1, Math.round(v ?? 1)))), { unit: null, min: 1, int: true })),
+        row('Kompensationstyp', sel(COMP_TYPES.filter(q => q[0] !== 'off'), op.compType || 'computer', v => ed(x => (x.compType = v)))),
         h('p', { class: 'hint' }, 'Gefräst wird von unten nach oben im Gleichlauf. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.'));
       holeOrderRow();
       put('passes', row('Zustellungen (radial)', num(op.threadPasses ?? 1, v => ed(x => (x.threadPasses = Math.max(1, Math.round(v ?? 1)))), { min: 1 })), C('Leerdurchgang am Ende', 'threadSpring'),
         h('p', { class: 'hint' }, 'Mit mehreren Zustellungen wird die Gewindetiefe in Schritten gefräst, die jeweils etwa gleich viel abnehmen – schont kleine Gewindefräser und harte Werkstoffe. Der Leerdurchgang fährt die letzte Bahn noch einmal ohne Zustellung.'));
+      stockSec(false);
       millCycleRow('Innengewinde – Heidenhain: CYCL DEF 262, aufgerufen an jeder Bohrung (ein Umlauf, ohne mehrere Zustellungen).');
       break;
     case 'trace':
-      put('passes', N('Tiefe', 'depth', { min: 0.01 }));
+      put('passes', N('Tiefe', 'depth', { min: 0.01 }),
+        row('Seitliche Kompensation', sel([['center', 'Mitte'], ['left', 'Links'], ['right', 'Rechts']], op.traceSide || 'center', v => ed(x => (x.traceSide = v)))),
+        row('Verlängerung offener Kurven', num(op.traceExt ?? 0, v => ed(x => (x.traceExt = v ?? 0)), { unit: 'mm', min: 0 })),
+        op.traceSide === 'left' || op.traceSide === 'right' ? h('p', { class: 'hint' }, 'Das Werkzeug läuft um seinen Radius (plus radiales Aufmaß) neben der Kurve – links oder rechts, in ihrer Richtung gesehen.') : null,
+        op.traceSide === 'left' || op.traceSide === 'right' ? C('Mehrere Durchgänge', 'traceMulti') : null,
+        (op.traceSide === 'left' || op.traceSide === 'right') && op.traceMulti ? row('Anzahl der Durchgänge', num(op.tracePasses ?? 2, v => ed(x => (x.tracePasses = Math.max(1, Math.round(v ?? 2)))), { unit: null, min: 1, int: true })) : null,
+        (op.traceSide === 'left' || op.traceSide === 'right') && op.traceMulti ? N('Zustellung je Durchgang', 'traceStepover', { allowEmpty: true, ph: t ? `${f2(t.dia * 0.4)} (40 % Ø)` : '', min: 0.01 }) : null);
       depthSec('Max. Tiefenzustellung', 'Tiefe in einem Zug');
+      stockSec();
       put('passes', sec('Seriennummer'), C('Nummer gravieren (# im Text)', 'serialOn'));
       if (op.serialOn) {
         const nums = serialNumbers(op, p.cam.setups.find(s => s.id === op.setup));
@@ -8755,29 +9274,38 @@ function propsOp(b, op) {
       }
       break;
     case 'rough3d':
-      put('passes', row('Strategie', sel([['adaptive', 'Adaptiv (konstante Umschlingung)'], ['offset', 'Versatz (Taschenbahnen)']], op.strategy || 'offset', v => ed(x => (x.strategy = v)))), stepoverPct(op.strategy === 'adaptive' ? 'Optimale Belastung' : 'Max. seitliche Zustellung'));
+      put('passes', row('Strategie', sel([['adaptive', 'Adaptiv (konstante Umschlingung)'], ['offset', 'Versatz (Taschenbahnen)']], op.strategy || 'offset', v => ed(x => (x.strategy = v)))), stepoverPct(op.strategy === 'adaptive' ? 'Optimale Belastung' : 'Max. seitliche Zustellung', op.strategy === 'adaptive' ? '10' : toPh), smallRow(),
+        +op.minRegion > 0 ? h('p', { class: 'hint' }, 'Stellen, die mit dem Werkzeug zusammen schmaler sind als dieses Maß (kleine Taschen, Bohrungen), werden nicht geräumt.') : null);
       depthSec();
+      put('passes', N('Feinzustellung', 'fineStep', { min: 0.01, allowEmpty: true, ph: 'aus' }),
+        +op.fineStep > 0 ? h('p', { class: 'hint' }, 'Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.') : null);
       stockSec();
       break;
     case 'adaptive':
-      put('passes', row('Optimale Belastung', num(op.stepover ? f2(op.stepover * 100) : null, v => ed(x => (x.stepover = v == null ? null : v / 100)), { unit: '% Ø', allowEmpty: true, ph: '10' })),
-        h('p', { class: 'hint' }, 'Konstante seitliche Umschlingung statt Vollschnitt in Ecken. Typisch 8–15 % Ø seitlich bei 1–2 × Ø Zustellung in Z.'));
+      put('passes', dirRow(), stepoverPct('Optimale Belastung', '10'),
+        h('p', { class: 'hint' }, 'Konstante seitliche Umschlingung statt Vollschnitt in Ecken. Typisch 8–15 % Ø seitlich bei 1–2 × Ø Zustellung in Z.'),
+        C('Rohteilkontur: Umriss des Rohteils', 'stockContour'),
+        op.stockContour ? h('p', { class: 'hint' }, 'Die gewählten Profile sind das Teil, das stehen bleibt. Geräumt wird alles zwischen ihnen und dem Umriss des Rohteils; das Werkzeug kommt von außen.') : null);
+      put('passes', csec('Glättungsfilter', op.smoothing, v => ed(x => { x.smoothing = v; if (v && !(+x.smoothTol > 0)) x.smoothTol = 0.05; })));
+      if (op.smoothing) put('passes', N('Glättungstoleranz', 'smoothTol', { min: 0.001 }));
       depthSec();
       stockSec();
       break;
     case 'adaptive3d':
-      put('passes', row('Optimale Belastung', num(op.stepover ? f2(op.stepover * 100) : null, v => ed(x => (x.stepover = v == null ? null : v / 100)), { unit: '% Ø', allowEmpty: true, ph: '12' })));
+      put('passes', stepoverPct('Optimale Belastung', '12'), smallRow());
       depthSec();
       stockSec();
       break;
     case 'pocket3d':
-      put('passes', dirRow(), stepoverPct());
+      put('passes', dirRow(), stepoverPct(), smallRow());
       depthSec();
       stockSec();
       break;
     case 'flat3d':
-      put('passes', N('Bahnabstand', 'stepoverMm', { min: 0.01 }), row('Grenzwinkel (max. Neigung)', num(op.slope ?? 3, v => ed(x => (x.slope = v)), { unit: '°', min: 0 })),
-        row('Bahnwinkel', num(op.angle || 0, v => ed(x => (x.angle = v)), { unit: '°' })),
+      put('passes', row('Art der Bahnen', sel([['parallel', 'Parallel'], ['scallop', 'Versatz (dem Umriss folgend)']], op.flatType === 'scallop' ? 'scallop' : 'parallel', v => ed(x => (x.flatType = v)))),
+        N('Bahnabstand', 'stepoverMm', { min: 0.01 }), row('Grenzwinkel (max. Neigung)', num(op.slope ?? 3, v => ed(x => (x.slope = v)), { unit: '°', min: 0 })),
+        op.flatType === 'scallop' ? null : row('Bahnwinkel', num(op.angle || 0, v => ed(x => (x.angle = v)), { unit: '°' })),
+        op.flatType === 'scallop' ? null : C('Schlichtdurchgang am Umriss', 'flatFinish'),
         h('p', { class: 'hint' }, 'Bearbeitet nur flache Bereiche (Neigung bis zum Grenzwinkel) – exakt auf ihrer Höhe.'));
       stockSec(false);
       break;
@@ -8788,6 +9316,10 @@ function propsOp(b, op) {
       break;
     case 'pencil3d':
       put('passes', row('Min. Knickwinkel', num(op.pencilAngle ?? 20, v => ed(x => (x.pencilAngle = v)), { unit: '°', min: 2 })),
+        row('Zusätzliche Bahnen je Seite', num(op.pencilPasses ?? 0, v => ed(x => (x.pencilPasses = Math.max(0, Math.round(v ?? 0)))), { unit: null, min: 0, int: true })),
+        N('Übermaß für die Erkennung', 'pencilOver', { min: 0, allowEmpty: true, ph: '0' }),
+        +op.pencilOver > 0 ? h('p', { class: 'hint' }, 'Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.') : null,
+        +op.pencilPasses > 0 ? N('Bahnabstand', 'stepoverMm', { min: 0.01, allowEmpty: true, ph: t ? `${f2(t.dia * 0.1)} (10 % Ø)` : '' }) : null,
         h('p', { class: 'hint' }, 'Eine Bahn entlang jeder Innenecke/Hohlkehle, in der das Werkzeug zwei Flächen zugleich berührt – zum Ausräumen nach dem Schlichten.'));
       stockSec(false);
       break;
@@ -8798,7 +9330,9 @@ function propsOp(b, op) {
     case 'blend3d':
     case 'guidemorph3d':
     case 'geodesic3d':
-      put('passes', N('Bahnabstand', 'stepoverMm', { min: 0.01 }));
+      put('passes', N('Bahnabstand', 'stepoverMm', { min: 0.01 }),
+        op.type === 'geodesic3d' ? C('Anzahl der Bahnen begrenzen', 'limitPasses') : null,
+        op.type === 'geodesic3d' && op.limitPasses ? row('Anzahl der Bahnen', num(op.maxPasses ?? 3, v => ed(x => (x.maxPasses = Math.max(1, Math.round(v ?? 3)))), { unit: null, min: 1, int: true })) : null);
       stockSec(false);
       break;
     case 'corner3d':
@@ -8819,7 +9353,10 @@ function propsOp(b, op) {
       stockSec(false);
       break;
     case 'deburr3d':
-      put('passes', N('Entgrattiefe', 'depth', { min: 0.01 }), row('Min. Kantenwinkel', num(op.edgeAngle ?? 30, v => ed(x => (x.edgeAngle = v)), { unit: '°', min: 5 })),
+      put('passes', row('Kantenform', sel([['depth', 'Konstante Tiefe'], ['width', 'Konstante Breite']], op.deburrShape === 'width' ? 'width' : 'depth', v => ed(x => { x.deburrShape = v; if (v === 'width' && !(+x.deburrWidth > 0)) x.deburrWidth = f2(2 * (+x.depth || 0.2)); }))),
+        op.deburrShape === 'width' ? N('Kantenbreite', 'deburrWidth', { min: 0.01 }) : N('Entgrattiefe', 'depth', { min: 0.01 }),
+        op.deburrShape === 'width' ? h('p', { class: 'hint' }, 'Die Fase wird an jeder Kante gleich breit; die Tiefe richtet sich nach dem Winkel der Kante (an einer 90°-Kante die halbe Breite).') : null,
+        row('Anzahl der Durchgänge', num(op.deburrPasses ?? 1, v => ed(x => (x.deburrPasses = Math.max(1, Math.round(v ?? 1)))), { unit: null, min: 1, int: true })), row('Min. Kantenwinkel', num(op.edgeAngle ?? 30, v => ed(x => (x.edgeAngle = v)), { unit: '°', min: 5 })),
         h('p', { class: 'hint' }, 'Fährt alle scharfen Außenkanten ab, die von oben erreichbar sind, und bricht sie um die Entgrattiefe – mit dem Fasenfräser als Fase (Werkzeugachse senkrecht, Spitze außerhalb der Kante), mit dem Kugel-/Lollipop-Fräser gerundet.'));
       break;
     case 'tface':
@@ -8918,13 +9455,34 @@ function propsOp(b, op) {
       put('passes', N('Schnitttiefe (radial)', 'stepdown', { ph: '1' }), N('Aufmaß', 'stockToLeave'), N('Ende Z', 'zEnd', { allowEmpty: true, ph: 'Bohrungsgrund' }), N('Vorbohr-Ø', 'startDia', { allowEmpty: true, ph: 'aus Bohren' }),
         h('p', { class: 'hint' }, 'Schruppt die Bohrung von der Vorbohrung nach außen (0,2 mm Schlichtaufmaß) und schlichtet sie dann bis zum Grund. Die Bohrstange muss in die Vorbohrung passen.'));
       break;
-    case 'contour3d':
-      put('passes', dirRow());
+    case 'contour3d': {
+      const open3 = !!op.guideSketch || (op.boundary && op.boundary !== 'none' && op.boundary !== 'stock');
+      put('passes', dirRow(), C('Flachbereiche bearbeiten', 'machineFlats'),
+        op.machineFlats ? N('Bahnabstand (flach)', 'flatStepover', { allowEmpty: true, ph: t ? `${f2(t.dia * 0.4)} (40 % Ø)` : '', min: 0.01 }) : null,
+        row('Führungskurven', sel([['', '– keine –'], ...sketchOptions(M)], op.guideSketch || '', v => ed(x => (x.guideSketch = v || undefined)))),
+        op.guideSketch ? N('Größter Abstand zur Kurve', 'guideDist', { min: 0.01, allowEmpty: true, ph: '1' }) : null,
+        op.guideSketch ? h('p', { class: 'hint' }, 'Gefräst werden nur die Wände, die – von oben gesehen – an den Kurven dieser Skizze liegen: die Durchgänge bleiben, wo sie neben einer Kurve laufen (Werkzeugradius plus dieser Abstand).') : null,
+        open3 ? N('Starterweiterung', 'extStart', { min: 0, allowEmpty: true, ph: '0' }) : null,
+        open3 ? N('Enderweiterung', 'extEnd', { min: 0, allowEmpty: true, ph: '0' }) : null,
+        open3 && (+op.extStart > 0 || +op.extEnd > 0) ? h('p', { class: 'hint' }, 'Durchgänge, die an der Bearbeitungsbegrenzung oder am Ende einer Führungskurve enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.') : null,
+        open3 ? null : C('Nach Inseln sortieren', 'byIsland'),
+        open3 ? null : C('Scharfe Außenecken', 'sharpCorners'),
+        open3 ? null : C('Dünnwand-Modus', 'thinWall'),
+        !open3 && op.thinWall ? h('p', { class: 'hint' }, 'Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.') : null,
+        open3 ? null : C('Schlichtdurchgang wiederholen', 'repeatFinish'),
+        open3 ? null : N('Durchgangsüberlappung', 'passOverlap', { min: 0, allowEmpty: true, ph: '0' }),
+        open3 ? null : N('Kleinster Umlauf', 'minDia', { min: 0, allowEmpty: true, ph: '0' }),
+        !open3 && +op.minDia > 0 ? h('p', { class: 'hint' }, 'Umläufe, die kleiner sind als dieses Maß (Bahn der Werkzeugmitte), werden weggelassen – zum Beispiel kleine Bohrungen.') : null,
+        C('Reihenfolge von unten nach oben', 'bottomUp'),
+        op.bottomUp ? h('p', { class: 'hint' }, 'Die tiefste Ebene zuerst – nur für Wände, die schon geschruppt sind: unten steht sonst das ganze Material an.') : null);
       depthSec('Max. Tiefenzustellung', '0.5');
       stockSec(false);
       break;
+    }
     case 'horizontal3d':
-      put('passes', dirRow(), stepoverPct('Bahnabstand'));
+      put('passes', dirRow(), stepoverPct('Bahnabstand', toPh, 'Bahnabstand in mm'), C('Reihenfolge von unten nach oben', 'bottomUp'),
+        C('Als Spirale verbinden', 'hSpiral'), N('Glättungsabweichung', 'hSmooth', { min: 0, allowEmpty: true, ph: '0' }),
+        op.hSpiral || +op.hSmooth > 0 ? h('p', { class: 'hint' }, 'Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über; wo sich eine Fläche nach innen teilt oder Inseln hat, beginnt dort eine neue Spirale oder es bleibt bei einzelnen Ringen. Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.') : null);
       stockSec(false);
       break;
     case 'rotaryRough':
@@ -8938,20 +9496,48 @@ function propsOp(b, op) {
         h('p', { class: 'hint' }, 'Wickelt die Skizzenkurven auf den Zylinder: X bleibt X, der Abstand quer zur Achse wird zum Bogen auf dem Abwicklungs-Ø (Drehung A). Die Skizze muss parallel zur A-Achse liegen, z. B. auf einer Tangentialebene. Gefräst wird in fester Tiefe unter der Teiloberfläche – für Gravuren, Schriften und Nuten rund um das Teil.'));
       break;
     case 'rotary':
-      put('passes', row('Muster', sel([['helix', 'Spirale (eine Umdrehung je Bahnabstand)'], ['line', 'Linien längs der Achse']], op.pattern || 'helix', v => ed(x => (x.pattern = v)))),
+      put('passes', row('Muster', sel([['helix', 'Spirale (eine Umdrehung je Bahnabstand)'], ['line', 'Linien längs der Achse'], ['rings', 'Ringe um die Achse (Rotationskontur)']], op.pattern || 'helix', v => ed(x => (x.pattern = v)))),
+        op.pattern === 'rings' ? C('Beide Richtungen', 'bothWays') : null,
         N('Bahnabstand', 'stepoverMm', { min: 0.01 }), N('Winkelschritt', 'angleStep', { unit: '°', min: 0.2, ph: '3' }),
         N('Start X', 'xStart', { allowEmpty: true, ph: 'Rohteil' }), N('Ende X', 'xEnd', { allowEmpty: true, ph: 'Rohteil' }), N('Aufmaß', 'stockToLeave'),
         h('p', { class: 'hint' }, 'Simultan 4-achsig: Drehachse A entlang X durch die Rohteilmitte (Zylinder-Rohteil: dessen Achse). Der Kugelfräser steht radial zur Achse, A dreht das Teil. Nullpunkt Y/Z auf die Achse legen; nach der Bearbeitung fährt A auf ein Vielfaches von 360°.'));
       break;
     case 'steep3d':
-      put('passes', row('Grenzwinkel', num(op.slope ?? 45, v => ed(x => (x.slope = v)), { unit: '°', min: 1 })), N('Bahnabstand (flach)', 'stepoverMm', { min: 0.01 }));
-      depthSec('Zustellung Z (steil)', '0.5');
+    {
+      const ar = op.areas === 'steep' || op.areas === 'flat' ? op.areas : 'both', par = op.flatType !== 'scallop';
+      const soF = cuspStepover(cuspRadius(t), +op.flatCusp);
+      put('passes', sec('Bereiche'),
+        row('Bereiche bearbeiten', sel([['both', 'Steil und flach'], ['steep', 'Nur steile Bereiche'], ['flat', 'Nur flache Bereiche']], ar, v => ed(x => (x.areas = v)))),
+        row('Grenzwinkel', num(op.slope ?? 45, v => ed(x => (x.slope = v)), { unit: '°', min: 1 })),
+        ar === 'both' ? N('Überlappung', 'overlap', { min: 0, allowEmpty: true, ph: '0' }) : null,
+        ar === 'both' ? row('Reihenfolge', sel([['steep', 'Steile Bereiche zuerst'], ['flat', 'Flache Bereiche zuerst'], ['top', 'Oben zuerst']], op.steepOrder || 'steep', v => ed(x => (x.steepOrder = v)))) : null,
+        h('p', { class: 'hint' }, 'Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.'));
+      if (ar !== 'flat') {
+        put('passes', sec('Steile Durchgänge'), dirRow(), C('Reihenfolge von unten nach oben', 'bottomUp'));
+        depthSec('Zustellung Z (steil)', '0.5');
+      }
+      if (ar !== 'steep') put('passes', sec('Flache Durchgänge'),
+        row('Art der Bahnen', sel([['parallel', 'Parallel'], ['scallop', 'HSC-Kontur']], par ? 'parallel' : 'scallop', v => ed(x => (x.flatType = v)))),
+        N('Bahnabstand (flach)', 'stepoverMm', { min: 0.01 }),
+        N('Spitzenhöhe (flach)', 'flatCusp', { min: 0.0001, allowEmpty: true, ph: 'Bahnabstand gilt' }),
+        +op.flatCusp > 0 ? h('p', { class: 'hint' }, soF > 0 ? `Ergibt mit diesem Werkzeug einen Bahnabstand von ${f2(soF)} mm – er ersetzt den eingetragenen.` : 'Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.') : null,
+        par ? N('Bearbeitungsrichtung', 'flatAngle', { unit: '°', allowEmpty: true, ph: '0' }) : null,
+        par ? C('Beide Richtungen', 'flatBoth', true) : null);
       stockSec(false);
       break;
+    }
     case 'scallop3d':
     case 'spiral3d':
     case 'radial3d':
-      put('passes', N('Bahnabstand', 'stepoverMm', { min: 0.01 }));
+      put('passes', N('Bahnabstand', 'stepoverMm', { min: 0.01 }),
+        op.type === 'spiral3d' ? C('Im Uhrzeigersinn', 'spiralCw') : null,
+        op.type === 'scallop3d' ? C('Anzahl der Bahnen begrenzen', 'limitPasses') : null,
+        op.type === 'scallop3d' && op.limitPasses ? row('Anzahl der Bahnen', num(op.maxPasses ?? 3, v => ed(x => (x.maxPasses = Math.max(1, Math.round(v ?? 3)))), { unit: null, min: 1, int: true })) : null,
+        op.type === 'radial3d' ? N('Winkelschritt', 'angleStep', { unit: '°', min: 0.05, allowEmpty: true, ph: 'aus Bahnabstand' }) : null,
+        op.type === 'radial3d' ? N('Startwinkel', 'angleStart', { unit: '°', min: -360, allowEmpty: true, ph: '0' }) : null,
+        op.type === 'radial3d' ? N('Endwinkel', 'angleEnd', { unit: '°', min: -360, allowEmpty: true, ph: '360' }) : null,
+        op.type !== 'scallop3d' ? N('Innere Begrenzung (Radius)', 'innerR', { min: 0, allowEmpty: true, ph: op.type === 'radial3d' ? 'Bahnabstand' : '0' }) : null,
+        op.type !== 'scallop3d' ? N('Äußere Begrenzung (Radius)', 'outerR', { min: 0, allowEmpty: true, ph: 'Rohteil' }) : null);
       stockSec(false);
       break;
     case 'project3d':
@@ -8969,7 +9555,7 @@ function propsOp(b, op) {
         op.ctrlCycle ? h('p', { class: 'hint' }, r?.pocketCycle ? `Nut erkannt (${r.pocketCycle.pockets.length}) – Heidenhain: CYCL DEF 253 an der Nutmitte, Sinumerik: Taschenzyklus. Die Steuerung fräst mit ihrer eigenen Strategie; die Simulation hier zeigt die Bahn.` : r?.pocketCycleWhy ? `⚠ ${r.pocketCycleWhy} – wird als Bahn ausgegeben.` : 'Gerade Nuten (Langloch oder Linie mit Nutbreite) gehen als Nutzyklus der Steuerung heraus.')
           : h('p', { class: 'hint' }, 'Aus: die Nut wird als Bahn mit Koordinaten ausgegeben.'));
       depthSec();
-      stockSec(false);
+      stockSec();
       break;
     }
     case 'plunge3d':
@@ -8984,17 +9570,29 @@ function propsOp(b, op) {
       stockSec(false);
       break;
     case 'circular':
-      put('passes', stepoverPct());
+      put('passes', dirRow(), stepoverPct(), C('Schlichtdurchgang wiederholen', 'repeatFinish'),
+        row('Kompensationstyp', sel(COMP_TYPES.filter(q => q[0] !== 'off'), op.compType || 'computer', v => ed(x => (x.compType = v)))),
+        op.compType === 'control' ? h('p', { class: 'hint' }, 'Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).') : null);
       holeOrderRow();
       depthSec();
-      stockSec(false);
+      stockSec();
       break;
     case 'vcarve':
+      put('passes', csec('Tiefenschnitte', !!op.vDepthCuts, v => ed(x => { x.vDepthCuts = v; if (v && !(+x.stepdown > 0)) x.stepdown = 1; })));
+      if (op.vDepthCuts) put('passes', N('Max. Tiefenzustellung', 'stepdown', { min: 0.01 }));
       put('passes', N('Max. Tiefe', 'maxDepth', { min: 0.01 }), N('Auflösung', 'stepoverMm', { min: 0.02 }),
         hh ? h('div', { class: 'stats' }, h('span', null, 'Oberfläche'), h('b', null, `Z ${f2(hh.edge)}`)) : null);
+      put('passes', csec('Glättungsfilter', op.smoothing, v => ed(x => { x.smoothing = v; if (v && !(+x.smoothTol > 0)) x.smoothTol = 0.05; })));
+      if (op.smoothing) put('passes', N('Glättungstoleranz', 'smoothTol', { min: 0.001 }));
       break;
     case 'parallel3d':
-      put('passes', N('Bahnabstand', 'stepoverMm', { min: 0.01 }), row('Richtung', sel([['0', 'Entlang X'], ['90', 'Entlang Y']], String(op.angle || 0), v => ed(x => (x.angle = +v)))));
+      put('passes', N('Bahnabstand', 'stepoverMm', { min: 0.01 }), row('Richtung', sel([['0', 'Entlang X'], ['90', 'Entlang Y']], String(op.angle || 0), v => ed(x => (x.angle = +v)))),
+        C('Zusätzlich um 90° gedrehte Bahnen', 'crossPasses'),
+        row('Aufwärts-/Abwärtsfräsen', sel([['both', 'Beides'], ['up', 'Nur aufwärts'], ['down', 'Nur abwärts']], op.upDown || 'both', v => ed(x => (x.upDown = v)))),
+        op.upDown === 'up' || op.upDown === 'down' ? h('p', { class: 'hint' }, 'Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.') : null,
+        C('Rundungen', 'fillets'),
+        op.fillets ? N('Rundungsradius', 'filletR', { min: 0.01, allowEmpty: true, ph: '0' }) : null,
+        op.fillets ? h('p', { class: 'hint' }, 'Innenecken entlang der Bahn werden mit diesem Radius ausgerundet: das Werkzeug fährt nicht mehr in die scharfe Ecke, dort bleibt Material für einen späteren Schnitt stehen.') : null);
       stockSec(false);
       break;
   }
@@ -9007,6 +9605,10 @@ function propsOp(b, op) {
       put('passes', row('Werkzeugachse', sel(Object.entries(AXIS_MODES).filter(([k]) => k !== 'swarf' || SWARF_OPS.includes(op.type)), mode, v => ed(x => (x.toolAxis = v)))),
         N('Größte Neigung', 'maxTilt', { unit: '°', min: 0, max: 85, allowEmpty: true, ph: '30' }),
         N('Voreilwinkel', 'leadAngle', { unit: '°', min: -45, max: 45, allowEmpty: true, ph: '0' }),
+        mode === 'swarf' ? C('Mehrere Durchgänge', 'swarfMulti') : null,
+        mode === 'swarf' && op.swarfMulti ? row('Anzahl der Durchgänge', num(op.swarfPasses ?? 2, v => ed(x => (x.swarfPasses = Math.max(1, Math.round(v ?? 2)))), { unit: null, min: 1, int: true })) : null,
+        mode === 'swarf' && op.swarfMulti ? N('Zustellung je Durchgang', 'swarfStep', { allowEmpty: true, ph: t ? `${f2(t.dia * 0.1)} (10 % Ø)` : '', min: 0.01 }) : null,
+        mode === 'swarf' ? N('Axialer Versatz', 'swarfAxial', { min: 0, allowEmpty: true, ph: '0' }) : null,
         mode === 'swarf' ? null : N('Seitenwinkel', 'sideAngle', { unit: '°', min: -45, max: 45, allowEmpty: true, ph: '0' }),
         ...(mode === 'point' ? [N('Punkt X', 'axisX', { min: -1e5, allowEmpty: true, ph: '0' }), N('Punkt Y', 'axisY', { min: -1e5, allowEmpty: true, ph: '0' }), N('Punkt Z', 'axisZ', { min: -1e5, allowEmpty: true, ph: '50 unter dem Teil' })] : []),
         ...(mode === 'line' ? [row('Linie', sel([['x', 'Parallel zu X'], ['y', 'Parallel zu Y']], op.axisLineDir || 'x', v => ed(x => (x.axisLineDir = v)))), N(op.axisLineDir === 'y' ? 'Linie bei X' : 'Linie bei Y', 'axisLinePos', { min: -1e5, allowEmpty: true, ph: '0' }), N('Linie bei Z', 'axisZ', { min: -1e5, allowEmpty: true, ph: '50 unter dem Teil' })] : []),
@@ -9088,7 +9690,7 @@ function propsOp(b, op) {
       op.keepDown ? N('Maximaler Halteabstand', 'keepDownDist', { allowEmpty: true, ph: t ? `${f2(t.dia)} (Werkzeug-Ø)` : '', min: 0 }) : null,
       row('Abhebhöhe', num(op.liftHeight ?? 0, v => ed(x => (x.liftHeight = v)), { unit: 'mm', min: 0 })),
       op.keepDown ? h('p', { class: 'hint' }, 'Kurze Wege (bis zum Halteabstand) fährt das Werkzeug unten im Übergangsvorschub statt über die Rückzugshöhe – ohne Kollisionsprüfung, daher klein halten.') : null);
-    if (contourish) {
+    if (contourish || (op.type === 'pocket' && op.wallFinish)) {
       const li = op.leadInOn ?? (+op.leadIn > 0);
       const lo = op.leadOutOn ?? true;
       const same = op.leadOutSame !== false;
@@ -9101,23 +9703,74 @@ function propsOp(b, op) {
       if (lo && !same) put('link', N('Horizontaler Ausfahrradius', 'leadOutR', { min: 0 }), row('Sweeping-Ausfahrwinkel', num(op.leadOutSweep ?? 90, v => ed(x => (x.leadOutSweep = v)), { unit: '°', min: 1 })),
         N('Linearer Ausfahrabstand', 'leadOutLinear', { min: 0 }), C('Lotrecht', 'leadOutPerp'));
     }
-    if (['contour', 'pocket', 'rough3d', 'adaptive', 'adaptive3d', 'pocket3d'].includes(op.type)) {
+    if (op.type === 'adaptive' || op.type === 'adaptive3d' || (op.type === 'rough3d' && op.strategy === 'adaptive')) put('link', sec('Ein-/Ausfahrten und Übergänge'),
+      N('Horizontaler Ein-/Ausfahrradius', 'adLeadR', { min: 0, allowEmpty: true, ph: '0' }),
+      +op.adLeadR > 0 ? N('Vertikaler Ein-/Ausfahrradius', 'adLeadV', { min: 0, allowEmpty: true, ph: '0' }) : null,
+      h('p', { class: 'hint' }, 'Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.'));
+    if (['circular', 'bore', 'thread'].includes(op.type)) {
+      const li = op.leadInOn ?? (+op.leadIn > 0);
+      put('link', sec('Ein-/Ausfahrten und Übergänge'),
+        C(op.type === 'thread' ? 'Ein- und Ausfahrt im Bogen' : 'Ausfahrt im Bogen', 'leadInOn', li, (x, v) => { if (v && !(+x.leadIn > 0)) x.leadIn = +(Math.max(0.5, (t?.dia || 4) * 0.25)).toFixed(2); }),
+        li && op.type !== 'thread' ? N('Horizontaler Ausfahrradius', 'leadIn', { min: 0 }) : null,
+        h('p', { class: 'hint' }, op.type === 'thread' ? 'Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.' : 'Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.'));
+    }
+    if (['contour', 'pocket', 'rough3d', 'adaptive', 'adaptive3d', 'pocket3d', 'slot'].includes(op.type)) {
       const helix = op.type === 'adaptive' || op.type === 'adaptive3d' || (op.type === 'rough3d' && op.strategy === 'adaptive');
       const on = helix || (op.rampType !== 'plunge' && +op.ramp > 0);
       put('link', csec('Materialeinfahrt', on, v => ed(x => { x.rampType = v ? 'profile' : 'plunge'; if (v && !(+x.ramp > 0)) x.ramp = 2; }), helix));
-      if (on) put('link', row('Rampentyp', helix ? h('span', { class: 'hint' }, 'Helix') : sel([['profile', 'Profil (entlang der Bahn)'], ['plunge', 'Eintauchen']], op.rampType || 'profile', v => ed(x => (x.rampType = v)))),
-        row(helix ? 'Helix-Rampenwinkel' : 'Rampenwinkel', num(op.ramp || (helix ? 2 : 0), v => ed(x => (x.ramp = v)), { unit: '°', min: helix ? 0.5 : 0 })));
+      if (on) put('link', row('Rampentyp', helix ? h('span', { class: 'hint' }, 'Helix') : sel([['profile', 'Profil (entlang der Bahn)'], ...(op.type === 'pocket' ? [['helix', 'Helix']] : []), ['plunge', 'Eintauchen']], op.rampType || 'profile', v => ed(x => (x.rampType = v)))),
+        op.type === 'pocket' && op.rampType === 'helix' ? N('Helix-Rampendurchmesser', 'helixDia', { allowEmpty: true, ph: t ? `${f2(t.dia * 0.9)} (90 % Ø)` : '', min: 0.1 }) : null,
+        row(helix ? 'Helix-Rampenwinkel' : 'Rampenwinkel', num(op.ramp || (helix ? 2 : 0), v => ed(x => (x.ramp = v)), { unit: '°', min: helix ? 0.5 : 0 })),
+        ['contour', 'pocket', 'adaptive', 'slot'].includes(op.type) ? row('Rampensicherheitshöhe', num(op.rampClear ?? 0.5, v => ed(x => (x.rampClear = v ?? 0.5)), { unit: 'mm', min: 0 })) : null);
     }
-    if (contourish) {
-      const picking = state.pick?.mode === 'oppoints' && state.pick.id === op.id;
-      const n = (op.entryPts || []).length;
+    if (contourish || op.type === 'pocket' || op.type === 'trace' || op.type === 'adaptive') {
+      const picking = state.pick?.mode === 'oppoints' && state.pick.id === op.id && state.pick.key !== 'tabs' && state.pick.key !== 'predrill';
+      const n = (op.entryPts || []).length, pickP = state.pick?.mode === 'oppoints' && state.pick.id === op.id && state.pick.key === 'predrill', nP = (op.predrillPts || []).length;
       put('link', sec('Positionen'),
-        h('div', { class: 'gsel' }, h('span', null, 'Bevorzugte Einfahrpositionen'),
+        op.type === 'adaptive' ? null : h('div', { class: 'gsel' }, h('span', null, 'Bevorzugte Einfahrpositionen'),
           h('button', { class: 'pickbtn' + (picking ? ' on' : ''), html: PICK_IC + (n ? ` ${n} Punkt${n > 1 ? 'e' : ''}` : ' Auswählen'), onclick: () => toggleOpPick('oppoints', op.id) }),
-          n ? h('button', { class: 'gx', title: 'Punkte entfernen', onclick: () => ed(x => delete x.entryPts) }, '✕') : null));
+          n ? h('button', { class: 'gx', title: 'Punkte entfernen', onclick: () => ed(x => delete x.entryPts) }, '✕') : null),
+        op.type === 'adaptive' && nP ? h('p', { class: 'hint' }, 'Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.') : null,
+        op.type === 'pocket' || op.type === 'adaptive' ? h('div', { class: 'gsel' }, h('span', null, 'Vorbohrpositionen'),
+          h('button', { class: 'pickbtn' + (pickP ? ' on' : ''), html: PICK_IC + (nP ? ` ${nP} Punkt${nP > 1 ? 'e' : ''}` : ' Auswählen'), onclick: () => toggleOpPick('oppoints', op.id, 'predrill') }),
+          nP ? h('button', { class: 'gx', title: 'Punkte entfernen', onclick: () => ed(x => delete x.predrillPts) }, '✕') : null) : null,
+        op.type === 'pocket' && nP ? h('p', { class: 'hint' }, 'In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.') : null);
     }
   }
 
+  if (['parallel3d', 'scallop3d', 'spiral3d', 'radial3d', 'morphspiral3d', 'project3d', 'pencil3d', 'blend3d', 'guidemorph3d', 'corner3d', 'flow3d', 'morph3d', 'geodesic3d', 'flat3d'].includes(op.type)) {
+    put('passes', csec('Tiefenschnitte', !!op.axialCuts, v => ed(x => (x.axialCuts = v))));
+    if (op.axialCuts) put('passes',
+      row('Anzahl der Tiefenschnitte', num(op.axialCount ?? 2, v => ed(x => (x.axialCount = Math.max(1, Math.round(v ?? 2)))), { unit: null, min: 1, int: true })),
+      row('Max. Tiefenzustellung', num(op.axialStep ?? 1, v => ed(x => (x.axialStep = v ?? 1)), { unit: 'mm', min: 0.01 })),
+      h('p', { class: 'hint' }, 'Die ganze Bahn wird mehrmals gefahren: zuerst um die Zustellung höher, zuletzt auf Maß – wenn vor dem Schlichten noch viel Material steht.'));
+  }
+  if (CUSP_OPS.includes(op.type) && !isTurn) {
+    const rc = cuspRadius(t), soC = cuspStepover(rc, +op.cusp);
+    put('passes', N('Spitzenhöhe', 'cusp', { min: 0.0001, allowEmpty: true, ph: 'Bahnabstand gilt' }),
+      +op.cusp > 0 ? h('p', { class: 'hint' }, soC > 0 ? `Ergibt mit diesem Werkzeug einen Bahnabstand von ${f2(soC)} mm – er ersetzt den eingetragenen.` : 'Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.') : null);
+  }
+  if (['spiral3d', 'radial3d', 'scallop3d', 'morphspiral3d'].includes(op.type) && !isTurn) put('passes', C('Von außen nach innen', 'outsideIn'));
+  if (RUN_OPS.includes(op.type) && !isTurn) {
+    put('passes', row('Aufwärts-/Abwärtsfräsen', sel([['both', 'Beides'], ['up', 'Nur aufwärts'], ['down', 'Nur abwärts']], op.upDown || 'both', v => ed(x => (x.upDown = v)))),
+      C('Rundungen', 'fillets'),
+      op.fillets ? N('Rundungsradius', 'filletR', { min: 0.01, allowEmpty: true, ph: '0' }) : null,
+      C('Reihenfolge der Bahnen umkehren', 'revOrder'),
+      N('Tangentiale Verlängerung', 'tanExt', { min: 0, allowEmpty: true, ph: '0' }),
+      N('Kürzeste Bahn', 'minRunLen', { min: 0, allowEmpty: true, ph: '0' }),
+      +op.tanExt > 0 || +op.minRunLen > 0 ? h('p', { class: 'hint' }, 'Verlängerung: offene Bahnen laufen an beiden Enden um dieses Maß in ihrer Richtung weiter und folgen dabei der Fläche. Kürzeste Bahn: kürzere Bahnstücke werden weggelassen.') : null);
+  }
+  if (OPS_3D.includes(op.type) && !isTurn) {
+    put('passes', csec('Glättungsfilter', op.smoothing, v => ed(x => { x.smoothing = v; if (v && !(+x.smoothTol > 0)) x.smoothTol = 0.01; })));
+    if (op.smoothing) put('passes', N('Glättungstoleranz', 'smoothTol', { min: 0.001 }));
+  }
+  if (milling && !['drill', 'probe', 'manual', 'rotary', 'rotaryRough', 'rotaryWrap'].includes(op.type)) {
+    put('passes', csec('Bahn stutzen', !!op.trimOn, v => ed(x => (x.trimOn = v))));
+    if (op.trimOn) put('passes', N('Nur Bahnen ab Z', 'trimZMin', { allowEmpty: true, ph: 'Unten offen' }), N('Nur Bahnen bis Z', 'trimZMax', { allowEmpty: true, ph: 'Oben offen' }),
+      h('p', { class: 'hint' }, 'Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.'),
+      row('Durchgänge löschen', h('input', { type: 'text', value: op.trimSkip || '', placeholder: 'z. B. 1-3, 7', onchange: e => ed(x => (x.trimSkip = e.target.value.trim())) })),
+      h('p', { class: 'hint' }, r?.passCount ? `Diese Bahn hat ${r.passCount} Durchgänge, von 1 an gezählt: ein Durchgang beginnt nach einem Eilgang oder mit dem Eintauchen auf eine neue Tiefe. Die genannten fallen weg.` : 'Durchgänge werden von 1 an gezählt: ein Durchgang beginnt nach einem Eilgang oder mit dem Eintauchen auf eine neue Tiefe. Die genannten fallen weg.'));
+  }
   // tabs with content, then the active one
   const present = OP_TABS.filter(([k]) => T[k].length);
   const active = present.some(([k]) => k === tabState.op) ? tabState.op : present[0][0];
@@ -9675,6 +10328,57 @@ function setupSummary(st) {
 const fmtLen = mmv => (mmv >= 1000 ? `${f2(mmv / 1000)} m` : `${Math.round(mmv)} mm`);
 const fmtDur = s => { if (!Number.isFinite(s)) return '–'; s = Math.round(s); const hh = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return hh ? `${hh}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
 
+// "Werkzeug ersetzen": swaps one tool for another in the operations of a setup or of the whole document
+// "Bahn stutzen": switches the trimming of the selected operation on and shows its settings
+function trimOpPath(id = state.sel?.kind === 'op' ? state.sel.id : null) {
+  const op = id && camOp(id);
+  if (!op) return status('Erst eine Operation wählen, deren Bahn gestutzt werden soll.');
+  if (['drill', 'probe', 'manual', 'rotary', 'rotaryRough', 'rotaryWrap'].includes(op.type) || op.type in TURN_OPS) return status('Diese Operation hat keine Bahn, die sich stutzen lässt.');
+  if (!op.trimOn) editOp(op.id, o => (o.trimOn = true));
+  tabState.op = 'passes';
+  select('op', op.id);
+}
+// operations of a setup in a folder: only how the list shows them, the order of machining stays
+async function opToFolder(op) {
+  const v = await askValue('Ordner (leer = aus dem Ordner nehmen):', op.folder || '');
+  if (v == null) return;
+  editOp(op.id, o => { if (v.trim()) o.folder = v.trim(); else delete o.folder; });
+}
+function folderMenu(e, st, name) {
+  const mine = o => o.setup === st.id && o.folder === name;
+  ctxMenu(e.clientX, e.clientY, [
+    { label: 'Umbenennen', onclick: async () => { const v = await askValue('Name des Ordners:', name); if (v?.trim()) commit(p => p.cam.ops.filter(mine).forEach(o => (o.folder = v.trim()))); } },
+    { label: 'Alle aktivieren', onclick: () => commit(p => p.cam.ops.filter(mine).forEach(o => (o.enabled = true))) },
+    { label: 'Alle deaktivieren', onclick: () => commit(p => p.cam.ops.filter(mine).forEach(o => (o.enabled = false))) },
+    { sep: true },
+    { label: 'Ordner auflösen', onclick: () => commit(p => p.cam.ops.filter(mine).forEach(o => delete o.folder)) },
+  ]);
+}
+function openReplaceTool(fromId) {
+  const w = modalWin('Werkzeug ersetzen', 620);
+  const p0 = state.project, used = id => p0.cam.ops.some(o => o.tool === id);
+  let from = fromId || p0.cam.tools.find(t => used(t.id))?.id || '', to = '', scope = 'all', data = true;
+  const draw = () => {
+    const p = state.project, tools = p.cam.tools;
+    const hit = p.cam.ops.filter(o => o.tool === from && (scope === 'all' || o.setup === scope));
+    const go = btn('Ersetzen', () => {
+      const ids = new Set(hit.map(o => o.id));
+      commit(pp => { for (const o of pp.cam.ops) if (ids.has(o.id)) { o.tool = to; if (data) { delete o.cut; delete o.preset; } } });
+      status(`Werkzeug in ${ids.size} Operation(en) ersetzt.`);
+      w.close(); renderAll();
+    }, 'primary');
+    go.disabled = !from || !to || from === to || !hit.length;
+    w.body.replaceChildren(
+      row('Ersetzen', sel([['', '– wählen –'], ...tools.filter(t => used(t.id)).map(t => [t.id, toolLabel(t)])], from, v => { from = v; draw(); })),
+      row('Durch', sel([['', '– wählen –'], ...tools.filter(t => t.id !== from).map(t => [t.id, toolLabel(t)])], to, v => { to = v; draw(); })),
+      row('In', sel([['all', 'Alle Setups'], ...p.cam.setups.map(x => [x.id, x.name])], scope, v => { scope = v; draw(); })),
+      row('Schnittdaten des neuen Werkzeugs', chk(data, v => { data = v; })),
+      h('p', { class: 'hint' }, hit.length ? `Betrifft ${hit.length} Operation(en): ${hit.map(o => o.name).join(', ')}` : 'Keine Operation mit diesem Werkzeug.'),
+      h('p', { class: 'hint' }, 'Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.'));
+    w.foot.replaceChildren(h('span', { style: 'flex:1' }), btn('Abbrechen', w.close), go);
+  };
+  draw();
+}
 function openMachiningTime(setupId) {
   const w = modalWin('Bearbeitungszeit', 900);
   let which = setupId || 'all';
@@ -11582,6 +12286,7 @@ function viewportClick(e) {
       const fa = c && faceAt(c.pt);
       if (fa) hit = { object: { userData: { body: fa.bi } }, faceIndex: fa.body.faceOf.indexOf(fa.fid), point: new THREE.Vector3(...c.pt) };
     }
+    if (hop && hop.type === 'contour') return camSelClick(hop, e, hit, m);
     // an edge under the mouse (in front of the faces) selects its chain
     if (hop && EDGE_OPS.includes(hop.type) && !isHoleOp(hop)) {
       const eh = vp.raycast(e, edgePickObjects(), 6)[0];
@@ -12090,6 +12795,9 @@ function addOp(type, opt = {}) {
   if (FACE_OPS.includes(type)) { op.geomSource = 'model'; op.faces = []; }
   if (opt.five) { op.toolAxis = opt.five === true ? 'normal' : opt.five; op.maxTilt = 30; op.name = opt.five === 'swarf' ? '5-Achs-Wälzfräsen' : '5-Achs ' + op.name; if (opt.five === 'swarf') op.stepdown = f2(+tool.fluteLen || 3 * tool.dia); }
   if (type === 'probe') Object.assign(op, { probeMode: 'z', probeDepth: 3, probeClear: 5 });
+  if (opt.pattern) { op.pattern = opt.pattern; if (opt.opName) op.name = nextName(p.cam.ops, opt.opName); }
+  else if (opt.opName) op.name = nextName(p.cam.ops, opt.opName);
+  if (opt.swarfMulti) { op.swarfMulti = true; op.swarfPasses = 2; }
   if (opt.batch) return op;
   pendingNew = { id, depth: undoDepth() };
   commit(pp => { if (opt.libTool) op.tool = toolIntoDoc(pp.cam.tools, opt.libTool).id;
@@ -16036,10 +16744,13 @@ async function openProjectFile(file, text) {
     alert('Datei konnte nicht geöffnet werden: ' + err.message);
   }
 }
-$('#fileInput').addEventListener('change', e => {
+// "Öffnen" takes every format the program reads: a design opens as it is, a STEP, IGES, mesh or Fusion file goes
+// into a new design named after the file (the same as a file handed over by the system)
+$('#fileInput').addEventListener('change', async e => {
   const file = e.target.files[0];
   e.target.value = '';
-  if (file) openProjectFile(file);
+  if (!file) return;
+  try { await openHandedFile(file); } catch (err) { alert('Datei konnte nicht geöffnet werden: ' + (err.message || err)); }
 });
 
 // Files the system hands to the desktop app (double click on a file, „Öffnen mit“, a file dropped on the program
@@ -17928,7 +18639,7 @@ async function renderDataPanel() {
     h('div', { class: 'dp-head' }, h('span', null, 'Datenpanel'), h('button', { class: 'dp-x', title: 'Schließen', onclick: () => toggleData(false) }, '✕')),
     h('div', { class: 'dp-bar' },
       h('button', { class: 'dp-btn primary', onclick: newDoc }, '+ Neues Design'),
-      h('button', { class: 'dp-btn', onclick: () => $('#fileInput').click(), title: '.ofab-Datei von diesem Computer öffnen' }, 'Hochladen')),
+      h('button', { class: 'dp-btn', onclick: () => $('#fileInput').click(), title: 'Datei von diesem Computer öffnen: Design (.ofab), STEP, IGES, STL, OBJ, 3MF, PLY oder Fusion-Datei' }, 'Hochladen')),
     storageRow(),
     search,
     h('div', { class: 'dp-title' }, `Meine Designs · ${docs.length}`, h('small', null, folderInfo().state === 'ok' ? `im Ordner „${folderInfo().name}“` : 'auf diesem Computer')),
@@ -17964,7 +18675,7 @@ async function openStart() {
   const left = h('div', { class: 'sp-left' },
     h('div', { class: 'sp-brand' }, h('b', null, 'WerkFab'), h('span', null, 'CAD/CAM')),
     act('<b class="sp-plus">+</b>', 'Neues Design', 'Ein leeres Design beginnen', run(newDoc), 'primary'),
-    act($('#topbar .filebtn')?.innerHTML || '', 'Datei öffnen …', 'Eine .ofab-Datei von diesem Computer öffnen', () => $('#fileInput').click()),
+    act($('#topbar .filebtn')?.innerHTML || '', 'Datei öffnen …', 'Ein Design (.ofab) oder eine STEP-, IGES-, STL-, OBJ-, 3MF-, PLY- oder Fusion-Datei von diesem Computer öffnen', () => $('#fileInput').click()),
     act(ICONS.import || '', 'STEP, IGES oder Netz einfügen …', 'Eine STEP-, IGES-, STL-, OBJ-, 3MF- oder PLY-Datei in ein neues Design einfügen', () => { newDoc(); $('#cadInput').click(); }),
     act(ICONS.timelineIn || '', 'Fusion-Zeitachse …', 'Ein Fusion-Design mit seiner Zeitachse übernehmen: über das Export-Skript für Fusion', run(fusionHelp)),
     h('div', { class: 'sp-head' }, 'BEISPIELE'),

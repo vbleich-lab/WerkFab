@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "均等な切込み",
+ "Bearbeitungsrichtung": "加工方向",
+ "Durchgangserweiterung": "パス延長",
+ "Von der anderen Seite": "反対側から",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "パスは加工方向の角度(0° = X方向)で走り、パス延長の分だけ素材の外まで延びます。ダウンカットまたはアップカットでは、各パスが同じ方向に切削し、その間は工具が退避します。",
+ "Reihenfolge umkehren": "順序を反転",
+ "Rampensicherheitshöhe": "ランプ安全高さ",
+ "Mehrere Durchgänge": "複数パス",
+ "Anzahl der Durchgänge": "パス数",
+ "Zustellung je Durchgang": "パスごとの切込み",
+ "Flankendurchmesser-Versatz": "有効径オフセット",
+ "Startwinkel": "開始角度"
+}

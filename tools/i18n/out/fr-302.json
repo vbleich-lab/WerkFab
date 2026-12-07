@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Alésage avec temporisation (avance au retour)",
+ "Feinbohren mit Abheben": "Alésage de finition avec dégagement",
+ "Durchbruch (langsamer Austritt)": "Débouchage (sortie lente)",
+ "Abheben von der Wand": "Dégagement de la paroi",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "Avec « Cycles de perçage » dans le programme NC, en G76 : la broche s’arrête orientée en fond de trou, l’arête de coupe se dégage de la paroi et ressort en rapide. Sans cycles de perçage et sur les commandes sans ce cycle, l’outil revient sans dégagement.",
+ "Strecke vor dem Austritt": "Course avant la sortie",
+ "Vorschub beim Austritt": "Avance à la sortie",
+ "Zyklus Ausdrehen mit Verweilen": "Cycle d’alésage avec temporisation",
+ "Zyklus Feinbohren mit Abheben": "Cycle d’alésage de finition avec dégagement"
+}

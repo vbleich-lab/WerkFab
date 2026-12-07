@@ -1,0 +1,6 @@
+{
+ "Starterweiterung": "起点延长",
+ "Enderweiterung": "终点延长",
+ "Durchgänge, die an der Bearbeitungsbegrenzung enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "在加工边界处结束的走刀会按此值直线延伸，前提是刀具在该处无干涉。封闭轮廓保持不变。",
+ "Oben zuerst": "先加工顶部"
+}

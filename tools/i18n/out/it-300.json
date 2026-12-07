@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Sostituisci utensile",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Sostituisci utensile: scambia un utensile con un altro in tutte le operazioni di un setup o dell'intero documento",
+ "Werkzeug ersetzen …": "Sostituisci utensile …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Ponticelli manuali: fare clic sui punti del contorno – lì resta un ponticello.",
+ "Haltesteg-Form": "Forma del ponticello",
+ "Dreieckig": "Triangolare",
+ "Haltesteg-Positionierung": "Posizionamento dei ponticelli",
+ "Anzahl der Haltestege": "Numero di ponticelli",
+ "Nach Abstand": "Per distanza",
+ "Nur von Hand gesetzte": "Solo quelli manuali",
+ "Haltesteg-Abstand": "Distanza dei ponticelli",
+ "Haltestege von Hand": "Ponticelli manuali",
+ "Ersetzen": "Sostituisci",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Utensile sostituito in {0} operazione/i.",
+ "Durch": "Con",
+ "Schnittdaten des neuen Werkzeugs": "Dati di taglio del nuovo utensile",
+ "Betrifft {0} Operation(en): {1}": "Interessa {0} operazione/i: {1}",
+ "Keine Operation mit diesem Werkzeug.": "Nessuna operazione con questo utensile.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Senza la spunta le operazioni mantengono le proprie velocità mandrino e i propri avanzamenti. I percorsi vengono ricalcolati con il nuovo utensile."
+}

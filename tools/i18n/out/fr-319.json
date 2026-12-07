@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Face de fond",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "L'outil ne descend nulle part plus bas que ces faces (plus la distance axiale), même avec des fonds inclinés ou bombés.",
+ "Deckenfläche": "Face de plafond",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "À l'ébauche, rien n'est fraisé de ce qui se trouve sur ces faces ou au-dessus – le dégagement ne commence qu'en dessous.",
+ "Feinzustellung": "Passe fine",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Après chaque niveau, les marches des parois inclinées sont enlevées : une passe le long de la paroi à chaque niveau fin intermédiaire, de bas en haut.",
+ "Schlichtdurchgang am Umriss": "Passe de finition sur le contour",
+ "Übermaß für die Erkennung": "Surépaisseur pour la détection",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "Le pli est mesuré sur une étendue plus large de cette valeur – ainsi les congés un peu plus grands que l'outil sont aussi trouvés.",
+ "Scharfe Außenecken": "Angles extérieurs vifs",
+ "Dünnwand-Modus": "Mode paroi mince",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "Les deux côtés d'une paroi mince sont fraisés en alternance, décalés d'une demi-passe – à l'extérieur autour de la matière aux niveaux, dans ses ouvertures chaque fois une demi-marche plus haut.",
+ "Als Spirale verbinden": "Relier en spirale",
+ "Glättungsabweichung": "Écart de lissage",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spirale : les anneaux d'une face se raccordent sans marche (seulement là où chaque palier se compose d'un seul anneau). Écart de lissage : les anneaux intérieurs sont arrondis aux angles de ce rayon."
+}

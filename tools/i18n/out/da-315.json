@@ -1,0 +1,9 @@
+{
+ "Führungskurven: die Skizze gibt es nicht mehr": "Styrekurver: skitsen findes ikke længere",
+ "Führungskurven: die Skizze enthält keine Kurven": "Styrekurver: skitsen indeholder ingen kurver",
+ "Keine Wände an den Führungskurven – Abstand prüfen": "Ingen vægge langs styrekurverne – kontrollér afstanden",
+ "Führungskurven": "Styrekurver",
+ "Größter Abstand zur Kurve": "Største afstand til kurven",
+ "Gefräst werden nur die Wände, die – von oben gesehen – an den Kurven dieser Skizze liegen: die Durchgänge bleiben, wo sie neben einer Kurve laufen (Werkzeugradius plus dieser Abstand).": "Der fræses kun de vægge, der – set ovenfra – ligger langs kurverne i denne skitse: gennemløbene bliver, hvor de løber ved siden af en kurve (værktøjsradius plus denne afstand).",
+ "Durchgänge, die an der Bearbeitungsbegrenzung oder am Ende einer Führungskurve enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "Gennemløb, der ender ved bearbejdningsgrænsen eller ved enden af en styrekurve, fortsætter lige ud med dette mål – så langt værktøjet er frit dér. Lukkede forløb forbliver, som de er."
+}

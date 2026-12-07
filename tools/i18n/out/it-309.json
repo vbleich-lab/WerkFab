@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "L'utensile si immerge dritto nel foro preforato e sgrossa da lì. Se nell'area non c'è alcun foro, si usa l'ingresso elicoidale.",
+ "Spanausdünnung": "Assottigliamento del truciolo",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "Con un passo laterale inferiore alla metà del diametro, il truciolo diventa più sottile dell'avanzamento per dente. L'avanzamento delle passate viene aumentato quanto basta per mantenere lo spessore del truciolo (al massimo fino al triplo).",
+ "Tieflochbohren mit Einlippenbohrer": "Foratura profonda con punta a un tagliente",
+ "Tiefe der Pilotbohrung": "Profondità del foro pilota",
+ "Vorschub in der Pilotbohrung": "Avanzamento nel foro pilota",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "La punta a un tagliente entra lentamente nel foro pilota che la guida, poi fora a piena velocità di avanzamento fino alla profondità ed esce di nuovo in avanzamento. Nel programma NC come movimenti; impostare sulla macchina giri e pressione del refrigerante per l'entrata e l'uscita."
+}

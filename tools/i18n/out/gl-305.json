@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Posicións de furado previo: faga clic no centro dos buratos furados previamente – aí penetra a ferramenta.",
+ "Vorbohrpositionen": "Posicións de furado previo",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "Nos buratos furados previamente a ferramenta penetra en vertical e desde alí pasa á traxectoria. Se unha traxectoria non alcanza un burato en liña recta, rexen os axustes de entrada no material.",
+ "Bahn stutzen": "Recortar traxectoria",
+ "Nur Bahnen ab Z": "Só pasadas desde Z",
+ "Nur Bahnen bis Z": "Só pasadas ata Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Da traxectoria calculada só quedan os movementos de corte entre estas alturas (medidas no setup). Onde algo se suprime, a ferramenta érguese, avanza e volve penetrar co avance de penetración – aí xa non debe quedar material.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Recortar traxectoria: conservar da traxectoria da operación escollida só a parte entre dúas alturas",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Escolla primeiro unha operación cuxa traxectoria se deba recortar.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Esta operación non ten ningunha traxectoria que se poida recortar.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Cartafol (baleiro = sacar do cartafol):",
+ "Name des Ordners:": "Nome do cartafol:",
+ "Alle aktivieren": "Activar todo",
+ "Alle deaktivieren": "Desactivar todo",
+ "Ordner auflösen": "Disolver cartafol",
+ "Bahn stutzen …": "Recortar traxectoria …",
+ "Ordner ändern …": "Cambiar cartafol …",
+ "In Ordner legen …": "Meter nun cartafol …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Recortar traxectoria: entre estas alturas non hai traxectoria",
+ "Unten offen": "Aberto por abaixo",
+ "Oben offen": "Aberto por arriba"
+}

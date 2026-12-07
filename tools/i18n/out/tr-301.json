@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "Eşit derinlik adımları",
+ "Bearbeitungsrichtung": "İşleme yönü",
+ "Durchgangserweiterung": "Geçiş uzatması",
+ "Von der anderen Seite": "Diğer taraftan",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "Yollar işleme yönü açısında (0° = X boyunca) ilerler ve geçiş uzatması kadar ham parçanın dışına taşar. Eşyönlü veya zıt yönlü frezelemede her yol aynı yönde keser; aralarda takım yukarı kalkar.",
+ "Reihenfolge umkehren": "Sırayı ters çevir",
+ "Rampensicherheitshöhe": "Rampa güvenlik yüksekliği",
+ "Mehrere Durchgänge": "Birden çok geçiş",
+ "Anzahl der Durchgänge": "Geçiş sayısı",
+ "Zustellung je Durchgang": "Geçiş başına adım",
+ "Flankendurchmesser-Versatz": "Flank çapı ofseti",
+ "Startwinkel": "Başlangıç açısı"
+}

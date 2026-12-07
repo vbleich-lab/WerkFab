@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Uitboren met verblijftijd (terug met voeding)",
+ "Feinbohren mit Abheben": "Fijnboren met afheffen",
+ "Durchbruch (langsamer Austritt)": "Doorboring (langzame uitgang)",
+ "Abheben von der Wand": "Afheffen van de wand",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "Met „Boorcycli“ in het NC-programma als G76: de spil stopt onderin georiënteerd, de snijkant heft van de wand af en trekt in ijlgang terug. Zonder boorcycli en bij besturingen zonder deze cyclus trekt het gereedschap terug zonder afheffen.",
+ "Strecke vor dem Austritt": "Afstand voor de uitgang",
+ "Vorschub beim Austritt": "Voeding bij de uitgang",
+ "Zyklus Ausdrehen mit Verweilen": "Cyclus uitboren met verblijftijd",
+ "Zyklus Feinbohren mit Abheben": "Cyclus fijnboren met afheffen"
+}

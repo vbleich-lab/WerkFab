@@ -1,0 +1,6 @@
+{
+ "Durchgangsüberlappung": "Перекриття проходів",
+ "Kleinster Umlauf": "Найменший контур",
+ "Umläufe, die kleiner sind als dieses Maß (Bahn der Werkzeugmitte), werden weggelassen – zum Beispiel kleine Bohrungen.": "Контури, менші за цей розмір (траєкторія центра інструмента), пропускаються, наприклад малі отвори.",
+ "Reihenfolge der Bahnen umkehren": "Обернути порядок траєкторій"
+}

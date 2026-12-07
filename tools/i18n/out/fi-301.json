@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "Tasainen leikkaussyvyys",
+ "Bearbeitungsrichtung": "Työstösuunta",
+ "Durchgangserweiterung": "Läpiajon jatke",
+ "Von der anderen Seite": "Toiselta puolelta",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "Radat kulkevat työstösuunnan kulmassa (0° = X:n suuntaisesti) ja ylittävät aihion läpiajon jatkeen verran. Myötä- tai vastajyrsinnässä jokainen rata leikkaa samaan suuntaan, ja työkalu nousee ratojen välillä.",
+ "Reihenfolge umkehren": "Käännä järjestys",
+ "Rampensicherheitshöhe": "Rampin varmuuskorkeus",
+ "Mehrere Durchgänge": "Useita kierroksia",
+ "Anzahl der Durchgänge": "Kierrosten määrä",
+ "Zustellung je Durchgang": "Leikkaussyvyys kierrosta kohti",
+ "Flankendurchmesser-Versatz": "Kylkihalkaisijan siirtymä",
+ "Startwinkel": "Aloituskulma"
+}

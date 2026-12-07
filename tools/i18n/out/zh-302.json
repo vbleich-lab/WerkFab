@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "带暂停的镗孔（进给退刀）",
+ "Feinbohren mit Abheben": "带让刀的精镗孔",
+ "Durchbruch (langsamer Austritt)": "贯穿（缓慢出口）",
+ "Abheben von der Wand": "离开孔壁让刀",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "启用“钻孔循环”时在 NC 程序中输出为 G76：主轴在孔底定向停止，刀刃离开孔壁让刀，然后以快速移动退出。未启用钻孔循环，或数控系统没有此循环时，刀具不让刀直接退回。",
+ "Strecke vor dem Austritt": "出口前的距离",
+ "Vorschub beim Austritt": "出口处进给速度",
+ "Zyklus Ausdrehen mit Verweilen": "带暂停的镗孔循环",
+ "Zyklus Feinbohren mit Abheben": "带让刀的精镗孔循环"
+}

@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "Düz alanları işle",
+ "Spitzenhöhe": "Tepe yüksekliği",
+ "Bahnabstand gilt": "Pas aralığı geçerli",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "Bu takımla {0} mm'lik bir pas aralığı elde edilir – girilen değerin yerine geçer.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "Tepe yüksekliği yalnızca küresel uçlu frezeler ve köşe yarıçaplı frezeler için geçerlidir (ve bu yarıçaptan küçük olmalıdır) – burada pas aralığı geçerlidir.",
+ "Von außen nach innen": "Dıştan içe"
+}

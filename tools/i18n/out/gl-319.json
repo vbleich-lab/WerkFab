@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Cara de fondo",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "A ferramenta non baixa máis que estas caras (máis a distancia axial), tampouco en fondos inclinados ou curvos.",
+ "Deckenfläche": "Cara de teito",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "No desbaste non se fresa nada que estea sobre estas caras ou por riba delas: o baleirado só comeza por debaixo.",
+ "Feinzustellung": "Profundidade de pasada fina",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Despois de cada nivel retíranse os chanzos das paredes inclinadas: unha pasada ao longo da parede en cada nivel fino intermedio, de abaixo arriba.",
+ "Schlichtdurchgang am Umriss": "Pasada de acabado no contorno",
+ "Übermaß für die Erkennung": "Sobremedida para a detección",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "O quebro mídese nun tramo máis ancho nesta medida, así tamén se atopan os acordos algo maiores ca a ferramenta.",
+ "Scharfe Außenecken": "Esquinas exteriores vivas",
+ "Dünnwand-Modus": "Modo de parede delgada",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "Os dous lados dunha parede delgada fresanse alternando, desprazados media profundidade de pasada: por fóra do material nos niveis, nas súas aberturas media pasada máis arriba cada vez.",
+ "Als Spirale verbinden": "Unir en espiral",
+ "Glättungsabweichung": "Desviación de suavizado",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Espiral: os aneis dunha cara pasan un ao outro sen chanzo (só onde cada nivel consta dun único anel). Desviación de suavizado: os aneis interiores arredóndanse nas esquinas con este raio."
+}

@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Geen steile gebieden gevonden – controleer de grenshoek",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Geen vlakke gebieden gevonden – controleer de grenshoek",
+ "Keine Flächen zum Schlichten": "Geen oppervlakken om af te werken",
+ "Bereiche": "Gebieden",
+ "Bereiche bearbeiten": "Te bewerken gebieden",
+ "Nur steile Bereiche": "Alleen steile gebieden",
+ "Nur flache Bereiche": "Alleen vlakke gebieden",
+ "Überlappung": "Overlap",
+ "Steile Bereiche zuerst": "Steile gebieden eerst",
+ "Flache Bereiche zuerst": "Vlakke gebieden eerst",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Vlakken die steiler zijn dan de grenshoek (gemeten vanaf de horizontaal) worden in waterlijnen gefreesd, de overige in vlakke banen. Met een overlap reiken beide gebieden zover in het andere – aan de grens blijft dan geen trede staan.",
+ "Steile Durchgänge": "Steile banen",
+ "Flache Durchgänge": "Vlakke banen",
+ "Art der Bahnen": "Soort banen",
+ "Spitzenhöhe (flach)": "Kamhoogte (vlak)",
+ "Horizontaler Ein-/Ausfahrradius": "Horizontale in-/uitloopradius",
+ "Vertikaler Ein-/Ausfahrradius": "Verticale in-/uitloopradius",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Elke snede begint en eindigt op een kwartcirkel door het al vrijgemaakte gebied, in plaats van met een knik. Met de verticale radius tilt de frees bovendien op en legt de weg naar de volgende snede op die hoogte boven de bodem af. Waar voor de boog geen ruimte is, blijft het bij de rechte overgang."
+}

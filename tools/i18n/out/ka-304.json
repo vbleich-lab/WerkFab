@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "ხრახნის ჭრა ბურბუშელას გატეხვით",
+ "Rückwärtssenken": "უკუდაზენკერება",
+ "Gleichen Durchmesser wählen": "იგივე დიამეტრის არჩევა",
+ "Rohteilversatz": "ნამზადის წანაცვლება",
+ "Übergangstyp": "გადასვლის ტიპი",
+ "Glatt (Halbkreis)": "გლუვი (ნახევარწრე)",
+ "Senktiefe von unten": "დაზენკერების სიღრმე ქვემოდან",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "დაზენკერება ქვედა მხარეზეა: ხელსაწყო გადის ხვრელში გაჩერებული, ორიენტირებული შპინდელით და კედლიდან მოშორებული საჭრელი წიბოთი, დგება ნაწილის ქვეშ ცენტრში და ჭრის ზემოთ. NC პროგრამაში „გაბურღვის ციკლები“ შემთხვევაში როგორც G87; ამ ციკლის გარეშე მხოლოდ მოძრაობები გამოდის – მაშინ არ გაუშვათ შემოწმების გარეშე.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "ზომაზე წრე პროგრამირდება თვით კედელზე, მართვა ანაზღაურებს ხელსაწყოს რადიუსით (G41/G42 ან RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "შესვლა და გასვლა რკალით",
+ "Ausfahrt im Bogen": "გასვლა რკალით",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "შიდა ხრახნებზე ფრეზა შედის ხრახნში ცენტრიდან ნახევარწრეზე და ასევე გამოდის – შესვლის ადგილას კვალის გარეშე.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "ბოლო ბრუნის შემდეგ ხელსაწყო კედელს ტოვებს რკალით და არა პირდაპირ ცენტრისკენ – კედელზე კვალის გარეშე.",
+ "Helix-Rampendurchmesser": "სპირალური რამპის დიამეტრი",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "ციკლი ხრახნის ჭრა ბურბუშელას გატეხვით, მარჯვენა",
+ "Zyklus Gewindebohren mit Spanbruch links": "ციკლი ხრახნის ჭრა ბურბუშელას გატეხვით, მარცხენა",
+ "Zyklus Rückwärtssenken": "ციკლი უკუდაზენკერება",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: უკუდაზენკერება მართვის ციკლის გარეშე – გამოტანილია მოძრაობებად. შპინდელი უნდა იყოს გაჩერებული და ორიენტირებული: არ გაუშვათ შემოწმების გარეშე!"
+}

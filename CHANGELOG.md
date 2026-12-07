@@ -1,5 +1,71 @@
 # Änderungen
 
+## v1.0.0-rc.56 – 2026-12-07
+
+- **2D-Kontur: Konturauswahl mit Auswahlarten:** Im Reiter Geometrie steht jetzt „Auswahlart“ mit Geschlossene Kette, Offene Kette, Flächenkonturen, Taschen, Taschenerkennung, Silhouette und Skizzenprofile. Jede Auswahl steht als Eintrag in der Liste, lässt sich umkehren, nach oben und unten schieben und entfernen; ein Klick auf den Eintrag zeigt seine Einstellungen. Was gefahren wird, ist im Modell blau hervorgehoben.
+- **Offene Kette:** Kanten nacheinander anklicken – sie bilden eine offene Kontur. Der Fräser läuft links von der Kette (der grüne Punkt ist ihr Anfang), „Umkehren“ legt ihn auf die andere Seite. Dazu „Tangentiale Verlängerung“ (am Ende auch getrennt einstellbar) und „Beide Richtungen“ (jede zweite Tiefe läuft zurück, der Fräser bleibt unten). An- und Abfahrbögen, mehrere Schrupp- und Schlichtdurchgänge und die Radiuskorrektur an der Steuerung gelten auch für offene Konturen.
+- **Flächenkonturen:** Umrisse ebener Flächen, mit „Gleiche Ebene“ (alle Flächen des Körpers auf derselben Höhe), Schleifen (alle, nur äußere, nur innere) und Seite (Außen beginnen, Innen beginnen, Immer außen, Immer innen).
+- **Taschen und Taschenerkennung:** Ein angeklickter Taschenboden wird innen an den Wänden und außen um seine Inseln gefahren; Bohrungen im Boden zählen nicht als Insel. Die Taschenerkennung nimmt alle geschlossenen Taschen der Körper des Setups.
+- **Silhouette:** Der Umriss der Körper aus Sicht des Werkzeugs – ohne gewählte Körper der des Setup-Modells.
+- **Eigene Tiefe je Kontur:** Mit der Unterkante „Ausgewählte Kontur(en)“ geht jede Kontur bis zu ihrer eigenen Höhe – eine Tasche bis zum Boden, ein Außenumriss bis zur Modellunterkante – auch gemischt in einer Operation.
+- **Haltestege:** Form „Rechteckig“ oder „Dreieckig“ (der Fräser steigt zur Mitte des Stegs an und fällt wieder, ohne senkrechte Stufe). Positionierung nach Anzahl, „Nach Abstand“ (ein Steg je eingestelltem Abstand entlang der Kontur) oder „Nur von Hand gesetzte“. Mit „Haltestege von Hand“ lassen sich Punkte auf der Kontur anklicken – dort bleibt zusätzlich ein Steg stehen.
+- **Werkzeug ersetzen:** Neue Gruppe ÄNDERN in der Fertigung (auch im Rechtsklick-Menü einer Operation): tauscht ein Werkzeug in allen Operationen eines Setups oder des ganzen Dokuments gegen ein anderes, wahlweise mit den Schnittdaten des neuen Werkzeugs.
+- **Planfräsen:** „Bearbeitungsrichtung“ (Winkel der Bahnen), „Durchgangserweiterung“ (wie weit die Bahnen über das Rohteil hinauslaufen), „Richtung“ (beide Richtungen, Gleichlauf oder Gegenlauf – dann schneidet jede Bahn in dieselbe Richtung) und „Von der anderen Seite“.
+- **Gleichmäßige Tiefenzustellung:** In den Tiefenschnitten aller Operationen – alle Schnitte gleich tief statt eines kurzen letzten.
+- **Materialeinfahrt:** „Rampensicherheitshöhe“ für 2D-Kontur, 2D-Tasche und 2D-Adaptiv.
+- **Bevorzugte Einfahrpositionen** jetzt auch für 2D-Tasche und Gravieren / Kurve.
+- **Bohren, Helix-Bohren, Gewindefräsen, Kreistasche:** „Reihenfolge umkehren“. Helix-Bohren und Kreistasche mit axialem Aufmaß; Kreistasche und 2D-Adaptiv mit wählbarer Fräsrichtung.
+- **Helix-Bohren:** „Mehrere Durchgänge“ (Anzahl und Zustellung je Durchgang) und „Schlichtdurchgang wiederholen“.
+- **Gewindefräsen:** „Flankendurchmesser-Versatz“ zum Einstellen der Passung und „Startwinkel“.
+- **2D-Fase:** „Scharfe Ecken erzeugen“ und Glättungsfilter.
+- **Bohren – neue Zyklen:** „Ausdrehen mit Verweilen (Vorschub zurück)“ (ISO: G89), „Feinbohren mit Abheben“ (ISO: G76, mit einstellbarem Abheben von der Wand) und „Durchbruch (langsamer Austritt)“ mit Strecke und Vorschub für den Austritt. Steuerungen ohne den Zyklus bekommen die ausgeschriebenen Bewegungen.
+- **2D-Tasche:** „Schlichtdurchgänge“ an Wänden und Inseln (Anzahl, Schlichtzustellung, Schlichtvorschub, „Nur auf der Endtiefe“) mit eigener Ein- und Ausfahrt, „Minimaler Schneidradius“ und Glättungsfilter.
+- **Gravieren / Kurve:** „Seitliche Kompensation“ (Mitte, links, rechts neben der Kurve), „Verlängerung offener Kurven“, radiales und axiales Aufmaß.
+- **Gewindefräsen:** „Anzahl der Gänge“ für mehrgängige Gewinde und radiales Aufmaß.
+- **Nut:** Materialeinfahrt als Rampe entlang der Mittellinie (Rampenwinkel, Rampensicherheitshöhe) statt senkrechtem Eintauchen; axiales Aufmaß.
+- **Kreistasche:** „Schlichtdurchgang wiederholen“. **V-Gravur:** Glättungsfilter.
+- **2D-Tasche:** Rampentyp „Helix“ mit „Helix-Rampendurchmesser“ und „Vorbohrpositionen“ (das Werkzeug taucht in vorgebohrten Löchern gerade ein).
+- **Planfräsen:** „Rohteilversatz“ und „Übergangstyp“ (gerade oder glatt im Halbkreis von Bahn zu Bahn).
+- **Kreistasche, Helix-Bohren, Gewindefräsen:** Ausfahrt im Bogen statt gerade zur Mitte; beim Innengewinde auch die Einfahrt. Kreistasche mit „Kompensationstyp“ (im Computer, an der Steuerung, Verschleiß), 2D-Fase mit Verschleißkorrektur.
+- **V-Gravur:** Tiefenschnitte.
+- **Bohren:** „Gleichen Durchmesser wählen“ nimmt alle Kreise der Skizze mit dem Durchmesser der gewählten dazu. Neue Zyklen „Gewindebohren mit Spanbruch“ (ISO: G84/G74 mit Q) und „Rückwärtssenken“ (ISO: G87).
+- **Bahn stutzen:** In der Gruppe ÄNDERN, im Rechtsklick-Menü und im Reiter „Durchgänge“ jeder Fräsoperation – von der Bahn bleibt nur der Teil zwischen zwei Höhen.
+- **Ordner für Operationen:** Operationen eines Setups lassen sich in Ordner legen (Rechtsklick → „In Ordner legen …“); ein Ordner lässt sich zuklappen, umbenennen, auflösen und als Ganzes aktivieren oder deaktivieren.
+- **3D-Schlichtstrategien** (Parallel, Bahnabstand konstant, Spirale, Radial, Morph-Spirale, Projizieren, Hohlkehle, Leitkurven, Ecke, Flächen, Geodätisch, Flach): „Tiefenschnitte“ – die ganze Bahn mehrmals, zuerst höher. Alle 3D-Strategien mit Glättungsfilter.
+- **Rotationskontur** (Gruppe MEHRACHSEN, auch als Muster „Ringe um die Achse“ der 4-Achs-Rotation): an jeder Stelle längs der Drehachse ein voller Umlauf um das Teil, auf Wunsch in beide Richtungen.
+- **Kompensationstyp beim Gewindefräsen und Bohrfräsen**: an der Steuerung (Bahn auf dem Maß, G41/G42), Verschleiß oder umgekehrter Verschleiß; beim Bohrfräsen für die letzte Schraubenlinie.
+- **Gravieren neben der Kurve in mehreren Durchgängen**: mit seitlicher Kompensation erst weiter weg, dann je Durchgang um die Zustellung näher, zuletzt auf Maß.
+- **3D-Parallel: Aufwärts-/Abwärtsfräsen** – beides, nur aufwärts oder nur abwärts; die Bahnen werden an Hoch- und Tiefpunkten geteilt.
+- **2D-Adaptiv: Vorbohrpositionen** – im vorgebohrten Loch taucht das Werkzeug gerade ein statt auf der Helix.
+- **Planfräsen: Spanausdünnung** – bei schmalem Bahnabstand wird der Vorschub der Bahnen angehoben, damit die Spandicke erhalten bleibt.
+- **Bohren: Tieflochbohren mit Einlippenbohrer** – langsam in die Pilotbohrung, mit vollem Vorschub auf Tiefe, unter Vorschub heraus.
+- **Fertigungsmodell** (Setup): für die Fertigung lassen sich Features der Konstruktion weglassen, etwa Bohrungen, die erst später gebohrt werden. Das Setup rechnet mit einer Kopie des Modells, die Konstruktion bleibt unverändert.
+- **Mehrachs-Schruppen** (Gruppe MEHRACHSEN): Schruppen in Ebenen mit geneigtem Werkzeug; die Achse folgt der Fläche, einem Punkt oder einer Linie.
+- **Wälzfräsen in mehreren Durchgängen**: die Wand wird mit der Flanke in mehreren Zustellungen angefahren; dazu ein axialer Versatz über dem Boden.
+- **3D-Parallel: Rundungen** – Innenecken entlang der Bahn werden mit einem Radius ausgerundet.
+- **2D-Adaptiv: Rohteilkontur und Glättungsfilter** – mit „Rohteilkontur“ sind die Profile das Teil, geräumt wird bis zum Umriss des Rohteils, das Werkzeug kommt von außen.
+- **Bahn stutzen: Durchgänge löschen** – einzelne Durchgänge der Bahn nach Nummer weglassen (z. B. 1-3, 7).
+- **Gleichen Durchmesser wählen** gilt jetzt auch für Bohrungen, die im Modell gewählt sind.
+- **Aufwärts-/Abwärtsfräsen und Rundungen** jetzt auch bei HSC-Kontur, Spirale, Radial, Morph-Spirale, Projizieren, Hohlkehle, Leitkurven, Ecke, Fluss, Flächen-Morph, Geodätisch und Flach.
+- **3D-Spirale**: im Uhrzeigersinn, innere und äußere Begrenzung. **3D-Radial**: Start- und Endwinkel, innere und äußere Begrenzung.
+- **3D-Parallel**: zusätzlich um 90° gedrehte Bahnen. **3D-Kontur**: Reihenfolge von unten nach oben.
+- **Spitzenhöhe** statt Bahnabstand bei den 3D-Schlichtstrategien (Kugelfräser und Fräser mit Eckenradius); **Von außen nach innen** bei Spirale, Radial, HSC-Kontur und Morph-Spirale; **3D-Kontur: Flachbereiche bearbeiten**.
+- **Steil und flach** mit eigenen Einstellungen je Bereich: nur steile, nur flache oder beide Bereiche; Höhenlinien nur noch dort, wo die Fläche steiler ist als der Grenzwinkel; **Überlappung** an der Grenze; Reihenfolge der Bereiche; steile Durchgänge mit Fräsrichtung und Reihenfolge von unten nach oben; flache Durchgänge parallel (mit Winkel, in einer oder beiden Richtungen) oder der Kontur folgend, mit eigener Spitzenhöhe; Reihenfolge auch **Oben zuerst**.
+- **3D-Kontur und Wälzfräsen: Start- und Enderweiterung** – Durchgänge, die an der Bearbeitungsbegrenzung enden, laufen gerade weiter, so weit das Werkzeug frei ist.
+- **3D-Kontur und Wälzfräsen: Führungskurven** – nur die Wände entlang der Kurven einer Skizze werden gefräst; die Start- und Enderweiterung gilt auch an den Enden der Kurve.
+- **3D-Schlichten, weitere Einstellungen:** tangentiale Verlängerung offener Bahnen und kürzeste Bahn (kurze Reststücke weglassen) bei 13 Strategien; **HSC-Kontur: Anzahl der Bahnen begrenzen**; **Radial: Winkelschritt**; **3D-Kontur: nach Inseln sortieren** (eine Wand nach der anderen über alle Ebenen).
+- **Hohlkehle: zusätzliche Bahnen je Seite** mit eigenem Bahnabstand; **Flach: Bahnen als Versatz** (dem Umriss folgend) statt parallel; **Horizontal: Reihenfolge von unten nach oben**; **Geodätische Linie: Anzahl der Bahnen begrenzen**.
+- **3D-Kontur:** Schlichtdurchgang wiederholen, Durchgangsüberlappung (über den Start hinaus, keine Marke an der Nahtstelle) und kleinster Umlauf (kleine Bohrungen auslassen); **3D-Schlichten: Reihenfolge der Bahnen umkehren**.
+- **Flächen-Manager: Bodenflächen und Deckenflächen** – das Werkzeug geht nirgends tiefer als die Bodenflächen (auch schräg oder gewölbt); beim Schruppen wird über den Deckenflächen nichts gefräst. **3D-Schruppen: Feinzustellung** (Stufen an schrägen Wänden nach jeder Ebene abnehmen).
+- **3D-Kontur: scharfe Außenecken und Dünnwand-Modus**; **Hohlkehle: Übermaß für die Erkennung**; **Flach: Schlichtdurchgang am Umriss**; **Horizontal: als Spirale verbinden und Glättungsabweichung**; **Entgraten: Anzahl der Durchgänge**.
+- **Öffnen nimmt alle Formate an:** neben dem eigenen Design (.ofab) auch STEP, IGES, STL, OBJ, 3MF, PLY und die Fusion-Zeitachse – die Datei kommt in ein neues Design mit ihrem Namen. „Einfügen“ bleibt für Dateien, die ins offene Design sollen.
+- **Seitliche Zustellung in % und in mm:** beim Schruppen, in Taschen, beim Planfräsen und Zirkularfräsen stehen beide Felder nebeneinander; wer eines ändert, ändert das andere mit.
+- **Entgraten: Kantenform** – konstante Tiefe oder konstante Breite der Fase (die Tiefe richtet sich dann nach dem Winkel der Kante). **3D-Schruppen und 3D-Tasche: kleine Bereiche ausschließen.**
+- **Deckenflächen gelten jetzt bei allen 3D-Strategien**, nicht nur beim Schruppen; **Bodenflächen** gelten auch neben den gewählten Flächen (Höhe des nächstgelegenen Rands). **Horizontal: Spirale** auch bei mehreren Flächen auf einer Höhe. **Feinzustellung:** das Werkzeug fährt seitlich aus dem geräumten Bereich in die Stufe und schneidet nicht mehr in Taschen, die noch voll sind.
+- **Adaptives Schruppen: Ein- und Ausfahrradius** – jeder Schnitt beginnt und endet auf einem Bogen durch den freigeräumten Bereich; mit dem vertikalen Radius hebt das Werkzeug zwischen den Schnitten leicht ab.
+- Behoben: Bahnen, die auf derselben Linie zurücklaufen (Spanbruch, Hin und Her), wurden beim Ausdünnen der Punkte zu einer einzigen Bewegung zusammengezogen.
+- Ältere Projekte mit gewählten Kanten und Flächen öffnen unverändert; beim ersten Ändern der Auswahl werden sie in die neue Liste übernommen.
+
 ## v1.0.0-rc.55 – 2026-12-05
 
 - **Export als DXF genauer:** Gerade Kanten werden als Linien geschrieben, Kreise und Bögen als echte Kreise und Bögen, alles andere als feiner Linienzug. In der Ansicht werden zusammenhängende Kanten zu einer geschlossenen Kontur verbunden (Bögen als Teil der Kontur); doppelte Kanten von Ober- und Unterseite fallen weg. Eine Ansicht, die bis auf einen Viertelgrad entlang einer Hauptachse schaut, gilt als genau diese Ansicht.

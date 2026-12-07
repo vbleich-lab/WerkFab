@@ -1,0 +1,15 @@
+{
+ "Deckenfläche: daneben und darunter bleibt keine Bahn": "سطح السقف: لا يبقى مسار بجانبه أو تحته",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden. Neben den Flächen gilt die Höhe ihres nächstgelegenen Rands.": "لا تنزل الأداة في أي مكان أعمق من هذه الأسطح (زائد المسافة المحورية) – وكذلك مع القيعان المائلة أو المقوسة. بجانب الأسطح يسري ارتفاع أقرب حافة لها.",
+ "Auf und über diesen Flächen wird nichts gefräst: Beim Schruppen beginnt das Räumen erst darunter, alle anderen 3D-Strategien lassen die Flächen aus.": "لا يُفرَز شيء على هذه الأسطح وفوقها: في التخشين يبدأ التفريغ تحتها فقط، وتتجاوز جميع استراتيجيات 3D الأخرى هذه الأسطح.",
+ "Seitliche Zustellung in mm": "التغذية الجانبية بالمليمتر",
+ "Kleine Bereiche ausschließen": "استبعاد المناطق الصغيرة",
+ "Bahnabstand in mm": "المسافة بين المسارات بالمليمتر",
+ "Stellen, die mit dem Werkzeug zusammen schmaler sind als dieses Maß (kleine Taschen, Bohrungen), werden nicht geräumt.": "المواضع التي تكون مع الأداة أضيق من هذا القياس (جيوب صغيرة، ثقوب) لا يتم تفريغها.",
+ "Kantenform": "شكل الحافة",
+ "Konstante Tiefe": "عمق ثابت",
+ "Konstante Breite": "عرض ثابت",
+ "Kantenbreite": "عرض الحافة",
+ "Die Fase wird an jeder Kante gleich breit; die Tiefe richtet sich nach dem Winkel der Kante (an einer 90°-Kante die halbe Breite).": "يكون الشطف بعرض متساوٍ عند كل حافة؛ ويتبع العمق زاوية الحافة (عند حافة 90° نصف العرض).",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über; wo sich eine Fläche nach innen teilt oder Inseln hat, beginnt dort eine neue Spirale oder es bleibt bei einzelnen Ringen. Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "حلزون: تنتقل حلقات السطح الواحد بعضها إلى بعض دون درجة؛ وحيث ينقسم السطح إلى الداخل أو توجد جزر، يبدأ هناك حلزون جديد أو تبقى حلقات منفردة. انحراف التنعيم: تُدوَّر الحلقات الداخلية عند الزوايا بنصف القطر هذا."
+}

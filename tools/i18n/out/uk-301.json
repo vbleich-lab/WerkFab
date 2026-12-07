@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "Рівномірні заглиблення",
+ "Bearbeitungsrichtung": "Напрямок обробки",
+ "Durchgangserweiterung": "Подовження проходу",
+ "Von der anderen Seite": "З іншого боку",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "Траєкторії йдуть під кутом напрямку обробки (0° = уздовж X) і виходять за заготовку на величину подовження проходу. За попутного або зустрічного фрезерування кожна траєкторія ріже в одному напрямку; між ними інструмент відводиться.",
+ "Reihenfolge umkehren": "Обернути порядок",
+ "Rampensicherheitshöhe": "Безпечна висота рампи",
+ "Mehrere Durchgänge": "Кілька проходів",
+ "Anzahl der Durchgänge": "Кількість проходів",
+ "Zustellung je Durchgang": "Подача на прохід",
+ "Flankendurchmesser-Versatz": "Зсув середнього діаметра",
+ "Startwinkel": "Початковий кут"
+}

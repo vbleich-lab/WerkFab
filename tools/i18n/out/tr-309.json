@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "Takım, önceden delinmiş deliğe düz dalar ve oradan talaş kaldırır. Bölgede delik yoksa helisel giriş kullanılır.",
+ "Spanausdünnung": "Talaş incelmesi",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "Yanal adım çapın yarısından az olduğunda talaş, diş başına ilerlemeden daha ince olur. Paso ilerlemesi, talaş kalınlığı korunacak kadar artırılır (en fazla üç katına kadar).",
+ "Tieflochbohren mit Einlippenbohrer": "Tek ağızlı matkapla derin delik delme",
+ "Tiefe der Pilotbohrung": "Pilot delik derinliği",
+ "Vorschub in der Pilotbohrung": "Pilot delikteki ilerleme",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "Tek ağızlı matkap, onu yönlendiren pilot deliğe yavaşça girer, ardından tam ilerlemeyle derinliğe kadar deler ve ilerlemeyle tekrar çıkar. NC programında hareketler olarak yazılır; giriş ve çıkış için devir sayısını ve soğutma sıvısı basıncını makinede ayarlayın."
+}

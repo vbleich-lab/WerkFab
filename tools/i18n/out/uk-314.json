@@ -1,0 +1,6 @@
+{
+ "Starterweiterung": "Подовження входу",
+ "Enderweiterung": "Подовження виходу",
+ "Durchgänge, die an der Bearbeitungsbegrenzung enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "Проходи, що закінчуються на межі обробки, продовжуються прямо на це значення – доки інструмент там вільний. Замкнені контури залишаються без змін.",
+ "Oben zuerst": "Спочатку верх"
+}

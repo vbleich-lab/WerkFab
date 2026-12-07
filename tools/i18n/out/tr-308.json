@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "Telafi, ölçüyü bitiren son helis yoluna uygulanır.",
+ "Aufwärts-/Abwärtsfräsen": "Yukarı/aşağı frezeleme",
+ "Beides": "Her ikisi",
+ "Nur aufwärts": "Yalnızca yukarı",
+ "Nur abwärts": "Yalnızca aşağı",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "Her yol, üst ve alt noktalarından bölünür; parçalar seçilen yönde tek tek frezelenir ve takım aralarda geri çekilir.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "Kontrolcüde telafi veya aşınma telafisi ile diş yalnızca takım yolu olarak kullanılabilir",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "Kontrolcüde telafi veya aşınma telafisi ile helisel delik frezeleme yalnızca takım yolu olarak kullanılabilir"
+}

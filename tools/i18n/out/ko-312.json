@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "평탄부 가공",
+ "Spitzenhöhe": "커습 높이",
+ "Bahnabstand gilt": "패스 간격 적용",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "이 공구에서는 패스 간격이 {0} mm가 됩니다 – 입력된 값을 대체합니다.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "커습 높이는 볼 엔드밀과 코너 반경이 있는 엔드밀에만 적용됩니다(이 반경보다 작아야 합니다) – 여기서는 패스 간격이 적용됩니다.",
+ "Von außen nach innen": "바깥쪽에서 안쪽으로"
+}

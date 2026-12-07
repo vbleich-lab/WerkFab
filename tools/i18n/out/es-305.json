@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Posiciones de taladro previo: haga clic en el centro de los agujeros taladrados – ahí penetra la herramienta.",
+ "Vorbohrpositionen": "Posiciones de taladro previo",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "En los agujeros taladrados la herramienta penetra en vertical y desde allí pasa a la trayectoria. Si una trayectoria no alcanza un agujero en línea recta, rigen los ajustes de entrada en material.",
+ "Bahn stutzen": "Recortar trayectoria",
+ "Nur Bahnen ab Z": "Solo pasadas desde Z",
+ "Nur Bahnen bis Z": "Solo pasadas hasta Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "De la trayectoria calculada solo quedan los movimientos de corte entre estas alturas (medidas en el setup). Donde algo se suprime, la herramienta se eleva, avanza y vuelve a penetrar con el avance de penetración – ahí ya no debe quedar material.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Recortar trayectoria: conservar de la trayectoria de la operación seleccionada solo la parte entre dos alturas",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Seleccione primero una operación cuya trayectoria deba recortarse.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Esta operación no tiene ninguna trayectoria que se pueda recortar.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Carpeta (vacío = sacar de la carpeta):",
+ "Name des Ordners:": "Nombre de la carpeta:",
+ "Alle aktivieren": "Activar todo",
+ "Alle deaktivieren": "Desactivar todo",
+ "Ordner auflösen": "Disolver carpeta",
+ "Bahn stutzen …": "Recortar trayectoria …",
+ "Ordner ändern …": "Cambiar carpeta …",
+ "In Ordner legen …": "Poner en carpeta …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Recortar trayectoria: entre estas alturas no hay trayectoria",
+ "Unten offen": "Abierto por abajo",
+ "Oben offen": "Abierto por arriba"
+}

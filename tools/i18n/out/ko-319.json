@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "바닥면",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "공구는 이 면들(축 방향 여유 포함)보다 깊이 내려가지 않습니다. 경사지거나 휜 바닥에서도 마찬가지입니다.",
+ "Deckenfläche": "천장면",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "황삭에서는 이 면 위나 그보다 위에 있는 것은 절삭하지 않습니다. 제거는 그 아래에서부터 시작됩니다.",
+ "Feinzustellung": "미세 스텝다운",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "각 레벨 후 경사 벽의 단차를 제거합니다. 그 사이의 각 미세 레벨에서 벽을 따라 한 번씩, 아래에서 위로 가공합니다.",
+ "Schlichtdurchgang am Umriss": "윤곽 마무리 패스",
+ "Übermaß für die Erkennung": "검출용 여유",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "꺾임은 이 값만큼 더 넓은 구간에서 측정합니다. 그래서 공구보다 약간 큰 필릿도 찾아낼 수 있습니다.",
+ "Scharfe Außenecken": "날카로운 외측 모서리",
+ "Dünnwand-Modus": "박벽 모드",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "얇은 벽의 양쪽을 스텝다운의 절반만큼 어긋나게 번갈아 가공합니다. 레벨에서는 재료 바깥쪽을 돌고, 개구부에서는 매번 반 단 높게 가공합니다.",
+ "Als Spirale verbinden": "나선형으로 연결",
+ "Glättungsabweichung": "평활화 편차",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "나선형: 면의 링이 단차 없이 서로 이어집니다(각 단이 하나의 링으로만 이루어진 곳에 한함). 평활화 편차: 안쪽 링의 모서리를 이 반경으로 둥글게 합니다."
+}

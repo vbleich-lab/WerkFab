@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Nessuna zona ripida trovata – controllare l'angolo limite",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Nessuna zona piana trovata – controllare l'angolo limite",
+ "Keine Flächen zum Schlichten": "Nessuna superficie da finire",
+ "Bereiche": "Zone",
+ "Bereiche bearbeiten": "Zone da lavorare",
+ "Nur steile Bereiche": "Solo zone ripide",
+ "Nur flache Bereiche": "Solo zone piane",
+ "Überlappung": "Sovrapposizione",
+ "Steile Bereiche zuerst": "Prima le zone ripide",
+ "Flache Bereiche zuerst": "Prima le zone piane",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Le superfici più ripide dell'angolo limite (misurato dall'orizzontale) vengono lavorate a livelli di quota, le altre con passate piane. Con una sovrapposizione entrambe le zone si estendono nell'altra – così al confine non resta alcun gradino.",
+ "Steile Durchgänge": "Passate ripide",
+ "Flache Durchgänge": "Passate piane",
+ "Art der Bahnen": "Tipo di passate",
+ "Spitzenhöhe (flach)": "Altezza della cresta (piano)",
+ "Horizontaler Ein-/Ausfahrradius": "Raggio orizzontale di entrata/uscita",
+ "Vertikaler Ein-/Ausfahrradius": "Raggio verticale di entrata/uscita",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Ogni taglio inizia e finisce su un quarto di cerchio attraverso la zona già sgrossata, invece che con uno spigolo. Con il raggio verticale l'utensile inoltre si solleva e percorre il tratto fino al taglio successivo a quella quota sopra il fondo. Dove non c'è spazio per l'arco, resta il raccordo rettilineo."
+}

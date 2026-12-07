@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "გამოტორნვა შეყოვნებით (უკუ მიწოდება)",
+ "Feinbohren mit Abheben": "ზუსტი გაბურღვა გადახრით",
+ "Durchbruch (langsamer Austritt)": "გამოხვრეტა (ნელი გამოსვლა)",
+ "Abheben von der Wand": "კედლიდან გადახრა",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "„გაბურღვის ციკლებით“ NC პროგრამაში G76-ის სახით: ღერძი ქვემოთ ორიენტირებულად ჩერდება, ლეზვია კედლიდან გადაიხრება და სწრაფი სვლით გამოდის. გაბურღვის ციკლების გარეშე და ამ ციკლის არმქონე მართვის სისტემებზე ხელსაწყო გადახრის გარეშე უკან ბრუნდება.",
+ "Strecke vor dem Austritt": "მანძილი გამოსვლამდე",
+ "Vorschub beim Austritt": "მიწოდება გამოსვლისას",
+ "Zyklus Ausdrehen mit Verweilen": "გამოტორნვის ციკლი შეყოვნებით",
+ "Zyklus Feinbohren mit Abheben": "ზუსტი გაბურღვის ციკლი გადახრით"
+}

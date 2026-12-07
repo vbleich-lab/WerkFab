@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "Instruments ieiet tieši iepriekš izurbtā caurumā un no turienes noņem materiālu. Ja zonā nav cauruma, tiek izmantota spirālveida ieeja.",
+ "Spanausdünnung": "Skaidas retināšana",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "Ja sānsolis ir mazāks par pusi no diametra, skaida kļūst plānāka nekā padeve uz zobu. Gājienu padevi palielina tik daudz, lai skaidas biezums saglabātos (ne vairāk kā trīskārtīgi).",
+ "Tieflochbohren mit Einlippenbohrer": "Dziļurbšana ar vienasmens urbi",
+ "Tiefe der Pilotbohrung": "Pilotcauruma dziļums",
+ "Vorschub in der Pilotbohrung": "Padeve pilotcaurumā",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "Vienasmens urbis lēni ieiet pilotcaurumā, kas to ved, pēc tam urbj līdz dziļumam ar pilnu padevi un ar padevi atkal izbrauc. NC programmā ierakstīts kā kustības; vārpstas apgriezienus un dzesēšanas šķidruma spiedienu ieiešanai un iziešanai iestatiet iekārtā."
+}

@@ -1,0 +1,9 @@
+{
+ "Führungskurven: die Skizze gibt es nicht mehr": "Vodeće krivulje: skica više ne postoji",
+ "Führungskurven: die Skizze enthält keine Kurven": "Vodeće krivulje: skica ne sadrži krivulje",
+ "Keine Wände an den Führungskurven – Abstand prüfen": "Nema zidova uz vodeće krivulje – provjerite razmak",
+ "Führungskurven": "Vodeće krivulje",
+ "Größter Abstand zur Kurve": "Najveći razmak od krivulje",
+ "Gefräst werden nur die Wände, die – von oben gesehen – an den Kurven dieser Skizze liegen: die Durchgänge bleiben, wo sie neben einer Kurve laufen (Werkzeugradius plus dieser Abstand).": "Glodaju se samo zidovi koji – gledano odozgo – leže uz krivulje ove skice: prolazi ostaju tamo gdje prolaze pored krivulje (radijus alata plus ovaj razmak).",
+ "Durchgänge, die an der Bearbeitungsbegrenzung oder am Ende einer Führungskurve enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "Prolazi koji završavaju na granici obrade ili na kraju vodeće krivulje nastavljaju ravno za ovu mjeru – dokle god je alat tamo slobodan. Zatvoreni obilasci ostaju kakvi jesu."
+}

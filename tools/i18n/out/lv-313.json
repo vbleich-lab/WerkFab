@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Stāvi apgabali nav atrasti – pārbaudiet robežleņķi",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Plakani apgabali nav atrasti – pārbaudiet robežleņķi",
+ "Keine Flächen zum Schlichten": "Nav virsmu apdarei",
+ "Bereiche": "Apgabali",
+ "Bereiche bearbeiten": "Apstrādājamie apgabali",
+ "Nur steile Bereiche": "Tikai stāvie apgabali",
+ "Nur flache Bereiche": "Tikai plakanie apgabali",
+ "Überlappung": "Pārklājums",
+ "Steile Bereiche zuerst": "Vispirms stāvie apgabali",
+ "Flache Bereiche zuerst": "Vispirms plakanie apgabali",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Virsmas, kas ir stāvākas par robežleņķi (mērot no horizontāles), frēzē pa augstuma līnijām, pārējās – plakanās joslās. Ar pārklājumu abi apgabali tik tālu ieiet viens otrā – uz robežas nepaliek pakāpiens.",
+ "Steile Durchgänge": "Stāvie gājieni",
+ "Flache Durchgänge": "Plakanie gājieni",
+ "Art der Bahnen": "Joslu veids",
+ "Spitzenhöhe (flach)": "Kores augstums (plakanais)",
+ "Horizontaler Ein-/Ausfahrradius": "Horizontālais ieejas/izejas rādiuss",
+ "Vertikaler Ein-/Ausfahrradius": "Vertikālais ieejas/izejas rādiuss",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Katrs griezums sākas un beidzas uz ceturtdaļriņķa līnijas pa jau attīrīto apgabalu, nevis ar lauzumu. Ar vertikālo rādiusu instruments papildus paceļas un ceļu uz nākamo griezumu veic šādā augstumā virs dibena. Ja loka nav vietas, paliek taisnais pārejas posms."
+}

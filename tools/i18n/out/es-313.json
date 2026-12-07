@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "No se encontraron zonas empinadas – compruebe el ángulo límite",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "No se encontraron zonas planas – compruebe el ángulo límite",
+ "Keine Flächen zum Schlichten": "No hay superficies para acabado",
+ "Bereiche": "Zonas",
+ "Bereiche bearbeiten": "Zonas a mecanizar",
+ "Nur steile Bereiche": "Solo zonas empinadas",
+ "Nur flache Bereiche": "Solo zonas planas",
+ "Überlappung": "Solape",
+ "Steile Bereiche zuerst": "Primero zonas empinadas",
+ "Flache Bereiche zuerst": "Primero zonas planas",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Las superficies más empinadas que el ángulo límite (medido desde la horizontal) se mecanizan en curvas de nivel, el resto en pasadas planas. Con un solape, ambas zonas se adentran en la otra – así no queda escalón en el límite.",
+ "Steile Durchgänge": "Pasadas empinadas",
+ "Flache Durchgänge": "Pasadas planas",
+ "Art der Bahnen": "Tipo de pasadas",
+ "Spitzenhöhe (flach)": "Altura de cresta (plano)",
+ "Horizontaler Ein-/Ausfahrradius": "Radio horizontal de entrada/salida",
+ "Vertikaler Ein-/Ausfahrradius": "Radio vertical de entrada/salida",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Cada corte empieza y termina en un cuarto de círculo por la zona ya desbastada, en vez de con un quiebro. Con el radio vertical, la herramienta además se eleva y recorre el camino al siguiente corte a esa altura sobre el fondo. Donde no hay sitio para el arco, se mantiene la transición recta."
+}

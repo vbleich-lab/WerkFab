@@ -1,0 +1,9 @@
+{
+ "Führungskurven: die Skizze gibt es nicht mehr": "가이드 곡선: 스케치가 더 이상 없습니다",
+ "Führungskurven: die Skizze enthält keine Kurven": "가이드 곡선: 스케치에 곡선이 없습니다",
+ "Keine Wände an den Führungskurven – Abstand prüfen": "가이드 곡선을 따라 벽이 없습니다 – 거리를 확인하세요",
+ "Führungskurven": "가이드 곡선",
+ "Größter Abstand zur Kurve": "곡선까지의 최대 거리",
+ "Gefräst werden nur die Wände, die – von oben gesehen – an den Kurven dieser Skizze liegen: die Durchgänge bleiben, wo sie neben einer Kurve laufen (Werkzeugradius plus dieser Abstand).": "위에서 볼 때 이 스케치의 곡선을 따라 있는 벽만 가공됩니다. 패스는 곡선 옆을 지나는 곳에 남습니다(공구 반경에 이 거리를 더한 범위).",
+ "Durchgänge, die an der Bearbeitungsbegrenzung oder am Ende einer Führungskurve enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "가공 경계 또는 가이드 곡선의 끝에서 끝나는 패스는 공구가 그곳에서 자유로운 한 이 값만큼 직선으로 연장됩니다. 닫힌 루프는 그대로 유지됩니다."
+}

@@ -1,0 +1,9 @@
+{
+ "Mehrgängige Gewinde gibt es nur als Bahn": "Les filetages à plusieurs filets n’existent que comme trajectoire",
+ "Schlichtdurchgänge": "Passes de finition",
+ "Nur auf der Endtiefe": "Uniquement à la profondeur finale",
+ "Das Ausräumen lässt an den Wänden die Schlichtzustellung je Durchgang stehen; danach fährt das Werkzeug die Wände und Inseln ab. Ein- und Ausfahrt dafür stehen unter „Verknüpfung“.": "L’ébauche laisse sur les parois le pas latéral de finition par passe ; ensuite l’outil parcourt les parois et les îlots. L’approche et le dégagement correspondants se trouvent sous « Liaison ».",
+ "Anzahl der Gänge": "Nombre de filets",
+ "Verlängerung offener Kurven": "Prolongement des courbes ouvertes",
+ "Das Werkzeug läuft um seinen Radius (plus radiales Aufmaß) neben der Kurve – links oder rechts, in ihrer Richtung gesehen.": "L’outil se déplace à côté de la courbe à la distance de son rayon (plus la surépaisseur radiale) – à gauche ou à droite, dans le sens de la courbe."
+}

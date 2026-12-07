@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "칩 브레이킹 탭핑",
+ "Rückwärtssenken": "후면 보링",
+ "Gleichen Durchmesser wählen": "같은 지름 선택",
+ "Rohteilversatz": "소재 오프셋",
+ "Übergangstyp": "전환 유형",
+ "Glatt (Halbkreis)": "부드럽게(반원)",
+ "Senktiefe von unten": "아래쪽에서의 카운터보어 깊이",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "카운터보어는 아래쪽 면에 있습니다. 공구는 스핀들을 정지·방향 정렬하고 절삭날을 벽에서 띄운 상태로 구멍을 통과한 뒤, 부품 아래 중심에 자리 잡고 위로 절삭합니다. NC 프로그램에서 “드릴링 사이클”와 함께 G87로 출력됩니다. 이 사이클이 없으면 이동만 출력됩니다 – 그 경우 확인 없이 실행하지 마십시오.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "치수에 맞는 원은 벽 자체에 프로그래밍되며, 컨트롤러가 공구 반경으로 보정합니다(G41/G42 또는 RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "원호로 진입 및 퇴출",
+ "Ausfahrt im Bogen": "원호로 퇴출",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "내경 나사에서는 커터가 중심에서 반원을 그리며 나사로 진입하고 같은 방식으로 빠져나옵니다 – 진입 지점에 자국이 없습니다.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "마지막 회전 후 공구는 중심으로 곧장 가는 대신 원호를 그리며 벽에서 벗어납니다 – 벽에 자국이 없습니다.",
+ "Helix-Rampendurchmesser": "헬리컬 램프 지름",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "칩 브레이킹 탭핑 사이클, 오른나사",
+ "Zyklus Gewindebohren mit Spanbruch links": "칩 브레이킹 탭핑 사이클, 왼나사",
+ "Zyklus Rückwärtssenken": "후면 보링 사이클",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: 컨트롤러 사이클 없는 후면 보링 – 이동으로 출력되었습니다. 이때 스핀들은 정지하고 방향이 정렬되어 있어야 합니다. 확인 없이 실행하지 마십시오!"
+}

@@ -1,0 +1,6 @@
+{
+ "Durchgangsüberlappung": "Solapamiento de pasadas",
+ "Kleinster Umlauf": "Bucle mínimo",
+ "Umläufe, die kleiner sind als dieses Maß (Bahn der Werkzeugmitte), werden weggelassen – zum Beispiel kleine Bohrungen.": "Los bucles menores que esta medida (trayectoria del centro de la herramienta) se omiten, por ejemplo los agujeros pequeños.",
+ "Reihenfolge der Bahnen umkehren": "Invertir el orden de las trayectorias"
+}

@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "Talaş kırmalı kılavuz çekme",
+ "Rückwärtssenken": "Geriye havşa açma",
+ "Gleichen Durchmesser wählen": "Aynı çapı seç",
+ "Rohteilversatz": "Ham parça kayması",
+ "Übergangstyp": "Geçiş türü",
+ "Glatt (Halbkreis)": "Yumuşak (yarım daire)",
+ "Senktiefe von unten": "Alttan havşa derinliği",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "Havşa alt tarafta: takım, iş mili durmuş ve yönlendirilmiş, kesici kenar duvardan uzaklaştırılmış halde delikten geçer, parçanın altında merkeze gelir ve yukarı doğru keser. NC programında “Delme çevrimleri” ile G87 olarak; bu çevrim olmadan yalnızca hareketler çıkar – o zaman kontrol etmeden çalıştırmayın.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "Ölçüsündeki daire duvarın kendisi üzerinde programlanır, kontrol takım yarıçapıyla telafi eder (G41/G42 veya RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "Yay üzerinde giriş ve çıkış",
+ "Ausfahrt im Bogen": "Yay üzerinde çıkış",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "İç dişlerde freze merkezden yarım daire üzerinde dişe girer ve aynı şekilde çıkar – giriş noktasında iz kalmaz.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "Son turdan sonra takım duvarı merkeze doğrudan gitmek yerine yay üzerinde terk eder – duvarda iz kalmaz.",
+ "Helix-Rampendurchmesser": "Helisel rampa çapı",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "Talaş kırmalı kılavuz çekme çevrimi, sağ",
+ "Zyklus Gewindebohren mit Spanbruch links": "Talaş kırmalı kılavuz çekme çevrimi, sol",
+ "Zyklus Rückwärtssenken": "Geriye havşa açma çevrimi",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: kontrolün çevrimi olmadan geriye havşa açma – hareketler olarak çıkarıldı. İş mili bunun için durmuş ve yönlendirilmiş olmalı: kontrol etmeden çalıştırmayın!"
+}

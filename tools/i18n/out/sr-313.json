@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "Nisu pronađena strma područja – proverite granični ugao",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "Nisu pronađena ravna područja – proverite granični ugao",
+ "Keine Flächen zum Schlichten": "Nema površina za završnu obradu",
+ "Bereiche": "Područja",
+ "Bereiche bearbeiten": "Područja za obradu",
+ "Nur steile Bereiche": "Samo strma područja",
+ "Nur flache Bereiche": "Samo ravna područja",
+ "Überlappung": "Preklapanje",
+ "Steile Bereiche zuerst": "Prvo strma područja",
+ "Flache Bereiche zuerst": "Prvo ravna područja",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Površine strmije od graničnog ugla (mereno od horizontale) obrađuju se po slojnicama, ostale ravnim prolazima. Sa preklapanjem oba područja zalaze jedno u drugo – na granici tada ne ostaje stepenik.",
+ "Steile Durchgänge": "Strmi prolazi",
+ "Flache Durchgänge": "Ravni prolazi",
+ "Art der Bahnen": "Vrsta prolaza",
+ "Spitzenhöhe (flach)": "Visina grebena (ravno)",
+ "Horizontaler Ein-/Ausfahrradius": "Horizontalni radijus ulaza/izlaza",
+ "Vertikaler Ein-/Ausfahrradius": "Vertikalni radijus ulaza/izlaza",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Svaki rez počinje i završava na četvrtini kruga kroz već očišćeno područje, umesto sa lomom. Sa vertikalnim radijusom alat se dodatno podiže i put do sledećeg reza prelazi na toj visini iznad dna. Gde nema mesta za luk, ostaje ravan prelaz."
+}

@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "Mecanizar zonas planas",
+ "Spitzenhöhe": "Altura de cresta",
+ "Bahnabstand gilt": "Se aplica el paso lateral",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "Con esta herramienta resulta un paso lateral de {0} mm; sustituye al introducido.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "La altura de cresta solo se aplica a fresas de punta esférica y fresas con radio de esquina (y debe ser menor que ese radio); aquí se aplica el paso lateral.",
+ "Von außen nach innen": "De fuera hacia dentro"
+}

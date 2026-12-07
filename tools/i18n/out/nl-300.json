@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Gereedschap vervangen",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Gereedschap vervangen: in alle bewerkingen van een opspanning of van het hele document een gereedschap door een ander vervangen",
+ "Werkzeug ersetzen …": "Gereedschap vervangen …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Handmatige houdbruggen: klik op punten op de contour – daar blijft een houdbrug staan.",
+ "Haltesteg-Form": "Vorm van houdbrug",
+ "Dreieckig": "Driehoekig",
+ "Haltesteg-Positionierung": "Positionering van houdbruggen",
+ "Anzahl der Haltestege": "Aantal houdbruggen",
+ "Nach Abstand": "Op afstand",
+ "Nur von Hand gesetzte": "Alleen handmatig geplaatste",
+ "Haltesteg-Abstand": "Afstand tussen houdbruggen",
+ "Haltestege von Hand": "Handmatige houdbruggen",
+ "Ersetzen": "Vervangen",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Gereedschap vervangen in {0} bewerking(en).",
+ "Durch": "Door",
+ "Schnittdaten des neuen Werkzeugs": "Snijgegevens van het nieuwe gereedschap",
+ "Betrifft {0} Operation(en): {1}": "Betreft {0} bewerking(en): {1}",
+ "Keine Operation mit diesem Werkzeug.": "Geen bewerking met dit gereedschap.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Zonder vinkje behouden de bewerkingen hun eigen toerentallen en voedingen. De gereedschapsbanen worden met het nieuwe gereedschap opnieuw berekend."
+}

@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "Нарезание резьбы метчиком с дроблением стружки",
+ "Rückwärtssenken": "Обратное зенкование",
+ "Gleichen Durchmesser wählen": "Выбрать тот же диаметр",
+ "Rohteilversatz": "Смещение заготовки",
+ "Übergangstyp": "Тип перехода",
+ "Glatt (Halbkreis)": "Плавный (полукруг)",
+ "Senktiefe von unten": "Глубина зенкования снизу",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "Зенковка расположена на нижней стороне: инструмент проходит через отверстие с остановленным, ориентированным шпинделем и отведённой от стенки режущей кромкой, встаёт по центру под деталью и режет вверх. С «Циклы сверления» в управляющей программе как G87; без этого цикла выводятся только перемещения – тогда не запускать без проверки.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "Окружность по размеру программируется на самой стенке, система управления корректирует на радиус инструмента (G41/G42 или RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "Подвод и отвод по дуге",
+ "Ausfahrt im Bogen": "Отвод по дуге",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "При внутренней резьбе фреза входит в резьбу по полукругу из центра и так же выходит – без следа в месте входа.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "После последнего оборота инструмент покидает стенку по дуге, а не прямо к центру – без следа на стенке.",
+ "Helix-Rampendurchmesser": "Диаметр винтового въезда",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "Цикл нарезания резьбы с дроблением стружки, правая",
+ "Zyklus Gewindebohren mit Spanbruch links": "Цикл нарезания резьбы с дроблением стружки, левая",
+ "Zyklus Rückwärtssenken": "Цикл обратного зенкования",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: обратное зенкование без цикла системы управления – выведено как перемещения. Шпиндель при этом должен стоять и быть ориентирован: не запускать без проверки!"
+}

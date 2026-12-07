@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Pohjapinta",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "Työkalu ei mene syvemmälle kuin nämä pinnat (plus aksiaalinen etäisyys) – myös kaltevilla tai kaarevilla pohjilla.",
+ "Deckenfläche": "Kattopinta",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "Raakajyrsinnässä ei jyrsitä mitään, mikä on näillä pinnoilla tai niiden yläpuolella – raivaus alkaa vasta niiden alapuolelta.",
+ "Feinzustellung": "Hienosyöttö",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Jokaisen tason jälkeen kaltevien seinien portaat poistetaan: yksi kierros seinää pitkin jokaisella välissä olevalla hienotasolla, alhaalta ylös.",
+ "Schlichtdurchgang am Umriss": "Viimeistelykierros ääriviivalla",
+ "Übermaß für die Erkennung": "Ylimitta tunnistukseen",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "Taite mitataan tällä määrällä leveämmältä jaksolta – näin löytyvät myös työkalua hieman suuremmat kuvut ja pyöristykset.",
+ "Scharfe Außenecken": "Terävät ulkokulmat",
+ "Dünnwand-Modus": "Ohutseinätila",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "Ohuen seinän molemmat puolet jyrsitään vuorotellen, puolen syötön siirrolla – ulkopuolella materiaalin ympärillä tasoilla, sen aukoissa aina puoli porrasta ylempänä.",
+ "Als Spirale verbinden": "Yhdistä spiraaliksi",
+ "Glättungsabweichung": "Tasoituspoikkeama",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spiraali: pinnan renkaat siirtyvät toisiinsa ilman porrasta (vain missä jokainen porras koostuu yhdestä renkaasta). Tasoituspoikkeama: sisärenkaat pyöristetään kulmissa tällä säteellä."
+}

@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Pozice předvrtání: klikněte na střed předvrtaných děr – tam nástroj zapichuje.",
+ "Vorbohrpositionen": "Pozice předvrtání",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "Do předvrtaných děr nástroj zapichuje přímo a odtud najíždí na dráhu. Pokud dráha nedosáhne díry přímou cestou, platí tam nastavení najetí do materiálu.",
+ "Bahn stutzen": "Zkrátit dráhu",
+ "Nur Bahnen ab Z": "Jen dráhy od Z",
+ "Nur Bahnen bis Z": "Jen dráhy do Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Z vypočtené dráhy zůstanou jen řezné pohyby mezi těmito výškami (měřeno v setupu). Kde se něco vynechá, nástroj vyjede, přejede dál a znovu zapíchne zapichovacím posuvem – tam už nesmí zůstat materiál.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Zkrátit dráhu: z dráhy zvolené operace ponechat jen část mezi dvěma výškami",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Nejprve zvolte operaci, jejíž dráhu chcete zkrátit.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Tato operace nemá dráhu, kterou lze zkrátit.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Složka (prázdné = vyjmout ze složky):",
+ "Name des Ordners:": "Název složky:",
+ "Alle aktivieren": "Aktivovat vše",
+ "Alle deaktivieren": "Deaktivovat vše",
+ "Ordner auflösen": "Rozpustit složku",
+ "Bahn stutzen …": "Zkrátit dráhu …",
+ "Ordner ändern …": "Změnit složku …",
+ "In Ordner legen …": "Vložit do složky …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Zkrátit dráhu: mezi těmito výškami není žádná dráha",
+ "Unten offen": "Dole otevřeno",
+ "Oben offen": "Nahoře otevřeno"
+}

@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "עיבוד אזורים שטוחים",
+ "Spitzenhöhe": "גובה שן (Cusp)",
+ "Bahnabstand gilt": "מרווח המסלולים תקף",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "עם כלי זה מתקבל מרווח מסלולים של {0} מ\"מ – הוא מחליף את הערך שהוזן.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "גובה השן חל רק על כרסומי כדור ועל כרסומים עם רדיוס פינה (והוא חייב להיות קטן מהרדיוס הזה) – כאן תקף מרווח המסלולים.",
+ "Von außen nach innen": "מבחוץ פנימה"
+}

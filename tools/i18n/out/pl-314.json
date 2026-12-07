@@ -1,0 +1,6 @@
+{
+ "Starterweiterung": "Wydłużenie startu",
+ "Enderweiterung": "Wydłużenie końca",
+ "Durchgänge, die an der Bearbeitungsbegrenzung enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "Przejścia kończące się na granicy obróbki są przedłużane prosto o tę wartość – dopóki narzędzie ma tam wolną przestrzeń. Zamknięte pętle pozostają bez zmian.",
+ "Oben zuerst": "Najpierw góra"
+}

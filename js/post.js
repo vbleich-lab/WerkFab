@@ -40,7 +40,7 @@ export const SECTIONS = [
   ['approach', 'Anfahren an die Kontur (Radiuskorrektur an der Steuerung)'], ['depart', 'Abfahren von der Kontur'],
   ['dwell', 'Verweilzeit'],
   ['cycleDrill', 'Zyklus Bohren'], ['cycleDwell', 'Zyklus Bohren mit Verweilzeit'], ['cyclePeck', 'Zyklus Tieflochbohren'], ['cycleChip', 'Zyklus Spanbruch'],
-  ['cycleTap', 'Zyklus Gewindebohren rechts'], ['cycleTapLeft', 'Zyklus Gewindebohren links'], ['cycleReam', 'Zyklus Reiben'], ['cycleBore', 'Zyklus Ausdrehen'],
+  ['cycleTap', 'Zyklus Gewindebohren rechts'], ['cycleTapLeft', 'Zyklus Gewindebohren links'], ['cycleReam', 'Zyklus Reiben'], ['cycleBore', 'Zyklus Ausdrehen'], ['cycleBoreDwell', 'Zyklus Ausdrehen mit Verweilen'], ['cycleFineBore', 'Zyklus Feinbohren mit Abheben'], ['cycleTapBreak', 'Zyklus Gewindebohren mit Spanbruch rechts'], ['cycleTapBreakLeft', 'Zyklus Gewindebohren mit Spanbruch links'], ['cycleBackBore', 'Zyklus Rückwärtssenken'],
   ['cyclePoint', 'Zyklus: weitere Bohrposition'], ['cyclePatternCircle', 'Bohrbild Lochkreis (statt einzelner Positionen)'], ['cyclePatternGrid', 'Bohrbild Raster / Lochreihe'], ['cycleEnd', 'Zyklus beenden'],
   ['threadMove', 'Drehen: Gewindeschnitt'],
   ['cycleTurnRough', 'Drehen: Schruppzyklus ({contour} = Konturzeilen)'], ['cycleTurnFinish', 'Drehen: Schlichtzyklus (Kontur des Schruppzyklus)'], ['contourFirst', 'Drehen: Vorsatz erste Konturzeile'], ['contourLast', 'Drehen: Vorsatz letzte Konturzeile'],
@@ -51,7 +51,7 @@ export const SECTIONS = [
   ['yOn', 'Drehen: Y-Achse ein (Ebene X/Y; hier auch die C-Klemmung der Maschine eintragen)'], ['yOff', 'Drehen: Y-Achse aus'],
   ['probeZ', 'Antasten: Z-Fläche'], ['probeBore', 'Antasten: Bohrung'], ['probeBoss', 'Antasten: Zapfen'], ['probeRectOut', 'Antasten: Rechteck außen'], ['probeRectIn', 'Antasten: Rechtecktasche innen'],
 ];
-export const CYCLE_KEYS = { drill: 'cycleDrill', dwell: 'cycleDwell', peck: 'cyclePeck', chip: 'cycleChip', tap: 'cycleTap', tapLeft: 'cycleTapLeft', ream: 'cycleReam', bore: 'cycleBore' };
+export const CYCLE_KEYS = { drill: 'cycleDrill', dwell: 'cycleDwell', peck: 'cyclePeck', chip: 'cycleChip', tap: 'cycleTap', tapLeft: 'cycleTapLeft', ream: 'cycleReam', bore: 'cycleBore', boredwell: 'cycleBoreDwell', finebore: 'cycleFineBore', tapbreak: 'cycleTapBreak', tapbreakLeft: 'cycleTapBreakLeft', backbore: 'cycleBackBore' };
 
 // tool list at the program start (post property "Werkzeugliste ausgeben"); {zmin} = deepest Z of the tool
 const TOOL_LIST = { toolListHead: '# Werkzeuge:', toolListLine: '# T{t} D{tooldia} {toolname} Zmin {zmin}' };
@@ -76,6 +76,11 @@ const G8X = {
   cycleTapLeft: 'G98 G74{X!}{Y!} Z{zbottom} R{rplane} F{f}',
   cycleReam: 'G98 G85{X!}{Y!} Z{zbottom} R{rplane} F{f}',
   cycleBore: 'G98 G86{X!}{Y!} Z{zbottom} R{rplane} F{f}',
+  cycleBoreDwell: 'G98 G89{X!}{Y!} Z{zbottom} R{rplane} P{dwellms} F{f}',
+  cycleFineBore: 'G98 G76{X!}{Y!} Z{zbottom} R{rplane} Q{shift} P{dwellms} F{f}',
+  cycleTapBreak: 'G98 G84{X!}{Y!} Z{zbottom} R{rplane} Q{peck} F{f}',
+  cycleTapBreakLeft: 'G98 G74{X!}{Y!} Z{zbottom} R{rplane} Q{peck} F{f}',
+  cycleBackBore: 'G98 G87{X!}{Y!} Z{zback} R{zbottom} Q{shift} P{dwellms} F{f}',
 };
 const HEADER_INFO = '# WerkFab - {project}\n# Erstellt {date}\n# Rohteil X{stockx} Y{stocky} Z{stockz}\n# {setup}: {orientation}, Nullpunkt {origin}{comment}';
 
@@ -1258,7 +1263,7 @@ export function runPost(def, project, gen, opts = {}) {
 
     // parametric feeds: one Q parameter per feed of the operation
     W.qfeed = null;
-    const willCycle = op.type === 'drill' && r.cycle && (P.cycles ?? def.useDrillCycle) && (def[CYCLE_KEYS[r.cycle.type === 'tap' && r.cycle.left ? 'tapLeft' : r.cycle.type || 'drill']] || def.drillCycle);
+    const willCycle = op.type === 'drill' && r.cycle && (P.cycles ?? def.useDrillCycle) && (def[CYCLE_KEYS[['tap', 'tapbreak'].includes(r.cycle.type) && r.cycle.left ? r.cycle.type + 'Left' : r.cycle.type || 'drill']] || def.drillCycle);
     if (hh && P.parametricFeed && !willCycle) {
       const feeds = [...new Set(r.moves.filter(m => m.t !== 'r' && !m.dwell && m.f).map(m => Math.round(feedOf(m.f))))].sort((a, b) => a - b);
       if (feeds.length) {
@@ -1268,7 +1273,7 @@ export function runPost(def, project, gen, opts = {}) {
     }
 
     const c = op.type === 'drill' ? r.cycle : null;
-    const ctype = c ? (c.type === 'tap' && c.left ? 'tapLeft' : c.type || 'drill') : null;
+    const ctype = c ? (['tap', 'tapbreak'].includes(c.type) && c.left ? c.type + 'Left' : c.type || 'drill') : null;
     const cycleTpl = c && (def[CYCLE_KEYS[ctype]] || (['drill', 'dwell', 'peck'].includes(ctype) ? def.drillCycle : ''));
     const pointTpl = def.cyclePoint || def.drillPoint;
     let done = false;
@@ -1278,11 +1283,11 @@ export function runPost(def, project, gen, opts = {}) {
       const cv = {
         ...tv, ztop: c.top - o.z, zbottom: c.bottom - o.z, rplane: (c.clear ?? clear) - o.z, depth, f: feedOf(c.feed), dfeed: feedOf(c.feed),
         peck: c.peck > 0 ? c.peck : Math.abs(depth), zfirst: c.top - o.z - (c.peck > 0 ? c.peck : Math.abs(depth)),
-        dwell: c.dwell || 0, dwellms: String(Math.round((c.dwell || 0) * 1000)), pitch: c.pitch || 0, pitchsigned: (c.left ? -1 : 1) * (c.pitch || 0),
+        shift: c.shift || 0.2, zback: (c.back ?? c.bottom) - o.z, dwell: c.dwell || 0, dwellms: String(Math.round((c.dwell || 0) * 1000)), pitch: c.pitch || 0, pitchsigned: (c.left ? -1 : 1) * (c.pitch || 0),
         sdis: Math.max(0.5, clear - c.top), q200: Math.max(0.5, clear - c.top), dtop: c.top - o.z, q204: safe - c.top, vari: c.type === 'chip' ? '0' : '1',
       };
       const pos = ([x, y]) => ({ x: x - o.x, y: y - o.y, z: c.top - o.z, f: null, arc: true });
-      const leftTap = ctype === 'tapLeft' && /\bG74\b/.test(cycleTpl);
+      const leftTap = (ctype === 'tapLeft' || ctype === 'tapbreakLeft') && /\bG74\b/.test(cycleTpl);
       if (leftTap) W.expand(`M5\nS${tv.rpm} M4`);
       // bolt circles / grids as the control's pattern cycles (they call the cycle defined just before at each
       // hole); single holes first with the point template, so M99 surely calls the drilling cycle
@@ -1479,7 +1484,8 @@ export function runPost(def, project, gen, opts = {}) {
       }
     }
     if (!done) {
-      if (c && c.type === 'tap') warnings.push(`${op.name}: Steuerung/Postprozessor ohne Gewindebohrzyklus – als Vorschubbewegung ausgegeben (nur mit Ausgleichsfutter!)`);
+      if (c && c.type === 'backbore') warnings.push(`${op.name}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!`);
+      if (c && (c.type === 'tap' || c.type === 'tapbreak')) warnings.push(`${op.name}: Steuerung/Postprozessor ohne Gewindebohrzyklus – als Vorschubbewegung ausgegeben (nur mit Ausgleichsfutter!)`);
       // arc fitting follows the tolerance of the operation ("Toleranz")
       const tolA = Math.min(0.05, Math.max(0.001, (+op.tolerance || 0.01) / 2));
       // helices only where the post can write them (helix template, or an arc template with Z)

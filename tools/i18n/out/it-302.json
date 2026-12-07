@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Alesatura con sosta (avanzamento di ritorno)",
+ "Feinbohren mit Abheben": "Alesatura di finitura con spostamento",
+ "Durchbruch (langsamer Austritt)": "Sfondamento (uscita lenta)",
+ "Abheben von der Wand": "Distacco dalla parete",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "Con «Cicli di foratura» nel programma NC come G76: il mandrino si arresta in basso orientato, il tagliente si stacca dalla parete ed esce in rapido. Senza cicli di foratura e sui controlli privi di questo ciclo, l'utensile torna indietro senza distacco.",
+ "Strecke vor dem Austritt": "Percorso prima dell'uscita",
+ "Vorschub beim Austritt": "Avanzamento all'uscita",
+ "Zyklus Ausdrehen mit Verweilen": "Ciclo di alesatura con sosta",
+ "Zyklus Feinbohren mit Abheben": "Ciclo di alesatura di finitura con spostamento"
+}

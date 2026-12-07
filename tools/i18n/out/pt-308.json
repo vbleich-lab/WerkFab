@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "A compensação aplica-se à última hélice, a que deixa a medida final.",
+ "Aufwärts-/Abwärtsfräsen": "Fresagem ascendente/descendente",
+ "Beides": "Ambas",
+ "Nur aufwärts": "Só ascendente",
+ "Nur abwärts": "Só descendente",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "Cada trajetória é dividida nos seus pontos altos e baixos; os troços são fresados um a um na direção escolhida e a ferramenta recua entre eles.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "Com compensação no comando ou compensação de desgaste, a rosca só está disponível como trajetória",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "Com compensação no comando ou compensação de desgaste, a furação helicoidal só está disponível como trajetória"
+}

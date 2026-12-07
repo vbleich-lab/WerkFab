@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Pozycje nawiercenia: kliknij środek nawierconych otworów – tam narzędzie wchodzi.",
+ "Vorbohrpositionen": "Pozycje nawiercenia",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "W nawierconych otworach narzędzie wchodzi prosto i stamtąd przechodzi na ścieżkę. Jeśli ścieżka nie dociera do otworu po prostej, obowiązują tam ustawienia wejścia w materiał.",
+ "Bahn stutzen": "Przytnij ścieżkę",
+ "Nur Bahnen ab Z": "Tylko ścieżki od Z",
+ "Nur Bahnen bis Z": "Tylko ścieżki do Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Z obliczonej ścieżki zostają tylko ruchy skrawania między tymi wysokościami (mierzonymi w setupie). Tam, gdzie coś odpada, narzędzie unosi się, przejeżdża dalej i wchodzi ponownie z posuwem wejścia – tam nie może już zostać materiał.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Przytnij ścieżkę: ze ścieżki wybranej operacji zachowaj tylko część między dwiema wysokościami",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Najpierw wybierz operację, której ścieżka ma być przycięta.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Ta operacja nie ma ścieżki, którą można przyciąć.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Folder (puste = wyjmij z folderu):",
+ "Name des Ordners:": "Nazwa folderu:",
+ "Alle aktivieren": "Włącz wszystkie",
+ "Alle deaktivieren": "Wyłącz wszystkie",
+ "Ordner auflösen": "Rozwiąż folder",
+ "Bahn stutzen …": "Przytnij ścieżkę …",
+ "Ordner ändern …": "Zmień folder …",
+ "In Ordner legen …": "Umieść w folderze …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Przytnij ścieżkę: między tymi wysokościami nie ma ścieżki",
+ "Unten offen": "Otwarte od dołu",
+ "Oben offen": "Otwarte od góry"
+}

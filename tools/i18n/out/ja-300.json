@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "工具を置換",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "工具を置換：セットアップまたはドキュメント全体のすべてのオペレーションで、ある工具を別の工具に入れ替えます",
+ "Werkzeug ersetzen …": "工具を置換 …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "手動タブ：輪郭上の点をクリックすると、その位置にタブが残ります。",
+ "Haltesteg-Form": "タブの形状",
+ "Dreieckig": "三角形",
+ "Haltesteg-Positionierung": "タブの配置",
+ "Anzahl der Haltestege": "タブの数",
+ "Nach Abstand": "間隔で指定",
+ "Nur von Hand gesetzte": "手動で配置したもののみ",
+ "Haltesteg-Abstand": "タブの間隔",
+ "Haltestege von Hand": "手動タブ",
+ "Ersetzen": "置換",
+ "Werkzeug in {0} Operation(en) ersetzt.": "{0} 件のオペレーションで工具を置換しました。",
+ "Durch": "置換後",
+ "Schnittdaten des neuen Werkzeugs": "新しい工具の切削データ",
+ "Betrifft {0} Operation(en): {1}": "{0} 件のオペレーションが対象：{1}",
+ "Keine Operation mit diesem Werkzeug.": "この工具を使うオペレーションはありません。",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "チェックを外すと、各オペレーションは独自の主軸回転数と送り速度を保持します。パスは新しい工具で再計算されます。"
+}

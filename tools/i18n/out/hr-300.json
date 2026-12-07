@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Zamijeni alat",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Zamijeni alat: zamijeni jedan alat drugim u svim operacijama jednog setupa ili cijelog dokumenta",
+ "Werkzeug ersetzen …": "Zamijeni alat …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Ručni mostići: kliknite točke na konturi – tamo ostaje pridržni mostić.",
+ "Haltesteg-Form": "Oblik mostića",
+ "Dreieckig": "Trokutast",
+ "Haltesteg-Positionierung": "Položaj mostića",
+ "Anzahl der Haltestege": "Broj mostića",
+ "Nach Abstand": "Prema razmaku",
+ "Nur von Hand gesetzte": "Samo ručno postavljeni",
+ "Haltesteg-Abstand": "Razmak mostića",
+ "Haltestege von Hand": "Ručni mostići",
+ "Ersetzen": "Zamijeni",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Alat zamijenjen u {0} operacija.",
+ "Durch": "Zamjena",
+ "Schnittdaten des neuen Werkzeugs": "Podaci rezanja novog alata",
+ "Betrifft {0} Operation(en): {1}": "Odnosi se na operacije ({0}): {1}",
+ "Keine Operation mit diesem Werkzeug.": "Nijedna operacija ne koristi ovaj alat.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Bez kvačice operacije zadržavaju vlastite brojeve okretaja i posmake. Putanje se ponovno izračunavaju s novim alatom."
+}

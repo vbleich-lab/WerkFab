@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Muka dasar",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "Alat tidak turun lebih dalam daripada muka-muka ini (tambah jarak paksi) – juga pada dasar yang condong atau melengkung.",
+ "Deckenfläche": "Muka siling",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "Semasa pemesinan kasar tiada apa dipotong yang terletak pada atau di atas muka ini – pembersihan bermula hanya di bawahnya.",
+ "Feinzustellung": "Langkah turun halus",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Selepas setiap aras, anak tangga pada dinding condong dibuang: satu laluan sepanjang dinding pada setiap aras halus di antaranya, dari bawah ke atas.",
+ "Schlichtdurchgang am Umriss": "Laluan kemasan pada kontur",
+ "Übermaß für die Erkennung": "Lebihan untuk pengesanan",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "Lekukan diukur pada rentang yang lebih lebar sebanyak ini – maka fillet yang sedikit lebih besar daripada alat turut ditemui.",
+ "Scharfe Außenecken": "Sudut luar tajam",
+ "Dünnwand-Modus": "Mod dinding nipis",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "Kedua-dua sisi dinding nipis dipotong secara bergilir, dianjak setengah langkah turun – di luar sekeliling bahan pada aras, dalam bukaannya setiap kali setengah anak tangga lebih tinggi.",
+ "Als Spirale verbinden": "Sambung sebagai lingkaran",
+ "Glättungsabweichung": "Sisihan pelicinan",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Lingkaran: gelang sesuatu muka bersambung antara satu sama lain tanpa anak tangga (hanya jika setiap peringkat terdiri daripada satu gelang). Sisihan pelicinan: gelang dalam dibulatkan pada sudutnya dengan jejari ini."
+}

@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "工具は下穴にまっすぐ進入し、そこから荒取りを行います。範囲内に穴がない場合は、ヘリカル進入を使用します。",
+ "Spanausdünnung": "切りくずの薄化",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "ステップオーバーが直径の半分未満の場合、切りくずは1刃あたりの送りよりも薄くなります。切りくず厚さを保つため、パスの送りを引き上げます(最大3倍まで)。",
+ "Tieflochbohren mit Einlippenbohrer": "片刃ドリルによる深穴加工",
+ "Tiefe der Pilotbohrung": "パイロット穴の深さ",
+ "Vorschub in der Pilotbohrung": "パイロット穴での送り",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "片刃ドリルは、案内となるパイロット穴にゆっくり進入し、その後フル送りで深さまで穴あけを行い、送りをかけたまま引き抜きます。NCプログラムでは動作として出力されます。進入・退出時の主軸回転数とクーラント圧は機械側で設定してください。"
+}

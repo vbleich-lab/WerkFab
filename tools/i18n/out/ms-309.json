@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "Alat menyelam terus ke dalam lubang yang telah digerudi awal dan membuang bahan dari situ. Jika tiada lubang dalam kawasan, kemasukan heliks digunakan.",
+ "Spanausdünnung": "Penipisan serpihan",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "Dengan langkah sisi kurang daripada separuh diameter, serpihan menjadi lebih nipis daripada suapan per gigi. Suapan laluan dinaikkan sehingga ketebalan serpihan kekal (paling banyak tiga kali ganda).",
+ "Tieflochbohren mit Einlippenbohrer": "Penggerudian lubang dalam dengan gerudi satu bibir",
+ "Tiefe der Pilotbohrung": "Kedalaman lubang perintis",
+ "Vorschub in der Pilotbohrung": "Suapan dalam lubang perintis",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "Gerudi satu bibir bergerak perlahan masuk ke dalam lubang perintis yang memandunya, kemudian menggerudi hingga kedalaman dengan suapan penuh dan keluar semula dengan suapan. Dalam atur cara NC ditulis sebagai pergerakan; tetapkan kelajuan gelendong dan tekanan penyejuk untuk masuk dan keluar pada mesin."
+}

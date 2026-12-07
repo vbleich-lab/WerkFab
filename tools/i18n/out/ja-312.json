@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "平坦部を加工",
+ "Spitzenhöhe": "カスプ高さ",
+ "Bahnabstand gilt": "ピッチを適用",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "この工具では {0} mm のピッチになります – 入力済みの値は置き換えられます。",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "カスプ高さはボールエンドミルとコーナー半径付きのエンドミルにのみ適用されます(この半径より小さい値が必要です) – ここではピッチが適用されます。",
+ "Von außen nach innen": "外側から内側へ"
+}

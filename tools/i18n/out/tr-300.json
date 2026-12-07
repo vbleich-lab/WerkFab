@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Takımı değiştir",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Takımı değiştir: bir kurulumun veya tüm belgenin bütün operasyonlarında bir takımı başka bir takımla değiştirin",
+ "Werkzeug ersetzen …": "Takımı değiştir …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Elle tutma köprüleri: kontur üzerindeki noktalara tıklayın – orada bir tutma köprüsü kalır.",
+ "Haltesteg-Form": "Tutma köprüsü şekli",
+ "Dreieckig": "Üçgen",
+ "Haltesteg-Positionierung": "Tutma köprüsü konumlandırma",
+ "Anzahl der Haltestege": "Tutma köprüsü sayısı",
+ "Nach Abstand": "Mesafeye göre",
+ "Nur von Hand gesetzte": "Yalnızca elle yerleştirilenler",
+ "Haltesteg-Abstand": "Tutma köprüsü aralığı",
+ "Haltestege von Hand": "Elle tutma köprüleri",
+ "Ersetzen": "Değiştir",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Takım {0} operasyonda değiştirildi.",
+ "Durch": "Yeni takım",
+ "Schnittdaten des neuen Werkzeugs": "Yeni takımın kesme verileri",
+ "Betrifft {0} Operation(en): {1}": "{0} operasyonu etkiler: {1}",
+ "Keine Operation mit diesem Werkzeug.": "Bu takımı kullanan operasyon yok.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "İşaret olmadan operasyonlar kendi devir ve ilerleme değerlerini korur. Takım yolları yeni takımla yeniden hesaplanır."
+}

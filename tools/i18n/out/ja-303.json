@@ -1,0 +1,9 @@
+{
+ "Mehrgängige Gewinde gibt es nur als Bahn": "多条ねじはツールパスとしてのみ作成できます",
+ "Schlichtdurchgänge": "仕上げパス",
+ "Nur auf der Endtiefe": "最終深さのみ",
+ "Das Ausräumen lässt an den Wänden die Schlichtzustellung je Durchgang stehen; danach fährt das Werkzeug die Wände und Inseln ab. Ein- und Ausfahrt dafür stehen unter „Verknüpfung“.": "荒取りでは、壁面にパスごとの仕上げ用ステップオーバー分が残ります。その後、工具が壁面とアイランドに沿って移動します。そのためのアプローチとリトラクトは「リンク」にあります。",
+ "Anzahl der Gänge": "条数",
+ "Verlängerung offener Kurven": "開いた曲線の延長",
+ "Das Werkzeug läuft um seinen Radius (plus radiales Aufmaß) neben der Kurve – links oder rechts, in ihrer Richtung gesehen.": "工具は曲線の進行方向に対して左または右に、工具半径(半径方向の取り代を加えた値)だけ離れて沿って移動します。"
+}

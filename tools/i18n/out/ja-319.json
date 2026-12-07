@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "底面",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "工具は、これらの面(軸方向の逃げを加えた位置)より深くは入りません。傾斜面や曲面の底でも同様です。",
+ "Deckenfläche": "天井面",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "荒加工では、これらの面上またはそれより上にあるものは削りません。除去はその下から始まります。",
+ "Feinzustellung": "精密ステップダウン",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "各層のあと、傾斜壁の段差を取り除きます。間にある各精密層で壁に沿って1パスずつ、下から上へ加工します。",
+ "Schlichtdurchgang am Umriss": "輪郭の仕上げパス",
+ "Übermaß für die Erkennung": "検出用の余裕",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "折れ目は、この量だけ広い範囲で測定します。これにより、工具よりやや大きいフィレットも検出されます。",
+ "Scharfe Außenecken": "鋭い外角",
+ "Dünnwand-Modus": "薄肉モード",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "薄い壁の両側を、ステップダウンの半分ずらして交互に加工します。層では材料の外側を回り、開口部ではそのつど半段高くなります。",
+ "Als Spirale verbinden": "スパイラルで接続",
+ "Glättungsabweichung": "平滑化偏差",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "スパイラル:面のリングが段差なしにつながります(各段が1つのリングだけでできている場合のみ)。平滑化偏差:内側のリングの角をこの半径で丸めます。"
+}

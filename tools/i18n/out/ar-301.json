@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "عمق تغذية متساوٍ",
+ "Bearbeitungsrichtung": "اتجاه التمرير",
+ "Durchgangserweiterung": "تمديد التمرير",
+ "Von der anderen Seite": "من الجهة الأخرى",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "تسير المسارات بزاوية اتجاه التمرير (0° = على امتداد X) وتتجاوز الخامة بمقدار تمديد التمرير. مع التفريز المتوافق أو المعاكس يقطع كل مسار في الاتجاه نفسه، وترتفع الأداة بينها.",
+ "Reihenfolge umkehren": "عكس الترتيب",
+ "Rampensicherheitshöhe": "ارتفاع أمان المنحدر",
+ "Mehrere Durchgänge": "تمريرات متعددة",
+ "Anzahl der Durchgänge": "عدد التمريرات",
+ "Zustellung je Durchgang": "التغذية لكل تمريرة",
+ "Flankendurchmesser-Versatz": "إزاحة قطر الخطوة",
+ "Startwinkel": "زاوية البداية"
+}

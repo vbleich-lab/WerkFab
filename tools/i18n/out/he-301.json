@@ -1,0 +1,14 @@
+{
+ "Gleichmäßige Tiefenzustellung": "העמקה אחידה",
+ "Bearbeitungsrichtung": "כיוון מעבר",
+ "Durchgangserweiterung": "הארכת מעבר",
+ "Von der anderen Seite": "מהצד השני",
+ "Die Bahnen laufen unter dem Winkel der Bearbeitungsrichtung (0° = entlang X) und um die Durchgangserweiterung über das Rohteil hinaus. Mit Gleichlauf oder Gegenlauf schneidet jede Bahn in dieselbe Richtung, dazwischen hebt das Werkzeug ab.": "המסלולים רצים בזווית כיוון המעבר (0° = לאורך X) וחורגים מחומר הגלם בהארכת המעבר. בכרסום עם כיוון הסיבוב או נגדו כל מסלול חותך באותו כיוון, ובין המסלולים הכלי עולה.",
+ "Reihenfolge umkehren": "היפוך הסדר",
+ "Rampensicherheitshöhe": "גובה בטיחות לרמפה",
+ "Mehrere Durchgänge": "מעברים מרובים",
+ "Anzahl der Durchgänge": "מספר המעברים",
+ "Zustellung je Durchgang": "העמקה לכל מעבר",
+ "Flankendurchmesser-Versatz": "היסט קוטר צד",
+ "Startwinkel": "זווית התחלה"
+}

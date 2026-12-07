@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "تجويف مع توقف (تغذية عكسية)",
+ "Feinbohren mit Abheben": "تجويف دقيق مع إزاحة",
+ "Durchbruch (langsamer Austritt)": "اختراق (خروج بطيء)",
+ "Abheben von der Wand": "الإزاحة عن الجدار",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "مع «دورات الحفر» في برنامج NC بصيغة G76: يتوقف المغزل في الأسفل في وضع موجّه، وتنزاح حافة القطع عن الجدار وتنسحب بالحركة السريعة. بدون دورات الحفر وعلى أنظمة التحكم التي لا تتضمن هذه الدورة، تعود الأداة دون إزاحة.",
+ "Strecke vor dem Austritt": "المسافة قبل الخروج",
+ "Vorschub beim Austritt": "معدل التغذية عند الخروج",
+ "Zyklus Ausdrehen mit Verweilen": "دورة التجويف مع توقف",
+ "Zyklus Feinbohren mit Abheben": "دورة التجويف الدقيق مع إزاحة"
+}

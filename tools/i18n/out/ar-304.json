@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "قلاوظة مع كسر الرائش",
+ "Rückwärtssenken": "التجويف الخلفي",
+ "Gleichen Durchmesser wählen": "اختيار نفس القطر",
+ "Rohteilversatz": "إزاحة الخام",
+ "Übergangstyp": "نوع الانتقال",
+ "Glatt (Halbkreis)": "ناعم (نصف دائرة)",
+ "Senktiefe von unten": "عمق التجويف من الأسفل",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "التجويف في الجهة السفلية: تمر الأداة عبر الثقب والمغزل متوقف ومضبوط الاتجاه وحافة القطع مبعدة عن الجدار، ثم تتمركز تحت القطعة وتقطع إلى الأعلى. مع “دورات الحفر” في برنامج NC بصيغة G87؛ وبدون هذه الدورة تُخرَج الحركات فقط – عندها لا تشغّل البرنامج دون فحص.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "تُبرمج الدائرة بالمقاس على الجدار نفسه، وتعوّض وحدة التحكم بنصف قطر الأداة (G41/G42 أو RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "الدخول والخروج بقوس",
+ "Ausfahrt im Bogen": "الخروج بقوس",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "في القلاوظات الداخلية تدخل القاطعة في القلاوظ على نصف دائرة من المركز وتخرج بالطريقة نفسها – دون أثر عند نقطة الدخول.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "بعد الدورة الأخيرة تغادر الأداة الجدار على قوس بدلاً من التوجه مباشرة إلى المركز – دون أثر على الجدار.",
+ "Helix-Rampendurchmesser": "قطر المنحدر الحلزوني",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "دورة قلاوظة مع كسر الرائش، يمين",
+ "Zyklus Gewindebohren mit Spanbruch links": "دورة قلاوظة مع كسر الرائش، يسار",
+ "Zyklus Rückwärtssenken": "دورة التجويف الخلفي",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: التجويف الخلفي بدون دورة في وحدة التحكم – يُخرَج كحركات. يجب أن يكون المغزل متوقفاً ومضبوط الاتجاه: لا تشغّل البرنامج دون فحص!"
+}

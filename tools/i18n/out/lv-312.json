@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "Apstrādāt plakanās zonas",
+ "Spitzenhöhe": "Ķemmes augstums",
+ "Bahnabstand gilt": "Spēkā ir gājienu solis",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "Ar šo instrumentu gājienu solis ir {0} mm – tas aizstāj ievadīto.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "Ķemmes augstums attiecas tikai uz lodveida frēzēm un frēzēm ar stūra rādiusu (un tam jābūt mazākam par šo rādiusu) – šeit ir spēkā gājienu solis.",
+ "Von außen nach innen": "No ārpuses uz iekšpusi"
+}

@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "급경사 영역을 찾을 수 없습니다 – 경계 각도를 확인하세요",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "평탄 영역을 찾을 수 없습니다 – 경계 각도를 확인하세요",
+ "Keine Flächen zum Schlichten": "정삭할 면이 없습니다",
+ "Bereiche": "영역",
+ "Bereiche bearbeiten": "가공할 영역",
+ "Nur steile Bereiche": "급경사 영역만",
+ "Nur flache Bereiche": "평탄 영역만",
+ "Überlappung": "오버랩",
+ "Steile Bereiche zuerst": "급경사 영역 먼저",
+ "Flache Bereiche zuerst": "평탄 영역 먼저",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "경계 각도(수평 기준)보다 가파른 면은 등고선 가공으로, 나머지는 평면 패스로 가공합니다. 오버랩을 지정하면 두 영역이 서로 그만큼 겹쳐 경계에 단차가 남지 않습니다.",
+ "Steile Durchgänge": "급경사 패스",
+ "Flache Durchgänge": "평탄 패스",
+ "Art der Bahnen": "패스 종류",
+ "Spitzenhöhe (flach)": "커습 높이(평탄)",
+ "Horizontaler Ein-/Ausfahrradius": "수평 진입/진출 반경",
+ "Vertikaler Ein-/Ausfahrradius": "수직 진입/진출 반경",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "각 절삭은 모서리 대신 이미 가공된 영역을 지나는 사분원에서 시작하고 끝납니다. 수직 반경을 지정하면 공구가 추가로 들어올려져 다음 절삭까지 바닥 위 그 높이로 이동합니다. 호를 만들 공간이 없는 곳에서는 직선 이동이 유지됩니다."
+}

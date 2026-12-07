@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "ბრტყელი უბნების დამუშავება",
+ "Spitzenhöhe": "ნაკეცის სიმაღლე",
+ "Bahnabstand gilt": "მოქმედებს გავლებს შორის მანძილი",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "ამ ხელსაწყოთი გავლებს შორის მანძილი გამოდის {0} მმ – ის ანაცვლებს შეყვანილს.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "ნაკეცის სიმაღლე მოქმედებს მხოლოდ სფერულბოლოიან საჭრელებზე და კუთხის რადიუსიან საჭრელებზე (და უნდა იყოს ამ რადიუსზე მცირე) – აქ მოქმედებს გავლებს შორის მანძილი.",
+ "Von außen nach innen": "გარედან შიგნით"
+}

@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Bunnflate",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "Verktøyet går ikke dypere enn disse flatene (pluss aksial avstand) – heller ikke ved skrå eller buede bunner.",
+ "Deckenfläche": "Takflate",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "Ved grovfresing freses ingenting som ligger på eller over disse flatene – utrømmingen begynner først under dem.",
+ "Feinzustellung": "Finmating",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Etter hvert nivå fjernes trinnene på skrå vegger: ett gjennomløp langs veggen på hvert fine nivå imellom, nedenfra og opp.",
+ "Schlichtdurchgang am Umriss": "Sluttpass langs konturen",
+ "Übermaß für die Erkennung": "Overmål for gjenkjenning",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "Knekken måles over en strekning som er så mye bredere – slik finner man også hulkiler som er litt større enn verktøyet.",
+ "Scharfe Außenecken": "Skarpe ytre hjørner",
+ "Dünnwand-Modus": "Tynnveggmodus",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "De to sidene av en tynn vegg freses vekselvis, forskjøvet med en halv mating – utvendig rundt materialet på nivåene, i åpningene hver gang et halvt trinn høyere.",
+ "Als Spirale verbinden": "Koble som spiral",
+ "Glättungsabweichung": "Utjevningsavvik",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spiral: flatens ringer går over i hverandre uten trinn (bare der hvert trinn består av én ring). Utjevningsavvik: de indre ringene rundes av i hjørnene med denne radiusen."
+}

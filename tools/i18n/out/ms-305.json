@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Kedudukan pra-gerudi: klik pusat lubang yang telah digerudi awal – alat menjunam di situ.",
+ "Vorbohrpositionen": "Kedudukan pra-gerudi",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "Dalam lubang yang telah digerudi awal, alat menjunam lurus dan bergerak dari situ ke laluan. Jika laluan tidak sampai ke lubang secara lurus, tetapan masuk bahan digunakan di situ.",
+ "Bahn stutzen": "Pangkas laluan",
+ "Nur Bahnen ab Z": "Hanya laluan dari Z",
+ "Nur Bahnen bis Z": "Hanya laluan hingga Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Daripada laluan yang dikira hanya pergerakan pemotongan antara ketinggian ini kekal (diukur dalam setup). Di mana sesuatu dibuang, alat naik, bergerak dan menjunam semula dengan suapan junaman – di situ tiada bahan boleh tinggal.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Pangkas laluan: kekalkan hanya bahagian antara dua ketinggian daripada laluan operasi yang dipilih",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Pilih dahulu operasi yang laluannya hendak dipangkas.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Operasi ini tiada laluan yang boleh dipangkas.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Folder (kosong = keluarkan daripada folder):",
+ "Name des Ordners:": "Nama folder:",
+ "Alle aktivieren": "Aktifkan semua",
+ "Alle deaktivieren": "Nyahaktifkan semua",
+ "Ordner auflösen": "Bubarkan folder",
+ "Bahn stutzen …": "Pangkas laluan …",
+ "Ordner ändern …": "Ubah folder …",
+ "In Ordner legen …": "Letak dalam folder …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Pangkas laluan: tiada laluan antara ketinggian ini",
+ "Unten offen": "Terbuka di bawah",
+ "Oben offen": "Terbuka di atas"
+}

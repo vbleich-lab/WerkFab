@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Замени алат",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Замени алат: у свим операцијама једног сетапа или читавог документа замени један алат другим",
+ "Werkzeug ersetzen …": "Замени алат …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Мостићи ручно: кликните на тачке на контури – ту остаје придржни мостић.",
+ "Haltesteg-Form": "Облик мостића",
+ "Dreieckig": "Троугласт",
+ "Haltesteg-Positionierung": "Распоред мостића",
+ "Anzahl der Haltestege": "Број мостића",
+ "Nach Abstand": "По размаку",
+ "Nur von Hand gesetzte": "Само ручно постављени",
+ "Haltesteg-Abstand": "Размак мостића",
+ "Haltestege von Hand": "Мостићи ручно",
+ "Ersetzen": "Замени",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Алат замењен у операцијама: {0}.",
+ "Durch": "Са",
+ "Schnittdaten des neuen Werkzeugs": "Подаци о резању новог алата",
+ "Betrifft {0} Operation(en): {1}": "Односи се на операције ({0}): {1}",
+ "Keine Operation mit diesem Werkzeug.": "Нема операције са овим алатом.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Без ознаке операције задржавају своје бројеве обртаја и посмаке. Путање се поново рачунају са новим алатом."
+}

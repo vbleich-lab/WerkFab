@@ -1,0 +1,9 @@
+{
+ "Führungskurven: die Skizze gibt es nicht mehr": "Vodicí křivky: skica už neexistuje",
+ "Führungskurven: die Skizze enthält keine Kurven": "Vodicí křivky: skica neobsahuje žádné křivky",
+ "Keine Wände an den Führungskurven – Abstand prüfen": "Žádné stěny u vodicích křivek – zkontrolujte vzdálenost",
+ "Führungskurven": "Vodicí křivky",
+ "Größter Abstand zur Kurve": "Největší vzdálenost od křivky",
+ "Gefräst werden nur die Wände, die – von oben gesehen – an den Kurven dieser Skizze liegen: die Durchgänge bleiben, wo sie neben einer Kurve laufen (Werkzeugradius plus dieser Abstand).": "Frézují se pouze stěny, které – při pohledu shora – leží u křivek této skici: průchody zůstávají tam, kde vedou vedle křivky (poloměr nástroje plus tato vzdálenost).",
+ "Durchgänge, die an der Bearbeitungsbegrenzung oder am Ende einer Führungskurve enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "Průchody, které končí na hranici obrábění nebo na konci vodicí křivky, pokračují rovně o tuto hodnotu – pokud je tam nástroj volný. Uzavřené obrysy zůstávají, jak jsou."
+}

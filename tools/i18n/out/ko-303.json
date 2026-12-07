@@ -1,0 +1,9 @@
+{
+ "Mehrgängige Gewinde gibt es nur als Bahn": "다조 나사는 공구 경로로만 만들 수 있습니다",
+ "Schlichtdurchgänge": "다듬질 패스",
+ "Nur auf der Endtiefe": "최종 깊이에서만",
+ "Das Ausräumen lässt an den Wänden die Schlichtzustellung je Durchgang stehen; danach fährt das Werkzeug die Wände und Inseln ab. Ein- und Ausfahrt dafür stehen unter „Verknüpfung“.": "황삭 가공은 벽면에 패스당 다듬질 스텝오버를 남기고, 이후 공구가 벽과 아일랜드를 따라 이동합니다. 이를 위한 진입과 퇴출은 \"연결\"에 있습니다.",
+ "Anzahl der Gänge": "나사 줄 수",
+ "Verlängerung offener Kurven": "열린 곡선의 연장",
+ "Das Werkzeug läuft um seinen Radius (plus radiales Aufmaß) neben der Kurve – links oder rechts, in ihrer Richtung gesehen.": "공구는 곡선 옆에서 공구 반경(반경 방향 가공 여유 포함)만큼 떨어져 곡선 진행 방향 기준 왼쪽 또는 오른쪽으로 이동합니다."
+}

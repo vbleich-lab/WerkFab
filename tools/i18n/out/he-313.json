@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "לא נמצאו אזורים תלולים – בדקו את זווית הסף",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "לא נמצאו אזורים שטוחים – בדקו את זווית הסף",
+ "Keine Flächen zum Schlichten": "אין משטחים לגימור",
+ "Bereiche": "אזורים",
+ "Bereiche bearbeiten": "אזורים לעיבוד",
+ "Nur steile Bereiche": "אזורים תלולים בלבד",
+ "Nur flache Bereiche": "אזורים שטוחים בלבד",
+ "Überlappung": "חפיפה",
+ "Steile Bereiche zuerst": "אזורים תלולים קודם",
+ "Flache Bereiche zuerst": "אזורים שטוחים קודם",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "משטחים תלולים מזווית הסף (נמדדת מהאופק) מעובדים בקווי גובה, השאר במעברים שטוחים. עם חפיפה שני האזורים נכנסים זה לזה במידה זו – ולא נשאר מדרגה בגבול.",
+ "Steile Durchgänge": "מעברים תלולים",
+ "Flache Durchgänge": "מעברים שטוחים",
+ "Art der Bahnen": "סוג המעברים",
+ "Spitzenhöhe (flach)": "גובה שיניים (שטוח)",
+ "Horizontaler Ein-/Ausfahrradius": "רדיוס כניסה/יציאה אופקי",
+ "Vertikaler Ein-/Ausfahrradius": "רדיוס כניסה/יציאה אנכי",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "כל חיתוך מתחיל ומסתיים ברבע עיגול דרך האזור שכבר פונה, במקום בשבר חד. עם הרדיוס האנכי הכלי גם מתרומם ועובר את הדרך לחיתוך הבא בגובה זה מעל התחתית. היכן שאין מקום לקשת, נשאר המעבר הישר."
+}

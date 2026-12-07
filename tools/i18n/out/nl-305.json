@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Voorboorposities: klik op het midden van de voorgeboorde gaten – daar duikt het gereedschap in.",
+ "Vorbohrpositionen": "Voorboorposities",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "In de voorgeboorde gaten duikt het gereedschap recht in en gaat van daaruit naar de baan. Bereikt een baan een gat niet langs een rechte weg, dan gelden daar de instellingen voor de materiaalinvoer.",
+ "Bahn stutzen": "Baan inkorten",
+ "Nur Bahnen ab Z": "Alleen banen vanaf Z",
+ "Nur Bahnen bis Z": "Alleen banen tot Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Van de berekende baan blijven alleen de snijbewegingen tussen deze hoogten over (gemeten in de setup). Waar iets vervalt, trekt het gereedschap terug, rijdt verder en duikt met de insteekvoeding weer in – daar mag geen materiaal meer staan.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Baan inkorten: van de baan van de gekozen bewerking alleen het deel tussen twee hoogten behouden",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Kies eerst een bewerking waarvan de baan moet worden ingekort.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Deze bewerking heeft geen baan die kan worden ingekort.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Map (leeg = uit de map halen):",
+ "Name des Ordners:": "Naam van de map:",
+ "Alle aktivieren": "Alles activeren",
+ "Alle deaktivieren": "Alles deactiveren",
+ "Ordner auflösen": "Map opheffen",
+ "Bahn stutzen …": "Baan inkorten …",
+ "Ordner ändern …": "Map wijzigen …",
+ "In Ordner legen …": "In map plaatsen …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Baan inkorten: tussen deze hoogten ligt geen baan",
+ "Unten offen": "Onderaan open",
+ "Oben offen": "Bovenaan open"
+}

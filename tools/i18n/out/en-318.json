@@ -1,0 +1,6 @@
+{
+ "Durchgangsüberlappung": "Pass overlap",
+ "Kleinster Umlauf": "Smallest loop",
+ "Umläufe, die kleiner sind als dieses Maß (Bahn der Werkzeugmitte), werden weggelassen – zum Beispiel kleine Bohrungen.": "Loops smaller than this size (path of the tool centre) are left out – small holes, for example.",
+ "Reihenfolge der Bahnen umkehren": "Reverse the order of the passes"
+}

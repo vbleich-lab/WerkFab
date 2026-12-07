@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "კომპენსაცია მოქმედებს ბოლო სპირალურ ტრაექტორიაზე, რომელიც ზომას აყალიბებს.",
+ "Aufwärts-/Abwärtsfräsen": "ზევით/ქვევით ფრეზირება",
+ "Beides": "ორივე",
+ "Nur aufwärts": "მხოლოდ ზევით",
+ "Nur abwärts": "მხოლოდ ქვევით",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "თითოეული ტრაექტორია იყოფა თავის მაღალ და დაბალ წერტილებში; ნაწილები ცალ-ცალკე იფრეზება არჩეული მიმართულებით, ხოლო ინსტრუმენტი მათ შორის იწევს ზემოთ.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "მართვის სისტემაში კომპენსაციის ან ცვეთის კომპენსაციის დროს ხრახნი მხოლოდ ინსტრუმენტის ტრაექტორიის სახით არის ხელმისაწვდომი",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "მართვის სისტემაში კომპენსაციის ან ცვეთის კომპენსაციის დროს სპირალური ბურღვა მხოლოდ ინსტრუმენტის ტრაექტორიის სახით არის ხელმისაწვდომი"
+}

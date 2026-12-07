@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "Værktøjet dykker lige ned i det forborede hul og fjerner materiale derfra. Ligger der intet hul i området, bruges spiralindgang.",
+ "Spanausdünnung": "Spånudtynding",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "Ved en sidetilstilling på mindre end halvdelen af diameteren bliver spånen tyndere end tilspændingen pr. tand. Banernes tilspænding sættes så meget op, at spåntykkelsen bevares (højst til tre gange).",
+ "Tieflochbohren mit Einlippenbohrer": "Dybhulsboring med enkeltskærsbor",
+ "Tiefe der Pilotbohrung": "Pilothullets dybde",
+ "Vorschub in der Pilotbohrung": "Tilspænding i pilothullet",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "Enkeltskærsboret kører langsomt ind i pilothullet, der styrer det, borer derefter med fuld tilspænding til dybden og kører ud igen med tilspænding. Skrives i NC-programmet som bevægelser; indstil omdrejningstal og kølemiddeltryk til ind- og udkørsel på maskinen."
+}

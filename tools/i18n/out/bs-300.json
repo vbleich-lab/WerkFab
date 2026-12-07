@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Zamijeni alat",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Zamijeni alat: u svim operacijama jedne postavke ili cijelog dokumenta zamijeniti jedan alat drugim",
+ "Werkzeug ersetzen …": "Zamijeni alat …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Ručni držači: kliknite tačke na konturi – na svakoj ostaje držač.",
+ "Haltesteg-Form": "Oblik držača",
+ "Dreieckig": "Trouglast",
+ "Haltesteg-Positionierung": "Pozicioniranje držača",
+ "Anzahl der Haltestege": "Broj držača",
+ "Nach Abstand": "Prema razmaku",
+ "Nur von Hand gesetzte": "Samo ručno postavljeni",
+ "Haltesteg-Abstand": "Razmak držača",
+ "Haltestege von Hand": "Ručni držači",
+ "Ersetzen": "Zamijeni",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Alat zamijenjen u {0} operacija.",
+ "Durch": "Sa",
+ "Schnittdaten des neuen Werkzeugs": "Podaci rezanja novog alata",
+ "Betrifft {0} Operation(en): {1}": "Obuhvata {0} operacija: {1}",
+ "Keine Operation mit diesem Werkzeug.": "Nijedna operacija ne koristi ovaj alat.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Bez kvačice operacije zadržavaju vlastite brzine vrtnje i posmake. Putanje se ponovo izračunavaju s novim alatom."
+}

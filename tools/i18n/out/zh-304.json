@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "带断屑的攻丝",
+ "Rückwärtssenken": "反向锪孔",
+ "Gleichen Durchmesser wählen": "选择相同直径",
+ "Rohteilversatz": "毛坯偏移",
+ "Übergangstyp": "过渡类型",
+ "Glatt (Halbkreis)": "平滑(半圆)",
+ "Senktiefe von unten": "自下而上的锪孔深度",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "锪孔位于下侧:刀具在主轴停止并定向、刀刃离开孔壁的状态下穿过孔,在工件下方移到中心,然后向上切削。在NC程序中配合“钻孔循环”输出为G87;没有此循环时只输出运动 – 此时不要未经检查就运行。",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "按尺寸的圆直接在孔壁上编程,控制系统用刀具半径补偿(G41/G42 或 RL/RR)。",
+ "Ein- und Ausfahrt im Bogen": "圆弧切入和切出",
+ "Ausfahrt im Bogen": "圆弧切出",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "加工内螺纹时,铣刀从中心沿半圆切入螺纹,并以同样方式退出 – 切入处不留痕迹。",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "最后一圈之后,刀具沿圆弧离开孔壁,而不是直接走向中心 – 孔壁上不留痕迹。",
+ "Helix-Rampendurchmesser": "螺旋斜坡直径",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "带断屑的攻丝循环,右旋",
+ "Zyklus Gewindebohren mit Spanbruch links": "带断屑的攻丝循环,左旋",
+ "Zyklus Rückwärtssenken": "反向锪孔循环",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}:反向锪孔没有控制系统循环 – 以运动形式输出。此时主轴必须停止并定向:不要未经检查就运行!"
+}

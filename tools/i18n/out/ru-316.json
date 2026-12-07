@@ -1,0 +1,9 @@
+{
+ "Kürzeste Bahn: keine Bahn ist so lang": "Кратчайший проход: ни один проход не так длинен",
+ "Nach Inseln sortieren": "Сортировать по островам",
+ "Anzahl der Bahnen begrenzen": "Ограничить число проходов",
+ "Anzahl der Bahnen": "Число проходов",
+ "aus Bahnabstand": "из шага между проходами",
+ "Kürzeste Bahn": "Кратчайший проход",
+ "Verlängerung: offene Bahnen laufen an beiden Enden um dieses Maß in ihrer Richtung weiter und folgen dabei der Fläche. Kürzeste Bahn: kürzere Bahnstücke werden weggelassen.": "Удлинение: открытые проходы продолжаются с обоих концов на эту величину в своём направлении, следуя поверхности. Кратчайший проход: более короткие участки проходов отбрасываются."
+}

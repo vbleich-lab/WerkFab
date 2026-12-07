@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "Kompenzace platí pro poslední šroubovici, která dokončuje rozměr.",
+ "Aufwärts-/Abwärtsfräsen": "Frézování nahoru/dolů",
+ "Beides": "Obojí",
+ "Nur aufwärts": "Pouze nahoru",
+ "Nur abwärts": "Pouze dolů",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "Každá dráha se rozdělí v horních a dolních bodech; kusy se frézují jednotlivě ve zvoleném směru a nástroj se mezi nimi zvedne.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "S kompenzací v řídicím systému nebo kompenzací opotřebení je závit k dispozici jen jako dráha nástroje",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "S kompenzací v řídicím systému nebo kompenzací opotřebení je šroubovicové vrtání k dispozici jen jako dráha nástroje"
+}

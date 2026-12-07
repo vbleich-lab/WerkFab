@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "Kompenzacija vrijedi za posljednju spiralnu putanju, onu koja obrađuje mjeru.",
+ "Aufwärts-/Abwärtsfräsen": "Glodanje prema gore/dolje",
+ "Beides": "Oboje",
+ "Nur aufwärts": "Samo prema gore",
+ "Nur abwärts": "Samo prema dolje",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "Svaka putanja dijeli se na svojim gornjim i donjim tačkama; dijelovi se glođu pojedinačno u odabranom smjeru, a alat se između njih podiže.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "Uz kompenzaciju na upravljanju ili kompenzaciju habanja navoj je dostupan samo kao putanja alata",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "Uz kompenzaciju na upravljanju ili kompenzaciju habanja spiralno bušenje glodanjem dostupno je samo kao putanja alata"
+}

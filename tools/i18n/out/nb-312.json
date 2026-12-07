@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "Bearbeid flate områder",
+ "Spitzenhöhe": "Kamhøyde",
+ "Bahnabstand gilt": "Baneavstand gjelder",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "Med dette verktøyet gir det en baneavstand på {0} mm – den erstatter den innskrevne.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "Kamhøyden gjelder bare for kulefresere og freser med hjørneradius (og må være mindre enn denne radiusen) – her gjelder baneavstanden.",
+ "Von außen nach innen": "Fra utsiden og inn"
+}

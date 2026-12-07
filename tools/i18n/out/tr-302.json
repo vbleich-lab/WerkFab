@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Beklemeli delik işleme (ilerlemeyle geri çıkış)",
+ "Feinbohren mit Abheben": "Kaydırmalı hassas delik işleme",
+ "Durchbruch (langsamer Austritt)": "Delip geçme (yavaş çıkış)",
+ "Abheben von der Wand": "Duvardan uzaklaşma",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "„Delme çevrimleri“ ile NC programında G76 olarak: iş mili altta yönlendirilmiş durur, kesici uç duvardan uzaklaşır ve hızlı hareketle çıkar. Delme çevrimleri olmadan ve bu çevrimi olmayan kontrol ünitelerinde takım uzaklaşmadan geri çekilir.",
+ "Strecke vor dem Austritt": "Çıkıştan önceki mesafe",
+ "Vorschub beim Austritt": "Çıkışta ilerleme",
+ "Zyklus Ausdrehen mit Verweilen": "Beklemeli delik tornalama çevrimi",
+ "Zyklus Feinbohren mit Abheben": "Kaydırmalı hassas delik işleme çevrimi"
+}

@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Udboring med ophold (tilspænding tilbage)",
+ "Feinbohren mit Abheben": "Findboring med frigang",
+ "Durchbruch (langsamer Austritt)": "Gennembrud (langsom udgang)",
+ "Abheben von der Wand": "Frigang fra væggen",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "Med „Boringscyklusser“ i NC-programmet som G76: spindlen stopper orienteret nede, skæret frigøres fra væggen og kører ud i ilgang. Uden boringscyklusser og på styringer uden denne cyklus kører værktøjet tilbage uden frigang.",
+ "Strecke vor dem Austritt": "Strækning før udgangen",
+ "Vorschub beim Austritt": "Tilspænding ved udgangen",
+ "Zyklus Ausdrehen mit Verweilen": "Cyklus udboring med ophold",
+ "Zyklus Feinbohren mit Abheben": "Cyklus findboring med frigang"
+}

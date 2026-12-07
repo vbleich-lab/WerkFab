@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "Penguliran dengan pemecahan serpihan",
+ "Rückwärtssenken": "Boring belakang",
+ "Gleichen Durchmesser wählen": "Pilih diameter yang sama",
+ "Rohteilversatz": "Ofset bahan mentah",
+ "Übergangstyp": "Jenis peralihan",
+ "Glatt (Halbkreis)": "Licin (separuh bulatan)",
+ "Senktiefe von unten": "Kedalaman benam dari bawah",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "Benam berada di bahagian bawah: alat melalui lubang dengan gelendong berhenti dan berorientasi serta mata pemotong dijauhkan daripada dinding, berpusat di bawah bahagian itu dan memotong ke atas. Dengan “Kitaran penggerudian” dalam program NC sebagai G87; tanpa kitaran ini hanya pergerakan dikeluarkan – maka jangan jalankan tanpa semakan.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "Bulatan mengikut saiz diprogramkan pada dinding itu sendiri, kawalan membuat pampasan dengan jejari alat (G41/G42 atau RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "Masuk dan keluar secara lengkok",
+ "Ausfahrt im Bogen": "Keluar secara lengkok",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "Pada ulir dalam, pemotong masuk ke dalam ulir pada separuh bulatan dari tengah dan keluar dengan cara yang sama – tanpa kesan di titik masuk.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "Selepas pusingan terakhir, alat meninggalkan dinding secara lengkok dan bukannya terus ke tengah – tanpa kesan pada dinding.",
+ "Helix-Rampendurchmesser": "Diameter ramp heliks",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "Kitaran penguliran dengan pemecahan serpihan, kanan",
+ "Zyklus Gewindebohren mit Spanbruch links": "Kitaran penguliran dengan pemecahan serpihan, kiri",
+ "Zyklus Rückwärtssenken": "Kitaran boring belakang",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: boring belakang tanpa kitaran kawalan – dikeluarkan sebagai pergerakan. Gelendong mesti berhenti dan berorientasi: jangan jalankan tanpa semakan!"
+}

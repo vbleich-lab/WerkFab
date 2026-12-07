@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Powierzchnia dna",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "Narzędzie nigdzie nie schodzi głębiej niż te powierzchnie (plus odstęp osiowy) – także przy dnach skośnych lub wypukłych.",
+ "Deckenfläche": "Powierzchnia stropu",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "Przy obróbce zgrubnej nie frezuje się niczego, co leży na tych powierzchniach lub nad nimi – usuwanie zaczyna się dopiero pod nimi.",
+ "Feinzustellung": "Dokładne zagłębianie",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Po każdym poziomie usuwa się stopnie na skośnych ścianach: jedno przejście wzdłuż ściany na każdym pośrednim poziomie dokładnym, od dołu do góry.",
+ "Schlichtdurchgang am Umriss": "Przejście wykańczające po konturze",
+ "Übermaß für die Erkennung": "Naddatek do wykrywania",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "Załamanie mierzy się na odcinku szerszym o tę wartość – dzięki temu wykrywane są też zaokrąglenia nieco większe od narzędzia.",
+ "Scharfe Außenecken": "Ostre narożniki zewnętrzne",
+ "Dünnwand-Modus": "Tryb cienkich ścianek",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "Obie strony cienkiej ścianki frezuje się naprzemiennie, z przesunięciem o pół zagłębienia – na zewnątrz wokół materiału na poziomach, w jego otworach za każdym razem o pół stopnia wyżej.",
+ "Als Spirale verbinden": "Połącz spiralą",
+ "Glättungsabweichung": "Odchyłka wygładzania",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spirala: pierścienie powierzchni przechodzą jeden w drugi bez stopnia (tylko tam, gdzie każdy stopień składa się z jednego pierścienia). Odchyłka wygładzania: wewnętrzne pierścienie są zaokrąglane w narożnikach tym promieniem."
+}

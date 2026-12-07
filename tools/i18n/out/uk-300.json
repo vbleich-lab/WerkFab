@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Замінити інструмент",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Замінити інструмент: в усіх операціях установки або всього документа замінити один інструмент іншим",
+ "Werkzeug ersetzen …": "Замінити інструмент …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Перемички вручну: клацайте по точках на контурі – у них залишиться перемичка.",
+ "Haltesteg-Form": "Форма перемички",
+ "Dreieckig": "Трикутна",
+ "Haltesteg-Positionierung": "Розташування перемичок",
+ "Anzahl der Haltestege": "Кількість перемичок",
+ "Nach Abstand": "За відстанню",
+ "Nur von Hand gesetzte": "Лише задані вручну",
+ "Haltesteg-Abstand": "Відстань між перемичками",
+ "Haltestege von Hand": "Перемички вручну",
+ "Ersetzen": "Замінити",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Інструмент замінено в операціях: {0}.",
+ "Durch": "На",
+ "Schnittdaten des neuen Werkzeugs": "Режими різання нового інструмента",
+ "Betrifft {0} Operation(en): {1}": "Стосується операцій ({0}): {1}",
+ "Keine Operation mit diesem Werkzeug.": "Немає операцій з цим інструментом.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Без позначки операції зберігають власні частоти обертання та подачі. Траєкторії перераховуються з новим інструментом."
+}

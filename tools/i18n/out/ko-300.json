@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "공구 교체",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "공구 교체: 셋업 또는 문서 전체의 모든 작업에서 한 공구를 다른 공구로 바꿉니다",
+ "Werkzeug ersetzen …": "공구 교체 …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "수동 탭: 윤곽 위의 점을 클릭하면 그 위치에 탭이 남습니다.",
+ "Haltesteg-Form": "탭 형태",
+ "Dreieckig": "삼각형",
+ "Haltesteg-Positionierung": "탭 위치 지정",
+ "Anzahl der Haltestege": "탭 개수",
+ "Nach Abstand": "간격 기준",
+ "Nur von Hand gesetzte": "수동 지정만",
+ "Haltesteg-Abstand": "탭 간격",
+ "Haltestege von Hand": "수동 탭",
+ "Ersetzen": "교체",
+ "Werkzeug in {0} Operation(en) ersetzt.": "{0}개 작업에서 공구를 교체했습니다.",
+ "Durch": "교체할 공구",
+ "Schnittdaten des neuen Werkzeugs": "새 공구의 절삭 데이터",
+ "Betrifft {0} Operation(en): {1}": "{0}개 작업에 적용됨: {1}",
+ "Keine Operation mit diesem Werkzeug.": "이 공구를 사용하는 작업이 없습니다.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "체크하지 않으면 각 작업은 자체 주축 회전수와 이송 속도를 유지합니다. 경로는 새 공구로 다시 계산됩니다."
+}

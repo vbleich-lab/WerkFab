@@ -1,0 +1,9 @@
+{
+ "Kürzeste Bahn: keine Bahn ist so lang": "Shortest pass: no pass is that long",
+ "Nach Inseln sortieren": "Sort by islands",
+ "Anzahl der Bahnen begrenzen": "Limit number of passes",
+ "Anzahl der Bahnen": "Number of passes",
+ "aus Bahnabstand": "from stepover",
+ "Kürzeste Bahn": "Shortest pass",
+ "Verlängerung: offene Bahnen laufen an beiden Enden um dieses Maß in ihrer Richtung weiter und folgen dabei der Fläche. Kürzeste Bahn: kürzere Bahnstücke werden weggelassen.": "Extension: open passes continue at both ends by this amount in their own direction, following the surface. Shortest pass: shorter pieces of path are left out."
+}

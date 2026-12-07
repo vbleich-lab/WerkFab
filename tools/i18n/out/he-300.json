@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "החלפת כלי",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "החלפת כלי: החלפת כלי אחד באחר בכל הפעולות של הגדרה או של המסמך כולו",
+ "Werkzeug ersetzen …": "החלפת כלי …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "גשרי החזקה ידניים: לחצו על נקודות בקונטור – בכל נקודה יישאר גשר החזקה.",
+ "Haltesteg-Form": "צורת גשר ההחזקה",
+ "Dreieckig": "משולש",
+ "Haltesteg-Positionierung": "מיקום גשרי ההחזקה",
+ "Anzahl der Haltestege": "מספר גשרי ההחזקה",
+ "Nach Abstand": "לפי מרחק",
+ "Nur von Hand gesetzte": "רק אלה שהוצבו ידנית",
+ "Haltesteg-Abstand": "מרחק בין גשרי ההחזקה",
+ "Haltestege von Hand": "גשרי החזקה ידניים",
+ "Ersetzen": "החלפה",
+ "Werkzeug in {0} Operation(en) ersetzt.": "הכלי הוחלף ב-{0} פעולות.",
+ "Durch": "ב-",
+ "Schnittdaten des neuen Werkzeugs": "נתוני חיתוך של הכלי החדש",
+ "Betrifft {0} Operation(en): {1}": "משפיע על {0} פעולות: {1}",
+ "Keine Operation mit diesem Werkzeug.": "אין פעולה שמשתמשת בכלי זה.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "ללא סימון, הפעולות שומרות על מהירויות הסיבוב וקצבי ההזנה שלהן. המסלולים יחושבו מחדש עם הכלי החדש."
+}

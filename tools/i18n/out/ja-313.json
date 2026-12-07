@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "急斜面の領域が見つかりません – 境界角度を確認してください",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "平坦な領域が見つかりません – 境界角度を確認してください",
+ "Keine Flächen zum Schlichten": "仕上げる面がありません",
+ "Bereiche": "領域",
+ "Bereiche bearbeiten": "加工する領域",
+ "Nur steile Bereiche": "急斜面のみ",
+ "Nur flache Bereiche": "平坦部のみ",
+ "Überlappung": "オーバーラップ",
+ "Steile Bereiche zuerst": "急斜面を先に",
+ "Flache Bereiche zuerst": "平坦部を先に",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "境界角度(水平からの角度)より急な面は等高線加工、それ以外は平坦パスで加工します。オーバーラップを指定すると両方の領域が互いにその分だけ入り込み、境界に段差が残りません。",
+ "Steile Durchgänge": "急斜面パス",
+ "Flache Durchgänge": "平坦部パス",
+ "Art der Bahnen": "パスの種類",
+ "Spitzenhöhe (flach)": "カスプ高さ(平坦)",
+ "Horizontaler Ein-/Ausfahrradius": "水平アプローチ/退出半径",
+ "Vertikaler Ein-/Ausfahrradius": "垂直アプローチ/退出半径",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "各切削は、角ではなく、すでに削り終えた領域を通る四分円で開始・終了します。垂直半径を指定すると、工具はさらに持ち上がり、次の切削までの経路を底面からその高さで移動します。円弧の余地がない箇所では直線の移動のままです。"
+}

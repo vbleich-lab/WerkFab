@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Boring with dwell (feed out)",
+ "Feinbohren mit Abheben": "Fine boring with shift",
+ "Durchbruch (langsamer Austritt)": "Break-through (slow exit)",
+ "Abheben von der Wand": "Shift off the wall",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "With “Drilling cycles” in the NC program as G76: the spindle stops oriented at the bottom, the cutting edge shifts off the wall and retracts at rapid. Without drilling cycles and on controls without this cycle the tool retracts without shifting.",
+ "Strecke vor dem Austritt": "Distance before the exit",
+ "Vorschub beim Austritt": "Feed at the exit",
+ "Zyklus Ausdrehen mit Verweilen": "Cycle boring with dwell",
+ "Zyklus Feinbohren mit Abheben": "Cycle fine boring with shift"
+}

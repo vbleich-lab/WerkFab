@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "Obrábět rovné plochy",
+ "Spitzenhöhe": "Výška hřebínku",
+ "Bahnabstand gilt": "Platí rozteč drah",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "S tímto nástrojem z toho vychází rozteč drah {0} mm – nahrazuje zadanou hodnotu.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "Výška hřebínku platí jen pro kulové frézy a frézy s rádiusem rohu (a musí být menší než tento rádius) – zde platí rozteč drah.",
+ "Von außen nach innen": "Zvenku dovnitř"
+}

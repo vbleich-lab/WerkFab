@@ -1,0 +1,10 @@
+{
+ "Die Kompensation gilt für die letzte Schraubenlinie, die das Maß fertigt.": "De compensatie geldt voor de laatste schroeflijn, die de maat afwerkt.",
+ "Aufwärts-/Abwärtsfräsen": "Op-/neerfrezen",
+ "Beides": "Beide",
+ "Nur aufwärts": "Alleen omhoog",
+ "Nur abwärts": "Alleen omlaag",
+ "Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.": "Elke baan wordt op zijn hoge en lage punten verdeeld; de stukken worden afzonderlijk in de gekozen richting gefreesd en de beitel tilt ertussen op.",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Gewinde nur als Bahn": "Met compensatie in de besturing of slijtagecompensatie is de draad alleen als gereedschapsbaan beschikbaar",
+ "Mit Kompensation an der Steuerung oder Verschleiß gibt es das Bohrfräsen nur als Bahn": "Met compensatie in de besturing of slijtagecompensatie is het helixboren alleen als gereedschapsbaan beschikbaar"
+}

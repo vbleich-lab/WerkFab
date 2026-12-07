@@ -1,0 +1,9 @@
+{
+ "Kürzeste Bahn: keine Bahn ist so lang": "Passe la plus courte : aucune passe n'est aussi longue",
+ "Nach Inseln sortieren": "Trier par îlots",
+ "Anzahl der Bahnen begrenzen": "Limiter le nombre de passes",
+ "Anzahl der Bahnen": "Nombre de passes",
+ "aus Bahnabstand": "à partir du pas latéral",
+ "Kürzeste Bahn": "Passe la plus courte",
+ "Verlängerung: offene Bahnen laufen an beiden Enden um dieses Maß in ihrer Richtung weiter und folgen dabei der Fläche. Kürzeste Bahn: kürzere Bahnstücke werden weggelassen.": "Prolongement : les passes ouvertes se poursuivent aux deux extrémités de cette valeur dans leur direction, en suivant la surface. Passe la plus courte : les tronçons de passe plus courts sont omis."
+}

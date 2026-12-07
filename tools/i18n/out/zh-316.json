@@ -1,0 +1,9 @@
+{
+ "Kürzeste Bahn: keine Bahn ist so lang": "最短路径：没有比此更长的路径",
+ "Nach Inseln sortieren": "按岛排序",
+ "Anzahl der Bahnen begrenzen": "限制路径数量",
+ "Anzahl der Bahnen": "路径数量",
+ "aus Bahnabstand": "来自步距",
+ "Kürzeste Bahn": "最短路径",
+ "Verlängerung: offene Bahnen laufen an beiden Enden um dieses Maß in ihrer Richtung weiter und folgen dabei der Fläche. Kürzeste Bahn: kürzere Bahnstücke werden weggelassen.": "延长：开放路径在两端沿各自方向按此量继续延伸，并贴合曲面。最短路径：较短的路径段将被省略。"
+}

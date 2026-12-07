@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "Vītņu griešana ar skaidu laušanu",
+ "Rückwärtssenken": "Atpakaļ izzenkēšana",
+ "Gleichen Durchmesser wählen": "Izvēlēties to pašu diametru",
+ "Rohteilversatz": "Sagataves nobīde",
+ "Übergangstyp": "Pārejas veids",
+ "Glatt (Halbkreis)": "Gluda (pusaplis)",
+ "Senktiefe von unten": "Izzenkēšanas dziļums no apakšas",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "Izzenkējums atrodas apakšpusē: instruments iet cauri caurumam ar apturētu, orientētu vārpstu un no sienas atvirzītu asmeni, nostājas centrā zem detaļas un griež uz augšu. Ar „Urbšanas cikli“ NC programmā kā G87; bez šī cikla izvadās tikai kustības – tad nevadīt bez pārbaudes.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "Aplis uz izmēru tiek programmēts uz pašas sienas, vadība kompensē ar instrumenta rādiusu (G41/G42 jeb RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "Iebraukšana un izbraukšana lokā",
+ "Ausfahrt im Bogen": "Izbraukšana lokā",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "Iekšējām vītnēm freze ieiet vītnē pa pusapli no centra un tāpat iziet – bez pēdām iebraukšanas vietā.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "Pēc pēdējā apgrieziena instruments atstāj sienu lokā, nevis taisni uz centru – bez pēdām uz sienas.",
+ "Helix-Rampendurchmesser": "Spirālveida rampas diametrs",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "Cikls vītņu griešana ar skaidu laušanu, labvītne",
+ "Zyklus Gewindebohren mit Spanbruch links": "Cikls vītņu griešana ar skaidu laušanu, kreisā vītne",
+ "Zyklus Rückwärtssenken": "Cikls atpakaļ izzenkēšana",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: atpakaļ izzenkēšana bez vadības cikla – izvadīta kā kustības. Vārpstai jābūt apturētai un orientētai: nevadīt bez pārbaudes!"
+}

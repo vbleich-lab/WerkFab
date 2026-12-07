@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Aizstāt instrumentu",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Aizstāt instrumentu: visās uzstādīšanas vai visa dokumenta operācijās nomainīt vienu instrumentu ar citu",
+ "Werkzeug ersetzen …": "Aizstāt instrumentu …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Turētājstieņi ar roku: noklikšķiniet uz kontūras punktiem – tur paliks turēšanas tiltiņš.",
+ "Haltesteg-Form": "Tiltiņa forma",
+ "Dreieckig": "Trīsstūrveida",
+ "Haltesteg-Positionierung": "Tiltiņu izvietojums",
+ "Anzahl der Haltestege": "Tiltiņu skaits",
+ "Nach Abstand": "Pēc attāluma",
+ "Nur von Hand gesetzte": "Tikai ar roku iestatītie",
+ "Haltesteg-Abstand": "Tiltiņu attālums",
+ "Haltestege von Hand": "Turētājstieņi ar roku",
+ "Ersetzen": "Aizstāt",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Instruments aizstāts {0} operācijā(s).",
+ "Durch": "Ar",
+ "Schnittdaten des neuen Werkzeugs": "Jaunā instrumenta griešanas dati",
+ "Betrifft {0} Operation(en): {1}": "Ietekmē {0} operāciju(s): {1}",
+ "Keine Operation mit diesem Werkzeug.": "Neviena operācija neizmanto šo instrumentu.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Bez atzīmes operācijas saglabā savus apgriezienus un padeves. Trajektorijas tiek pārrēķinātas ar jauno instrumentu."
+}

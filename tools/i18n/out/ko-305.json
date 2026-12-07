@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "예비 드릴 위치: 예비 드릴 구멍의 중심을 클릭하십시오 – 공구가 그곳으로 진입합니다.",
+ "Vorbohrpositionen": "예비 드릴 위치",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "예비 드릴 구멍에서는 공구가 수직으로 진입하고 거기서 경로로 이동합니다. 경로가 직선으로 구멍에 닿지 않으면 소재 진입 설정이 적용됩니다.",
+ "Bahn stutzen": "경로 다듬기",
+ "Nur Bahnen ab Z": "Z 이상의 경로만",
+ "Nur Bahnen bis Z": "Z 이하의 경로만",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "계산된 경로에서는 이 높이들 사이의 절삭 이동만 남습니다(셋업에서 측정). 무언가 제외되는 곳에서는 공구가 올라가 이동한 뒤 진입 이송으로 다시 진입합니다 – 그곳에는 소재가 남아 있으면 안 됩니다.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "경로 다듬기: 선택한 작업의 경로 중 두 높이 사이의 부분만 유지",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "먼저 경로를 다듬을 작업을 선택하십시오.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "이 작업에는 다듬을 수 있는 경로가 없습니다.",
+ "Ordner (leer = aus dem Ordner nehmen):": "폴더(비어 있음 = 폴더에서 꺼내기):",
+ "Name des Ordners:": "폴더 이름:",
+ "Alle aktivieren": "모두 활성화",
+ "Alle deaktivieren": "모두 비활성화",
+ "Ordner auflösen": "폴더 해제",
+ "Bahn stutzen …": "경로 다듬기 …",
+ "Ordner ändern …": "폴더 변경 …",
+ "In Ordner legen …": "폴더에 넣기 …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "경로 다듬기: 이 높이들 사이에 경로가 없습니다",
+ "Unten offen": "아래쪽 열림",
+ "Oben offen": "위쪽 열림"
+}

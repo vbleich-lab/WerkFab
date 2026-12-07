@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "刀具直接插入预钻孔,并从该处开始清除材料。若区域内没有孔,则采用螺旋进刀。",
+ "Spanausdünnung": "切屑减薄",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "当步距小于直径的一半时,切屑会比每齿进给量更薄。刀路的进给会提高到足以保持切屑厚度(最多提高到三倍)。",
+ "Tieflochbohren mit Einlippenbohrer": "单刃钻深孔加工",
+ "Tiefe der Pilotbohrung": "导向孔深度",
+ "Vorschub in der Pilotbohrung": "导向孔内的进给",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "单刃钻先缓慢进入起导向作用的导向孔,然后以全进给钻至深度,并在进给状态下退出。在NC程序中以运动形式输出;进入和退出时的主轴转速和冷却液压力请在机床上设置。"
+}

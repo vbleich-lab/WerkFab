@@ -1,0 +1,9 @@
+{
+ "Führungskurven: die Skizze gibt es nicht mehr": "Kılavuz eğriler: eskiz artık yok",
+ "Führungskurven: die Skizze enthält keine Kurven": "Kılavuz eğriler: eskiz eğri içermiyor",
+ "Keine Wände an den Führungskurven – Abstand prüfen": "Kılavuz eğriler boyunca duvar yok – mesafeyi kontrol edin",
+ "Führungskurven": "Kılavuz eğriler",
+ "Größter Abstand zur Kurve": "Eğriye en büyük mesafe",
+ "Gefräst werden nur die Wände, die – von oben gesehen – an den Kurven dieser Skizze liegen: die Durchgänge bleiben, wo sie neben einer Kurve laufen (Werkzeugradius plus dieser Abstand).": "Yalnızca yukarıdan bakıldığında bu eskizin eğrileri boyunca uzanan duvarlar frezelenir: geçişler, bir eğrinin yanından geçtikleri yerde kalır (takım yarıçapı artı bu mesafe).",
+ "Durchgänge, die an der Bearbeitungsbegrenzung oder am Ende einer Führungskurve enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "İşleme sınırında veya bir kılavuz eğrinin sonunda biten geçişler, takım orada serbest olduğu sürece bu ölçü kadar düz devam eder. Kapalı turlar olduğu gibi kalır."
+}

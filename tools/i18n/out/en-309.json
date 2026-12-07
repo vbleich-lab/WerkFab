@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "The tool plunges straight into the pre-drilled hole and clears from there. If no hole lies inside the area, the helical entry is used.",
+ "Spanausdünnung": "Chip thinning",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "With a stepover of less than half the diameter the chip becomes thinner than the feed per tooth. The feed of the passes is raised far enough to keep the chip thickness (at most threefold).",
+ "Tieflochbohren mit Einlippenbohrer": "Gun drilling (single-lip drill)",
+ "Tiefe der Pilotbohrung": "Pilot hole depth",
+ "Vorschub in der Pilotbohrung": "Feed in the pilot hole",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "The single-lip drill moves slowly into the pilot hole that guides it, then drills to depth at full feed and moves out again under feed. Written to the NC program as moves; set spindle speed and coolant pressure for entering and leaving at the machine."
+}

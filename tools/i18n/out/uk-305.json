@@ -1,0 +1,23 @@
+{
+ "Vorbohrpositionen: die Mitte der vorgebohrten Löcher anklicken – dort taucht das Werkzeug ein.": "Позиції попереднього свердління: клацніть по центру попередньо просвердлених отворів – там інструмент врізається.",
+ "Vorbohrpositionen": "Позиції попереднього свердління",
+ "In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.": "У попередньо просвердлені отвори інструмент врізається прямо й звідти переходить на траєкторію. Якщо траєкторія не досягає отвору по прямій, діють налаштування входу в матеріал.",
+ "Bahn stutzen": "Обрізати траєкторію",
+ "Nur Bahnen ab Z": "Лише проходи від Z",
+ "Nur Bahnen bis Z": "Лише проходи до Z",
+ "Von der berechneten Bahn bleiben nur die Schnittbewegungen zwischen diesen Höhen (im Setup gemessen). Wo etwas wegfällt, hebt das Werkzeug ab, fährt weiter und taucht mit dem Eintauchvorschub wieder ein – dort darf kein Material mehr stehen.": "Від розрахованої траєкторії залишаються лише робочі переміщення між цими висотами (виміряними в налагодженні). Де щось відпадає, інструмент піднімається, переходить далі й знову врізається з подачею врізання – там матеріалу залишатися не повинно.",
+ "Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten": "Обрізати траєкторію: від траєкторії вибраної операції залишити лише частину між двома висотами",
+ "Erst eine Operation wählen, deren Bahn gestutzt werden soll.": "Спершу виберіть операцію, траєкторію якої потрібно обрізати.",
+ "Diese Operation hat keine Bahn, die sich stutzen lässt.": "Ця операція не має траєкторії, яку можна обрізати.",
+ "Ordner (leer = aus dem Ordner nehmen):": "Тека (порожньо = вийняти з теки):",
+ "Name des Ordners:": "Назва теки:",
+ "Alle aktivieren": "Увімкнути все",
+ "Alle deaktivieren": "Вимкнути все",
+ "Ordner auflösen": "Розформувати теку",
+ "Bahn stutzen …": "Обрізати траєкторію …",
+ "Ordner ändern …": "Змінити теку …",
+ "In Ordner legen …": "Помістити в теку …",
+ "Bahn stutzen: zwischen diesen Höhen liegt keine Bahn": "Обрізати траєкторію: між цими висотами немає траєкторії",
+ "Unten offen": "Відкрито знизу",
+ "Oben offen": "Відкрито зверху"
+}

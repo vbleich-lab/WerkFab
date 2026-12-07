@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "استبدال الأداة",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "استبدال الأداة: تبديل أداة بأخرى في جميع عمليات إعداد ما أو في المستند بأكمله",
+ "Werkzeug ersetzen …": "استبدال الأداة …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "جسور تثبيت يدوية: انقر على نقاط على الكفاف – يبقى جسر تثبيت في كل نقطة.",
+ "Haltesteg-Form": "شكل جسر التثبيت",
+ "Dreieckig": "مثلث",
+ "Haltesteg-Positionierung": "تحديد موضع جسور التثبيت",
+ "Anzahl der Haltestege": "عدد جسور التثبيت",
+ "Nach Abstand": "حسب المسافة",
+ "Nur von Hand gesetzte": "الموضوعة يدويًا فقط",
+ "Haltesteg-Abstand": "المسافة بين جسور التثبيت",
+ "Haltestege von Hand": "جسور تثبيت يدوية",
+ "Ersetzen": "استبدال",
+ "Werkzeug in {0} Operation(en) ersetzt.": "تم استبدال الأداة في {0} عملية.",
+ "Durch": "بـ",
+ "Schnittdaten des neuen Werkzeugs": "بيانات القطع للأداة الجديدة",
+ "Betrifft {0} Operation(en): {1}": "يشمل {0} عملية: {1}",
+ "Keine Operation mit diesem Werkzeug.": "لا توجد عملية تستخدم هذه الأداة.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "بدون وضع علامة، تحتفظ العمليات بسرعات دورانها ومعدلات تغذيتها الخاصة. يُعاد حساب المسارات بالأداة الجديدة."
+}

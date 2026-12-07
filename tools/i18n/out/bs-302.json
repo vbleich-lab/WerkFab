@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Izbušivanje sa zadržavanjem (posmak natrag)",
+ "Feinbohren mit Abheben": "Fino bušenje s odmicanjem",
+ "Durchbruch (langsamer Austritt)": "Probijanje (spor izlaz)",
+ "Abheben von der Wand": "Odmicanje od stijenke",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "Uz „Cikluse bušenja“ u NC programu kao G76: vreteno se zaustavlja dolje orijentirano, oštrica se odmiče od stijenke i izlazi brzim hodom. Bez ciklusa bušenja i na upravljačkim jedinicama bez ovog ciklusa alat se vraća bez odmicanja.",
+ "Strecke vor dem Austritt": "Put prije izlaza",
+ "Vorschub beim Austritt": "Posmak pri izlazu",
+ "Zyklus Ausdrehen mit Verweilen": "Ciklus izbušivanja sa zadržavanjem",
+ "Zyklus Feinbohren mit Abheben": "Ciklus finog bušenja s odmicanjem"
+}

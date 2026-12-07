@@ -1,0 +1,11 @@
+{
+ "Ausdrehen mit Verweilen (Vorschub zurück)": "Wytaczanie z postojem (powrót z posuwem)",
+ "Feinbohren mit Abheben": "Wytaczanie wykańczające z odsunięciem",
+ "Durchbruch (langsamer Austritt)": "Przebicie (powolne wyjście)",
+ "Abheben von der Wand": "Odsunięcie od ścianki",
+ "Mit „Bohrzyklen“ im NC-Programm als G76: die Spindel hält unten orientiert an, die Schneide hebt von der Wand ab und fährt im Eilgang heraus. Ohne Bohrzyklen und an Steuerungen ohne diesen Zyklus fährt das Werkzeug ohne Abheben zurück.": "Z opcją „Cykle wiercenia“ w programie NC jako G76: wrzeciono zatrzymuje się na dole w zorientowanej pozycji, ostrze odsuwa się od ścianki i wyjeżdża posuwem szybkim. Bez cykli wiercenia oraz w sterowaniach bez tego cyklu narzędzie wraca bez odsunięcia.",
+ "Strecke vor dem Austritt": "Odcinek przed wyjściem",
+ "Vorschub beim Austritt": "Posuw przy wyjściu",
+ "Zyklus Ausdrehen mit Verweilen": "Cykl wytaczania z postojem",
+ "Zyklus Feinbohren mit Abheben": "Cykl wytaczania wykańczającego z odsunięciem"
+}

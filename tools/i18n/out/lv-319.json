@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Dibena virsma",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "Instruments nekur neiet dziļāk par šīm virsmām (plus aksiālais atstatums) – arī slīpiem vai izliektiem dibeniem.",
+ "Deckenfläche": "Griestu virsma",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "Rupjajā apstrādē netiek frēzēts nekas, kas atrodas uz šīm virsmām vai virs tām – izņemšana sākas tikai zem tām.",
+ "Feinzustellung": "Smalkā padeve dziļumā",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Pēc katra līmeņa slīpajām sienām noņem pakāpienus: viens gājiens gar sienu katrā starplīmenī, no apakšas uz augšu.",
+ "Schlichtdurchgang am Umriss": "Apdares gājiens pa kontūru",
+ "Übermaß für die Erkennung": "Atļauja noteikšanai",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "Pārlūzums tiek mērīts uz posmu, kas par šo lielumu platāks – tā atrod arī noapaļojumus, kas nedaudz lielāki par instrumentu.",
+ "Scharfe Außenecken": "Asi ārējie stūri",
+ "Dünnwand-Modus": "Plāno sienu režīms",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "Plānas sienas abas puses frēzē pārmaiņus, nobīdītas par pusi padeves dziļumā – ārpusē ap materiālu līmeņos, tā atverēs katru reizi par pusi pakāpiena augstāk.",
+ "Als Spirale verbinden": "Savienot kā spirāli",
+ "Glättungsabweichung": "Izlīdzināšanas novirze",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spirāle: virsmas gredzeni pāriet viens otrā bez pakāpiena (tikai tur, kur katrs pakāpiens sastāv no viena gredzena). Izlīdzināšanas novirze: iekšējos gredzenus stūros noapaļo ar šo rādiusu."
+}

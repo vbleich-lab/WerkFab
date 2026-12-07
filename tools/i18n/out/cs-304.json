@@ -1,0 +1,20 @@
+{
+ "Gewindebohren mit Spanbruch": "Řezání závitů s lámáním třísky",
+ "Rückwärtssenken": "Zpětné zahlubování",
+ "Gleichen Durchmesser wählen": "Zvolit stejný průměr",
+ "Rohteilversatz": "Posunutí polotovaru",
+ "Übergangstyp": "Typ přechodu",
+ "Glatt (Halbkreis)": "Hladký (půlkruh)",
+ "Senktiefe von unten": "Hloubka zahloubení zespodu",
+ "Die Senkung liegt auf der Unterseite: das Werkzeug fährt mit stehender, ausgerichteter Spindel und von der Wand abgehobener Schneide durch die Bohrung, stellt sich unter dem Teil in die Mitte und schneidet nach oben. Mit „Bohrzyklen“ im NC-Programm als G87; ohne diesen Zyklus kommen nur die Bewegungen heraus – dann nicht ungeprüft fahren.": "Zahloubení je na spodní straně: nástroj projede otvorem se zastaveným, orientovaným vřetenem a s ostřím odsunutým od stěny, ustaví se ve středu pod dílem a řeže směrem nahoru. S „Vrtací cykly“ v NC programu jako G87; bez tohoto cyklu vyjdou jen pohyby – pak nespouštět bez kontroly.",
+ "Der Kreis auf Maß wird auf der Wand selbst programmiert, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR).": "Kružnice na rozměr se programuje na samotné stěně, řídicí systém koriguje o poloměr nástroje (G41/G42 popř. RL/RR).",
+ "Ein- und Ausfahrt im Bogen": "Náběh a výběh obloukem",
+ "Ausfahrt im Bogen": "Výběh obloukem",
+ "Bei Innengewinden fährt der Fräser auf einem Halbkreis aus der Mitte in das Gewinde und ebenso wieder heraus – ohne Marke an der Einfahrstelle.": "U vnitřních závitů fréza najíždí do závitu po půlkruhu ze středu a stejně tak vyjíždí – bez stopy v místě najetí.",
+ "Nach dem letzten Umlauf verlässt das Werkzeug die Wand auf einem Bogen statt gerade zur Mitte – ohne Marke an der Wand.": "Po posledním oběhu nástroj opouští stěnu obloukem místo přímo ke středu – bez stopy na stěně.",
+ "Helix-Rampendurchmesser": "Průměr šroubovicové rampy",
+ "Zyklus Gewindebohren mit Spanbruch rechts": "Cyklus řezání závitu s lámáním třísky, pravý",
+ "Zyklus Gewindebohren mit Spanbruch links": "Cyklus řezání závitu s lámáním třísky, levý",
+ "Zyklus Rückwärtssenken": "Cyklus zpětné zahlubování",
+ "{0}: Rückwärtssenken ohne Zyklus der Steuerung – als Bewegungen ausgegeben. Die Spindel muss dabei stehen und ausgerichtet sein: nicht ungeprüft fahren!": "{0}: zpětné zahlubování bez cyklu řídicího systému – vypsáno jako pohyby. Vřeteno přitom musí stát a být orientované: nespouštět bez kontroly!"
+}

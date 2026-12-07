@@ -1,0 +1,6 @@
+{
+ "Starterweiterung": "Prolongement de départ",
+ "Enderweiterung": "Prolongement de fin",
+ "Durchgänge, die an der Bearbeitungsbegrenzung enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "Les passes qui se terminent à la limite d'usinage se prolongent en ligne droite de cette valeur, tant que l'outil est libre à cet endroit. Les boucles fermées restent inchangées.",
+ "Oben zuerst": "Haut d'abord"
+}

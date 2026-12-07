@@ -1,0 +1,17 @@
+{
+ "Bodenfläche": "Bodemvlak",
+ "Das Werkzeug geht nirgends tiefer als diese Flächen (plus axialer Abstand) – auch bei schrägen oder gewölbten Böden.": "Het gereedschap gaat nergens dieper dan deze vlakken (plus axiale afstand) – ook niet bij schuine of gewelfde bodems.",
+ "Deckenfläche": "Plafondvlak",
+ "Beim Schruppen wird nichts gefräst, was auf oder über diesen Flächen liegt – das Räumen beginnt erst darunter.": "Bij het ruwen wordt niets gefreesd wat op of boven deze vlakken ligt – het uitruimen begint pas eronder.",
+ "Feinzustellung": "Fijne diepteaanzet",
+ "Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.": "Na elk niveau worden de trappen op schuine wanden weggenomen: één gang langs de wand op elk fijn niveau ertussen, van onder naar boven.",
+ "Schlichtdurchgang am Umriss": "Afwerkgang langs de contour",
+ "Übermaß für die Erkennung": "Overmaat voor de herkenning",
+ "Der Knick wird über eine um dieses Maß breitere Spanne gemessen – so werden auch Hohlkehlen gefunden, die etwas größer sind als das Werkzeug.": "De knik wordt gemeten over een stuk dat zoveel breder is – zo worden ook afrondingen gevonden die iets groter zijn dan het gereedschap.",
+ "Scharfe Außenecken": "Scherpe buitenhoeken",
+ "Dünnwand-Modus": "Dunwandmodus",
+ "Die beiden Seiten einer dünnen Wand werden abwechselnd gefräst, um eine halbe Zustellung versetzt – außen um das Material auf den Ebenen, in seinen Öffnungen jeweils eine halbe Stufe höher.": "De twee zijden van een dunne wand worden afwisselend gefreesd, een halve aanzet verschoven – buiten rond het materiaal op de niveaus, in de openingen telkens een halve trap hoger.",
+ "Als Spirale verbinden": "Als spiraal verbinden",
+ "Glättungsabweichung": "Afvlakafwijking",
+ "Spirale: die Ringe einer Fläche gehen ohne Absatz ineinander über (nur wo jede Stufe aus einem einzigen Ring besteht). Glättungsabweichung: die inneren Ringe werden an den Ecken um diesen Radius gerundet.": "Spiraal: de ringen van een vlak gaan zonder trap in elkaar over (alleen waar elke trap uit één ring bestaat). Afvlakafwijking: de binnenste ringen worden op de hoeken met deze straal afgerond."
+}

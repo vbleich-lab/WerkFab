@@ -1,0 +1,9 @@
+{
+ "Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.": "Het gereedschap duikt recht in het voorgeboorde gat en ruimt vanaf daar. Ligt er geen gat in het gebied, dan wordt de helische inloop gebruikt.",
+ "Spanausdünnung": "Spaandikteverdunning",
+ "Bei weniger als der Hälfte des Durchmessers als Bahnabstand wird der Span dünner als der Vorschub je Zahn. Der Vorschub der Bahnen wird so weit angehoben, dass die Spandicke erhalten bleibt (höchstens auf das Dreifache).": "Bij een zijwaartse stap van minder dan de helft van de diameter wordt de spaan dunner dan de voeding per tand. De voeding van de banen wordt zover verhoogd dat de spaandikte behouden blijft (hoogstens tot het drievoudige).",
+ "Tieflochbohren mit Einlippenbohrer": "Diepboren met eenlippige boor",
+ "Tiefe der Pilotbohrung": "Diepte van het pilootgat",
+ "Vorschub in der Pilotbohrung": "Voeding in het pilootgat",
+ "Der Einlippenbohrer fährt langsam in die Pilotbohrung, die ihn führt, bohrt dann mit vollem Vorschub auf Tiefe und fährt unter Vorschub wieder heraus. Im NC-Programm als Bewegungen; Drehzahl und Kühlmitteldruck für das Ein- und Ausfahren an der Maschine einstellen.": "De eenlippige boor rijdt langzaam het pilootgat in dat hem geleidt, boort dan met volle voeding tot op diepte en rijdt onder voeding weer terug uit. In het NC-programma als bewegingen; stel toerental en koelmiddeldruk voor het in- en uitrijden op de machine in."
+}

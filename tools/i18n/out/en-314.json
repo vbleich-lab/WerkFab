@@ -1,0 +1,6 @@
+{
+ "Starterweiterung": "Start extension",
+ "Enderweiterung": "End extension",
+ "Durchgänge, die an der Bearbeitungsbegrenzung enden, laufen um dieses Maß gerade weiter – so weit das Werkzeug dort frei ist. Geschlossene Umläufe bleiben, wie sie sind.": "Passes that end at the machining boundary continue straight by this amount – as far as the tool is free there. Closed loops stay as they are.",
+ "Oben zuerst": "Top first"
+}

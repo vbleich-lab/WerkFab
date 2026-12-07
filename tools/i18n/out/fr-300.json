@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Remplacer l'outil",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Remplacer l'outil : échanger un outil contre un autre dans toutes les opérations d'un setup ou de tout le document",
+ "Werkzeug ersetzen …": "Remplacer l'outil …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Ponts de maintien manuels : cliquez sur des points du contour – un pont de maintien reste à chacun.",
+ "Haltesteg-Form": "Forme du pont",
+ "Dreieckig": "Triangulaire",
+ "Haltesteg-Positionierung": "Positionnement des ponts",
+ "Anzahl der Haltestege": "Nombre de ponts",
+ "Nach Abstand": "Par distance",
+ "Nur von Hand gesetzte": "Seulement ceux posés à la main",
+ "Haltesteg-Abstand": "Distance entre ponts",
+ "Haltestege von Hand": "Ponts manuels",
+ "Ersetzen": "Remplacer",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Outil remplacé dans {0} opération(s).",
+ "Durch": "Par",
+ "Schnittdaten des neuen Werkzeugs": "Données de coupe du nouvel outil",
+ "Betrifft {0} Operation(en): {1}": "Concerne {0} opération(s) : {1}",
+ "Keine Operation mit diesem Werkzeug.": "Aucune opération n'utilise cet outil.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Sans la coche, les opérations conservent leurs propres vitesses de rotation et avances. Les trajectoires sont recalculées avec le nouvel outil."
+}

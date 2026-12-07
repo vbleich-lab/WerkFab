@@ -1,0 +1,21 @@
+{
+ "Werkzeug ersetzen": "Substituír ferramenta",
+ "Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen": "Substituír ferramenta: cambiar unha ferramenta por outra en todas as operacións dun setup ou de todo o documento",
+ "Werkzeug ersetzen …": "Substituír ferramenta …",
+ "Haltestege von Hand: Punkte auf der Kontur anklicken – dort bleibt ein Haltesteg stehen.": "Pestanas manuais: fai clic en puntos do contorno – alí queda unha pestana de suxeición.",
+ "Haltesteg-Form": "Forma da pestana",
+ "Dreieckig": "Triangular",
+ "Haltesteg-Positionierung": "Posicionamento das pestanas",
+ "Anzahl der Haltestege": "Número de pestanas",
+ "Nach Abstand": "Por distancia",
+ "Nur von Hand gesetzte": "Só as colocadas a man",
+ "Haltesteg-Abstand": "Distancia das pestanas",
+ "Haltestege von Hand": "Pestanas manuais",
+ "Ersetzen": "Substituír",
+ "Werkzeug in {0} Operation(en) ersetzt.": "Ferramenta substituída en {0} operación(s).",
+ "Durch": "Por",
+ "Schnittdaten des neuen Werkzeugs": "Datos de corte da nova ferramenta",
+ "Betrifft {0} Operation(en): {1}": "Afecta a {0} operación(s): {1}",
+ "Keine Operation mit diesem Werkzeug.": "Ningunha operación usa esta ferramenta.",
+ "Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.": "Sen a marca, as operacións conservan as súas propias velocidades do fuso e avances. As traxectorias recalcúlanse coa nova ferramenta."
+}

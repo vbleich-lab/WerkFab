@@ -1,0 +1,20 @@
+{
+ "Keine steilen Bereiche gefunden – Grenzwinkel prüfen": "No steep areas found – check the threshold angle",
+ "Keine flachen Bereiche gefunden – Grenzwinkel prüfen": "No flat areas found – check the threshold angle",
+ "Keine Flächen zum Schlichten": "No surfaces to finish",
+ "Bereiche": "Areas",
+ "Bereiche bearbeiten": "Areas to machine",
+ "Nur steile Bereiche": "Steep areas only",
+ "Nur flache Bereiche": "Flat areas only",
+ "Überlappung": "Overlap",
+ "Steile Bereiche zuerst": "Steep areas first",
+ "Flache Bereiche zuerst": "Flat areas first",
+ "Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.": "Surfaces steeper than the threshold angle (measured from the horizontal) are machined in waterlines, the rest in flat passes. With an overlap both areas reach that far into the other – no step is then left at the border.",
+ "Steile Durchgänge": "Steep passes",
+ "Flache Durchgänge": "Flat passes",
+ "Art der Bahnen": "Kind of passes",
+ "Spitzenhöhe (flach)": "Cusp height (flat)",
+ "Horizontaler Ein-/Ausfahrradius": "Horizontal lead-in/out radius",
+ "Vertikaler Ein-/Ausfahrradius": "Vertical lead-in/out radius",
+ "Jeder Schnitt beginnt und endet auf einem Viertelkreis durch den schon freigeräumten Bereich, statt mit einem Knick. Mit dem vertikalen Radius hebt das Werkzeug dabei zusätzlich ab und fährt den Weg zum nächsten Schnitt um dieses Maß über dem Boden. Wo für den Bogen kein Platz ist, bleibt es beim geraden Übergang.": "Every cut starts and ends on a quarter circle through the area already cleared, instead of with a sharp corner. With the vertical radius the tool also lifts on it and travels to the next cut that much above the floor. Where there is no room for the arc, the straight transition stays."
+}

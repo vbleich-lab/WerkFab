@@ -1,0 +1,8 @@
+{
+ "Flachbereiche bearbeiten": "Обработать плоские области",
+ "Spitzenhöhe": "Высота гребешка",
+ "Bahnabstand gilt": "Действует шаг между проходами",
+ "Ergibt mit diesem Werkzeug einen Bahnabstand von {0} mm – er ersetzt den eingetragenen.": "С этим инструментом получается шаг между проходами {0} мм – он заменяет введённый.",
+ "Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.": "Высота гребешка применима только к сферическим фрезам и фрезам с радиусом при вершине (и должна быть меньше этого радиуса) – здесь действует шаг между проходами.",
+ "Von außen nach innen": "Снаружи внутрь"
+}
