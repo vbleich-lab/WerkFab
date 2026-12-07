@@ -65,3 +65,23 @@ const arc = (c, r, a0, a1, n = 24, z = 0) => Array.from({ length: n + 1 }, (_, i
   ok('Gleiche Körper: gedrehte Kopie gehört dazu, gleiches Volumen mit anderem Maß nicht', g.length === 1 && g[0].items.map(i => i.id).join('') === 'ab', JSON.stringify(g.map(x => x.items.map(i => i.id))));
   ok('Gleiche Körper: nichts gleich → leer', similarGroups([{ id: 'a', volume: 1, dims: [1, 1, 1] }, { id: 'b', volume: 2, dims: [1, 1, 2] }]).length === 0);
 }
+
+// Silhouette teilen: where a flat cut parts a body cleanly
+{
+  const { silhouetteBand } = await import('../js/measure.js');
+  // double pyramid (two tips at z = ±1, square at z = 0): the only clean cut is z = 0
+  const sq = [[1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, -1, 0]], tri = [];
+  for (let i = 0; i < 4; i++) { const a = sq[i], b = sq[(i + 1) % 4]; tri.push(...a, ...b, 0, 0, 1, ...b, ...a, 0, 0, -1); }
+  const d = silhouetteBand(tri, 2);
+  ok('Silhouette: Doppelpyramide teilt eben bei z = 0', d.flat && Math.abs(d.lo) < 1e-9 && Math.abs(d.hi) < 1e-9 && d.min === -1 && d.max === 1, JSON.stringify(d));
+  // box 0..2 × 0..2 × 0..3: any height between bottom and top parts cleanly along Z
+  const P = [[0, 0, 0], [2, 0, 0], [2, 2, 0], [0, 2, 0], [0, 0, 3], [2, 0, 3], [2, 2, 3], [0, 2, 3]], box = [];
+  for (const q of [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [3, 7, 6, 2], [0, 4, 7, 3], [1, 2, 6, 5]]) for (const i of [q[0], q[1], q[2], q[0], q[2], q[3]]) box.push(...P[i]);
+  const b = silhouetteBand(box, 2);
+  ok('Silhouette: Quader teilt überall zwischen Boden und Deckel', b.flat && b.lo === 0 && b.hi === 3, JSON.stringify(b));
+  // a roof on top that hangs lower than a step facing up: no flat cut
+  const mix = [...box, 5, 0, 1, 6, 0, 1, 5, 1, 1, /* faces up at z = 1 */ 5, 0, 2, 5, 1, 2, 6, 0, 2 /* faces down at z = 2 */];
+  const x = silhouetteBand(mix, 2);
+  ok('Silhouette: Fläche nach unten über einer Fläche nach oben – kein ebener Schnitt', !x.flat && x.lo === 1 && x.hi === 2, JSON.stringify(x));
+  ok('Silhouette: quer (entlang X) teilt der Quader ebenso', silhouetteBand(box, 0).flat && silhouetteBand(box, 0).hi === 2);
+}

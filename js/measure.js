@@ -123,3 +123,22 @@ export function similarGroups(items, tol = 1e-3) {
   }
   return groups.filter(g => g.items.length > 1);
 }
+
+// Silhouette teilen: seen along an axis, where can a flat cut part the body so that every face looking along the
+// axis lies on one side and every face looking against it on the other? tri: flat triangle positions (9 per
+// triangle), axis 0 / 1 / 2. Returns { lo, hi, flat, min, max }: with flat = true any height from lo to hi parts
+// cleanly; otherwise lo … hi is the stretch where faces of both kinds overlap.
+export function silhouetteBand(tri, axis = 2, eps = 0.02) {
+  let upMin = Infinity, downMax = -Infinity, min = Infinity, max = -Infinity;
+  for (let t = 0; t + 8 < tri.length; t += 9) {
+    const ux = tri[t + 3] - tri[t], uy = tri[t + 4] - tri[t + 1], uz = tri[t + 5] - tri[t + 2], wx = tri[t + 6] - tri[t], wy = tri[t + 7] - tri[t + 1], wz = tri[t + 8] - tri[t + 2];
+    const n = [uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx], l = Math.hypot(...n), h = [tri[t + axis], tri[t + 3 + axis], tri[t + 6 + axis]];
+    min = Math.min(min, ...h); max = Math.max(max, ...h);
+    if (l < 1e-12) continue;
+    const c = n[axis] / l;
+    if (c > eps) upMin = Math.min(upMin, ...h); else if (c < -eps) downMax = Math.max(downMax, ...h);
+  }
+  if (!Number.isFinite(upMin) || !Number.isFinite(downMax)) return null;
+  const flat = downMax <= upMin + 1e-6;
+  return { lo: Math.min(downMax, upMin), hi: Math.max(downMax, upMin), flat, min, max };
+}

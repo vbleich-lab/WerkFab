@@ -19,7 +19,7 @@ import { endTangent, tangentArc } from '../js/sketchtools.js';
 {
   const ents = [{ id: 'L', type: 'poly', pts: [[0, 0], [10, 0]] }, { id: 'A', type: 'poly', curve: 'arc', pts: [[10, 0], [17.0711, 2.9289], [20, 10]] }];
   const t = endTangent(ents, 'L:p1');
-  ok('Tangente am Linienende', JSON.stringify(t) === JSON.stringify({ p: [10, 0], T: [1, 0], curve: 'L:l0' }), JSON.stringify(t));
+  ok('Tangente am Linienende', JSON.stringify(t) === JSON.stringify({ p: [10, 0], T: [1, 0], k: 0, curve: 'L:l0' }), JSON.stringify(t));
   const ta = endTangent(ents, 'A:p2');
   ok('Tangente am Bogenende (nach oben)', ta && Math.abs(ta.T[0]) < 1e-3 && ta.T[1] > 0.999, JSON.stringify(ta));
   const q = tangentArc([10, 0], [1, 0], [20, 10]);
@@ -77,4 +77,39 @@ import { endTangent, tangentArc } from '../js/sketchtools.js';
   const m = bsplinePts([[0, 0], [5, 8], [10, 0], [15, 8], [20, 0], [25, 8]]);
   ok('Kontrollpunkt-Spline: sechs Punkte, bleibt in der Hülle', m.length === 25 && m.every(p => p[1] >= -1e-9 && p[1] <= 8 && p[0] >= 0 && p[0] <= 25) && J(m[24]) === J([25, 8]), m.length);
   ok('Kontrollpunkt-Spline: ein Punkt → null', bsplinePts([[1, 1]]) === null);
+}
+
+// Geometrische Anordnung: points filling an outline
+{
+  const { fillPoints } = await import('../js/sketchtools.js');
+  const sq = [[0, 0], [40, 0], [40, 40], [0, 40]];
+  const g = fillPoints([sq], { spacing: 10, margin: 4 });
+  ok('Anordnung, Raster: Quadrat 40 mit Abstand 10 und Rand 4 → 3 × 3 Punkte um die Mitte', g.length === 9 && g.some(p => p[0] === 20 && p[1] === 20) && g.every(p => p[0] >= 10 && p[0] <= 30), String(g.length));
+  const hole = [[15, 15], [25, 15], [25, 25], [15, 25]];
+  ok('Anordnung: ein Umriss im Umriss ist ein Loch', fillPoints([sq, hole], { spacing: 10, margin: 1 }).length === 8);
+  const h = fillPoints([sq], { layout: 'hex', spacing: 10, margin: 0.5 });
+  const dmin = Math.min(...h.flatMap((p, i) => h.slice(i + 1).map(q => Math.hypot(p[0] - q[0], p[1] - q[1]))));
+  ok('Anordnung, versetzt: mehr Punkte als im Raster, kleinster Abstand bleibt 10', h.length > 16 && Math.abs(dmin - 10) < 1e-6, `${h.length} ${dmin}`);
+  const r = fillPoints([sq], { layout: 'rings', spacing: 8, margin: 1 });
+  ok('Anordnung, Ringe: Mitte plus Ringe im Abstand 8', r.some(p => p[0] === 20 && p[1] === 20) && r.filter(p => Math.abs(Math.hypot(p[0] - 20, p[1] - 20) - 8) < 1e-5).length === 6 && r.length > 13, String(r.length));
+  const a = fillPoints([sq], { spacing: 10, margin: 1, anchor: [3, 3] });
+  ok('Anordnung: das Raster läuft durch den Ankerpunkt', a.some(p => p[0] === 3 && p[1] === 3) && a.length === 16, String(a.length));
+  ok('Anordnung: gedreht um 45° und begrenzt', fillPoints([sq], { spacing: 10, angle: 45 }).length >= 7 && fillPoints([sq], { spacing: 1, limit: 50 }).length === 50 && fillPoints([sq], { spacing: 0 }).length === 0);
+}
+
+// link that continues the curvature
+{
+  const { blendG2, endTangent } = await import('../js/sketchtools.js');
+  const curv = (P, i) => { const a = P[i - 1], b = P[i], c = P[i + 1], cr = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]); return (2 * cr) / (Math.hypot(b[0] - a[0], b[1] - a[1]) * Math.hypot(c[0] - b[0], c[1] - b[1]) * Math.hypot(c[0] - a[0], c[1] - a[1])); };
+  // from a line end (0,0) heading +X to an arc end of radius 10
+  const q = blendG2([0, 0], [1, 0], 0, [300, 100], [-1, 0], -0.01, 100);
+  ok('Krümmungsstetig: beginnt und endet in den Punkten, läuft in Richtung der Enden los', q[0][0] === 0 && q[100][0] === 300 && q[100][1] === 100 && Math.abs(q[1][1]) < 0.05 && Math.abs(q[99][1] - 100) < 0.05);
+  ok('Krümmungsstetig: Krümmung am Linienende 0, am Bogenende 1/100', Math.abs(2 * curv(q, 1) - curv(q, 2)) < 0.0003 && Math.abs(Math.abs(2 * curv(q, 99) - curv(q, 98)) - 0.01) < 0.0003, `${(2 * curv(q, 1) - curv(q, 2)).toFixed(5)} ${(2 * curv(q, 99) - curv(q, 98)).toFixed(5)} (auf das Ende hochgerechnet), y nach dem ersten Schritt ${q[1][1]}`);
+  // the arc's own bend comes from its end: arc through (10,0) (7.07,7.07) (0,10) about the origin, end (0,10)
+  const ents = [{ id: 'a', type: 'poly', curve: 'arc', pts: [[10, 0], [7.0711, 7.0711], [0, 10]], closed: false }, { id: 'l', type: 'poly', pts: [[0, 0], [5, 0]], closed: false }];
+  const ta = endTangent(ents, 'a:p2'), tl = endTangent(ents, 'l:p1');
+  ok('Ende eines Bogens: Krümmung 1/r nach links (läuft gegen den Uhrzeigersinn weiter), Linie 0', Math.abs(ta.k - 0.1) < 1e-4 && Math.abs(ta.T[0] + 1) < 1e-4 && tl.k === 0, JSON.stringify(ta));
+  // continuing a circle onto itself: half a circle of radius 5 between two arc ends stays close to the circle
+  const h = blendG2([5, 0], [0, 1], 0.2, [-5, 0], [0, 1], -0.2, 200), far = Math.max(...h.map(p => Math.abs(Math.hypot(p[0], p[1]) - 5)));
+  ok('Krümmungsstetig: zwischen zwei Enden desselben Kreises bleibt die Kurve nahe am Kreis', far < 0.1 && Math.abs(Math.abs(curv(h, 100)) - 0.2) < 0.02, far.toFixed(3));
 }

@@ -60,12 +60,14 @@ export function endTangent(entities, ref) {
     const p = P[i], rad = [p[0] - c.cx, p[1] - c.cy], perp = unit([-rad[1], rad[0]]);
     const away = i === 2 ? [P[2][0] - P[1][0], P[2][1] - P[1][1]] : [P[0][0] - P[1][0], P[0][1] - P[1][1]];
     const s = perp[0] * away[0] + perp[1] * away[1] >= 0 ? 1 : -1;
-    return { p, T: [perp[0] * s, perp[1] * s], curve: `${id}:o` };
+    // k: how the circle bends when it is followed on beyond the end (left turn positive)
+    const T = [perp[0] * s, perp[1] * s], k = (T[0] * -rad[1] - T[1] * -rad[0]) / (c.r * c.r);
+    return { p, T, k, curve: `${id}:o` };
   }
   if (e.curve) return null; // splines: no tangent arc
   const T = i === n - 1 ? unit([P[n - 1][0] - P[n - 2][0], P[n - 1][1] - P[n - 2][1]]) : unit([P[0][0] - P[1][0], P[0][1] - P[1][1]]);
   // the curve the new arc is tangent to: the end segment of the line
-  return T ? { p: P[i], T, curve: `${id}:l${i === n - 1 ? n - 2 : 0}` } : null;
+  return T ? { p: P[i], T, k: 0, curve: `${id}:l${i === n - 1 ? n - 2 : 0}` } : null;
 }
 
 // arc starting at S in direction T and ending at E ("Tangentialbogen") → [S, point on arc, E] or null
@@ -219,5 +221,54 @@ export function bsplinePts(ctrl, per = 8) {
   };
   const m = Math.max(2, Math.min(240, spans * per)), out = [];
   for (let i = 0; i <= m; i++) out.push(at((i / m) * spans));
+  return out;
+}
+
+// Geometrische Anordnung: points that fill an outline. polys: closed polygons ([[x, y], …]; one inside another is a
+// hole), layout 'grid' | 'hex' | 'rings', spacing along the rows, spacing2 between them (0 = the same; for hex the
+// rows sit at spacing · √3 / 2), margin = least distance to the outline, angle turns the rows, anchor = a point the
+// rows run through (it is part of the result when it lies inside). At most `limit` points.
+export function fillPoints(polys, { layout = 'grid', spacing = 10, spacing2 = 0, margin = 0, angle = 0, anchor = null, limit = 2000 } = {}) {
+  polys = (polys || []).filter(p => p && p.length >= 3);
+  const s = +spacing;
+  if (!polys.length || !(s > 1e-6)) return [];
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const p of polys) for (const q of p) { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }
+  const A = anchor || [(x0 + x1) / 2, (y0 + y1) / 2], R = Math.hypot(Math.max(x1 - A[0], A[0] - x0), Math.max(y1 - A[1], A[1] - y0));
+  const inside = (x, y) => {
+    let c = false, dmin = Infinity;
+    for (const p of polys) for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+      const ax = p[j][0], ay = p[j][1], bx = p[i][0], by = p[i][1];
+      if ((ay > y) !== (by > y) && x < ax + ((bx - ax) * (y - ay)) / (by - ay)) c = !c;
+      const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy, t = l2 > 0 ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2)) : 0;
+      dmin = Math.min(dmin, Math.hypot(x - ax - t * dx, y - ay - t * dy));
+    }
+    return c && dmin >= margin - 1e-9;
+  };
+  const out = [], ca = Math.cos((angle * Math.PI) / 180), sa = Math.sin((angle * Math.PI) / 180);
+  const put = (u, v) => { const x = A[0] + u * ca - v * sa, y = A[1] + u * sa + v * ca; if (out.length < limit && inside(x, y)) out.push([+x.toFixed(6), +y.toFixed(6)]); };
+  if (layout === 'rings') {
+    put(0, 0);
+    for (let k = 1; k * s <= R + 1e-9; k++) { const n = Math.max(6, Math.round((2 * Math.PI * k * s) / s)); for (let i = 0; i < n; i++) { const t = (2 * Math.PI * i) / n; put(k * s * Math.cos(t), k * s * Math.sin(t)); } }
+    return out;
+  }
+  const hex = layout === 'hex', sv = hex ? (s * Math.sqrt(3)) / 2 : +spacing2 > 1e-6 ? +spacing2 : s, nu = Math.ceil(R / s) + 1, nv = Math.ceil(R / sv) + 1;
+  for (let j = -nv; j <= nv; j++) for (let i = -nu; i <= nu; i++) put((i + (hex && j & 1 ? 0.5 : 0)) * s, j * sv);
+  return out;
+}
+
+// Link between two open ends that also continues their curvature (k0, k1: bend of each curve when followed on
+// beyond its end, left turn positive; a line has 0, an arc ±1/r) → points on it
+export function blendG2(p0, T0, k0, p1, T1, k1, n = 24) {
+  const ch = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+  if (ch < 1e-9) return null;
+  // speed at the ends: the length of the circular arc that would make the same turn over this chord
+  const th = Math.min(5, Math.acos(Math.max(-1, Math.min(1, -(T0[0] * T1[0] + T0[1] * T1[1]))))), L = th > 1e-6 ? (ch * th) / 2 / Math.sin(th / 2) : ch;
+  const v0 = [T0[0] * L, T0[1] * L], v1 = [-T1[0] * L, -T1[1] * L], a0 = [-T0[1] * k0 * L * L, T0[0] * k0 * L * L], a1 = [-T1[1] * k1 * L * L, T1[0] * k1 * L * L], out = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, t2 = t * t, t3 = t2 * t, t4 = t3 * t, t5 = t4 * t;
+    const h = [1 - 10 * t3 + 15 * t4 - 6 * t5, t - 6 * t3 + 8 * t4 - 3 * t5, 0.5 * t2 - 1.5 * t3 + 1.5 * t4 - 0.5 * t5, 0.5 * t3 - t4 + 0.5 * t5, -4 * t3 + 7 * t4 - 3 * t5, 10 * t3 - 15 * t4 + 6 * t5];
+    out.push([0, 1].map(d => r4(h[0] * p0[d] + h[1] * v0[d] + h[2] * a0[d] + h[3] * a1[d] + h[4] * v1[d] + h[5] * p1[d])));
+  }
   return out;
 }

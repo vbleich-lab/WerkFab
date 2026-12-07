@@ -11,7 +11,7 @@ import { trimAt, extendAt, remapConstraints } from './trim.js';
 import { cornerAt, cornerPreview, cornerLineAt, meetLines, meetPreview } from './sketchcorner.js';
 import { offsetHit, offsetCurves } from './sketchoffset.js';
 import { entityOutlines, mirrorEntity, translateEntity, rotateEntity } from './profiles.js';
-import { centerRect, rect3, circle2, circleThrough, centerArc, endTangent, tangentArc, lineSegAt, circleTan2, circleTan3, bsplinePts, conicPts, blendPts, arcSlot, breakAt, breakRef } from './sketchtools.js';
+import { centerRect, rect3, circle2, circleThrough, centerArc, endTangent, tangentArc, lineSegAt, circleTan2, circleTan3, bsplinePts, conicPts, blendPts, blendG2, arcSlot, breakAt, breakRef } from './sketchtools.js';
 
 const r2 = v => Math.round(v * 100) / 100;
 
@@ -850,11 +850,11 @@ export class Sketcher {
     }
 
     // blend curve: from one open end to another, continuing both smoothly
-    if (this.tool === 'blend') {
+    if (this.tool === 'blend' || this.tool === 'blendg2') {
       const t = endTangent(this.entities, sref);
       if (!t) { this.hooks.status?.('Verschmelzungskurve: das offene Ende einer Linie oder eines Bogens anklicken (der Punkt rastet ein).'); return; }
-      if (!this.pts.length) { this.pts = [t.p]; this.ptRefs = [sref]; this.arcT = t.T; this.cur = pt; this.drawPreview(); this.hooks.status?.('Erstes Ende gewählt – jetzt das zweite offene Ende anklicken.'); return; }
-      const q = sref === this.ptRefs[0] ? null : blendPts(this.pts[0], this.arcT, t.p, t.T), r0 = this.ptRefs[0];
+      if (!this.pts.length) { this.pts = [t.p]; this.ptRefs = [sref]; this.arcT = t.T; this.arcK = t.k || 0; this.cur = pt; this.drawPreview(); this.hooks.status?.('Erstes Ende gewählt – jetzt das zweite offene Ende anklicken.'); return; }
+      const q = sref === this.ptRefs[0] ? null : this.tool === 'blendg2' ? blendG2(this.pts[0], this.arcT, this.arcK || 0, t.p, t.T, t.k || 0) : blendPts(this.pts[0], this.arcT, t.p, t.T), r0 = this.ptRefs[0];
       this.resetDrawing();
       if (q) this.add({ type: 'poly', curve: 'spline', pts: q, closed: false }, [['p0', r0], [`p${q.length - 1}`, sref]]);
       this.drawPreview();
@@ -1262,8 +1262,8 @@ export class Sketcher {
     }
     if (this.tool === 'arct' && a && this.arcT) { const q = tangentArc(a, this.arcT, c); line(q ? arcPts(q[0], q[1], q[2]) : [a, c]); }
     if (this.tool === 'conic' && a) line(this.pts.length === 1 ? [a, c] : [...conicPts(a, this.pts[1], c)]);
-    if (this.tool === 'blend' && a && this.arcT) {
-      const t = endTangent(this.entities, this.snapRef), q = t && this.snapRef !== this.ptRefs[0] ? blendPts(a, this.arcT, t.p, t.T) : null;
+    if ((this.tool === 'blend' || this.tool === 'blendg2') && a && this.arcT) {
+      const t = endTangent(this.entities, this.snapRef), q = t && this.snapRef !== this.ptRefs[0] ? (this.tool === 'blendg2' ? blendG2(a, this.arcT, this.arcK || 0, t.p, t.T, t.k || 0) : blendPts(a, this.arcT, t.p, t.T)) : null;
       line(q || [a, c]);
     }
     if (this.tool === 'slota' && a) {

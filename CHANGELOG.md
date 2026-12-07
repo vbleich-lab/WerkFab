@@ -1,5 +1,16 @@
 # Änderungen
 
+## v1.0.0-rc.59 – 2026-12-07
+
+- **Netz, Direktbearbeitung:** In der Ansicht „Flächengruppen“ lassen sich Gruppen anklicken (Strg/Umschalt: mehrere) und dann verschieben (entlang der Flächennormale oder um ΔX, ΔY, ΔZ) oder löschen – jeweils als Schritt in der Zeitachse. „Kombinieren“ fasst gewählte Gruppen zu einer zusammen.
+- **Silhouette teilen:** teilt einen Körper quer zu einer Blickrichtung dort, wo eine ebene Trennung möglich ist (alle Flächen, die in Blickrichtung schauen, auf einer Seite). Der Dialog zeigt je Achse, ob und in welchem Bereich das eben geht; ist die Silhouette nicht eben, wird das gemeldet.
+- **Geometrische Anordnung:** neue Musterart – die Kopien füllen die geschlossenen Umrisse einer Skizze, versetzt (Waben), im Raster oder in Ringen um das Original, mit Abstand, Rand und Drehung der Reihen.
+- **Skizze, Krümmungsstetig verbinden:** verbindet zwei offene Enden so, dass Richtung und Krümmung weiterlaufen (an einer Linie gerade, an einem Bogen mit dessen Radius). Gilt beim Anlegen; eine bleibende Krümmungs-Abhängigkeit ist es nicht.
+- **Isoparametrische Kurve:** eine Fläche anklicken – die Kurve entlang einer ihrer beiden Laufrichtungen (oder beide) durch die angeklickte Stelle wird als 3D-Spline angelegt.
+- **Blech, Durch Biegung verbinden:** eine scharfe Kante zwischen zwei Blechwänden anklicken – innen entsteht der Biegeradius, außen Radius plus Blechdicke.
+- **Blech, Eckabschluss:** die Ecken zwischen zwei Laschen (offen oder auf Gehrung geschlossen, Spalt, Eckfreistellung) in einem eigenen Dialog.
+- **Rendern, Textur:** Oberflächenmuster (Holzmaserung, gebürstet, Kohlefaser, Rändel, Karo, Körnung) mit Kachelgröße, Drehung und Versatz je Körper. Holz, MDF und Beton haben jetzt ein Muster; neu sind „Kohlefaser“, „Aluminium gebürstet“ und „Stahl gerändelt“.
+
 ## v1.0.0-rc.58 – 2026-12-07
 
 - **Taschenauswahl ohne Auswahlart („Automatisch“):** Nach „Auswählen“ genügt ein Klick im Modell – eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse. Die bisherigen Auswahlarten bleiben in der Liste. Gilt für 2D-Adaptiv, 2D-Kontur und die Begrenzungsauswahl der 3D-Strategien.

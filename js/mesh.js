@@ -2584,3 +2584,71 @@ export function faceGroups(m, angleDeg = 30) {
   }
   return { group, count: sizes.length, sizes };
 }
+
+// Flächengruppen kombinieren: groups that share a set become one. sets: arrays of triangle numbers (one triangle of
+// each group to unite is enough). Returns the groups renumbered without gaps.
+export function mergeGroups(fg, sets = []) {
+  const par = Array.from({ length: fg.count }, (_, i) => i), find = x => { while (par[x] !== x) x = par[x] = par[par[x]]; return x; };
+  for (const s of sets) {
+    const gs = [...new Set((s || []).filter(t => t >= 0 && t < fg.group.length).map(t => fg.group[t]))];
+    for (let i = 1; i < gs.length; i++) par[find(gs[i])] = find(gs[0]);
+  }
+  const id = new Map(), group = new Int32Array(fg.group.length), sizes = [];
+  for (let t = 0; t < group.length; t++) {
+    const r = find(fg.group[t]);
+    if (!id.has(r)) { id.set(r, sizes.length); sizes.push(0); }
+    group[t] = id.get(r); sizes[group[t]]++;
+  }
+  return { group, count: sizes.length, sizes };
+}
+// triangle numbers as runs "start,length,…" (short in the saved design) and back
+export function packRuns(tris) {
+  const s = [...new Set(tris)].sort((a, b) => a - b), out = [];
+  for (let i = 0; i < s.length;) { let j = i; while (j + 1 < s.length && s[j + 1] === s[j] + 1) j++; out.push(s[i], j - i + 1); i = j + 1; }
+  return out;
+}
+export function unpackRuns(runs) {
+  const out = [];
+  for (let i = 0; i + 1 < (runs || []).length; i += 2) for (let k = 0; k < runs[i + 1]; k++) out.push(runs[i] + k);
+  return out;
+}
+// Direktbearbeitung: the chosen triangles are taken out (points nobody uses any more go too)
+export function deleteTris(m, tris) {
+  const drop = new Uint8Array(m.idx.length / 3);
+  for (const t of tris) if (t >= 0 && t < drop.length) drop[t] = 1;
+  const map = new Int32Array(m.pos.length / 3).fill(-1), pos = [], idx = [];
+  for (let t = 0; t < drop.length; t++) {
+    if (drop[t]) continue;
+    for (let k = 0; k < 3; k++) {
+      const v = m.idx[3 * t + k];
+      if (map[v] < 0) { map[v] = pos.length / 3; pos.push(m.pos[3 * v], m.pos[3 * v + 1], m.pos[3 * v + 2]); }
+      idx.push(map[v]);
+    }
+  }
+  return { pos: new Float32Array(pos), idx: new Uint32Array(idx) };
+}
+// area-weighted mean normal of the chosen triangles (unit length; [0, 0, 0] when they cancel out)
+export function trisNormal(m, tris) {
+  const P = m.pos, I = m.idx, n = [0, 0, 0];
+  for (const t of tris) {
+    if (!(t >= 0 && 3 * t + 2 < I.length)) continue;
+    const a = I[3 * t] * 3, b = I[3 * t + 1] * 3, c = I[3 * t + 2] * 3;
+    const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], wx = P[c] - P[a], wy = P[c + 1] - P[a + 1], wz = P[c + 2] - P[a + 2];
+    n[0] += uy * wz - uz * wy; n[1] += uz * wx - ux * wz; n[2] += ux * wy - uy * wx;
+  }
+  const l = Math.hypot(...n);
+  return l > 1e-12 ? n.map(v => v / l) : [0, 0, 0];
+}
+// Direktbearbeitung: the points of the chosen triangles move by d; the triangles around them follow (they stretch)
+export function moveTris(m, tris, d) {
+  const pos = m.pos.slice(), done = new Uint8Array(pos.length / 3);
+  for (const t of tris) {
+    if (!(t >= 0 && 3 * t + 2 < m.idx.length)) continue;
+    for (let k = 0; k < 3; k++) {
+      const v = m.idx[3 * t + k];
+      if (done[v]) continue;
+      done[v] = 1; pos[3 * v] += d[0]; pos[3 * v + 1] += d[1]; pos[3 * v + 2] += d[2];
+    }
+  }
+  return { pos, idx: m.idx };
+}

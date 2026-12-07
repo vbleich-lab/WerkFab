@@ -4,7 +4,8 @@ import { R } from './kernel.js';
 import { registerKernel, activeKernel, getKernel } from './kern/index.js';
 import { entityPolys, entityOutlines, entityOutline, buildRegions, chainLoops, circle3, curvePts, cellShapes } from './profiles.js';
 import { cornerPlan, hasCorners } from './sketchcorner.js';
-import { basis, planeMatrix, sketchPlane, toWorld, axisRef, planeRef } from './plane.js';
+import { basis, planeMatrix, sketchPlane, toWorld, toLocal, axisRef, planeRef } from './plane.js';
+import { fillPoints } from './sketchtools.js';
 import { sheetSolid, sheetDims } from './sheetmetal.js';
 import { stepSolids, solidsFromStepText, fullKernelReady, requestFullKernel, fullRemoveFaces, fullFilletLaw } from './interop.js';
 import { silhouette, planeCut, curveEntity, chainLoop } from './projection.js';
@@ -1435,6 +1436,18 @@ export function pathPlacements(f, features = []) {
   }
   return out;
 }
+// Geometrische Anordnung: the copies fill the closed outlines of a sketch (grid, staggered or rings). The rows run
+// through the original (its middle, seen in the sketch plane); it stays where it is. → shifts of the copies
+export function geoPlacements(f, features, src) {
+  const sk = features.find(x => x.id === f.region && x.type === 'sketch');
+  if (!sk) fail('Skizze mit dem Umriss für die Anordnung wählen');
+  const polys = profileItems(sk).map(i => i.poly.map(q => [q[0], q[1]]));
+  if (!polys.length) fail('Die Skizze der Anordnung hat keinen geschlossenen Umriss');
+  const B = basis(sk), [lo, hi] = src.boundingBox.bounds, a = toLocal(B, new THREE.Vector3((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2));
+  const pts = fillPoints(polys, { layout: f.layout || 'hex', spacing: Math.max(0.01, +f.s1 || 10), spacing2: +f.s2 || 0, margin: Math.max(0, +f.margin || 0), angle: +f.turn || 0, anchor: a, limit: 400 });
+  const A = toWorld(B, a[0], a[1]);
+  return pts.filter(p => Math.hypot(p[0] - a[0], p[1] - a[1]) > 1e-6).map(p => toWorld(B, p[0], p[1]).sub(A).toArray());
+}
 function patternTools(src, f, features = []) {
   const out = [], base = patBase(src);
   const tag = (s, M) => { if (base) try { s.__pat = { g: base.g, m: M.multiply(base.m) }; } catch { /* not taggable */ } return s; };
@@ -1445,6 +1458,10 @@ function patternTools(src, f, features = []) {
       if (pl.rot) { s = s.rotate(pl.rot.deg, pl.rot.c, pl.rot.axis); M.copy(rotAbout(pl.rot.deg, pl.rot.c, pl.rot.axis)); }
       out.push(tag(s.translate(pl.tr), new THREE.Matrix4().makeTranslation(...pl.tr).multiply(M)));
     }
+    return out;
+  }
+  if (f.kind === 'geo') {
+    for (const v of geoPlacements(f, features, src)) out.push(tag(src.clone().translate(v), new THREE.Matrix4().makeTranslation(...v)));
     return out;
   }
   if (f.kind === 'circ') {

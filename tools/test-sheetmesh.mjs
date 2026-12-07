@@ -1075,3 +1075,23 @@ const near = (a, b, tol = 1e-3) => Math.abs(a - b) <= tol;
   ok('Flächengruppen: Würfel = 6 Gruppen zu je 2 Dreiecken', g.count === 6 && g.sizes.every(n => n === 2) && g.group[0] === g.group[1] && g.group[1] !== g.group[2], JSON.stringify(g.sizes));
   ok('Flächengruppen: über 90° Knickwinkel wird alles eine Gruppe', M.faceGroups({ pos, idx }, 100).count === 1);
 }
+
+// face groups combined, direct editing of a mesh
+{
+  const pos = new Float32Array([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1]);
+  const idx = new Uint32Array([0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]);
+  const m = { pos, idx }, g = M.faceGroups(m, 30), c = M.mergeGroups(g, [[0, 2], [4, 6]]);
+  ok('Flächengruppen kombinieren: Boden + Deckel und zwei Seiten → 4 Gruppen', c.count === 4 && c.group[0] === c.group[3] && c.group[4] === c.group[7] && c.group[0] !== c.group[4] && c.sizes.slice().sort().join() === '2,2,4,4', JSON.stringify(c.sizes));
+  ok('Flächengruppen kombinieren: ohne Auswahl bleibt alles', M.mergeGroups(g, []).count === 6 && M.mergeGroups(g, [[0]]).count === 6);
+  const runs = M.packRuns([5, 2, 3, 4, 9, 2]);
+  ok('Dreiecksnummern als Läufe und zurück', runs.join() === '2,4,9,1' && M.unpackRuns(runs).join() === '2,3,4,5,9');
+  const top = [2, 3], d = M.deleteTris(m, top);
+  ok('Direktbearbeitung, löschen: Deckel weg → 10 Dreiecke, alle 8 Punkte noch gebraucht', d.idx.length === 30 && d.pos.length === 24);
+  ok('Direktbearbeitung, löschen: zwei Seiten weg → ein Punkt wird frei', M.deleteTris(m, [0, 1, 4, 5, 10, 11]).pos.length === 21);
+  const n = M.trisNormal(m, top);
+  ok('Mittlere Normale des Deckels zeigt nach +Z', Math.abs(n[2] - 1) < 1e-9 && Math.abs(n[0]) < 1e-9);
+  const mv = M.moveTris(m, top, [0, 0, 0.5]);
+  let vol = 0;
+  for (let t = 0; t < 36; t += 3) { const a = mv.idx[t] * 3, b = mv.idx[t + 1] * 3, cc = mv.idx[t + 2] * 3, P = mv.pos; vol += (P[a] * (P[b + 1] * P[cc + 2] - P[b + 2] * P[cc + 1]) - P[a + 1] * (P[b] * P[cc + 2] - P[b + 2] * P[cc]) + P[a + 2] * (P[b] * P[cc + 1] - P[b + 1] * P[cc])) / 6; }
+  ok('Direktbearbeitung, verschieben: Deckel 0,5 hoch → Volumen 1,5, Ausgangsnetz unverändert', Math.abs(Math.abs(vol) - 1.5) < 1e-6 && pos[14] === 1, String(vol));
+}

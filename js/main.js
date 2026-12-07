@@ -32,6 +32,7 @@ import { StockSim, tiltedEdgeZ, defaultFluteLen, defaultHolderDia, defaultSticko
 import { exampleProject, exampleTurning, exampleMilling, exampleDesign } from './example.js';
 import { describeEntity, entityPolys, translateEntity, rotateEntity, scaleEntity, mirrorEntity as mirrorAbout, loopsAt, sameCell, cellShapes, allCells } from './profiles.js';
 import { meshInertia, rotateInertia, zipStore, findCylinders } from './mesh.js';
+import { TEXTURES, texTile, texFor } from './textures.js';
 import { FEM_MATERIALS, analyse as femAnalyse, solveStatic as femSolve, vonMises as femStress, optimise as femOptimise, skin as femSkin, nodeId as femNode } from './fem.js';
 import { applyCorners, cornerPlan, curveCorner, filletCurves, chamferCurves, unbridge, bridgeRadius, meetLines } from './sketchcorner.js';
 import { chainOf, offsetEntities, offsetSide } from './sketchoffset.js';
@@ -68,7 +69,7 @@ import { RenderStudio, ENVIRONMENTS, RENDER_DEFAULTS } from './render.js';
 import { parseSTL, parseOBJ, weld as meshWeld, decodeMesh, encodeMesh, applyMatrix as meshApply, bounds as meshBounds, transform as meshTransform, flip as meshFlip, repair as meshRepair,
   smooth as meshSmooth, decimate as meshDecimate, cutPlane as meshCut, split as meshSplit, toGeometry as meshToGeometry, stats as meshStatsRaw, openEdgeLines as meshOpenEdgesRaw,
   mirror as meshMirror, combine as meshCombine, subdivide as meshSubdivide, sectionLoops as meshSection, fromGeometry as meshFromGeometry, boolean as meshBoolean, findRound as meshRound, toOBJ, to3MF, parse3MF, parsePLY,
-  offset as meshOffset, hollow as meshHollow, remesh as meshRemesh, overhangs as meshOverhangs, faceGroups as meshFaceGroups } from './mesh.js';
+  offset as meshOffset, hollow as meshHollow, remesh as meshRemesh, overhangs as meshOverhangs, faceGroups as meshFaceGroups, mergeGroups, packRuns, unpackRuns, deleteTris as meshDeleteTris, moveTris as meshMoveTris, trisNormal }  from './mesh.js';
 // analysis results are cached per mesh object
 const meshMemo = (fn, wm = new WeakMap()) => m => { if (!wm.has(m)) wm.set(m, fn(m)); return wm.get(m); };
 const meshStats = meshMemo(meshStatsRaw), meshOpenEdges = meshMemo(meshOpenEdgesRaw);
@@ -948,10 +949,13 @@ const APPEARANCES = {
   glass: { group: 'Sonstige', label: 'Glas klar', color: '#dbeef5', metalness: 0, roughness: 0.03, opacity: 0.28, clearcoat: 1 },
   glass_smoke: { group: 'Sonstige', label: 'Glas getönt', color: '#5b6670', metalness: 0, roughness: 0.05, opacity: 0.45, clearcoat: 1 },
   acrylic_blue: { group: 'Sonstige', label: 'Acryl blau transparent', color: '#4c9be8', metalness: 0, roughness: 0.08, opacity: 0.5, clearcoat: 1 },
-  wood: { group: 'Sonstige', label: 'Holz (Buche)', color: '#c89b6d', metalness: 0, roughness: 0.65 },
-  wood_dark: { group: 'Sonstige', label: 'Holz (Nuss)', color: '#6e4a2e', metalness: 0, roughness: 0.6, clearcoat: 0.3 },
-  mdf: { group: 'Sonstige', label: 'MDF', color: '#b08b5b', metalness: 0, roughness: 0.85 },
-  concrete: { group: 'Sonstige', label: 'Beton', color: '#9d9a94', metalness: 0, roughness: 0.95 },
+  wood: { group: 'Sonstige', label: 'Holz (Buche)', color: '#d3a676', metalness: 0, roughness: 0.65, tex: 'wood', texSize: 60 },
+  wood_dark: { group: 'Sonstige', label: 'Holz (Nuss)', color: '#7b5333', metalness: 0, roughness: 0.6, clearcoat: 0.3, tex: 'wood', texSize: 60 },
+  mdf: { group: 'Sonstige', label: 'MDF', color: '#b08b5b', metalness: 0, roughness: 0.85, tex: 'noise', texSize: 25 },
+  concrete: { group: 'Sonstige', label: 'Beton', color: '#a6a39d', metalness: 0, roughness: 0.95, tex: 'noise', texSize: 60 },
+  carbon: { group: 'Sonstige', label: 'Kohlefaser', color: '#3a3d42', metalness: 0.35, roughness: 0.35, clearcoat: 1, tex: 'carbon', texSize: 8 },
+  alu_brushed: { group: 'Metall', label: 'Aluminium gebürstet', color: '#cfd6dc', metalness: 0.9, roughness: 0.38, tex: 'brushed', texSize: 30 },
+  steel_knurled: { group: 'Metall', label: 'Stahl gerändelt', color: '#a9b0b8', metalness: 0.9, roughness: 0.4, tex: 'knurl', texSize: 6 },
 };
 // physical material → default appearance
 const MATERIAL_LOOK = { alu: 'alu_satin', steel: 'steel', stainless: 'stainless', brass: 'brass', copper: 'copper', pom: 'plastic_white', pa: 'plastic_white', pla: 'plastic_blue', abs: 'plastic_black', wood: 'wood', mdf: 'mdf' };
@@ -1064,20 +1068,60 @@ function bodyMaterial(id) {
   const meta = bodyMeta(id);
   const look = APPEARANCES[meta.appearance] || (meta.material ? APPEARANCES[MATERIAL_LOOK[meta.material]] : null);
   if (!look && !meta.color) return matBody;
-  return appearanceMat(look || APPEARANCES.alu_satin, meta.color);
+  return appearanceMat(look || APPEARANCES.alu_satin, meta.color, texFor(meta, look));
 }
-function appearanceMat(look, color = null) {
-  const key = JSON.stringify([look, color]);
+// surface patterns: one small tile per kind, laid onto the body from three sides (no unwrapping needed)
+const texTiles = new Map();
+function texTileOf(kind) {
+  if (!texTiles.has(kind)) {
+    const n = 256, g = texTile(kind, n), px = new Uint8Array(n * n * 4);
+    for (let i = 0; i < g.length; i++) { px[4 * i] = px[4 * i + 1] = px[4 * i + 2] = g[i]; px[4 * i + 3] = 255; }
+    const t = new THREE.DataTexture(px, n, n, THREE.RGBAFormat);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true;
+    texTiles.set(kind, t);
+  }
+  return texTiles.get(kind);
+}
+function texturise(mat, tex) {
+  const a = (tex.rot * Math.PI) / 180, U = { triMap: { value: texTileOf(tex.kind) }, triP: { value: new THREE.Vector3(1 / tex.size, Math.cos(a), Math.sin(a)) }, triO: { value: new THREE.Vector2(tex.ox / tex.size, tex.oy / tex.size) } };
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTriP;\nvarying vec3 vTriN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvTriP = position;\nvTriN = normal;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D triMap;\nuniform vec3 triP;\nuniform vec2 triO;\nvarying vec3 vTriP;\nvarying vec3 vTriN;\nvec2 triUV(vec2 p){ return vec2(triP.y * p.x + triP.z * p.y, triP.y * p.y - triP.z * p.x) * triP.x - triO; }')
+      .replace('#include <color_fragment>', '#include <color_fragment>\n{ vec3 tw = pow(abs(normalize(vTriN)), vec3(8.0)); tw /= (tw.x + tw.y + tw.z); float tl = texture2D(triMap, triUV(vTriP.yz)).r * tw.x + texture2D(triMap, triUV(vTriP.xz)).r * tw.y + texture2D(triMap, triUV(vTriP.xy)).r * tw.z; diffuseColor.rgb *= tl * 1.12; }');
+  };
+  mat.customProgramCacheKey = () => 'tri';
+  return mat;
+}
+function appearanceMat(look, color = null, tex = null) {
+  const key = JSON.stringify([look, color, tex]);
   if (!bodyMats.has(key)) {
     const opacity = look.opacity ?? 1;
-    bodyMats.set(key, new THREE.MeshPhysicalMaterial({
+    bodyMats.set(key, (tex ? m => texturise(m, tex) : m => m)(new THREE.MeshPhysicalMaterial({
       color: color || look.color, metalness: look.metalness ?? 0.5, roughness: look.roughness ?? 0.3,
       clearcoat: look.clearcoat ?? 0.25, clearcoatRoughness: 0.1, envMapIntensity: 1.25,
       transparent: opacity < 1, opacity, depthWrite: opacity >= 1,
       side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
-    }));
+    })));
   }
   return bodyMats.get(key);
+}
+// Texture-Map-Steuerung: pattern, tile size, turn and shift per body
+async function textureDialog() {
+  const all = getModel().bodies, ids = selBodyIds().length ? selBodyIds() : all.map(b => b.id);
+  if (!ids.length) return status('Kein Körper vorhanden.');
+  const m0 = bodyMeta(ids[0]), look0 = APPEARANCES[m0.appearance] || (m0.material ? APPEARANCES[MATERIAL_LOOK[m0.material]] : null) || {}, cur = texFor(m0, look0), t0 = m0.tex || {};
+  const v = await formDialog('Textur', [
+    { key: 'kind', label: 'Muster', options: [['auto', 'Von der Darstellung'], ['none', 'Kein Muster'], ...Object.entries(TEXTURES)], value: t0.kind || 'auto' },
+    { key: 'size', label: 'Kachelgröße', value: cur?.size ?? +t0.size ?? 40, unit: 'mm' },
+    { key: 'rot', label: 'Drehung', value: t0.rot ?? 0, unit: '°' },
+    { key: 'ox', label: 'Versatz quer', value: t0.ox ?? 0, unit: 'mm' },
+    { key: 'oy', label: 'Versatz längs', value: t0.oy ?? 0, unit: 'mm' },
+    { key: 'hint', hint: `Gilt für ${ids.length === all.length && !selBodyIds().length ? 'alle Körper' : ids.length + ' gewählte(n) Körper'}. Das Muster wird von drei Seiten auf den Körper gelegt und wandert mit ihm mit; Kachelgröße ist die Kantenlänge einer Wiederholung. Muster gibt es bei Holz, MDF, Beton, Kohlefaser, „Aluminium gebürstet“ und „Stahl gerändelt“ – oder hier für jede Darstellung wählbar. Beim Export (glTF, STEP) werden Muster nicht mitgegeben.` }]);
+  if (!v) return;
+  const tex = { kind: v.kind, size: Math.max(0.1, +v.size || 40), rot: +v.rot || 0, ox: +v.ox || 0, oy: +v.oy || 0 };
+  commit(p => { p.bodyMeta ||= {}; for (const id of ids) (p.bodyMeta[id] ||= {}).tex = { ...tex }; }, 'meta');
+  status(tex.kind === 'none' ? `Muster auf ${ids.length} Körper(n) abgeschaltet.` : `Textur eingestellt: Kachel ${f2(tex.size)} mm, Drehung ${f2(tex.rot)}°.`);
 }
 
 // ---------- appearance panel (A) ----------
@@ -3576,6 +3620,7 @@ function toolbarTabs() {
         T('trim', 'Stutzen', 'trim', 'T'), tbtn('extend', 'Verlängern', () => useSkTool('extend'), sketcher.tool === 'extend' ? 'active' : '', 'Verlängern: offenes Linienende bis zur nächsten Kante'),
         tbtn('trim', 'Auftrennen', () => useSkTool('break'), sketcher.tool === 'break' ? 'active' : '', 'Auftrennen: eine offene Linie an der angeklickten Stelle in zwei Stücke teilen'),
         tbtn('spline', 'Verschmelzungskurve', () => useSkTool('blend'), sketcher.tool === 'blend' ? 'active' : '', 'Verschmelzungskurve: zwei offene Enden mit einer glatten Kurve verbinden'),
+        tbtn('curv', 'Krümmungsstetig verbinden', () => useSkTool('blendg2'), sketcher.tool === 'blendg2' ? 'active' : '', 'Krümmungsstetig verbinden: zwei offene Enden so verbinden, dass Richtung und Krümmung an beiden Enden weiterlaufen (an einer Linie gerade, an einem Bogen mit dessen Radius). Gilt beim Anlegen – keine bleibende Abhängigkeit.'),
         tbtn('offset', 'Versatz', sketchOffset, sketcher.tool === 'offset' ? 'active' : '', 'Versatz: Konturen anklicken, Abstand eingeben (Vorschau) – auch offene Linienzüge'),
         tbtn('edgechamfer', 'Fase', sketchChamfer, sketcher.tool === 'chamfer' ? 'active' : '', 'Fase: Ecken anklicken (Linienzug, Rechteck, zwei Linien)'),
         tbtn('move', 'Verschieben/Kopieren', () => sketchMoveTool('xmove'), sketcher.tool === 'xmove' ? 'active' : '', 'Verschieben oder kopieren: Elemente wählen, dann Ausgangspunkt und Zielpunkt anklicken (Vorschau); der Weg lässt sich danach als Zahl ändern'),
@@ -3665,7 +3710,7 @@ function toolbarTabs() {
   }
   if (state.workspace === 'render') {
     tabs.RENDERN = [
-      tgroup('EINRICHTEN', tbtn('appearance', 'Darstellung', openAppearance, '', 'Darstellung (A): Material auf Körper ziehen'), tbtn('scene', 'Szeneneinstellungen', () => { state.sel = null; renderAll(); }, '', 'Umgebung, Helligkeit, Hintergrund, Boden')),
+      tgroup('EINRICHTEN', tbtn('appearance', 'Darstellung', openAppearance, '', 'Darstellung (A): Material auf Körper ziehen'), tbtn('compColors', 'Textur', textureDialog, '', 'Textur: Muster der Oberfläche wählen, Kachelgröße, Drehung und Versatz einstellen'), tbtn('scene', 'Szeneneinstellungen', () => { state.sel = null; renderAll(); }, '', 'Umgebung, Helligkeit, Hintergrund, Boden')),
       tgroup('IN-CANVAS-RENDERN', tbtn('render', studio.running ? 'Rendern beenden' : 'In-Canvas-Rendern', () => { studio.running ? studio.stop() : studio.start(); renderToolbar(); }, studio.running ? 'active' : '', 'Bild wird Durchgang für Durchgang glatter: weiche Schatten, saubere Kanten')),
       tgroup('RENDERN', tbtn('capture', 'Bild speichern', saveRenderImage, '', 'Aktuelles Bild als PNG speichern')),
       tgroup('ANSICHT', tbtn('fit', 'Einpassen', fitView, '', 'Einpassen (F)')),
@@ -3703,6 +3748,7 @@ function toolbarTabs() {
         tbtn('line3d', '3D-Linie', () => createCurve3d('line'), '', '3D-Linie: Punkte im Raum anklicken (Ecken und Kantenenden rasten ein)'),
         tbtn('arc3d', '3D-Bogen', () => createCurve3d('arc'), '', '3D-Bogen durch drei Punkte im Raum'),
         tbtn('spline3d', '3D-Spline', () => createCurve3d('spline'), '', '3D-Spline durch Punkte im Raum'),
+        tbtn('curv', 'Isoparametrische Kurve', () => startIsoCurve(), state.pick?.mode === 'iso' ? 'active' : '', 'Isoparametrische Kurve: eine Kurve, die auf einer Fläche in einer ihrer beiden Laufrichtungen liegt, als 3D-Spline'),
         tbtn('point3d', '3D-Punkt', () => createCurve3d('point'), '', '3D-Punkte im Raum setzen')),
       tgroup('ERSTELLEN',
         C('extrude', 'Extrusion', 'extrude', null, 'E'), C('revolve', 'Rotation', 'revolve'), C('hole', 'Bohrung', 'hole', null, 'H'), C('sweep', 'Sweep', 'sweep'), C('loft', 'Erhebung', 'loft'),
@@ -3727,7 +3773,7 @@ function toolbarTabs() {
         tbtn('delface', 'Fläche löschen', () => createFeature('delface'), '', 'Fläche löschen: Bohrungen, Taschen, Verrundungen oder Fasen entfernen – die Nachbarflächen schließen die Lücke'),
         tbtn('movefaces', 'Flächen verschieben', () => createFeature('movefaces'), '', 'Flächen verschieben: eine Bohrung, Tasche oder einen Zapfen versetzen oder kopieren – auch bei importierten Teilen ohne Verlauf'),
         tbtn('holeFind', 'Bohrungen erkennen', () => holesToFeatures(), '', 'Bohrungen erkennen: runde Bohrungen eines importierten oder umgewandelten Körpers werden wieder Bohrungsschritte mit änderbarem Durchmesser'),
-        C('shell', 'Schale', 'shell'), C('combine', 'Kombinieren', 'combine'), C('split', 'Körper teilen', 'split'), C('scale', 'Skalieren', 'scale'),
+        C('shell', 'Schale', 'shell'), C('combine', 'Kombinieren', 'combine'), C('split', 'Körper teilen', 'split'), tbtn('split', 'Silhouette teilen', () => silhouetteSplit(), '', 'Silhouette teilen: den Körper entlang einer Blickrichtung dort eben teilen, wo seine Flächen von „nach oben“ zu „nach unten“ wechseln (Trennebene einer Form)'), C('scale', 'Skalieren', 'scale'),
         tbtn('removebody', 'Körper entfernen', () => createFeature('removebody'), '', 'Körper entfernen: ein Körper verschwindet ab hier aus dem Modell'),
         tbtn('delface', 'Bohrungen entfernen', removeSmallHoles, '', 'Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen'),
         tbtn('box', 'Durch Quader ersetzen', replaceByBox, '', 'Vereinfachen: den gewählten Körper durch den Quader seiner Außenmaße ersetzen'),
@@ -3736,7 +3782,7 @@ function toolbarTabs() {
         tbtn('appearance', 'Darstellung', openAppearance, appPanel ? 'active' : '', 'Darstellung (A)')),
       tgroup('ANORDNEN', C('move', 'Verschieben/Kopieren', 'move', null, 'M'), C('mirror', 'Spiegeln', 'mirror'), C('patternRect', 'Rechteck-Muster', 'pattern', { kind: 'rect' }),
         tbtn('align', 'Ausrichten', () => createFeature('align'), '', 'Ausrichten: einen Körper mit einer seiner Flächen auf die Fläche eines anderen Körpers legen'),
-        C('patternCirc', 'Kreis-Muster', 'pattern', { kind: 'circ' }), C('patternPath', 'Muster entlang Pfad', 'pattern', { kind: 'path' })),
+        C('patternCirc', 'Kreis-Muster', 'pattern', { kind: 'circ' }), C('patternPath', 'Muster entlang Pfad', 'pattern', { kind: 'path' }), C('perforate', 'Geometrische Anordnung', 'pattern', { kind: 'geo' })),
       CONFIG(),
       KONSTRUKTION(),
     ];
@@ -3877,6 +3923,8 @@ function toolbarTabs() {
         tbtn('fold', 'Falten', () => sheetCmd('fold'), '', 'Falten: das Blech an einer Skizzenlinie biegen'),
         tbtn('perforate', 'Perforieren', () => createFeature('perforate'), '', 'Perforieren: Lochfeld in einem Profil der Skizze'),
         tbtn('split', 'Auftrennung', () => sheetRip(), state.pick?.mode === 'rip' ? 'active' : '', 'Auftrennung: einen schmalen Schlitz zwischen zwei Punkten durch das Blech schneiden, damit es sich abwickeln lässt'),
+        tbtn('fold', 'Durch Biegung verbinden', () => sheetBendJoin(), state.pick?.mode === 'bendjoin' ? 'active' : '', 'Durch Biegung verbinden: eine scharfe Kante zwischen zwei Blechwänden wird zur Biegung – innen der Biegeradius, außen Radius plus Blechdicke'),
+        tbtn('sheet', 'Eckabschluss', () => sheetCornerClosure(), '', 'Eckabschluss: Ecken zwischen zwei Laschen offen lassen oder auf Gehrung schließen, mit Spalt und Eckfreistellung'),
         tbtn('fillet', 'Blechabrundung', () => sheetCorners('fillet'), '', 'Blechabrundung: alle Ecken des Blechs (Kanten in Dickenrichtung) auf einmal abrunden'),
         tbtn('edgechamfer', 'Blechfase', () => sheetCorners('chamfer'), '', 'Blechfase: alle Ecken des Blechs (Kanten in Dickenrichtung) auf einmal fasen'),
         tbtn('thicken', 'In Blech umwandeln', () => bodyToSheet(), '', 'Einen Körper gleicher Dicke in ein Blech umwandeln: Dicke, Biegungen und Abwicklung werden erkannt'),
@@ -5744,6 +5792,50 @@ async function fitSurfaceToCloud(id) {
   commit(p => p.features.push({ id: fid, type: 'freeform', name: nextName(p.features, `${f.name} – Fläche`), ...g, smooth: true, op: 'new' }));
   select('feature', fid);
 }
+// Isoparametrische Kurve: a line of the face's own grid (U or V held) through the clicked spot, kept as a 3D spline
+function startIsoCurve() {
+  if (state.sketchId) return;
+  if (state.pick?.mode === 'iso') { state.pick = null; showBanner(null); return renderAll(); }
+  if (modelBusy()) return status('Einen Moment – das Modell wird noch berechnet.');
+  state.pick = { mode: 'iso' };
+  showBanner(['Isoparametrische Kurve: eine Fläche an der Stelle anklicken, durch die die Kurve laufen soll.', h('button', { onclick: () => { state.pick = null; showBanner(null); renderAll(); } }, 'Abbrechen')]);
+  renderAll();
+}
+// points of the curve on a kernel face: dir 'u' runs along U (V held at pos 0 … 1), 'v' the other way
+function isoCurvePoints(face, dir, pos, n = 24) {
+  const out = [];
+  for (let k = 0; k <= n; k++) { const t = k / n, q = dir === 'u' ? face.pointOnSurface(t, pos) : face.pointOnSurface(pos, t); out.push([+q.x.toFixed(4), +q.y.toFixed(4), +q.z.toFixed(4)]); }
+  return out.filter((q, i) => !i || Math.hypot(q[0] - out[i - 1][0], q[1] - out[i - 1][1], q[2] - out[i - 1][2]) > 1e-6);
+}
+async function isoClick(e, meshes, m) {
+  const hit = vp.raycast(e, meshes)[0], body = hit ? m.bodies[hit.object.userData.body] : null, face = body?.shape?.faces?.[body.faceOf?.[hit.faceIndex]];
+  if (!face) return status('Eine Fläche eines Körpers anklicken.');
+  let un = 0.5, vn = 0.5;
+  try {
+    const p = hit.point.clone().applyMatrix4(hit.object.matrixWorld.clone().invert()), { uMin, uMax, vMin, vMax } = face.UVBounds, [U, V] = face.uvCoordinates([p.x, p.y, p.z]);
+    un = Math.max(0, Math.min(1, (U - uMin) / (uMax - uMin || 1))); vn = Math.max(0, Math.min(1, (V - vMin) / (vMax - vMin || 1)));
+  } catch { /* middle of the face */ }
+  state.pick = null; showBanner(null); renderAll();
+  const v = await formDialog('Isoparametrische Kurve', [
+    { key: 'dir', label: 'Richtung', options: [['u', 'entlang U'], ['v', 'entlang V'], ['both', 'beide Richtungen']], value: state.isoLast || 'u' },
+    { key: 'click', label: 'Durch die angeklickte Stelle', check: true, value: true },
+    { key: 'pos', label: 'sonst Lage quer dazu', value: 50, unit: '%' },
+    { key: 'hint', hint: 'Jede Fläche hat zwei Laufrichtungen (U und V) – bei einem Zylinder etwa um die Achse herum und entlang der Achse. Die Kurve wird als 3D-Spline abgelegt und folgt späteren Änderungen der Fläche nicht.' }]);
+  if (!v) return;
+  state.isoLast = v.dir;
+  const made = [];
+  for (const d of v.dir === 'both' ? ['u', 'v'] : [v.dir]) {
+    let pts = [];
+    try { pts = isoCurvePoints(face, d, v.click ? (d === 'u' ? vn : un) : Math.max(0, Math.min(100, +v.pos || 0)) / 100); } catch { pts = []; }
+    if (pts.length < 2) continue;
+    const id = uid('c3');
+    insertFeature({ id, type: 'curve3d', name: nextName(state.project.features, 'Isokurve'), kind: pts.length >= 3 ? 'spline' : 'line', pts });
+    made.push(id);
+  }
+  if (!made.length) return status('Auf dieser Fläche ließ sich keine Kurve bilden.');
+  select('feature', made[made.length - 1]);
+  status(`${made.length} isoparametrische Kurve(n) als 3D-Spline angelegt – die Punkte stehen im Schritt und lassen sich ändern.`);
+}
 function createCurve3d(kind) {
   if (state.sketchId) return;
   const id = uid('c3');
@@ -6888,6 +6980,10 @@ const testApi = {
   bodies: () => getModel().bodies.map(b => b.id),
   meshes: () => getMeshes().bodies.map(b => b.id),
   // start, middle and end of every edge of a body (to aim clicks at edges)
+  fgDebug() { const mb = getMeshes().bodies[0], fg = fgOf(mb, 30), P = mb.mesh.pos, I = mb.mesh.idx, per = {}; for (let t = 0; t < fg.group.length; t++) { const a = I[3*t]*3, b = I[3*t+1]*3, c = I[3*t+2]*3, u = [P[b]-P[a], P[b+1]-P[a+1], P[b+2]-P[a+2]], w = [P[c]-P[a], P[c+1]-P[a+1], P[c+2]-P[a+2]], n = [u[1]*w[2]-u[2]*w[1], u[2]*w[0]-u[0]*w[2], u[0]*w[1]-u[1]*w[0]], l = Math.hypot(...n); const k = fg.group[t] + ':' + (l < 1e-9 ? 'deg' : n.map(v => Math.round(v / l)).join(',')); per[k] = (per[k] || 0) + 1; } return { sizes: fg.sizes, per }; },
+  fg: () => ({ sel: state.fgSel ? [...state.fgSel.groups] : null, counts: getMeshes().bodies.map(b => (state.faceGroups ? fgOf(b).count : 0)), tris: getMeshes().bodies.map(b => b.mesh.idx.length / 3) }),
+  curves: () => state.project.features.filter(x => x.type === 'curve3d').map(x => ({ kind: x.kind, n: x.pts.length, a: x.pts[0], b: x.pts[x.pts.length - 1] })),
+  bodyMat: i => { const b = getModel().bodies[i || 0], m = bodyMaterial(b.id); return { type: m.type, tex: !!m.onBeforeCompile && m.customProgramCacheKey() === 'tri', meta: bodyMeta(b.id) }; },
   fem: () => (state.fem ? { kind: state.fem.kind, cubes: state.fem.cubes, max: state.fem.max, p95: state.fem.p95, umax: state.fem.umax, share: state.fem.share, gain: state.fem.gain, ms: Math.round(state.fem.ms) } : null),
   edgePts: i => (getModel().bodies[i || 0]?.shape?.edges || []).map(e => [0, 0.5, 1].map(t => { const q = e.pointAt(t); return [q.x, q.y, q.z].map(v => +v.toFixed(3)); })),
   volume: id => { const b = getModel().bodies.find(x => x.id === id); try { return b && b.shape ? getKernelR().measureVolume(b.shape) : null; } catch (e) { return String(e.message || e); } },
@@ -6922,9 +7018,9 @@ const testApi = {
   camSelect(id) { state.workspace = 'cam'; tabState.op = 'geo'; select('op', id); },
   camSelPick(id, kind) { selKindUI = kind; if (state.pick) toggleCamPick(state.pick.id); toggleCamPick(id); },
   // a click in the model at a point in space, as the mouse does it
-  clickAt(p) {
+  clickAt(p, mod = {}) {
     const v = new THREE.Vector3(...p).project(vp.camera), r = vp.canvas.getBoundingClientRect();
-    const o = { clientX: r.left + (v.x + 1) / 2 * r.width, clientY: r.top + (1 - v.y) / 2 * r.height, button: 0, bubbles: true, pointerId: 1 };
+    const o = { clientX: r.left + (v.x + 1) / 2 * r.width, clientY: r.top + (1 - v.y) / 2 * r.height, button: 0, bubbles: true, pointerId: 1, ...mod };
     vp.canvas.dispatchEvent(new PointerEvent('pointermove', o)); vp.canvas.dispatchEvent(new PointerEvent('pointerdown', o)); vp.canvas.dispatchEvent(new PointerEvent('pointerup', o));
     return [Math.round(o.clientX), Math.round(o.clientY)];
   },
@@ -8237,12 +8333,23 @@ function propsPattern(b, f, ed) {
   const N = (label, key, opt = {}) => row(label, num(f[key], v => ed(x => (x[key] = v)), { unit: 'mm', ...opt }));
   const axes = [['x', 'X'], ['y', 'Y'], ['z', 'Z']];
   b.append(
-    row('Art', sel([['rect', 'Rechteckig'], ['circ', 'Kreisförmig'], ['path', 'Entlang Pfad']], f.kind, v => ed(x => {
+    row('Art', sel([['rect', 'Rechteckig'], ['circ', 'Kreisförmig'], ['path', 'Entlang Pfad'], ['geo', 'Geometrische Anordnung (Umriss füllen)']], f.kind, v => ed(x => {
       x.kind = v;
+      if (v === 'geo') { x.layout ||= 'hex'; x.s1 ||= 10; x.margin ??= 2; x.region ||= [...state.project.features].reverse().find(q => q.type === 'sketch' && profileItems(q).length)?.id || ''; }
       if (v === 'path' && !x.pathSketch) { const ps = [...state.project.features].reverse().find(s => s.type === 'sketch' && s.entities.some(e => e.type === 'poly')); if (ps) { x.pathSketch = ps.id; x.pathEntity = ps.entities.find(e => e.type === 'poly').id; } x.n ||= 4; x.distType ||= 'extent'; x.orient ||= 'identical'; }
     }))),
     ...sourceRows(f, ed),
   );
+  if (f.kind === 'geo') {
+    b.append(row('Umriss-Skizze', sel([['', '– wählen –'], ...sketchOptions()], f.region || '', v => ed(x => (x.region = v)))),
+      row('Verteilung', sel([['hex', 'Versetzt (Waben)'], ['grid', 'Raster'], ['rings', 'Ringe um das Original']], f.layout || 'hex', v => ed(x => (x.layout = v)))),
+      N('Abstand', 's1', { min: 0.01 }),
+      ...(f.layout === 'grid' ? [N('Abstand quer (0 = gleich)', 's2', { min: 0 })] : []),
+      N('Rand zum Umriss', 'margin', { min: 0 }),
+      N('Drehung der Reihen', 'turn', { unit: '°' }));
+    b.append(h('p', { class: 'hint' }, 'Die Kopien füllen die geschlossenen Umrisse der Skizze; ein Umriss im Umriss bleibt frei. Die Reihen laufen durch das Original, das an seinem Platz bleibt. Der Rand gilt für die Mitte jeder Kopie. Höchstens 400 Kopien.'));
+    return;
+  }
   if (f.kind === 'path') {
     const ps = resolved().features.find(x => x.id === f.pathSketch);
     const paths = ps ? ps.entities.filter(e => e.type === 'poly') : [];
@@ -12594,7 +12701,9 @@ function viewportClick(e) {
   if (state.pick?.mode === 'cgeom') return geomPickClick(e, meshes, m);
   if (state.pick?.mode === 'pmi') return pmiClick(e, meshes, m);
   if (state.pick?.mode === 'rip') return ripClick(e, meshes, m);
+  if (state.pick?.mode === 'bendjoin') return bendJoinClick(e, m);
   if (state.pick?.mode === 'fem') return femClick(e, meshes, m);
+  if (state.pick?.mode === 'iso') return isoClick(e, meshes, m);
   if (state.pick?.mode === 'joint') return jointPickClick(e, meshes, m);
   if (state.pick?.mode === 'jorigin') return jointOriginClick(e, meshes, m);
   if (SETUP_PICKS.includes(state.pick?.mode)) return setupPick(e, meshes, m);
@@ -12896,6 +13005,7 @@ function createFeature(type, extra = {}) {
     if (!src) return status('Kein Feature zum Vervielfältigen vorhanden.');
     f = type === 'mirror' ? { ...base, target: src.id, plane: 'YZ', offset: 0 }
       : extra.kind === 'circ' ? { ...base, kind: 'circ', target: src.id, axis: 'z', cx: 0, cy: 0, cz: 0, n: 6, angle: 360 }
+        : extra.kind === 'geo' ? { ...base, kind: 'geo', target: src.id, region: [...p.features].reverse().find(x => x.type === 'sketch' && x.id !== src.sketch && profileItems(x).length)?.id || '', layout: 'hex', s1: 10, s2: 0, margin: 2, turn: 0 }
         : extra.kind === 'path' ? (() => {
           const ps = [...p.features].reverse().find(x => x.type === 'sketch' && x.entities.some(e => e.type === 'poly'));
           return { ...base, kind: 'path', target: src.id, pathSketch: ps?.id || '', pathEntity: ps ? ([...ps.entities].reverse().find(e => e.type === 'poly' && !e.closed) || ps.entities.find(e => e.type === 'poly')).id : '', n: 4, distType: 'extent', dist: 0, orient: 'identical', flip: false };
@@ -13674,6 +13784,31 @@ function replaceByBox() {
   state.sel = null;
   status(`${name} durch einen Quader ${f2(sz.x)} × ${f2(sz.y)} × ${f2(sz.z)} mm ersetzt – der ursprüngliche Körper bleibt in der Zeitachse und lässt sich dort wieder holen.`);
   renderAll();
+}
+// Silhouette teilen: the flat parting of a body seen along an axis – found on its triangles, done by "Körper teilen"
+async function silhouetteSplit() {
+  if (state.sketchId) return;
+  if (modelBusy()) return status('Einen Moment – das Modell wird noch berechnet.');
+  const m = getModel(), body = m.bodies.find(x => x.id === selBodyId()) || m.bodies[m.bodies.length - 1];
+  if (!body?.geometry) return status('Zuerst einen Körper erstellen.');
+  const tri = femTris(body), bands = [0, 1, 2].map(a => MS.silhouetteBand(tri, a)), best = [2, 0, 1].find(a => bands[a]?.flat) ?? 2;
+  const txt = a => { const b = bands[a]; return !b ? 'keine Flächen in dieser Richtung' : b.flat ? (b.hi - b.lo < 1e-4 ? `eben bei ${f2(b.lo)} mm` : `eben von ${f2(b.lo)} bis ${f2(b.hi)} mm`) : `nicht eben (${f2(b.lo)} … ${f2(b.hi)} mm)`; };
+  const v = await formDialog('Silhouette teilen', [
+    { key: 'axis', label: 'Blickrichtung', options: [[2, `Z – ${txt(2)}`], [0, `X – ${txt(0)}`], [1, `Y – ${txt(1)}`]], value: best },
+    { key: 'where', label: 'Trennebene im ebenen Bereich', options: [['hi', 'oben'], ['mid', 'mittig'], ['lo', 'unten']], value: 'hi' },
+    { key: 'hint', hint: `„${bodyName(body)}“ wird quer zur Blickrichtung in zwei Körper geteilt. „Eben“ heißt: alle Flächen, die in Blickrichtung schauen, liegen auf einer Seite der Ebene, alle anderen auf der anderen – so trennt eine zweiteilige Form. Ist die Trennung nicht eben, wird in der Mitte des Bereichs geteilt, in dem sich beide Flächenarten überlappen; eine gestufte Trennfläche entsteht nicht.` }], 'Teilen');
+  if (!v) return;
+  const a = +v.axis, b = bands[a];
+  if (!b) return status('In dieser Blickrichtung hat der Körper keine Flächen nach oben und unten.');
+  let off = !b.flat || v.where === 'mid' ? (b.lo + b.hi) / 2 : v.where === 'lo' ? b.lo : b.hi;
+  // a cut right on the outer face would leave nothing on one side
+  const span = b.max - b.min;
+  if (off >= b.max - 1e-6 * span || off <= b.min + 1e-6 * span) off = (b.lo + b.hi) / 2;
+  if (off >= b.max - 1e-6 * span || off <= b.min + 1e-6 * span) return status('Der ebene Bereich reicht über den ganzen Körper – hier gibt es nichts zu teilen. Eine andere Blickrichtung wählen.');
+  const id = uid('f');
+  insertFeature({ id, type: 'split', name: nextName(state.project.features, 'Silhouette teilen'), body: body.id, plane: ['YZ', 'XZ', 'XY'][a], offset: +off.toFixed(4) });
+  select('feature', id);
+  status(b.flat ? `Entlang ${'XYZ'[a]} bei ${f2(off)} mm geteilt – die Trennung ist dort eben.` : `Entlang ${'XYZ'[a]} bei ${f2(off)} mm geteilt – Achtung: die Silhouette ist nicht eben (${f2(b.lo)} … ${f2(b.hi)} mm), beide Hälften haben Hinterschnitte.`);
 }
 // Festigkeit prüfen / Formoptimierung: one face is held, one carries the force; the body is filled with cubes
 // (js/fem.js). A rough estimate – stated as such everywhere.
@@ -15369,6 +15504,77 @@ function ripClick(e, meshes, m) {
   insertFeature({ id: xid, type: 'extrude', name: nextName(state.project.features, 'Auftrennung'), sketch: sid, profiles: 'all', extent: 'one', distance: -r(pk.depth + 0.01), distance2: 5, op: 'cut' });
   select('feature', xid);
   status(`Aufgetrennt: Schlitz ${f2(pk.gap)} mm breit, ${f2(L)} mm lang, ${f2(pk.depth)} mm tief. Lage und Breite stehen in der Skizze, die Tiefe in der Extrusion.`);
+}
+// Eckabschluss: the corner settings of the sheet (they live in the sheet step) in one dialog
+async function sheetCornerClosure() {
+  if (state.sketchId) return;
+  const f = activeSheet();
+  if (!f) return status('Eckabschluss braucht ein Blech mit Laschen – zuerst „Flansch“.');
+  const v = await formDialog('Eckabschluss', [
+    { key: 'corner', label: 'Ecke', options: [['open', 'Offen (Laschen gekürzt)'], ['closed', 'Geschlossen (Gehrung)']], value: f.corner || 'open' },
+    { key: 'gap', label: 'Spalt', value: f.cornerGap ?? 0.2, unit: 'mm' },
+    { key: 'relief', label: 'Eckfreistellung', options: [['round', 'Rund'], ['square', 'Quadratisch'], ['none', 'Keine']], value: f.cornerRelief || 'round' },
+    { key: 'hint', hint: `Gilt für alle Ecken von „${f.name}“, an denen zwei Laschen zusammentreffen. Geschlossen: die Laschen laufen bis zur Winkelhalbierenden, dazwischen bleibt der Spalt; die Eckfreistellung nimmt das Material weg, das sich in der Ecke stauchen würde.` }]);
+  if (!v) return;
+  commit(p => { const x = p.features.find(q => q.id === f.id); x.corner = v.corner; x.cornerGap = Math.max(0, +v.gap || 0); x.cornerRelief = v.relief; });
+  select('feature', f.id);
+  status(v.corner === 'closed' ? `Ecken geschlossen – Spalt ${f2(Math.max(0, +v.gap || 0))} mm.` : 'Ecken offen – die Laschen sind an den Ecken gekürzt.');
+}
+// Durch Biegung verbinden: a sharp edge between two walls of a sheet becomes a bend – the inside edge gets the bend
+// radius, the edge across the thickness the radius plus the thickness (two ordinary fillets in the timeline)
+function sheetBendJoin() {
+  if (state.sketchId) return;
+  if (state.pick?.mode === 'bendjoin') { state.pick = null; showBanner(null); return renderAll(); }
+  if (modelBusy()) return status('Einen Moment – das Modell wird noch berechnet.');
+  if (!getModel().bodies.length) return status('Zuerst einen Körper erstellen.');
+  state.pick = { mode: 'bendjoin' };
+  showBanner(['Durch Biegung verbinden: die scharfe Kante zwischen zwei Blechwänden anklicken (innen oder außen).', h('button', { onclick: () => { state.pick = null; showBanner(null); renderAll(); } }, 'Abbrechen')]);
+  renderAll();
+}
+// share of the surroundings of an edge that is material (0.25 at an outside corner, 0.75 at an inside one)
+function edgeFill(body, mid, dir, rad) {
+  const mesh = new THREE.Mesh(body.geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })), rc = new THREE.Raycaster(), D = new THREE.Vector3(0.371, 0.557, 0.743).normalize();
+  const u = new THREE.Vector3(1, 0, 0).cross(dir).lengthSq() > 0.01 ? new THREE.Vector3(1, 0, 0).cross(dir).normalize() : new THREE.Vector3(0, 1, 0).cross(dir).normalize(), w = dir.clone().cross(u);
+  let inside = 0;
+  for (let k = 0; k < 16; k++) {
+    const a = ((k + 0.37) * Math.PI) / 8, p = mid.clone().addScaledVector(u, rad * Math.cos(a)).addScaledVector(w, rad * Math.sin(a));
+    rc.set(p, D);
+    if (rc.intersectObject(mesh).length % 2) inside++;
+  }
+  return inside / 16;
+}
+async function bendJoinClick(e, m) {
+  const objs = edgePickObjects(), eh = objs.length ? vp.raycast(e, objs, 6)[0] : null, body = eh ? m.bodies[eh.object.userData.body] : null;
+  if (!body?.shape) return status('Eine Kante des Blechs anklicken.');
+  const V = q => new THREE.Vector3(q.x, q.y, q.z), E = body.shape.edges.map(x => { const a = V(x.pointAt(0)), b = V(x.pointAt(1)), c = V(x.pointAt(0.5)); return { a, b, c, len: a.distanceTo(b), straight: c.distanceTo(a.clone().add(b).multiplyScalar(0.5)) < 1e-4 * Math.max(1, a.distanceTo(b)) }; });
+  const i = body.segEdge[Math.floor(eh.index / 2)], A = E[i];
+  if (!A?.straight || A.len < 1e-3) return status('Durch Biegung verbinden braucht eine gerade Kante.');
+  const t0 = sheetCornerEdges(body).t || 2, dA = A.b.clone().sub(A.a).normalize();
+  // the edge across the thickness: parallel, as long, close by
+  let j = -1, best = Infinity;
+  E.forEach((B, k) => {
+    if (k === i || !B.straight || Math.abs(B.len - A.len) > 0.02 * A.len + 0.05) return;
+    if (Math.abs(B.b.clone().sub(B.a).normalize().dot(dA)) < 0.9995) return;
+    const off = B.c.clone().sub(A.c), d = off.clone().addScaledVector(dA, -off.dot(dA)).length();
+    if (d > 1e-4 && d <= 4 * t0 && Math.abs(off.dot(dA)) < 0.02 * A.len + 0.05 && d < best) { best = d; j = k; }
+  });
+  if (j < 0) return status(`Keine zweite Kante im Abstand der Blechdicke gefunden (gesucht bis ${f2(4 * t0)} mm) – die Kante liegt nicht zwischen zwei Blechwänden.`);
+  const fa = edgeFill(body, A.c, dA, Math.min(best, t0) * 0.2), fb = edgeFill(body, E[j].c, dA, Math.min(best, t0) * 0.2);
+  if (Math.abs(fa - fb) < 0.2) return status('Innen- und Außenkante der Ecke ließen sich nicht unterscheiden – ist die Ecke schon gerundet oder stoßen die Wände stumpf aneinander?');
+  const inner = fa > fb ? i : j, outer = fa > fb ? j : i;
+  state.pick = null; showBanner(null); renderAll();
+  const v = await formDialog('Durch Biegung verbinden', [
+    { key: 'r', label: 'Biegeradius innen', value: state.bendJoinLast ?? +f2(t0), unit: 'mm' },
+    { key: 't', label: 'Blechdicke', value: +f2(t0), unit: 'mm' },
+    { key: 'hint', hint: 'Die Innenkante bekommt den Biegeradius, die Außenkante Radius plus Blechdicke – so bleibt die Wand in der Biegung gleich dick. Es entstehen zwei Verrundungen in der Zeitachse.' }], 'Biegen');
+  if (!v) return;
+  const r = Math.max(0.01, +v.r || t0), t = Math.max(0.01, +v.t || t0);
+  state.bendJoinLast = r;
+  const ia = uid('f'), ib = uid('f');
+  insertFeature({ id: ia, type: 'fillet', name: nextName(state.project.features, 'Biegung innen'), radius: +r.toFixed(4), edges: [edgeMidpoint(body, inner)], all: false });
+  insertFeature({ id: ib, type: 'fillet', name: nextName(state.project.features, 'Biegung außen'), radius: +(r + t).toFixed(4), edges: [edgeMidpoint(body, outer)], all: false });
+  select('feature', ib);
+  status(`Biegung angelegt: innen R ${f2(r)} mm, außen R ${f2(r + t)} mm.`);
 }
 function sheetCorners(type) {
   if (state.sketchId) return;
@@ -19470,7 +19676,7 @@ $('#saveBtn').onclick = () => saveVersionCmd();
 // ---------- meshes (NETZ workspace) – edited as triangles, never converted to B-rep ----------
 const MESH_OPS = { transform: 'Netz verschieben/drehen', cut: 'Ebenenschnitt', reduce: 'Reduzieren', smooth: 'Glätten', repair: 'Reparieren', flip: 'Normalen umkehren', split: 'Körper trennen',
   mirror: 'Netz spiegeln', combine: 'Netze vereinen', refine: 'Netz verfeinern', boolean: 'Netze verrechnen (Boolesch)',
-  hollow: 'Aushöhlen', offset: 'Netz versetzen', remesh: 'Neu vernetzen', layflat: 'Auf Fläche legen' };
+  hollow: 'Aushöhlen', offset: 'Netz versetzen', remesh: 'Neu vernetzen', layflat: 'Auf Fläche legen', delfaces: 'Netzflächen löschen', movefaces: 'Netzflächen verschieben' };
 // the flat sides of the convex hull of a mesh, largest first: { n (outward normal), area }
 function hullFlats(m) {
   const tri = convexHull(m.pos);
@@ -19544,6 +19750,8 @@ function getMeshes() {
         if (!t) throw new Error('Netzkörper fehlt – Ziel wählen');
         let m = t.mesh;
         if (f.kind === 'transform') m = meshTransform(m, f);
+        else if (f.kind === 'delfaces') m = meshDeleteTris(m, unpackRuns(f.tris));
+        else if (f.kind === 'movefaces') { const tr3 = unpackRuns(f.tris), nn = trisNormal(m, tr3), q = +f.dist || 0; m = meshMoveTris(m, tr3, [(+f.dx || 0) + nn[0] * q, (+f.dy || 0) + nn[1] * q, (+f.dz || 0) + nn[2] * q]); }
         else if (f.kind === 'flip') m = meshFlip(m);
         else if (f.kind === 'repair') m = meshRepair(m, { tol: f.tol, holes: f.holes !== false, orientation: f.orient !== false });
         else if (f.kind === 'smooth') m = meshSmooth(m, +f.iterations || 3, +f.strength || 0.5);
@@ -19699,6 +19907,9 @@ function propsMeshOp(b, f, ed) {
     h('p', { class: 'hint' }, 'Verrechnet zwei geschlossene Netze wirklich miteinander: innen liegende Flächen verschwinden, die Schnittkanten werden neu vernetzt. Gerechnet wird nur dort, wo sich die beiden Netze begegnen können – ein großes Netz mit einem kleinen Eingriff geht deshalb schnell. Überlappen zwei große Netze ganz, vorher „Reduzieren“.'));
   if (f.kind === 'cut') b.append(h('div', { class: 'btns' }, btn('Schnittkontur als Skizze', () => { const r = getMeshes().bodies.find(x => x.id === f.target || x.id.startsWith(f.target + '~' + f.id)); if (r) meshSectionSketch(r, f.axis || 'z', (+f.offset || 0) + (f.keep === 'pos' || f.keep === 'both' ? 1e-5 : -1e-5)); })));
   if (f.kind === 'flip') b.append(h('p', { class: 'hint' }, 'Dreht die Richtung aller Dreiecke um (innen ↔ außen).'));
+  if (f.kind === 'delfaces') b.append(h('p', { class: 'hint' }, `${unpackRuns(f.tris).length.toLocaleString('de-DE')} Dreiecke der gewählten Flächengruppen sind entfernt; das Netz ist dort offen. „Reparieren“ schließt das Loch wieder eben.`));
+  if (f.kind === 'movefaces') b.append(N('Entlang der Flächennormale', 'dist'), N('ΔX', 'dx'), N('ΔY', 'dy'), N('ΔZ', 'dz'),
+    h('p', { class: 'hint' }, `${unpackRuns(f.tris).length.toLocaleString('de-DE')} Dreiecke der gewählten Flächengruppen werden verschoben; die Dreiecke ringsum gehen mit und werden dabei länger oder kürzer.`));
   if (f.kind === 'hollow') b.append(N('Wandstärke', 'thickness', { min: 0.01 }),
     h('p', { class: 'hint' }, 'Macht ein geschlossenes Netz hohl: eine Innenwand im Abstand der Wandstärke kommt dazu – spart Material und Druckzeit. Stellen, die dünner sind als zwei Wandstärken, überschneiden sich danach; für Harzdruck ein Ablaufloch mit „Boolesch“ abziehen.'));
   if (f.kind === 'offset') b.append(N('Abstand', 'distance'),
@@ -19729,7 +19940,7 @@ function printBlock(mb) {
 const FG_COLOURS = ['#4e79a7', '#f28e2b', '#59a14f', '#e15759', '#76b7b2', '#edc948', '#b07aa1', '#ff9da7', '#9c755f', '#bab0ac', '#86bcb6', '#d37295'].map(c => new THREE.Color(c));
 const matFaceGroups = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
 async function toggleFaceGroups() {
-  if (state.faceGroups) { state.faceGroups = null; status(''); return renderAll(); }
+  if (state.faceGroups) { state.faceGroups = null; state.fgSel = null; showBanner(null); status(''); return renderAll(); }
   const ms = getMeshes().bodies.filter(x => !state.hiddenBodies.has(x.id));
   if (!ms.length) return status('Kein Netz – zuerst einfügen oder einen Körper umwandeln.');
   const v = await formDialog('Flächengruppen', [
@@ -19741,12 +19952,14 @@ async function toggleFaceGroups() {
   state.faceGroups = ang;
   const n = ms.reduce((s, x) => s + meshFaceGroups(x.mesh, ang).count, 0);
   status(`${n} Flächengruppen bei ${f2(ang)}° Knickwinkel in ${ms.length} Netz(en) – farbig gezeigt.`);
+  state.fgSel = null; fgBanner();
   renderAll();
 }
 function faceGroupsMesh(mb, ang) {
-  const I = mb.mesh.idx, P = mb.mesh.pos, fg = meshFaceGroups(mb.mesh, ang), pos = new Float32Array(I.length * 3), col = new Float32Array(I.length * 3);
+  const I = mb.mesh.idx, P = mb.mesh.pos, fg = fgOf(mb, ang), pos = new Float32Array(I.length * 3), col = new Float32Array(I.length * 3);
+  const pickd = state.fgSel?.id === mb.id ? state.fgSel.groups : null;
   for (let i = 0; i < I.length; i++) {
-    const c = FG_COLOURS[fg.group[(i / 3) | 0] % FG_COLOURS.length];
+    const gi = fg.group[(i / 3) | 0], c = pickd?.has(gi) ? FG_PICKED : FG_COLOURS[gi % FG_COLOURS.length];
     pos[3 * i] = P[3 * I[i]]; pos[3 * i + 1] = P[3 * I[i] + 1]; pos[3 * i + 2] = P[3 * I[i] + 2];
     col[3 * i] = c.r; col[3 * i + 1] = c.g; col[3 * i + 2] = c.b;
   }
@@ -19756,7 +19969,64 @@ function faceGroupsMesh(mb, ang) {
   g.computeVertexNormals();
   const o = new THREE.Mesh(g, matFaceGroups);
   o.renderOrder = 7;
+  o.userData = { meshBody: mb.id, fg: true };
   return o;
+}
+const FG_PICKED = new THREE.Color('#ffffff');
+// groups of a mesh with the combined ones (kept while the mesh stays the same)
+const fgCache = new WeakMap();
+function fgOf(mb, ang = state.faceGroups) {
+  const sets = state.fgMerge?.[mb.id] || [], key = ang + '|' + JSON.stringify(sets), c = fgCache.get(mb.mesh);
+  if (c?.key === key) return c.fg;
+  const fg = mergeGroups(meshFaceGroups(mb.mesh, ang), sets);
+  fgCache.set(mb.mesh, { key, fg });
+  return fg;
+}
+const fgTris = (mb, groups) => { const fg = fgOf(mb), out = []; for (let t = 0; t < fg.group.length; t++) if (groups.has(fg.group[t])) out.push(t); return out; };
+function fgBanner() {
+  if (!state.faceGroups) return;
+  const n = state.fgSel?.groups.size || 0;
+  showBanner([n ? `Flächengruppen: ${n} gewählt.` : 'Flächengruppen: eine Gruppe anklicken (Strg oder Umschalt: mehrere).',
+    h('button', { disabled: n < 2, onclick: fgCombine, title: 'Die gewählten Gruppen zu einer zusammenfassen' }, 'Kombinieren'),
+    h('button', { disabled: !n, onclick: fgMove, title: 'Direktbearbeitung: die gewählten Flächen verschieben' }, 'Verschieben'),
+    h('button', { disabled: !n, onclick: fgDelete, title: 'Direktbearbeitung: die gewählten Flächen entfernen' }, 'Löschen'),
+    h('button', { onclick: () => toggleFaceGroups() }, 'Schließen')]);
+}
+function fgClick(e) {
+  const hit = vp.raycast(e, vp.meshes.children.filter(o => o.isMesh && o.userData.fg))[0];
+  const mb = hit ? getMeshes().bodies.find(b => b.id === hit.object.userData.meshBody) : null;
+  if (!mb || hit.faceIndex == null) { if (state.fgSel) { state.fgSel = null; fgBanner(); renderAll(); } return; }
+  const gi = fgOf(mb).group[hit.faceIndex], more = e.ctrlKey || e.metaKey || e.shiftKey;
+  if (!state.fgSel || state.fgSel.id !== mb.id || !more) state.fgSel = { id: mb.id, groups: new Set(more && state.fgSel?.id === mb.id ? state.fgSel.groups : []) };
+  if (more && state.fgSel.groups.has(gi)) state.fgSel.groups.delete(gi); else state.fgSel.groups.add(gi);
+  fgBanner(); renderAll();
+}
+function fgCombine() {
+  const sl = state.fgSel, mb = sl && getMeshes().bodies.find(b => b.id === sl.id);
+  if (!mb || sl.groups.size < 2) return;
+  const fg = fgOf(mb), seeds = [...sl.groups].map(g => fg.group.indexOf(g));
+  (state.fgMerge ||= {})[mb.id] = [...(state.fgMerge[mb.id] || []), seeds];
+  state.fgSel = { id: mb.id, groups: new Set([fgOf(mb).group[seeds[0]]]) };
+  fgBanner(); renderAll();
+  status(`${seeds.length} Flächengruppen zu einer kombiniert – ${fgOf(mb).count} Gruppen. Gilt, solange das Netz nicht geändert wird.`);
+}
+function fgEdit(kind, extra) {
+  const sl = state.fgSel, mb = sl && getMeshes().bodies.find(b => b.id === sl.id);
+  if (!mb || !sl.groups.size) return;
+  const tris = fgTris(mb, sl.groups), id = uid('mo');
+  state.fgSel = null; if (state.fgMerge) delete state.fgMerge[mb.id];
+  insertFeature({ id, type: 'meshop', kind, target: mb.id, name: nextName(state.project.features, MESH_OPS[kind]), tris: packRuns(tris), ...extra });
+  state.sel = { kind: 'feature', id };
+  fgBanner(); renderAll();
+  status(kind === 'delfaces' ? `${tris.length.toLocaleString('de-DE')} Dreiecke entfernt – das Netz ist dort offen; „Reparieren“ schließt es wieder.` : `${tris.length.toLocaleString('de-DE')} Dreiecke verschoben – die Maße stehen im Schritt „Netzflächen verschieben“.`);
+}
+const fgDelete = () => fgEdit('delfaces', {});
+async function fgMove() {
+  const v = await formDialog('Netzflächen verschieben', [
+    { key: 'dist', label: 'Entlang der Flächennormale', value: 1, unit: 'mm' },
+    { key: 'dx', label: 'ΔX', value: 0, unit: 'mm' }, { key: 'dy', label: 'ΔY', value: 0, unit: 'mm' }, { key: 'dz', label: 'ΔZ', value: 0, unit: 'mm' },
+    { key: 'hint', hint: 'Die gewählten Flächen wandern um das Maß nach außen (negativ: nach innen) und zusätzlich um ΔX, ΔY, ΔZ. Die Dreiecke ringsum gehen mit. Der Schritt bleibt in der Zeitachse änderbar.' }]);
+  if (v) fgEdit('movefaces', { dist: +v.dist || 0, dx: +v.dx || 0, dy: +v.dy || 0, dz: +v.dz || 0 });
 }
 function toggleOverhang() {
   state.overhang = !state.overhang;
@@ -20106,6 +20376,7 @@ function drawMeshes() {
 vp.canvas.addEventListener('pointerup', e => {
   if (!downAt || state.pick || state.sketchId || e.button !== 0) return;
   if (Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) >= 5) return;
+  if (state.faceGroups && state.workspace === 'design') return fgClick(e);
   const hit = vp.raycast(e, vp.meshes.children.filter(o => o.isMesh))[0];
   const bhit = vp.raycast(e, vp.model.children.filter(o => o.isMesh))[0];
   if (hit && (!bhit || hit.distance < bhit.distance)) select('mesh', hit.object.userData.meshBody);
