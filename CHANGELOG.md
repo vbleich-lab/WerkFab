@@ -1,5 +1,10 @@
 # Änderungen
 
+## v1.0.0-rc.57 – 2026-12-07
+
+- **2D-Adaptiv: Taschenauswahl mit Auswahlarten** – wie bei der 2D-Kontur: Geschlossene Kette, Flächenkonturen, Taschen, Taschenerkennung und Silhouette (mit Rohteilkontur: geräumt wird um das Teil herum) oder Skizzenprofile.
+- **3D-Strategien: Begrenzungsauswahl mit Auswahlarten** – die Bearbeitungsbegrenzung „Auswahl“ nimmt Ketten, Flächenkonturen, Taschen, erkannte Taschen oder die Silhouette; so räumt etwa das adaptive 3D-Schruppen nur die angeklickten Taschen.
+
 ## v1.0.0-rc.56 – 2026-12-07
 
 - **2D-Kontur: Konturauswahl mit Auswahlarten:** Im Reiter Geometrie steht jetzt „Auswahlart“ mit Geschlossene Kette, Offene Kette, Flächenkonturen, Taschen, Taschenerkennung, Silhouette und Skizzenprofile. Jede Auswahl steht als Eintrag in der Liste, lässt sich umkehren, nach oben und unten schieben und entfernen; ein Klick auf den Eintrag zeigt seine Einstellungen. Was gefahren wird, ist im Modell blau hervorgehoben.

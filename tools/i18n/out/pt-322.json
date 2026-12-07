@@ -1,0 +1,5 @@
+{
+ "Taschenauswahl": "Seleção de caixas",
+ "Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.": "Os contornos escolhidos limitam a maquinagem: só se fresa no interior; os laços dentro de um contorno ficam excluídos.",
+ "Die gewählten Umrisse sind die Taschen: geräumt wird innerhalb bis auf die tiefste gewählte Höhe; Schleifen in einem Umriss bleiben als Inseln stehen.": "Os contornos escolhidos são as caixas: o desbaste faz-se no interior até à altura escolhida mais baixa; os laços dentro de um contorno ficam como ilhas."
+}

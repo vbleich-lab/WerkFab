@@ -1,0 +1,5 @@
+{
+ "Taschenauswahl": "型腔选择",
+ "Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.": "所选轮廓限定加工范围:仅在其内部切削;轮廓内的环被排除。",
+ "Die gewählten Umrisse sind die Taschen: geräumt wird innerhalb bis auf die tiefste gewählte Höhe; Schleifen in einem Umriss bleiben als Inseln stehen.": "所选轮廓即为型腔:在其内部清除材料,直至所选的最低高度;轮廓内的环保留为岛屿。"
+}

@@ -1,0 +1,5 @@
+{
+ "Taschenauswahl": "Selezione tasche",
+ "Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.": "I contorni scelti limitano la lavorazione: si fresa solo all'interno; gli anelli dentro un contorno restano esclusi.",
+ "Die gewählten Umrisse sind die Taschen: geräumt wird innerhalb bis auf die tiefste gewählte Höhe; Schleifen in einem Umriss bleiben als Inseln stehen.": "I contorni scelti sono le tasche: lo svuotamento avviene all'interno fino all'altezza scelta più bassa; gli anelli dentro un contorno restano come isole."
+}

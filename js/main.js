@@ -822,7 +822,7 @@ function getCam() {
     const extra = [];
     const ops = rp.cam.ops.map(o => {
       if (o.geomSource !== 'model' || !FACE_OPS.includes(o.type)) return o;
-      if (!o.faces?.length && !o.edges?.length && !(o.type === 'contour' && o.sels?.length)) { faceErr.set(o.id, 'Keine Geometrie gewählt – Flächen oder Kanten im Modell anklicken'); return { ...o, sketch: '' }; }
+      if (!o.faces?.length && !o.edges?.length && !(SEL_2D.includes(o.type) && o.sels?.length)) { faceErr.set(o.id, 'Keine Geometrie gewählt – Flächen oder Kanten im Modell anklicken'); return { ...o, sketch: '' }; }
       try {
         const sk = camFaceSketch(o, rp.cam.setups.find(x => x.id === o.setup) || rp.cam.setups[0], m.bodies);
         extra.push(sk);
@@ -838,7 +838,14 @@ function getCam() {
       let out = o;
       const st0 = rp.cam.setups.find(x => x.id === o.setup) || rp.cam.setups[0];
       if (o.boundary === 'selection') {
-        if (o.boundaryFaces?.length || o.boundaryEdges?.length) {
+        if (selBnd(o) && o.sels?.length) {
+          try {
+            const sk = plainSel(camSelSketch(o, st0, m.bodies));
+            sk.id = '__bnd_' + o.id;
+            extra2.push(sk);
+            out = { ...out, boundarySketch: sk.id, boundaryEntities: 'all' };
+          } catch { /* nothing usable picked */ }
+        } else if (o.boundaryFaces?.length || o.boundaryEdges?.length) {
           try {
             const sk = camFaceSketch({ ...o, type: 'flow3d', faces: o.boundaryFaces || [], edges: o.boundaryEdges || [] }, st0, m.bodies);
             sk.id = '__bnd_' + o.id;
@@ -1412,6 +1419,14 @@ const SEL_KINDS = { chain: 'Geschlossene Kette', open: 'Offene Kette', faces: 'F
 const SEL_SIDES = [['startOut', 'Außen beginnen'], ['startIn', 'Innen beginnen'], ['out', 'Immer außen'], ['in', 'Immer innen']];
 const SEL_LOOPS = [['all', 'Alle Schleifen'], ['outer', 'Nur äußere Schleifen'], ['inner', 'Nur innere Schleifen']];
 const selKind = q => (q.kind === 'chain' && q.open ? 'open' : q.kind);
+// operations with this selection: the 2D contour (with sides and open chains), 2D adaptive clearing (the outlines are
+// the pockets) and the machining boundary "Auswahl" of the 3D strategies (the outlines limit the operation)
+const SEL_2D = ['contour', 'adaptive'];
+const SEL_BND = ['rough3d', 'adaptive3d', 'pocket3d', 'parallel3d', 'contour3d', 'horizontal3d', 'steep3d', 'scallop3d', 'spiral3d', 'radial3d', 'flat3d', 'morphspiral3d', 'geodesic3d', 'corner3d'];
+const selBnd = op => !!op && SEL_BND.includes(op.type) && op.boundary === 'selection' && !(op.boundaryFaces || []).length && !(op.boundaryEdges || []).length;
+const selOp = op => !!op && (SEL_2D.includes(op.type) || selBnd(op));
+// the outlines alone, without what only the 2D contour reads (sides, open chains, own depths)
+const plainSel = sk => ({ id: sk.id, type: sk.type, name: sk.name, plane: sk.plane, entities: sk.entities, cam3d: sk.cam3d });
 let selKindUI = 'chain', selOpenUI = null;
 // the sets of an operation; older projects (op.edges, op.faces with one side for all) are read as sets
 function opSels(op) {
@@ -1420,7 +1435,7 @@ function opSels(op) {
   for (const ref of op.edges || []) out.push({ kind: 'chain', ref, side: inn ? 'in' : 'out' });
   for (const p of op.faces || []) {
     const fa = faceAt(p);
-    out.push({ kind: 'faces', faces: [p], loops: inn && fa && faceLoops3D(fa.body, fa.fid).length > 1 ? 'inner' : 'outer', side: inn ? 'in' : 'out' });
+    out.push({ kind: 'faces', faces: [p], loops: op.type !== 'contour' ? 'all' : inn && fa && faceLoops3D(fa.body, fa.fid).length > 1 ? 'inner' : 'outer', side: inn ? 'in' : 'out' });
   }
   return out;
 }
@@ -1669,12 +1684,13 @@ function camSelClick(op, e, hit, m) {
   return upd(S => { const q = S[ti]; q.faces = q.faces.slice(); const k = q.faces.findIndex(isMe); if (k >= 0) q.faces.splice(k, 1); else q.faces.push(p); if (!q.faces.length) S.splice(ti, 1); });
 }
 // edges can be clicked for this operation (chains) – not while faces, pockets or bodies are being chosen
-const camEdgePick = op => !!op && EDGE_OPS.includes(op.type) && !isHoleOp(op) && !(op.type === 'contour' && ['faces', 'pockets', 'sil'].includes(state.pick?.sub));
+const camEdgePick = op => !!op && (EDGE_OPS.includes(op.type) || selBnd(op)) && !isHoleOp(op) && !(selOp(op) && ['faces', 'pockets', 'sil'].includes(state.pick?.sub));
 
 // Builds a hidden sketch (in the setup's XY plane) from the picked faces so the
 // 2D strategies can use it like a drawn sketch.
 function camFaceSketch(op, setup, bodies) {
   if (op.type === 'contour' && Array.isArray(op.sels)) return camSelSketch(op, setup, bodies);
+  if (SEL_2D.includes(op.type) && Array.isArray(op.sels)) return plainSel(camSelSketch(op, setup, bodies));
   const up = setupUp(setup);
   const x = Math.abs(up.z) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1).cross(up).normalize();
   const y = new THREE.Vector3().crossVectors(up, x);
@@ -1772,10 +1788,11 @@ function holeAtRay(e, up, smallest = false) {
 
 function toggleCamPick(id) {
   const on = !(state.pick?.mode === 'camfaces' && state.pick.id === id);
+  const op = on && camOp(id);
+  if (op && op.type !== 'contour' && selOp(op) && selKindUI === 'open') selKindUI = 'chain';
   state.pick = on ? { mode: 'camfaces', id, sub: selKindUI, sel: null } : null;
   if (on) tabState.op = 'geo';
-  const op = on && camOp(id);
-  if (op?.type === 'contour') {
+  if (selOp(op)) {
     const txt = { chain: 'Kante im Modell anklicken – ihre geschlossene Kette wird gewählt; erneut klicken entfernt sie.', open: 'Kanten nacheinander anklicken – sie bilden eine offene Kette; der Fräser läuft links von ihr (grüner Punkt = Anfang).', faces: 'Ebene Flächen anklicken – ihre Umrisse werden gefahren; erneut klicken entfernt.', pockets: 'Taschenböden anklicken – gefahren wird innen an den Wänden und um die Inseln.', sil: 'Körper anklicken – gefahren wird ihr Umriss aus Sicht des Werkzeugs.' }[selKindUI] || '';
     showBanner([txt, h('button', { onclick: () => toggleCamPick(id) }, 'Fertig')]);
     return renderAll();
@@ -1793,7 +1810,7 @@ function highlightedFaces() {
   if (state.workspace === 'cam') {
     const id = state.pick?.mode === 'camfaces' ? state.pick.id : state.sel?.kind === 'op' ? state.sel.id : null;
     const op = id && camOp(id);
-    if (op?.geomSource === 'model' && op.type === 'contour' && Array.isArray(op.sels)) return op.sels.filter(q => q.kind === 'faces' || q.kind === 'pockets').flatMap(q => q.faces || []);
+    if (op?.geomSource === 'model' && selOp(op) && Array.isArray(op.sels)) return op.sels.filter(q => q.kind === 'faces' || q.kind === 'pockets').flatMap(q => q.faces || []);
     return op && op.geomSource === 'model' ? op.faces || [] : [];
   }
   const pre = preFaceList();
@@ -2003,7 +2020,7 @@ function rebuildScene() {
     const cop = cid && camOp(cid);
     const st0 = cop && (state.project.cam.setups.find(x => x.id === cop.setup) || state.project.cam.setups[0]);
     const chainRefs = state.pick?.mode === 'opbound' ? cop?.boundaryEdges || [] : cop?.geomSource === 'model' ? cop.edges || [] : [];
-    if (cop?.type === 'contour' && cop.geomSource === 'model' && Array.isArray(cop.sels) && state.pick?.mode !== 'opbound') {
+    if (selOp(cop) && cop.geomSource === 'model' && Array.isArray(cop.sels) && state.pick?.mode !== 'opbound') {
       // the contour selection as it is resolved: every outline that will be run, open chains with a point at their start
       for (const c of selShown(cop, st0)) {
         vp.paths.add(polyTubes(c.pts, matEdgeSelMesh, c.closed));
@@ -8832,17 +8849,19 @@ const SEL_IC = {
   recog: '<svg viewBox="0 0 16 16"><path d="M1.5 4h13v9h-13z" fill="none" stroke="#868e96"/><path d="M3.5 6h4v3h-4zM9 8h3.5v3H9z" fill="#b2f2bb" stroke="#2f9e44"/></svg>',
   sil: '<svg viewBox="0 0 16 16"><path d="M5 10l3-5 3 5z" fill="#cfd4da"/><path d="M2 13l4-9h4l4 9z" fill="none" stroke="#2f9e44" stroke-width="1.4"/></svg>',
 };
-function contourSelUI(put, op, ed, model) {
+function contourSelUI(put, op, ed, model, bnd = false) {
+  const plain = op.type !== 'contour';
+  if (plain && selKindUI === 'open') selKindUI = 'chain';
   const picking = state.pick?.mode === 'camfaces' && state.pick.id === op.id;
   const pickKind = (k, i = null) => { selKindUI = k; if (state.pick?.mode === 'camfaces' && state.pick.id === op.id) toggleCamPick(op.id); toggleCamPick(op.id); state.pick.sel = i; };
-  put('geo', row('Auswahlart', sel([...Object.entries(SEL_KINDS), ['sketch', 'Skizzenprofile']], model ? selKindUI : 'sketch', v => {
+  put('geo', row('Auswahlart', sel([...Object.entries(SEL_KINDS).filter(([k]) => !plain || k !== 'open'), ...(bnd ? [] : [['sketch', 'Skizzenprofile']])], model ? selKindUI : 'sketch', v => {
     if (v === 'sketch') { if (picking) toggleCamPick(op.id); return ed(x => { x.geomSource = 'sketch'; }); }
     selKindUI = v;
     if (picking) toggleCamPick(op.id);
     if (v === 'recog' || v === 'sil') {
       // nothing has to be clicked: all closed pockets, or the outline of the setup's model (bodies can be clicked for it)
       const has = opSels(op).some(q => q.kind === v);
-      ed(x => { x.geomSource = 'model'; x.sels = opSels(x).map(q => ({ ...q })); delete x.faces; delete x.edges; if (!has) x.sels.push(v === 'recog' ? { kind: 'recog' } : { kind: 'sil', bodies: [], loops: 'outer', side: 'startOut' }); });
+      ed(x => { x.geomSource = 'model'; x.sels = opSels(x).map(q => ({ ...q })); delete x.faces; delete x.edges; if (!has) x.sels.push(v === 'recog' ? { kind: 'recog' } : { kind: 'sil', bodies: [], loops: 'outer', side: 'startOut' }); if (v === 'sil' && x.type === 'adaptive') x.stockContour = true; });
       if (v === 'recog') return;
     } else if (!model) ed(x => { x.geomSource = 'model'; });
     toggleCamPick(op.id);
@@ -8853,20 +8872,31 @@ function contourSelUI(put, op, ed, model) {
   const drop = () => { if (state.pick?.mode === 'camfaces') state.pick.sel = null; selOpenUI = null; };
   const count = q => (q.kind === 'faces' || q.kind === 'pockets' ? (q.faces || []).length : q.kind === 'sil' ? (q.bodies || []).length : q.kind === 'chain' && q.open ? (q.refs || []).length : 0);
   put('geo',
-    h('div', { class: 'gsel' }, h('span', null, 'Konturauswahl'),
+    h('div', { class: 'gsel' }, h('span', null, bnd ? 'Begrenzungsauswahl' : plain ? 'Taschenauswahl' : 'Konturauswahl'),
       h('button', { class: 'pickbtn' + (picking ? ' on' : ''), html: PICK_IC + ' Auswählen', onclick: () => { if (selKindUI === 'recog') selKindUI = 'chain'; toggleCamPick(op.id); } }),
       sels.length ? h('button', { class: 'gx', title: 'Auswahl leeren', onclick: () => { drop(); upd(S => { S.length = 0; }); } }, '✕') : null),
     h('div', { class: 'glist' }, ...(sels.length ? sels.map((q, i) => {
       const k = selKind(q), n = count(q), swap = j => { drop(); upd(S => { [S[i], S[j]] = [S[j], S[i]]; }); };
       return h('div', { class: 'gitem' + (selOpenUI === i ? ' on' : '') }, h('span', { class: 'gic', html: SEL_IC[k] }),
         h('span', { style: 'cursor:pointer', title: 'Einstellungen dieser Auswahl', onclick: () => { selOpenUI = selOpenUI === i ? null : i; renderProps(); } }, h('span', null, SEL_KINDS[k]), ' ' + (i + 1) + (n ? ' (' + n + ')' : '')),
-        q.kind === 'chain' ? h('button', { class: 'gx', title: 'Richtung umkehren', onclick: () => upd(S => { if (S[i].open) S[i].rev = !S[i].rev; else S[i].side = S[i].side === 'in' ? 'out' : 'in'; }) }, '⇄') : null,
+        q.kind === 'chain' && !plain ? h('button', { class: 'gx', title: 'Richtung umkehren', onclick: () => upd(S => { if (S[i].open) S[i].rev = !S[i].rev; else S[i].side = S[i].side === 'in' ? 'out' : 'in'; }) }, '⇄') : null,
         i > 0 ? h('button', { class: 'gx', title: 'Nach oben', onclick: () => swap(i - 1) }, '↑') : null,
         i < sels.length - 1 ? h('button', { class: 'gx', title: 'Nach unten', onclick: () => swap(i + 1) }, '↓') : null,
         h('button', { class: 'gx', title: 'Entfernen', onclick: () => { drop(); upd(S => { S.splice(i, 1); }); } }, '✕'));
     }) : [h('div', { class: 'gempty' }, 'Nichts gewählt – Auswahlart wählen, dann im Modell anklicken.')])));
   const q = sels[selOpenUI];
-  if (q) {
+  if (!sels.length || !plain) { /* nothing to explain */ }
+  else if (bnd) put('geo', h('p', { class: 'hint' }, 'Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.'));
+  else put('geo', h('p', { class: 'hint' }, 'Die gewählten Umrisse sind die Taschen: geräumt wird innerhalb bis auf die tiefste gewählte Höhe; Schleifen in einem Umriss bleiben als Inseln stehen.'));
+  if (q && plain) {
+    const i = selOpenUI, k = selKind(q), set = (key, v) => upd(S => { S[i][key] = v; });
+    const again = lbl => h('div', { class: 'btns' }, btn(lbl, () => pickKind(k, i)));
+    put('geo', sec(SEL_KINDS[k]));
+    if (q.kind === 'faces') put('geo', row('Gleiche Ebene', chk(!!q.same, v => set('same', v))), row('Schleifen', sel(SEL_LOOPS, q.loops || 'all', v => set('loops', v))), again('Flächen wählen'));
+    else if (q.kind === 'pockets') put('geo', again('Flächen wählen'));
+    else if (q.kind === 'recog') put('geo', h('p', { class: 'hint' }, 'Alle geschlossenen Taschen der Körper dieses Setups: ebene Böden, die ringsum von Wänden umgeben sind. Durchbrüche ohne Boden und zur Seite offene Taschen werden nicht erkannt – diese als Kette wählen.'));
+    else if (q.kind === 'sil') put('geo', row('Schleifen', sel(SEL_LOOPS, q.loops || 'outer', v => set('loops', v))), again('Körper wählen'));
+  } else if (q) {
     const i = selOpenUI, k = selKind(q), set = (key, v) => upd(S => { S[i][key] = v; });
     const again = lbl => h('div', { class: 'btns' }, btn(lbl, () => pickKind(k, i)));
     put('geo', sec(SEL_KINDS[k]));
@@ -8968,8 +8998,8 @@ function propsOp(b, op) {
     const faces = op.faces || [], chains = op.edges || [];
     put('geo', sec('Geometrie'),
       probe ? row('Antasten', sel(Object.entries(PROBE_MODES), op.probeMode || 'z', v => ed(x => { x.probeMode = v; x.faces = []; }))) : null,
-      op.type === 'contour' ? null : row('Auswahl aus', sel([['model', hole ? 'Bohrungen im Modell' : 'Flächen im Modell'], ['sketch', 'Skizze']], op.geomSource || 'sketch', v => ed(x => { x.geomSource = v; x.faces ||= []; }))));
-    if (op.type === 'contour') contourSelUI(put, op, ed, faceMode);
+      SEL_2D.includes(op.type) ? null : row('Auswahl aus', sel([['model', hole ? 'Bohrungen im Modell' : 'Flächen im Modell'], ['sketch', 'Skizze']], op.geomSource || 'sketch', v => ed(x => { x.geomSource = v; x.faces ||= []; }))));
+    if (SEL_2D.includes(op.type)) contourSelUI(put, op, ed, faceMode);
     else if (faceMode) {
       const what = hole ? 'Bohrungsauswahl' : op.type === 'contour' ? 'Konturauswahl' : 'Flächenauswahl';
       const item = (i) => hole ? `Bohrung ${i + 1}` : op.type === 'contour' ? `Geschlossene Kette ${i + 1}` : `Fläche ${i + 1}`;
@@ -9015,7 +9045,11 @@ function propsOp(b, op) {
     const bIcons = { none: '', box: '<svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" fill="none" stroke="#51cf66" stroke-width="1.4" stroke-dasharray="2 1.5"/><path d="M5 10l3-5 3 5z" fill="#cfd4da"/></svg>', silhouette: '<svg viewBox="0 0 16 16"><path d="M2 12l3-7h6l3 7z" fill="none" stroke="#51cf66" stroke-width="1.4"/><path d="M5 10l3-4 3 4z" fill="#cfd4da"/></svg>', selection: '<svg viewBox="0 0 16 16"><path d="M3 5l5-2 5 2v6l-5 2-5-2z" fill="#e9ecef"/><path d="M8 7v6" stroke="#868e96"/><path d="M9 8v6l1.6-1.4 1 2.2 1-.4-1-2.2h2.1z" fill="#fff" stroke="#333" stroke-width=".5"/></svg>' };
     put('geo', sec('Geometrie'),
       row('Bearbeitungsbegrenzung', h('div', { class: 'isel' }, bIcons[bm] ? h('span', { class: 'isel-ic', html: bIcons[bm] }) : null, sel(Object.entries(BOUNDARY_MODES), bm, v => ed(x => (x.boundary = v))))));
-    if (bm === 'selection') {
+    if (bm === 'selection' && selBnd(op)) {
+      // the same selection kinds as for a 2D contour: chains, face outlines, pockets, pocket recognition, silhouette
+      contourSelUI(put, op, ed, true, true);
+      if (!opSels(op).length) put('geo', row('Oder Skizze', sel([['', '– keine –'], ...sketchOptions(M)], op.boundarySketchSel || '', v => ed(x => (x.boundarySketchSel = v || undefined)))));
+    } else if (bm === 'selection') {
       const picking = state.pick?.mode === 'opbound' && state.pick.id === op.id;
       const nb = (op.boundaryFaces || []).length + (op.boundaryEdges || []).length;
       put('geo', h('div', { class: 'gsel' }, h('span', null, 'Begrenzungsauswahl'),
@@ -12286,7 +12320,7 @@ function viewportClick(e) {
       const fa = c && faceAt(c.pt);
       if (fa) hit = { object: { userData: { body: fa.bi } }, faceIndex: fa.body.faceOf.indexOf(fa.fid), point: new THREE.Vector3(...c.pt) };
     }
-    if (hop && hop.type === 'contour') return camSelClick(hop, e, hit, m);
+    if (hop && selOp(hop)) return camSelClick(hop, e, hit, m);
     // an edge under the mouse (in front of the faces) selects its chain
     if (hop && EDGE_OPS.includes(hop.type) && !isHoleOp(hop)) {
       const eh = vp.raycast(e, edgePickObjects(), 6)[0];

@@ -1,0 +1,5 @@
+{
+ "Taschenauswahl": "ポケットの選択",
+ "Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.": "選択した輪郭が加工範囲を制限します: 切削は内側のみで、輪郭内のループは除外されます。",
+ "Die gewählten Umrisse sind die Taschen: geräumt wird innerhalb bis auf die tiefste gewählte Höhe; Schleifen in einem Umriss bleiben als Inseln stehen.": "選択した輪郭がポケットになります: 選択した最も低い高さまで内側を荒取りし、輪郭内のループは島として残ります。"
+}

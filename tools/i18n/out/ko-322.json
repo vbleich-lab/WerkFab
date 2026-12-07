@@ -1,0 +1,5 @@
+{
+ "Taschenauswahl": "포켓 선택",
+ "Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.": "선택한 윤곽이 가공을 제한합니다: 안쪽만 절삭하며, 윤곽 안의 루프는 제외됩니다.",
+ "Die gewählten Umrisse sind die Taschen: geräumt wird innerhalb bis auf die tiefste gewählte Höhe; Schleifen in einem Umriss bleiben als Inseln stehen.": "선택한 윤곽이 포켓입니다: 선택한 가장 낮은 높이까지 안쪽을 황삭하며, 윤곽 안의 루프는 아일랜드로 남습니다."
+}

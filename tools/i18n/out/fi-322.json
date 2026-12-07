@@ -1,0 +1,5 @@
+{
+ "Taschenauswahl": "Taskujen valinta",
+ "Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.": "Valitut ääriviivat rajaavat työstön: jyrsitään vain niiden sisällä; ääriviivan sisällä olevat silmukat jätetään pois.",
+ "Die gewählten Umrisse sind die Taschen: geräumt wird innerhalb bis auf die tiefste gewählte Höhe; Schleifen in einem Umriss bleiben als Inseln stehen.": "Valitut ääriviivat ovat taskut: sisäpuoli rouhitaan alimpaan valittuun korkeuteen asti; ääriviivan sisällä olevat silmukat jäävät saarekkeiksi."
+}

@@ -1,0 +1,5 @@
+{
+ "Taschenauswahl": "Sélection des poches",
+ "Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.": "Les contours choisis limitent l'usinage : on ne fraise qu'à l'intérieur ; les boucles situées dans un contour sont exclues.",
+ "Die gewählten Umrisse sind die Taschen: geräumt wird innerhalb bis auf die tiefste gewählte Höhe; Schleifen in einem Umriss bleiben als Inseln stehen.": "Les contours choisis sont les poches : l'évidement se fait à l'intérieur jusqu'à la hauteur choisie la plus basse ; les boucles situées dans un contour restent comme îlots."
+}

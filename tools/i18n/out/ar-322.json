@@ -1,0 +1,5 @@
+{
+ "Taschenauswahl": "تحديد الجيوب",
+ "Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.": "الحدود المختارة تحدّ التشغيل: يتم القطع داخلها فقط؛ الحلقات داخل الحدّ تُستثنى.",
+ "Die gewählten Umrisse sind die Taschen: geräumt wird innerhalb bis auf die tiefste gewählte Höhe; Schleifen in einem Umriss bleiben als Inseln stehen.": "الحدود المختارة هي الجيوب: يتم التفريغ داخلها حتى أدنى ارتفاع مختار؛ الحلقات داخل الحدّ تبقى كجزر."
+}

@@ -1,0 +1,5 @@
+{
+ "Taschenauswahl": "Вибір кишень",
+ "Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.": "Вибрані контури обмежують обробку: фрезерування відбувається лише всередині; петлі всередині контуру виключаються.",
+ "Die gewählten Umrisse sind die Taschen: geräumt wird innerhalb bis auf die tiefste gewählte Höhe; Schleifen in einem Umriss bleiben als Inseln stehen.": "Вибрані контури — це кишені: вибирання йде всередині до найнижчої вибраної висоти; петлі всередині контуру залишаються островами."
+}

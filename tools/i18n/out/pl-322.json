@@ -1,0 +1,5 @@
+{
+ "Taschenauswahl": "Wybór kieszeni",
+ "Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.": "Wybrane zarysy ograniczają obróbkę: frezowanie odbywa się tylko wewnątrz; pętle wewnątrz zarysu są pomijane.",
+ "Die gewählten Umrisse sind die Taschen: geräumt wird innerhalb bis auf die tiefste gewählte Höhe; Schleifen in einem Umriss bleiben als Inseln stehen.": "Wybrane zarysy to kieszenie: materiał jest wybierany wewnątrz do najniższej wybranej wysokości; pętle wewnątrz zarysu pozostają jako wyspy."
+}

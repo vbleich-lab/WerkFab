@@ -1,0 +1,5 @@
+{
+ "Taschenauswahl": "Pocket selection",
+ "Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.": "The chosen outlines limit the machining: cutting happens only inside; loops within an outline are left out.",
+ "Die gewählten Umrisse sind die Taschen: geräumt wird innerhalb bis auf die tiefste gewählte Höhe; Schleifen in einem Umriss bleiben als Inseln stehen.": "The chosen outlines are the pockets: clearing happens inside, down to the lowest chosen height; loops within an outline remain as islands."
+}

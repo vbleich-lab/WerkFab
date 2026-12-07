@@ -1,0 +1,5 @@
+{
+ "Taschenauswahl": "ჯიბეების არჩევა",
+ "Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.": "არჩეული კონტურები ზღუდავს დამუშავებას: ფრეზირება ხდება მხოლოდ შიგნით; კონტურის შიგნით მდებარე მარყუჟები გამოტოვებულია.",
+ "Die gewählten Umrisse sind die Taschen: geräumt wird innerhalb bis auf die tiefste gewählte Höhe; Schleifen in einem Umriss bleiben als Inseln stehen.": "არჩეული კონტურები ჯიბეებია: შიგნით იწმინდება ყველაზე დაბალ არჩეულ სიმაღლემდე; კონტურის შიგნით მდებარე მარყუჟები კუნძულებად რჩება."
+}
