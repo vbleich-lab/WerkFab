@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "直線エッジをクリックしてください。",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "軸を通す位置で面をクリックしてください。",
+ "Zwei gerade Kanten nacheinander anklicken.": "直線エッジを2本、順にクリックしてください。",
+ "Eine Fläche des Körpers anklicken.": "ボディの面をクリックしてください。",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "このエッジは直線ではありません – 直線エッジをクリックしてください。",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "1本目のエッジを選択しました – 次に2本目の直線エッジをクリックしてください。",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "2本目のエッジは1本目と同一直線上にあります – 別のエッジをクリックしてください。",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "2本のエッジは同一平面上にありません（ねじれの位置） – 2本目に別のエッジをクリックしてください。",
+ "Achse durch Kante": "エッジを通る軸",
+ "Achse lotrecht zur Fläche": "面に垂直な軸",
+ "Ebene durch zwei Kanten": "2つのエッジを通る平面",
+ "Durch Kante": "エッジを通る",
+ "Lotrecht zur Fläche": "面に垂直",
+ "Kante wählen": "エッジを選択",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "2つのエッジを通る平面には、直線エッジを持つボディが必要です。",
+ "Ebene durch 2 Kanten": "2エッジを通る平面",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "エッジを通る軸には、直線エッジを持つボディが必要です。",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "面に垂直な軸には、ボディが必要です。",
+ "Kantenachse": "エッジ軸",
+ "Flächenachse": "面軸"
+}

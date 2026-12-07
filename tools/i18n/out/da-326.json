@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "Klik på en lige kant.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "Klik på fladen på det sted, hvor aksen skal gå igennem.",
+ "Zwei gerade Kanten nacheinander anklicken.": "Klik på to lige kanter efter hinanden.",
+ "Eine Fläche des Körpers anklicken.": "Klik på en flade på legemet.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "Denne kant er ikke lige – klik på en lige kant.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "Første kant valgt – klik nu på den anden lige kant.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "Den anden kant ligger på linjen for den første – klik på en anden kant.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "De to kanter ligger ikke i samme plan (vindskæve) – klik på en anden kant som nummer to.",
+ "Achse durch Kante": "Akse gennem kant",
+ "Achse lotrecht zur Fläche": "Akse vinkelret på flade",
+ "Ebene durch zwei Kanten": "Plan gennem to kanter",
+ "Durch Kante": "Gennem kant",
+ "Lotrecht zur Fläche": "Vinkelret på flade",
+ "Kante wählen": "Vælg kant",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "Plan gennem to kanter kræver et legeme med lige kanter.",
+ "Ebene durch 2 Kanten": "Plan gennem 2 kanter",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "Akse gennem kant kræver et legeme med en lige kant.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "Akse vinkelret på flade kræver et legeme.",
+ "Kantenachse": "Kantakse",
+ "Flächenachse": "Fladeakse"
+}

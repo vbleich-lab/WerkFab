@@ -127,6 +127,51 @@ for (const c of cases) {
   const mir = (() => { const q = project(); q.cam.ops = [{ id: 'o1', name: 'Kontur', setup: 'S1', enabled: true, type: 'contour', tool: 'T1', sketch: 'skBoss', entities: 'all', side: 'outside', compType: 'control', leadIn: 3, patKind: 'mirror', patAxis: 'x', patCx: 0 }]; const g2 = cam.generateSetup(q, bodies, q.cam.setups[0], null, null); return { r: g2.results.get('o1'), org: cam.originOf(q.cam.setups[0], g2.stock) }; })();
   const half = mir.r.moves.length / 2, sides = k => new Set(mir.r.moves.slice(k * half, (k + 1) * half).filter(m => m.comp).map(m => m.comp));
   ok('Bahnmuster gespiegelt: Spiegelbild, Radiuskorrektur wechselt die Seite', !mir.r.error && Math.abs(mir.r.moves[half + 3].x - (2 * mir.org.x - mir.r.moves[3].x)) < 1e-9 && [...sides(0)].join() === 'L' && [...sides(1)].join() === 'R', `${[...sides(0)]} → ${[...sides(1)]}`);
+  // spacing as a total length, copies to both sides, copies at points
+  const ext = pat({ patKind: 'linear', patN1: 3, patDx1: 200, patSpacing: 'extent' }).g.results.get('o1');
+  ok('Bahnmuster linear: Abstand als Gesamtstrecke', ext.pattern.n === 3 && Math.abs(Math.max(...ext.moves.map(m => m.x)) - Math.max(...bx) - 200) < 1e-6);
+  const both = pat({ patKind: 'linear', patN1: 2, patDx1: 50, patBoth1: true }).g.results.get('o1');
+  ok('Bahnmuster linear: beidseitig', both.pattern.n === 3 && Math.abs(Math.max(...both.moves.map(m => m.x)) - Math.max(...bx) - 50) < 1e-6 && Math.abs(Math.min(...both.moves.map(m => m.x)) - Math.min(...bx) + 50) < 1e-6);
+  const ptsP = pat({ patKind: 'points', patPts: '40 0\n0 30,5' }).g.results.get('o1');
+  ok('Bahnmuster an Punkten: zwei Kopien am Versatz', !ptsP.error && ptsP.pattern.n === 3 && Math.abs(Math.max(...ptsP.moves.map(m => m.y)) - Math.max(...by) - 30.5) < 1e-6 && Math.abs(Math.max(...ptsP.moves.map(m => m.x)) - Math.max(...bx) - 40) < 1e-6, ptsP.error || '');
+  const ptsBad = pat({ patKind: 'points', patPts: 'abc' }).g.results.get('o1');
+  ok('Bahnmuster an Punkten: falsche Zeile wird gemeldet', /zwei Zahlen/.test(ptsBad.error || ''), ptsBad.error || 'kein Fehler');
+
+  // stock offset: none, the same on all sides
+  {
+    const q = project(), s = q.cam.setups[0];
+    q.cam.ops = [];
+    s.stockOffMode = 'none';
+    const s0 = cam.generateSetup(q, bodies, s, null, null).stock;
+    ok('Rohteilversatz: kein zusätzliches Rohteil', s0.top === s0.modelTop && s0.bottom === s0.modelBottom && s0.minX === s0.mMinX && s0.maxY === s0.mMaxY, `oben ${s0.top} / ${s0.modelTop}`);
+    s.stockOffMode = 'all'; s.marginAll = 4;
+    const s4 = cam.generateSetup(q, bodies, s, null, null).stock;
+    ok('Rohteilversatz: an allen Seiten gleich', [s4.top - s4.modelTop, s4.modelBottom - s4.bottom, s4.mMinX - s4.minX, s4.maxX - s4.mMaxX, s4.mMinY - s4.minY, s4.maxY - s4.mMaxY].every(v => Math.abs(v - 4) < 1e-9));
+  }
+
+  // probing as a check: measuring cycles with the tolerance, no work offset is written
+  {
+    const q = project();
+    const pb = { setup: 'S1', enabled: true, type: 'probe', tool: 'P1', entities: 'all', probeUse: 'check' };
+    q.cam.ops = [
+      { ...pb, id: 'c1', name: 'Bohrung', sketch: 'skBig', probeMode: 'bore', probeTolUp: 0.1, probeTolLow: 0 },
+      { ...pb, id: 'c2', name: 'Hoehe', sketch: 'skDome', probeMode: 'z', probeTolUp: 0.02, probeTolLow: -0.02, probeStop: false },
+      { ...pb, id: 'c3', name: 'Falsch', sketch: 'skBig', probeMode: 'bore', probeTolUp: -0.1, probeTolLow: 0 },
+    ];
+    const g = cam.generateSetup(q, bodies, q.cam.setups[0], null, null);
+    g.setup = q.cam.setups[0];
+    ok('Antasten prüfen: vertauschte Toleranz wird gemeldet', /obere Toleranz/.test(g.results.get('c3').error || ''), g.results.get('c3').error || 'kein Fehler');
+    q.cam.ops.pop();
+    const g2 = cam.generateSetup(q, bodies, q.cam.setups[0], null, null);
+    g2.setup = q.cam.setups[0];
+    const fa = post.postProcess(q, g2, null, { postId: 'fanuc' }).code.split('\n');
+    const bore = fa.find(l => /P9814/.test(l)) || '', zl = fa.find(l => /P9811/.test(l)) || '';
+    ok('Antasten prüfen Fanuc: Sollmaß in der Mitte der Toleranz, H = halbes Feld, kein Nullpunkt', /D10\.05\b/.test(bore) && /H0\.05\b/.test(bore) && !/ S\d/.test(bore) && /H0\.02\b/.test(zl) && !/ S\d/.test(zl), bore + ' | ' + zl);
+    const hc = post.postProcess(q, g2, null, { postId: 'heidenhain' }).code;
+    ok('Antasten prüfen Heidenhain: Zyklen 421 und 427 mit Größt- und Kleinstmaß', /TCH PROBE 421 /.test(hc) && /Q275=\+10\.10* /.test(hc) && /Q276=\+10(\.0+)? /.test(hc) && /TCH PROBE 427 /.test(hc) && /Q309=\+1 /.test(hc) && /Q309=\+0 /.test(hc) && !/Q305=/.test(hc),
+      (hc.split('\n').filter(l => /Q27[56]=|Q28[89]=/.test(l)).map(l => l.trim()).join(' ')));
+    hhLint(q, g2, 'Antasten prüfen');
+  }
 
   // corner feed on a square: slower stretches before and after each corner, path unchanged
   const sq = [{ t: 'r', x: 0, y: 0, z: 5 }, { t: 'f', x: 0, y: 0, z: -1, f: 300 }, { t: 'f', x: 20, y: 0, z: -1, f: 1000 }, { t: 'f', x: 20, y: 20, z: -1, f: 1000 }, { t: 'f', x: 0, y: 20, z: -1, f: 1000 }, { t: 'f', x: 0, y: 0, z: -1, f: 1000 }, { t: 'r', x: 0, y: 0, z: 5 }];
@@ -167,6 +212,33 @@ for (const c of cases) {
       `Zeilen: Hinweis ${iNote}, Werkzeug ${iFirstTool}, Halt ${iStop}, Verweilen ${iDwell}, Wahlhalt ${iOpt}, M3 +${respin}, Schnitt +${nextCut}`);
   }
   hhLint(q, gm, 'Manuelle NC');
+  // alarm, program call, functions of the machine with the user's code, forced tool change
+  {
+    const q2 = project();
+    const face = { name: 'Planen', setup: 'S1', enabled: true, type: 'face', tool: 'T1' };
+    q2.cam.ops = [
+      { ...face, id: 'f1' },
+      { ...mo, id: 'n1', name: 'Alarm', manualKind: 'alarm', manualText: 'Teil pruefen' },
+      { ...mo, id: 'n2', name: 'Ruf', manualKind: 'callProg', manualText: '9001' },
+      { ...mo, id: 'n3', name: 'Foerderer', manualKind: 'chipOn', manualText: 'M31' },
+      { ...mo, id: 'n4', name: 'Wechsel', manualKind: 'forceTool' },
+      { ...face, id: 'f2' },
+      { ...mo, id: 'n5', name: 'Tuer', manualKind: 'doorOpen', manualText: '' },
+    ];
+    const g2 = cam.generateSetup(q2, bodies, q2.cam.setups[0], null, null);
+    g2.setup = q2.cam.setups[0];
+    ok('Manuelle NC: Maschinenfunktion ohne Code wird gemeldet', /NC-Code der Maschine/.test(g2.results.get('n5').error || ''), g2.results.get('n5').error);
+    q2.cam.ops.pop();
+    const g3 = cam.generateSetup(q2, bodies, q2.cam.setups[0], null, null);
+    g3.setup = q2.cam.setups[0];
+    for (const [id, alarm, call] of [['fanuc', /#3000=1 \(TEIL PRUEFEN\)/i, /M98 P9001/], ['heidenhain', /Teil pruefen/i, /CALL PGM 9001/], ['sinumerik', /MSG\("Teil pruefen"\)/i, /^(N\d+ )?9001$/]]) {
+      let code = '';
+      try { code = post.postProcess(q2, g3, null, { postId: id }).code; } catch (e) { ok(`Manuelle NC 2 ${id}`, false, e.message); continue; }
+      const L = code.split('\n'), at = re => L.findIndex(l => re.test(l)), n = re => L.filter(l => re.test(l)).length;
+      const iA = at(alarm), iC = at(call), iM = at(/(^|\s)M31\s*$/), tools = n(/TOOL CALL \d|M0?6\b/);
+      ok(`Manuelle NC ${id}: Alarm, Programmaufruf, Maschinencode in dieser Reihenfolge; Werkzeug danach neu aufgerufen`, iA >= 0 && iC > iA && iM > iC && tools === 2, `Zeilen ${iA}, ${iC}, ${iM}; Werkzeugaufrufe ${tools}`);
+    }
+  }
 }
 
 // ---- 1t. torus (bull-nose) cutter with its real shape ----
@@ -418,6 +490,15 @@ const bbox = pts => pts.reduce((b, q) => q.map((v, i) => [Math.min(b[i][0], v), 
   for (const op of p.cam.ops) {
     const r = g.results.get(op.id);
     ok(`Drehen ${op.name}`, r && !r.error && r.moves?.length > 0, r?.error || `${r?.moves?.length} Bewegungen`);
+  }
+  // spring passes: the finishing contour three times, nowhere deeper
+  {
+    const q = exampleTurning();
+    q.machines = []; q.posts = [];
+    q.cam.ops.find(o => o.id === 't3').springPasses = 2;
+    const b = cam.generateSetup(q, [{ id: 'shaft', geometry: geo.toNonIndexed() }], q.cam.setups[0], null, null).results.get('t3'), a = g.results.get('t3');
+    const fl = r => r.moves.filter(m => m.t === 'f').length, mn = r => Math.min(...r.moves.filter(m => m.t === 'f').map(m => m.x));
+    ok('Drehen Federschnitte: Kontur dreimal, gleiche Tiefe', !b.error && fl(b) === 3 * fl(a) && Math.abs(mn(a) - mn(b)) < 1e-9, b.error || `${fl(a)} → ${fl(b)} Vorschubsätze`);
   }
   // finishing must follow the outer contour: never inside the profile radius (with the nose radius a bit outside)
   const fin = g.results.get('t3').moves.filter(m => Number.isFinite(m.x) && Number.isFinite(m.z)); // feed and rapid moves
@@ -719,4 +800,19 @@ const bbox = pts => pts.reduce((b, q) => q.map((v, i) => [Math.min(b[i][0], v), 
   migrate(p);
   const tx = p.cam.tools.find(t => t.id === 'Tx'), tl = p.cam.tools.find(t => t.id === 'Tl');
   ok('Migration: Zustellung 6 bei Ø12 → 0,5 × Ø; Drehwerkzeug unverändert', Math.abs(tx.stepover - 0.5) < 1e-9 && tl.stepover === 2, `${tx.stepover} / ${tl.stepover}`);
+}
+
+// one pattern over several operations, inspection sheet of the probing operations
+{
+  const to = cam.copyPattern({ patKind: 'linear', patN1: 3, patDx1: 40, patBoth1: true }, { id: 'b', patKind: 'circular', patAngle: 180, patN1: 6, depth: 5 });
+  ok('Bahnmuster übertragen: Art und Werte übernommen, alte Musterwerte weg, Rest bleibt', to.patKind === 'linear' && to.patN1 === 3 && to.patDx1 === 40 && to.patBoth1 === true && !('patAngle' in to) && to.depth === 5 && to.id === 'b', JSON.stringify(to));
+  ok('Bahnmuster übertragen: gleiche Kopien wie die Quelle', JSON.stringify(cam.patternTransforms(to)) === JSON.stringify(cam.patternTransforms({ patKind: 'linear', patN1: 3, patDx1: 40, patBoth1: true })) && cam.patternTransforms(to).length > 0);
+  const rows = cam.probeReport([
+    { name: 'A', probe: { mode: 'bore', dia: 20, check: { up: 0.021, low: 0 } } },
+    { name: 'B', probe: { mode: 'z', z: 15, check: { up: 0.05, low: -0.05 } } },
+    { name: 'C', probe: { mode: 'rectOut', w: 120, l: 80, check: { up: 0, low: -0.1 } } },
+    { name: 'D', probe: { mode: 'boss', dia: 10 } }, { name: 'E' },
+  ], 15);
+  ok('Prüfbericht: nur Maßprüfungen, Rechteck mit zwei Zeilen', rows.length === 4 && rows.map(r => r.op).join('') === 'ABCC', JSON.stringify(rows.map(r => r.op)));
+  ok('Prüfbericht: Kleinst- und Größtmaß', rows[0].min === 20 && rows[0].max === 20.021 && rows[1].nominal === 0 && rows[1].min === -0.05 && rows[2].nominal === 120 && rows[2].min === 119.9 && rows[3].nominal === 80 && rows[3].max === 80, JSON.stringify(rows[0]));
 }

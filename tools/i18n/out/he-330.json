@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "הסרת קדחים",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "פישוט: סגירת כל הקדחים עד קוטר מסוים",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "מצב חיתוך (לייזר, פלזמה, סילון מים)",
+ "Schnell – voller Vorschub": "מהיר – קצב הזנה מלא",
+ "Mittlere Qualität – 80 % Vorschub": "איכות בינונית – 80 % קצב הזנה",
+ "Hohe Qualität – 60 % Vorschub": "איכות גבוהה – 60 % קצב הזנה",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "קונטורים קטנים לאט יותר: עד היקף (0 = כבוי)",
+ "Vorschub in kleinen Konturen": "קצב הזנה בקונטורים קטנים",
+ "Bohrungen bis Durchmesser": "קדחים עד קוטר",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "כל הקדחים העגולים עד קוטר זה נסגרים (כצעד „מחיקת פאה“ לכל גוף, ניתן לביטול בכל עת). אם נלחץ גוף, הדבר חל רק עליו. נתוני ההברגה וההתאמה של הקדחים אובדים בתהליך.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "לא נמצא קדח עד Ø {0} mm.",
+ "Bohrungen entfernt": "קדחים הוסרו",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "הוסרו {0} דפנות קדח עד Ø {1} mm ({2} צעדי „מחיקת פאה“). אם ציר הזמן מדווח על שגיאה, אחד הקדחים אינו ניתן לסגירה בדרך זו – בחרו אז קוטר קטן יותר."
+}

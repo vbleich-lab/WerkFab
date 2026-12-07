@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "모델에서 클릭: 모서리는 해당 닫힌 체인을, 포켓 바닥은 포켓을, 그 밖의 평면은 그 윤곽을 선택합니다. 다시 클릭하면 제거됩니다.",
+ "Rohteilkonturen": "소재 윤곽",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "선택 없음 – 소재의 윤곽이 적용됩니다.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "선택 없음 – \"선택\"을 누른 다음 모델에서 모서리나 면을 클릭하십시오.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "이 작업에서는 이 윤곽들이 소재의 가장자리로 간주됩니다. 보스와 바깥 윤곽은 여기서부터 제거 가공됩니다.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "포켓(사방이 벽으로 둘러싸인 윤곽)은 안쪽을 제거하고, 그 안의 루프는 아일랜드로 남습니다. 보스 또는 부품 전체의 윤곽은 소재의 가장자리에서부터 바깥쪽을 제거합니다. 깊이: 포켓 바닥 또는 보스의 밑동까지. 윤곽이 여러 개이면 이 높이들 중 가장 낮은 값."
+}

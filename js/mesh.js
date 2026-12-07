@@ -2545,3 +2545,42 @@ export function overhangs(m, angleDeg = 45, plateTol = 0.05) {
   }
   return { area, total, plate, tris };
 }
+
+// Face groups: triangles that join without a kink sharper than the angle form one group (a flat side, a
+// cylinder wall, a rounding …) → { group: group number per triangle, count, sizes: triangles per group }
+export function faceGroups(m, angleDeg = 30) {
+  const P = m.pos, I = m.idx, nt = I.length / 3, N = new Float64Array(nt * 3), lim = Math.cos((angleDeg * Math.PI) / 180);
+  for (let t = 0; t < nt; t++) {
+    const a = I[3 * t] * 3, b = I[3 * t + 1] * 3, c = I[3 * t + 2] * 3;
+    const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], wx = P[c] - P[a], wy = P[c + 1] - P[a + 1], wz = P[c + 2] - P[a + 2];
+    const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, l = Math.hypot(nx, ny, nz) || 1;
+    N[3 * t] = nx / l; N[3 * t + 1] = ny / l; N[3 * t + 2] = nz / l;
+  }
+  // triangles by edge
+  const nv = P.length / 3, edge = new Map();
+  for (let t = 0; t < nt; t++) for (let k = 0; k < 3; k++) {
+    const a = I[3 * t + k], b = I[3 * t + (k + 1) % 3], key = a < b ? a * nv + b : b * nv + a, e = edge.get(key);
+    if (e) e.push(t); else edge.set(key, [t]);
+  }
+  const group = new Int32Array(nt).fill(-1), sizes = [], stack = [];
+  for (let s = 0; s < nt; s++) {
+    if (group[s] >= 0) continue;
+    const g = sizes.length;
+    let n = 0;
+    group[s] = g; stack.push(s);
+    while (stack.length) {
+      const t = stack.pop();
+      n++;
+      for (let k = 0; k < 3; k++) {
+        const a = I[3 * t + k], b = I[3 * t + (k + 1) % 3];
+        for (const o of edge.get(a < b ? a * nv + b : b * nv + a)) {
+          if (group[o] >= 0) continue;
+          if (N[3 * t] * N[3 * o] + N[3 * t + 1] * N[3 * o + 1] + N[3 * t + 2] * N[3 * o + 2] < lim) continue;
+          group[o] = g; stack.push(o);
+        }
+      }
+    }
+    sizes.push(n);
+  }
+  return { group, count: sizes.length, sizes };
+}

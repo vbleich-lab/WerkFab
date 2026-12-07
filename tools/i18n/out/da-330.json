@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Fjern huller",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Forenkl: luk alle huller op til en diameter",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Skæretilstand (laser, plasma, vandstråle)",
+ "Schnell – voller Vorschub": "Hurtig – fuld tilspænding",
+ "Mittlere Qualität – 80 % Vorschub": "Middel kvalitet – 80 % tilspænding",
+ "Hohe Qualität – 60 % Vorschub": "Høj kvalitet – 60 % tilspænding",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Små konturer langsommere: op til omkreds (0 = fra)",
+ "Vorschub in kleinen Konturen": "Tilspænding i små konturer",
+ "Bohrungen bis Durchmesser": "Huller op til diameter",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Alle runde huller op til denne diameter lukkes (som et trin „Slet flade“ pr. legeme, kan altid fortrydes). Er der klikket på et legeme, gælder det kun for det. Hullernes gevind- og pasningsangivelser går tabt.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Intet hul op til Ø {0} mm fundet.",
+ "Bohrungen entfernt": "Huller fjernet",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "{0} hulvæg(ge) op til Ø {1} mm fjernet ({2} trin „Slet flade“). Melder tidslinjen en fejl, kan et af hullerne ikke lukkes på denne måde – vælg så en mindre diameter."
+}

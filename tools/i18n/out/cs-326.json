@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "Klikněte na přímou hranu.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "Klikněte na plochu v místě, kterým má osa procházet.",
+ "Zwei gerade Kanten nacheinander anklicken.": "Klikněte postupně na dvě přímé hrany.",
+ "Eine Fläche des Körpers anklicken.": "Klikněte na plochu tělesa.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "Tato hrana není přímá – klikněte na přímou hranu.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "První hrana vybrána – nyní klikněte na druhou přímou hranu.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "Druhá hrana leží na přímce první hrany – klikněte na jinou hranu.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "Obě hrany neleží v jedné rovině (mimoběžné) – klikněte na jinou druhou hranu.",
+ "Achse durch Kante": "Osa procházející hranou",
+ "Achse lotrecht zur Fläche": "Osa kolmá k ploše",
+ "Ebene durch zwei Kanten": "Rovina procházející dvěma hranami",
+ "Durch Kante": "Hranou",
+ "Lotrecht zur Fläche": "Kolmo k ploše",
+ "Kante wählen": "Vyberte hranu",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "Rovina procházející dvěma hranami vyžaduje těleso s přímými hranami.",
+ "Ebene durch 2 Kanten": "Rovina procházející 2 hranami",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "Osa procházející hranou vyžaduje těleso s přímou hranou.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "Osa kolmá k ploše vyžaduje těleso.",
+ "Kantenachse": "Osa hrany",
+ "Flächenachse": "Osa plochy"
+}

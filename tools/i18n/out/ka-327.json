@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "წრე ორ ხაზზე",
+ "Kreis an drei Linien": "წრე სამ ხაზზე",
+ "Mittelpunkt-Langloch": "წაგრძელებული ხვრელი ცენტრის წერტილით",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "წაგრძელებული ხვრელი ცენტრის წერტილით: დააწკაპუნეთ ცენტრზე, ერთ ბოლოზე, შემდეგ სიგანეზე.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "წაგრძელებული ხვრელი ცენტრის წერტილით: ცენტრი, ერთი ბოლო, სიგანე",
+ "Gesamtlänge-Langloch": "წაგრძელებული ხვრელი სრული სიგრძით",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "წაგრძელებული ხვრელი სრული სიგრძით: დააწკაპუნეთ ორ გარე ბოლოზე, შემდეგ სიგანეზე.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "წაგრძელებული ხვრელი სრული სიგრძით: ორივე გარე ბოლო, სიგანე",
+ "Eine gerade Linie der Skizze anklicken.": "დააწკაპუნეთ ესკიზის სწორ ხაზზე.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "არჩეულია ხაზი {0} / {1} – დააწკაპუნეთ შემდეგ ხაზზე.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "ორივე ხაზი არჩეულია – ახლა დააწკაპუნეთ იქ, სადაც წრე უნდა მდებარეობდეს (მანძილი განსაზღვრავს ზომას).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "წრე შეუძლებელია: სამი ხაზი პარალელურია ან ერთ წერტილში იკვეთება.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "წრე შეუძლებელია: პარალელური ხაზების შემთხვევაში დააწკაპუნეთ ხაზებს შორის.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "წაგრძელებული ხვრელი: სრული სიგრძე სიგანეზე მეტი უნდა იყოს."
+}

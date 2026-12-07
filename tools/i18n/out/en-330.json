@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Remove holes",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Simplify: close all holes up to a diameter",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Cutting mode (laser, plasma, waterjet)",
+ "Schnell – voller Vorschub": "Fast – full feed rate",
+ "Mittlere Qualität – 80 % Vorschub": "Medium quality – 80 % feed rate",
+ "Hohe Qualität – 60 % Vorschub": "High quality – 60 % feed rate",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Small contours slower: up to perimeter (0 = off)",
+ "Vorschub in kleinen Konturen": "Feed rate in small contours",
+ "Bohrungen bis Durchmesser": "Holes up to diameter",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "All round holes up to this diameter are closed (as a “Delete face” step per body, can be undone at any time). If a body is clicked, it applies only to that body. Thread and fit data of the holes are lost in the process.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "No hole up to Ø {0} mm found.",
+ "Bohrungen entfernt": "Holes removed",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "{0} hole wall(s) up to Ø {1} mm removed ({2} “Delete face” step(s)). If the timeline reports an error, one of the holes cannot be closed this way – choose a smaller diameter then."
+}

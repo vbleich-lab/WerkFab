@@ -1692,8 +1692,14 @@ export function cutProgram(loops, opts = {}) {
     }
     if (markN) out.push('(Schneiden)');
   }
+  // cutting mode: a finer cut runs slower; small contours (holes) can run slower still, so they stay round
+  const qf = mill ? 1 : ({ high: 0.6, medium: 0.8, low: 1 }[opts.quality] ?? 1), smallLen = mill ? 0 : Math.max(0, +opts.smallLen || 0), smallF = Math.max(0.05, Math.min(1, (+opts.smallPct || 100) / 100));
+  let cutMin = 0, slowed = 0;
   for (const q of order) {
-    const ll = Math.hypot(q.pts[0][0] - q.lead[0], q.pts[0][1] - q.lead[1]), st = stretches(q);
+    const ll = Math.hypot(q.pts[0][0] - q.lead[0], q.pts[0][1] - q.lead[1]), st = stretches(q), len0 = length;
+    const per = q.open ? Infinity : q.pts.reduce((a, p, i) => a + Math.hypot(q.pts[(i + 1) % q.pts.length][0] - p[0], q.pts[(i + 1) % q.pts.length][1] - p[1]), 0);
+    const small = smallLen > 0 && per < smallLen && smallF < 1, fq = feed * qf * (small ? smallF : 1);
+    if (small) slowed++;
     rapid += Math.hypot(q.lead[0] - last[0], q.lead[1] - last[1]);
     out.push(`G0 ${xy(q.lead)}`);
     tr(last, q.lead, 0); tr(q.lead, q.pts[0], 2);
@@ -1722,7 +1728,7 @@ export function cutProgram(loops, opts = {}) {
     } else {
       beamOn();
       let fSet = false, on = true;
-      const go = p => { out.push(`G1 ${xy(p)}${fSet ? '' : ` F${n3(feed)}`}`); fSet = true; };
+      const go = p => { out.push(`G1 ${xy(p)}${fSet ? '' : ` F${n3(fq)}`}`); fSet = true; };
       if (ll > 1e-6) go(q.pts[0]);
       for (const [a, b, tab] of st) {
         if (tab) { if (on) { out.push(offCode); on = false; } out.push(`G0 ${xy(b)}`); continue; }
@@ -1733,6 +1739,7 @@ export function cutProgram(loops, opts = {}) {
       if (on) out.push(offCode);
       length += ll;
     }
+    cutMin += (length - len0) / (mill ? feed : fq);
     tabs += (q.tabs || []).length;
     if (common) for (const [a, b, f] of st) if (f !== 2) done.push([a, b]);
     last = q.open ? q.pts[q.pts.length - 1] : q.pts[0];
@@ -1740,7 +1747,7 @@ export function cutProgram(loops, opts = {}) {
   if (mill) out.push('M5');
   out.push('G0 X0 Y0', 'M30');
   tr(last, [0, 0], 0);
-  return { text: out.join('\n') + '\n', length, pierces, tabs, saved, marks: markN, markLength: markLen, minutes: length / feed + markLen / Math.max(1, +opts.markFeed || feed) + (mill ? 0 : (pierces * pierce) / 60) + rapid / 10000, paths: order, trace };
+  return { text: out.join('\n') + '\n', length, pierces, tabs, saved, marks: markN, markLength: markLen, slowed, minutes: cutMin + markLen / Math.max(1, +opts.markFeed || feed) + (mill ? 0 : (pierces * pierce) / 60) + rapid / 10000, paths: order, trace };
 }
 
 /**
@@ -1853,4 +1860,32 @@ export function flatBendMarks(fp) {
     out.push({ id: 't' + i, type: 'label', x: p[0] - Math.sin(ang) * 0.8, y: p[1] + Math.cos(ang) * 0.8, size: 2.5, rot: (ang * 180) / Math.PI, layer: 'BIEGETEXT', text: `B${i + 1} ${up ? '+' : '-'}${+Math.abs(b.angle).toFixed(2)}° R${+(+b.radius).toFixed(2)}` });
   });
   return out;
+}
+
+// Blechabrundung / Blechfase: the corners of a sheet are its straight edges across the thickness where the outline
+// turns – they are chosen for the ordinary Verrundung / Fase
+export function sheetCornerEdges(body) {
+  const E = (body?.shape?.edges || []).map(e => {
+    const P = t => { const q = e.pointAt(t); return [q.x, q.y, q.z]; };
+    const a = P(0), b = P(1), c = P(0.5), len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    const straight = len > 1e-6 && Math.hypot(c[0] - (a[0] + b[0]) / 2, c[1] - (a[1] + b[1]) / 2, c[2] - (a[2] + b[2]) / 2) < 1e-4 * Math.max(1, len);
+    return { a, b, len, straight, da: P(0.03), db: P(0.97) };
+  });
+  const lens = E.filter(e => e.straight).map(e => e.len);
+  if (!lens.length) return { t: 0, edges: [] };
+  const t = Math.min(...lens), cand = E.map((e, i) => (e.straight && Math.abs(e.len - t) < 1e-3 * Math.max(1, t) ? i : -1)).filter(i => i >= 0), isC = new Set(cand);
+  const same = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 1e-4 * Math.max(1, t);
+  // the outline turns at an end of the edge: the two other edges that start there do not run on in one line
+  const turns = p => {
+    const dirs = [];
+    E.forEach((e, i) => {
+      if (isC.has(i)) return;
+      const at = same(e.a, p) ? e.da : same(e.b, p) ? e.db : null;
+      if (!at) return;
+      const d = [at[0] - p[0], at[1] - p[1], at[2] - p[2]], l = Math.hypot(...d);
+      if (l > 1e-9) dirs.push(d.map(v => v / l));
+    });
+    return dirs.length === 2 && dirs[0][0] * dirs[1][0] + dirs[0][1] * dirs[1][1] + dirs[0][2] * dirs[1][2] > -0.985;
+  };
+  return { t, edges: cand.filter(i => turns(E[i].a) && turns(E[i].b)) };
 }

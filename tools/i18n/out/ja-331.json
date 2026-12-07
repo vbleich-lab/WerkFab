@@ -1,0 +1,8 @@
+{
+ "Flächengruppen": "面グループ",
+ "Flächengruppen: zusammenhängende Flächen des Netzes ohne Knick erkennen und farbig zeigen": "面グループ: メッシュ内の折れのない連続した面を検出して色分け表示",
+ "Knickwinkel, ab dem eine neue Gruppe beginnt": "新しいグループが始まる折れ角度",
+ "Dreiecke, die ohne schärferen Knick aneinanderliegen, bilden eine Gruppe: eine ebene Seite, eine Bohrungswand, eine Rundung. Kleiner Winkel = mehr und feinere Gruppen. Die Gruppen werden farbig gezeigt; ein zweiter Klick auf „Flächengruppen“ blendet sie aus.": "より鋭い折れなしに隣り合う三角形が 1 つのグループになります: 平らな側面、穴の壁、丸み。角度が小さいほど、グループは多く細かくなります。グループは色分けして表示され、「面グループ」をもう一度クリックすると非表示になります。",
+ "Zeigen": "表示",
+ "{0} Flächengruppen bei {1}° Knickwinkel in {2} Netz(en) – farbig gezeigt.": "折れ角度 {1}° で {2} 個のメッシュに {0} 個の面グループ – 色分け表示中。"
+}

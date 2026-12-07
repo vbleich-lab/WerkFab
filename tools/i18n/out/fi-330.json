@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Poista reiät",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Yksinkertaista: sulje kaikki reiät tiettyyn halkaisijaan asti",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Leikkaustila (laser, plasma, vesisuihku)",
+ "Schnell – voller Vorschub": "Nopea – täysi syöttö",
+ "Mittlere Qualität – 80 % Vorschub": "Keskitason laatu – 80 % syöttö",
+ "Hohe Qualität – 60 % Vorschub": "Korkea laatu – 60 % syöttö",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Pienet ääriviivat hitaammin: piiriin asti (0 = pois)",
+ "Vorschub in kleinen Konturen": "Syöttö pienissä ääriviivoissa",
+ "Bohrungen bis Durchmesser": "Reiät halkaisijaan asti",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Kaikki pyöreät reiät tähän halkaisijaan asti suljetaan (vaiheena ”Poista pinta” kappaletta kohden, voidaan kumota milloin tahansa). Jos kappaletta on napsautettu, tämä koskee vain sitä. Reikien kierre- ja sovitetiedot häviävät.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Yhtään reikää ei löytynyt halkaisijaan Ø {0} mm asti.",
+ "Bohrungen entfernt": "Reiät poistettu",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "{0} reiän seinämä(ä) poistettu halkaisijaan Ø {1} mm asti ({2} ”Poista pinta” -vaihe(tta)). Jos aikajana ilmoittaa virheestä, jotakin rei'istä ei voi sulkea näin – valitse silloin pienempi halkaisija."
+}

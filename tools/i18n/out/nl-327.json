@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Cirkel aan twee lijnen",
+ "Kreis an drei Linien": "Cirkel aan drie lijnen",
+ "Mittelpunkt-Langloch": "Middelpunt-sleufgat",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Middelpunt-sleufgat: klik op het midden, één uiteinde en daarna de breedte.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Middelpunt-sleufgat: midden, één uiteinde, breedte",
+ "Gesamtlänge-Langloch": "Totale-lengte-sleufgat",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Totale-lengte-sleufgat: klik op de twee buitenste uiteinden en daarna de breedte.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Totale-lengte-sleufgat: beide buitenste uiteinden, breedte",
+ "Eine gerade Linie der Skizze anklicken.": "Klik op een rechte lijn van de schets.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Lijn {0} van {1} gekozen – klik op de volgende lijn.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Beide lijnen gekozen – klik nu waar de cirkel moet liggen (de afstand bepaalt de grootte).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Geen cirkel mogelijk: de drie lijnen zijn evenwijdig of komen in één punt samen.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Geen cirkel mogelijk: klik bij evenwijdige lijnen tussen de lijnen.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Sleufgat: de totale lengte moet groter zijn dan de breedte."
+}

@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Buang lubang",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Permudah: tutup semua lubang sehingga satu diameter",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Mod pemotongan (laser, plasma, jet air)",
+ "Schnell – voller Vorschub": "Pantas – kadar suapan penuh",
+ "Mittlere Qualität – 80 % Vorschub": "Kualiti sederhana – 80 % kadar suapan",
+ "Hohe Qualität – 60 % Vorschub": "Kualiti tinggi – 60 % kadar suapan",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Kontur kecil lebih perlahan: sehingga perimeter (0 = mati)",
+ "Vorschub in kleinen Konturen": "Kadar suapan dalam kontur kecil",
+ "Bohrungen bis Durchmesser": "Lubang sehingga diameter",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Semua lubang bulat sehingga diameter ini ditutup (sebagai langkah “Padam muka” bagi setiap jasad, boleh dibuat asal pada bila-bila masa). Jika satu jasad diklik, ia hanya terpakai untuk jasad itu. Maklumat ulir dan padanan lubang akan hilang.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Tiada lubang sehingga Ø {0} mm ditemui.",
+ "Bohrungen entfernt": "Lubang dibuang",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "{0} dinding lubang sehingga Ø {1} mm dibuang ({2} langkah “Padam muka”). Jika garis masa melaporkan ralat, salah satu lubang tidak boleh ditutup dengan cara ini – pilih diameter yang lebih kecil."
+}

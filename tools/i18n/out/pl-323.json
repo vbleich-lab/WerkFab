@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Kliknij w modelu: krawędź wybiera swój łańcuch zamknięty, dno kieszeni – kieszeń, każda inna płaska ściana – swoje obrysy; ponowne kliknięcie usuwa.",
+ "Rohteilkonturen": "Kontury półfabrykatu",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Nic nie wybrano – obowiązuje obrys półfabrykatu.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Nic nie wybrano – „Wybierz”, a następnie kliknij krawędzie lub ściany w modelu.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Te obrysy są dla tej operacji brzegiem półfabrykatu: czopy i kontury zewnętrzne są wybierane, zaczynając stąd.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Kieszenie (obrysy ze ściankami dookoła) są wybierane od wewnątrz, pętle w nich pozostają jako wyspy. Obrysy czopów lub całej części są obrabiane od zewnątrz, od brzegu półfabrykatu. Głębokość: do dna kieszeni lub do podstawy czopa; przy kilku obrysach najniższa z tych wysokości."
+}

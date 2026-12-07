@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "두 선에 접하는 원",
+ "Kreis an drei Linien": "세 선에 접하는 원",
+ "Mittelpunkt-Langloch": "중심점 장공",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "중심점 장공: 중심, 한쪽 끝, 그다음 폭을 클릭하십시오.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "중심점 장공: 중심, 한쪽 끝, 폭",
+ "Gesamtlänge-Langloch": "전체 길이 장공",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "전체 길이 장공: 양쪽 바깥 끝, 그다음 폭을 클릭하십시오.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "전체 길이 장공: 양쪽 바깥 끝, 폭",
+ "Eine gerade Linie der Skizze anklicken.": "스케치의 직선을 클릭하십시오.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "선 {0}/{1} 선택됨 – 다음 선을 클릭하십시오.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "두 선이 선택됨 – 이제 원이 놓일 위치를 클릭하십시오(거리가 크기를 결정합니다).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "원을 만들 수 없음: 세 선이 평행하거나 한 점에서 만납니다.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "원을 만들 수 없음: 평행한 선의 경우 선 사이를 클릭하십시오.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "장공: 전체 길이는 폭보다 커야 합니다."
+}

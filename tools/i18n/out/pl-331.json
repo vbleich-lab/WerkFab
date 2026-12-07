@@ -1,0 +1,8 @@
+{
+ "Flächengruppen": "Grupy ścian",
+ "Flächengruppen: zusammenhängende Flächen des Netzes ohne Knick erkennen und farbig zeigen": "Grupy ścian: rozpoznaj przylegające ściany siatki bez załamania i pokaż je w kolorach",
+ "Knickwinkel, ab dem eine neue Gruppe beginnt": "Kąt załamania, od którego zaczyna się nowa grupa",
+ "Dreiecke, die ohne schärferen Knick aneinanderliegen, bilden eine Gruppe: eine ebene Seite, eine Bohrungswand, eine Rundung. Kleiner Winkel = mehr und feinere Gruppen. Die Gruppen werden farbig gezeigt; ein zweiter Klick auf „Flächengruppen“ blendet sie aus.": "Trójkąty, które przylegają do siebie bez ostrzejszego załamania, tworzą jedną grupę: płaski bok, ścianka otworu, zaokrąglenie. Mniejszy kąt = więcej drobniejszych grup. Grupy są pokazywane w kolorach; drugie kliknięcie „Grupy ścian” je ukrywa.",
+ "Zeigen": "Pokaż",
+ "{0} Flächengruppen bei {1}° Knickwinkel in {2} Netz(en) – farbig gezeigt.": "{0} grup ścian przy kącie załamania {1}° w {2} siatce/siatkach – pokazane w kolorach."
+}

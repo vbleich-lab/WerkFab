@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Eliminar buratos",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Simplificar: pechar todos os buratos ata un diámetro",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Modo de corte (láser, plasma, chorro de auga)",
+ "Schnell – voller Vorschub": "Rápido – avance completo",
+ "Mittlere Qualität – 80 % Vorschub": "Calidade media – 80 % de avance",
+ "Hohe Qualität – 60 % Vorschub": "Calidade alta – 60 % de avance",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Contornos pequenos máis lentos: ata perímetro (0 = desactivado)",
+ "Vorschub in kleinen Konturen": "Avance en contornos pequenos",
+ "Bohrungen bis Durchmesser": "Buratos ata diámetro",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Péchanse todos os buratos redondos ata este diámetro (como paso «Eliminar cara» por corpo, pódese desfacer en calquera momento). Se se premeu nun corpo, só se aplica a el. Os datos de rosca e axuste dos buratos pérdense.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Non se atopou ningún burato ata Ø {0} mm.",
+ "Bohrungen entfernt": "Buratos eliminados",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "{0} parede(s) de burato ata Ø {1} mm eliminada(s) ({2} paso(s) «Eliminar cara»). Se a liña do tempo indica un erro, un dos buratos non se pode pechar así – escolla entón un diámetro menor."
+}

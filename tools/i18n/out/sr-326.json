@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "Кликните праву ивицу.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "Кликните површ на месту кроз које оса треба да пролази.",
+ "Zwei gerade Kanten nacheinander anklicken.": "Кликните две праве ивице једну за другом.",
+ "Eine Fläche des Körpers anklicken.": "Кликните једну површ тела.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "Ова ивица није права – кликните праву ивицу.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "Прва ивица је изабрана – сада кликните другу праву ивицу.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "Друга ивица лежи на правој прве ивице – кликните неку другу ивицу.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "Ове две ивице не леже у истој равни (мимоилазне) – кликните неку другу ивицу као другу.",
+ "Achse durch Kante": "Оса кроз ивицу",
+ "Achse lotrecht zur Fläche": "Оса управна на површ",
+ "Ebene durch zwei Kanten": "Раван кроз две ивице",
+ "Durch Kante": "Кроз ивицу",
+ "Lotrecht zur Fläche": "Управно на површ",
+ "Kante wählen": "Изаберите ивицу",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "Раван кроз две ивице захтева тело са правим ивицама.",
+ "Ebene durch 2 Kanten": "Раван кроз 2 ивице",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "Оса кроз ивицу захтева тело са правом ивицом.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "Оса управна на површ захтева тело.",
+ "Kantenachse": "Оса ивице",
+ "Flächenachse": "Оса површи"
+}

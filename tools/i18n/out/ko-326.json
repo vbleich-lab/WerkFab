@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "직선 모서리를 클릭하세요.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "축이 지나갈 위치에서 면을 클릭하세요.",
+ "Zwei gerade Kanten nacheinander anklicken.": "직선 모서리 두 개를 차례로 클릭하세요.",
+ "Eine Fläche des Körpers anklicken.": "바디의 면을 클릭하세요.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "이 모서리는 직선이 아닙니다 – 직선 모서리를 클릭하세요.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "첫 번째 모서리가 선택되었습니다 – 이제 두 번째 직선 모서리를 클릭하세요.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "두 번째 모서리가 첫 번째 모서리의 직선 위에 있습니다 – 다른 모서리를 클릭하세요.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "두 모서리가 한 평면에 있지 않습니다(꼬인 위치) – 두 번째 모서리로 다른 모서리를 클릭하세요.",
+ "Achse durch Kante": "모서리를 지나는 축",
+ "Achse lotrecht zur Fläche": "면에 수직인 축",
+ "Ebene durch zwei Kanten": "두 모서리를 지나는 평면",
+ "Durch Kante": "모서리 통과",
+ "Lotrecht zur Fläche": "면에 수직",
+ "Kante wählen": "모서리 선택",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "두 모서리를 지나는 평면에는 직선 모서리가 있는 바디가 필요합니다.",
+ "Ebene durch 2 Kanten": "모서리 2개를 지나는 평면",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "모서리를 지나는 축에는 직선 모서리가 있는 바디가 필요합니다.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "면에 수직인 축에는 바디가 필요합니다.",
+ "Kantenachse": "모서리 축",
+ "Flächenachse": "면 축"
+}

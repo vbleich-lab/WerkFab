@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "انقر في النموذج: الحافة تحدّد سلسلتها المغلقة، وقاع الجيب يحدّد الجيب، وأي سطح مستوٍ آخر يحدّد خطوطه المحيطية؛ النقر مرة أخرى يزيل التحديد.",
+ "Rohteilkonturen": "محيطات الخامة",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "لم يُحدَّد شيء – يُعتمد محيط الخامة.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "لم يُحدَّد شيء – اضغط «تحديد» ثم انقر على حواف أو أسطح في النموذج.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "تُعدّ هذه الخطوط المحيطية في هذه العملية حافةَ الخامة: تُزال المادة حول النتوءات والمحيطات الخارجية انطلاقًا من هنا.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "الجيوب (خطوط محيطية تحيط بها جدران من كل الجهات) تُفرَّغ من الداخل، والحلقات داخلها تبقى كجزر. الخطوط المحيطية للنتوءات أو للقطعة كلها تُزال المادة حولها من الخارج، انطلاقًا من حافة الخامة. العمق: حتى قاع الجيب أو قاعدة النتوء، وعند وجود عدة خطوط محيطية يُعتمد أخفض هذه الارتفاعات."
+}

@@ -89,8 +89,14 @@ export const OP_TYPES = {
 export const AXIAL_CUT_OPS = ['parallel3d', 'scallop3d', 'spiral3d', 'radial3d', 'morphspiral3d', 'project3d', 'pencil3d', 'blend3d', 'guidemorph3d', 'corner3d', 'flow3d', 'morph3d', 'geodesic3d', 'flat3d'];
 export const OPS_3D = ['rough3d', 'parallel3d', 'contour3d', 'horizontal3d', 'steep3d', 'scallop3d', 'spiral3d', 'radial3d', 'adaptive3d', 'pocket3d', 'flat3d', 'ramp3d', 'pencil3d', 'morphspiral3d', 'blend3d', 'guidemorph3d', 'corner3d', 'flow3d', 'morph3d', 'deburr3d', 'geodesic3d', 'plunge3d'];
 // Manual NC: lines in the program without a toolpath ("Manuelle NC")
-export const MANUAL_KINDS = { comment: 'Kommentar', stop: 'Programmhalt (M0)', optstop: 'Wahlweiser Halt (M1)', dwell: 'Verweilzeit', code: 'NC-Code durchreichen', message: 'Meldung für den Bediener' };
-export const PATTERN_KINDS = { none: 'Kein Muster', linear: 'Linear (Reihen und Spalten)', circular: 'Kreisförmig', mirror: 'Gespiegelt' };
+export const MANUAL_KINDS = { comment: 'Kommentar', stop: 'Programmhalt (M0)', optstop: 'Wahlweiser Halt (M1)', dwell: 'Verweilzeit', code: 'NC-Code durchreichen', message: 'Meldung für den Bediener',
+  alarm: 'Alarm', callProg: 'Programm aufrufen', forceTool: 'Werkzeugwechsel erzwingen',
+  toolBreak: 'Werkzeugbruchkontrolle', toolMeasure: 'Werkzeug vermessen', chipOn: 'Späneförderer ein', chipOff: 'Späneförderer aus',
+  doorOpen: 'Tür öffnen', doorClose: 'Tür schließen', clean: 'Bauteil reinigen', calibrate: 'Kalibrieren', action: 'Aktion der Maschine',
+  barFeed: 'Stangenvorschub', catcherOn: 'Teilefänger vor', catcherOff: 'Teilefänger zurück', subGrab: 'Gegenspindel: Teil übernehmen', subReturn: 'Gegenspindel zurückfahren' };
+// functions of the machine whose code differs from machine to machine: the user enters it, the kind names it in the program
+export const MANUAL_MACHINE = ['toolBreak', 'toolMeasure', 'chipOn', 'chipOff', 'doorOpen', 'doorClose', 'clean', 'calibrate', 'action', 'barFeed', 'catcherOn', 'catcherOff', 'subGrab', 'subReturn'];
+export const PATTERN_KINDS = { none: 'Kein Muster', linear: 'Linear (Reihen und Spalten)', circular: 'Kreisförmig', mirror: 'Gespiegelt', points: 'An Punkten (Versatz X Y)' };
 export const TOOL_TYPES = {
   ball: 'Kugelkopffräser', torus: 'Torusfräser', flat: 'Schaftfräser', facemill: 'Planfräser', tapered: 'Konusfräser', radius: 'Radienfräser', chamfer: 'Gravur-/Fasenfräser',
   dovetail: 'Schwalbenschwanzfräser', lollipop: 'Lollipop-Fräser', slot: 'Nutenfräser', thread: 'Gewindefräser', barrel: 'Kreissegment Tonne', lens: 'Kreissegment Linse', oval: 'Kreissegment Oval', segtaper: 'Kreissegment Verjüngung',
@@ -330,6 +336,11 @@ function bodyBoxIn(geo, id) {
 
 function computeStockBox(box, s, geo) {
   const mode = s.stockMode || 'margin';
+  // "Rohteilversatz": none, the same on all sides, or sides / top / bottom each
+  if ((mode === 'margin' || mode === 'boundingSolid') && (s.stockOffMode === 'none' || s.stockOffMode === 'all')) {
+    const a = s.stockOffMode === 'all' ? Math.max(0, +s.marginAll || 0) : 0;
+    s = { ...s, marginSide: a, marginTop: a, marginBottom: a };
+  }
   if (mode === 'cyl' || mode === 'cylFixed' || mode === 'tube' || mode === 'tubeFixed') return cylinderStock(box, s, geo, mode.endsWith('Fixed'), mode.startsWith('tube'));
   if (mode === 'solid' || mode === 'boundingSolid') {
     const bb = s.stockBody && bodyBoxIn(geo, s.stockBody);
@@ -1610,13 +1621,25 @@ function genAdaptive(op, t, P, h, project, stock) {
   const paths = Array.isArray(op.entities) ? g.items.map(i => i.poly) : g.regions.flatMap(r => [r.outer, ...r.holes]);
   let region = unionEvenOdd(paths.map(toC));
   let allowed;
-  if (op.stockContour) {
+  // selection in the model: outlines with the material inside (a boss, the part) that lie in no other chosen outline
+  // are cleared from the outside; "Rohteilkonturen" replace the outline of the stock for that
+  const bossIds = project.features.find(f => f.id === op.sketch)?.camBoss;
+  const top = !op.stockContour && bossIds ? g.items.filter(i => bossIds[i.e.id] && !g.items.some(o => o !== i && pointInPoly(i.poly[0], o.poly))) : [];
+  if (op.stockContour || top.length) {
     // "Rohteilkontur": the profiles are the part that stays; everything between them and the outline of the stock
     // is cleared, and the cutter may come in from outside the stock
-    const sb = [toC([[stock.minX, stock.minY], [stock.maxX, stock.minY], [stock.maxX, stock.maxY], [stock.minX, stock.maxY]])], part = region;
+    let sb = [toC([[stock.minX, stock.minY], [stock.maxX, stock.minY], [stock.maxX, stock.maxY], [stock.minX, stock.maxY]])];
+    if (op.stockSketch && project.features.some(f => f.id === op.stockSketch)) {
+      const own = unionEvenOdd(opGeometry({ ...op, sketch: op.stockSketch, entities: 'all' }, project, true).items.map(i => toC(i.poly)));
+      if (own.length) sb = own;
+    }
+    const part = top.length ? clip(top.map(i => toC(i.poly)), null, 'ctUnion') : region;
+    // (what lies in such an outline belongs to the part: openings of the chosen face, pockets of another depth)
+    const pockets = top.length ? unionEvenOdd(g.items.filter(i => !top.includes(i) && !top.some(o => pointInPoly(i.poly[0], o.poly))).map(i => toC(i.poly))) : [];
     region = clip(sb, part, 'ctDifference');
-    if (!region.length) throw new Error('Rohteilkontur: zwischen den Profilen und dem Umriss des Rohteils liegt kein Material');
+    if (!region.length && !pockets.length) throw new Error('Rohteilkontur: zwischen den Profilen und dem Umriss des Rohteils liegt kein Material');
     allowed = clip(offsetPaths(sb, t.dia / 2 + 1), offsetPaths(part, t.dia / 2 + (+op.stockToLeave || 0)), 'ctDifference');
+    if (pockets.length) { region = clip(region, pockets, 'ctUnion'); const inP = offsetPaths(pockets, -(t.dia / 2 + (+op.stockToLeave || 0))); if (inP.length) allowed = clip(allowed, inP, 'ctUnion'); }
   } else allowed = offsetPaths(region, -(t.dia / 2 + (+op.stockToLeave || 0)));
   // "Glättungsfilter": small steps of the outline within the tolerance are straightened
   if (op.smoothing && +op.smoothTol > 0) allowed = CL().Clipper.CleanPolygons(allowed, +op.smoothTol * S).filter(l => l.length > 2);
@@ -2725,7 +2748,19 @@ export function patternTransforms(op, org = { x: 0, y: 0 }) {
   if (kind === 'linear') {
     const n1 = Math.max(1, Math.round(+op.patN1 || 1)), n2 = Math.max(1, Math.round(+op.patN2 || 1));
     const dx1 = +op.patDx1 || 0, dy1 = +op.patDy1 || 0, dx2 = +op.patDx2 || 0, dy2 = +op.patDy2 || 0;
-    for (let j = 0; j < n2; j++) for (let i = 0; i < n1; i++) if (i || j) out.push([1, 0, 0, 1, i * dx1 + j * dx2, i * dy1 + j * dy2]);
+    // "Gesamtstrecke": the distances are the way from the first to the last copy; "beidseitig": copies to both sides
+    const ext = op.patSpacing === 'extent', s1 = ext && n1 > 1 ? 1 / (n1 - 1) : 1, s2 = ext && n2 > 1 ? 1 / (n2 - 1) : 1;
+    for (let j = op.patBoth2 ? 1 - n2 : 0; j < n2; j++) for (let i = op.patBoth1 ? 1 - n1 : 0; i < n1; i++)
+      if (i || j) out.push([1, 0, 0, 1, i * dx1 * s1 + j * dx2 * s2, i * dy1 * s1 + j * dy2 * s2]);
+  } else if (kind === 'points') {
+    // one copy per line: offset "X Y" from the original
+    for (const ln of String(op.patPts || '').split(/[\n;]+/)) {
+      const v = ln.trim().split(/\s+/).filter(Boolean).map(q => +q.replace(',', '.'));
+      if (!v.length) continue;
+      if (v.length !== 2 || !v.every(Number.isFinite)) throw new Error('Bahnmuster: je Zeile zwei Zahlen (Versatz X und Y), zum Beispiel „40 0“');
+      if (v[0] || v[1]) out.push([1, 0, 0, 1, v[0], v[1]]);
+    }
+    if (!out.length) throw new Error('Bahnmuster: mindestens einen Versatz eintragen (X Y je Zeile)');
   } else if (kind === 'circular') {
     const n = Math.max(1, Math.round(+op.patN1 || 1)), total = +op.patAngle || 360;
     const cx = org.x + (+op.patCx || 0), cy = org.y + (+op.patCy || 0);
@@ -2740,6 +2775,27 @@ export function patternTransforms(op, org = { x: 0, y: 0 }) {
     else out.push([-1, 0, 0, 1, 2 * cx, 0]);
   }
   return out;
+}
+// the settings of a Bahnmuster (to carry one pattern over to further operations)
+export const PATTERN_KEYS = ['patKind', 'patN1', 'patN2', 'patDx1', 'patDy1', 'patDx2', 'patDy2', 'patSpacing', 'patBoth1', 'patBoth2', 'patPts', 'patKeepFirst', 'patAngle', 'patCx', 'patCy', 'patAxis'];
+export function copyPattern(from, to) {
+  for (const k of PATTERN_KEYS) { if (from[k] === undefined) delete to[k]; else to[k] = from[k]; }
+  return to;
+}
+// Inspection sheet of the probing operations that check a size: one line per size with its limits
+// ops: [{ name, probe }] (probe = result of the probing operation), zero = Z of the work zero
+export function probeReport(ops, zero = 0) {
+  const r4 = v => +(+v).toFixed(4), rows = [];
+  for (const { name, probe: pr } of ops) {
+    const ck = pr?.check;
+    if (!ck) continue;
+    const add = (what, v) => rows.push({ op: name, what, nominal: r4(v), up: ck.up, low: ck.low, max: r4(v + ck.up), min: r4(v + ck.low) });
+    if (pr.mode === 'z') add('Höhe Z', pr.z - zero);
+    else if (pr.mode === 'bore') add('Bohrung Ø', pr.dia);
+    else if (pr.mode === 'boss') add('Zapfen Ø', pr.dia);
+    else { add(pr.mode === 'rectIn' ? 'Tasche, Maß in X' : 'Außenmaß in X', pr.w); add(pr.mode === 'rectIn' ? 'Tasche, Maß in Y' : 'Außenmaß in Y', pr.l); }
+  }
+  return rows;
 }
 function applyPattern(res, op, org) {
   const xfs = patternTransforms(op, org);
@@ -4264,6 +4320,12 @@ function genProbe(op, t, P, project) {
   const depth = Math.max(0, +op.probeDepth || 0);
   res.zMeas = mode === 'z' ? res.z : res.z - (depth || 3);
   res.clearance = Math.max(0.5, +op.probeClear || 5);
+  if (op.probeUse === 'check') {
+    const up = Number.isFinite(+op.probeTolUp) && op.probeTolUp !== '' && op.probeTolUp != null ? +op.probeTolUp : 0.05;
+    const low = Number.isFinite(+op.probeTolLow) && op.probeTolLow !== '' && op.probeTolLow != null ? +op.probeTolLow : -0.05;
+    if (!(up > low)) throw new Error('Prüfen: die obere Toleranz muss über der unteren liegen');
+    res.check = { up, low, stop: op.probeStop !== false };
+  }
   // shown path only: above the point, down to the safety distance, back (the cycle does the probing)
   P.rapid(res.x, res.y, P.safe);
   P.rapid(res.x, res.y, res.z + res.clearance);
@@ -4388,7 +4450,9 @@ export function manualResult(op) {
   const kind = op.manualKind in MANUAL_KINDS ? op.manualKind : 'comment';
   const sec = kind === 'dwell' ? Math.max(0, +op.manualSec || 0) : 0;
   const text = String(op.manualText ?? '').trim();
-  if ((kind === 'comment' || kind === 'code' || kind === 'message') && !text) throw new Error(kind === 'code' ? 'NC-Code eintragen' : 'Text eintragen');
+  if ((kind === 'comment' || kind === 'code' || kind === 'message' || kind === 'alarm') && !text) throw new Error(kind === 'code' ? 'NC-Code eintragen' : 'Text eintragen');
+  if (MANUAL_MACHINE.includes(kind) && !text) throw new Error('NC-Code der Maschine für diese Funktion eintragen (steht im Handbuch der Maschine)');
+  if (kind === 'callProg' && !text) throw new Error('Name oder Nummer des Programms eintragen');
   if (kind === 'dwell' && !(sec > 0)) throw new Error('Verweilzeit in Sekunden eintragen');
   return { moves: [], manual: { kind, text, sec }, length: 0, time: sec };
 }

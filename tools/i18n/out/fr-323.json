@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Cliquer dans le modèle : une arête sélectionne sa chaîne fermée, un fond de poche la poche, toute autre face plane ses contours ; un nouveau clic la retire.",
+ "Rohteilkonturen": "Contours du brut",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Rien de sélectionné – le contour du brut s’applique.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Rien de sélectionné – « Sélectionner », puis cliquer sur des arêtes ou des faces dans le modèle.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Pour cette opération, ces contours comptent comme bord du brut : les bossages et les contours extérieurs sont dégagés à partir d’ici.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Les poches (contours entourés de parois) sont évidées à l’intérieur ; les boucles qu’elles contiennent restent comme îlots. Les contours de bossages ou de la pièce entière sont dégagés par l’extérieur, depuis le bord du brut. Profondeur : jusqu’au fond de la poche ou au pied du bossage ; avec plusieurs contours, la plus basse de ces hauteurs."
+}

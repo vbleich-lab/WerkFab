@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Klikněte v modelu: hrana vybere svůj uzavřený řetězec, dno kapsy vybere kapsu, každá jiná rovinná plocha své obrysy; dalším kliknutím se výběr odebere.",
+ "Rohteilkonturen": "Obrysy polotovaru",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Nic není vybráno – platí obrys polotovaru.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Nic není vybráno – „Vybrat“, potom klikněte na hrany nebo plochy v modelu.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Tyto obrysy platí pro tuto operaci jako okraj polotovaru: čepy a vnější obrysy se odtud uvolňují.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Kapsy (obrysy se stěnami kolem dokola) se vybírají zevnitř, smyčky v nich zůstanou stát jako ostrůvky. Obrysy čepů nebo celého dílu se uvolňují zvenku, od okraje polotovaru. Hloubka: až ke dnu kapsy nebo k patě čepu, u více obrysů nejnižší z těchto výšek."
+}

@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Ympyrä kahteen viivaan",
+ "Kreis an drei Linien": "Ympyrä kolmeen viivaan",
+ "Mittelpunkt-Langloch": "Keskipisteen pitkä reikä",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Keskipisteen pitkä reikä: napsauta keskikohtaa, toista päätä ja sitten leveyttä.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Keskipisteen pitkä reikä: keskikohta, toinen pää, leveys",
+ "Gesamtlänge-Langloch": "Kokonaispituuden pitkä reikä",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Kokonaispituuden pitkä reikä: napsauta molempia ulompia päitä ja sitten leveyttä.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Kokonaispituuden pitkä reikä: molemmat ulommat päät, leveys",
+ "Eine gerade Linie der Skizze anklicken.": "Napsauta luonnoksen suoraa viivaa.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Viiva {0}/{1} valittu – napsauta seuraavaa viivaa.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Molemmat viivat valittu – napsauta nyt kohtaa, johon ympyrä tulee (etäisyys määrää koon).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Ympyrä ei ole mahdollinen: kolme viivaa ovat yhdensuuntaiset tai kohtaavat yhdessä pisteessä.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Ympyrä ei ole mahdollinen: yhdensuuntaisilla viivoilla napsauta viivojen väliin.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Pitkä reikä: kokonaispituuden on oltava leveyttä suurempi."
+}

@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "Kliknij prostą krawędź.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "Kliknij ścianę w miejscu, przez które ma przechodzić oś.",
+ "Zwei gerade Kanten nacheinander anklicken.": "Kliknij kolejno dwie proste krawędzie.",
+ "Eine Fläche des Körpers anklicken.": "Kliknij ścianę bryły.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "Ta krawędź nie jest prosta – kliknij prostą krawędź.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "Wybrano pierwszą krawędź – teraz kliknij drugą prostą krawędź.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "Druga krawędź leży na linii pierwszej – kliknij inną krawędź.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "Obie krawędzie nie leżą w jednej płaszczyźnie (skośne) – kliknij inną drugą krawędź.",
+ "Achse durch Kante": "Oś przez krawędź",
+ "Achse lotrecht zur Fläche": "Oś prostopadła do ściany",
+ "Ebene durch zwei Kanten": "Płaszczyzna przez dwie krawędzie",
+ "Durch Kante": "Przez krawędź",
+ "Lotrecht zur Fläche": "Prostopadle do ściany",
+ "Kante wählen": "Wybrać krawędź",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "Płaszczyzna przez dwie krawędzie wymaga bryły z prostymi krawędziami.",
+ "Ebene durch 2 Kanten": "Płaszczyzna przez 2 krawędzie",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "Oś przez krawędź wymaga bryły z prostą krawędzią.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "Oś prostopadła do ściany wymaga bryły.",
+ "Kantenachse": "Oś krawędzi",
+ "Flächenachse": "Oś ściany"
+}

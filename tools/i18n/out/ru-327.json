@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Окружность по двум линиям",
+ "Kreis an drei Linien": "Окружность по трём линиям",
+ "Mittelpunkt-Langloch": "Паз по центральной точке",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Паз по центральной точке: щёлкните центр, один конец, затем ширину.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Паз по центральной точке: центр, один конец, ширина",
+ "Gesamtlänge-Langloch": "Паз по общей длине",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Паз по общей длине: щёлкните оба внешних конца, затем ширину.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Паз по общей длине: оба внешних конца, ширина",
+ "Eine gerade Linie der Skizze anklicken.": "Щёлкните прямую линию эскиза.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Выбрана линия {0} из {1} – щёлкните следующую линию.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Обе линии выбраны – теперь щёлкните там, где должна лежать окружность (расстояние задаёт размер).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Окружность невозможна: три линии параллельны или пересекаются в одной точке.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Окружность невозможна: при параллельных линиях щёлкните между линиями.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Паз: общая длина должна быть больше ширины."
+}

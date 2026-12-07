@@ -11,7 +11,7 @@ import { trimAt, extendAt, remapConstraints } from './trim.js';
 import { cornerAt, cornerPreview, cornerLineAt, meetLines, meetPreview } from './sketchcorner.js';
 import { offsetHit, offsetCurves } from './sketchoffset.js';
 import { entityOutlines, mirrorEntity, translateEntity, rotateEntity } from './profiles.js';
-import { centerRect, rect3, circle2, circleThrough, centerArc, endTangent, tangentArc } from './sketchtools.js';
+import { centerRect, rect3, circle2, circleThrough, centerArc, endTangent, tangentArc, lineSegAt, circleTan2, circleTan3, bsplinePts, conicPts, blendPts, arcSlot, breakAt, breakRef } from './sketchtools.js';
 
 const r2 = v => Math.round(v * 100) / 100;
 
@@ -109,6 +109,7 @@ export class Sketcher {
     this.dimPreview = null;
     this.hoverRef = null;
     this.tool = t;
+    this.slotVar = null;
     this.resetDrawing();
     this.hooks.tip(null);
     if (t !== 'select') { this.selection = []; this.selected = null; }
@@ -144,6 +145,7 @@ export class Sketcher {
 
   resetDrawing() {
     this.cornerLine = null;
+    this.tanLines = [];
     this.pts = [];
     this.ptRefs = [];
     this.locks = {};
@@ -587,6 +589,12 @@ export class Sketcher {
     return `${this.lenOut(x)}, ${this.lenOut(y)}`;
   }
 
+  // half width of the slot along an arc: how far the mouse is from the centre line
+  arcSlotHalf(p) {
+    const [c, s] = this.pts;
+    return Math.abs(Math.hypot(p[0] - c[0], p[1] - c[1]) - Math.hypot(s[0] - c[0], s[1] - c[1]));
+  }
+
   slotHalfWidth() {
     const [a, b] = this.pts;
     const [x, y] = this.cur;
@@ -689,6 +697,7 @@ export class Sketcher {
       return;
     }
     if (this.tool === 'extend') { this.extendClick(raw); return; }
+    if (this.tool === 'break') { this.breakClick(raw); return; }
 
     if (this.tool === 'select') {
       const ref = this.pick(raw);
@@ -722,8 +731,8 @@ export class Sketcher {
       return;
     }
 
-    if (this.tool === 'spline') {
-      if (this.pts.length >= 3 && Math.hypot(pt[0] - this.pts[0][0], pt[1] - this.pts[0][1]) < 1e-6) {
+    if (this.tool === 'spline' || this.tool === 'splinecp') {
+      if (this.tool === 'spline' && this.pts.length >= 3 && Math.hypot(pt[0] - this.pts[0][0], pt[1] - this.pts[0][1]) < 1e-6) {
         this.addPoly(true, 'spline');
       } else {
         const last = this.pts[this.pts.length - 1];
@@ -775,11 +784,44 @@ export class Sketcher {
       return;
     }
 
+    // circle touching two lines (third click: where it lies, so how large it is) or three lines
+    if (this.tool === 'circlet2' || this.tool === 'circlet3') {
+      const need = this.tool === 'circlet2' ? 2 : 3;
+      if (this.tanLines.length < need) {
+        const s = lineSegAt(this.entities, pt, this.vp.worldPerPixel() * 12);
+        if (!s) { this.hooks.status?.('Eine gerade Linie der Skizze anklicken.'); return; }
+        this.tanLines.push({ ...s, at: pt });
+        if (this.tanLines.length < need || need === 2) {
+          this.hooks.status?.(this.tanLines.length < need ? `Linie ${this.tanLines.length} von ${need} gewählt – die nächste Linie anklicken.` : 'Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).');
+          return;
+        }
+      }
+      const T = this.tanLines;
+      const k = need === 3 ? circleTan3(T, [(T[0].at[0] + T[1].at[0] + T[2].at[0]) / 3, (T[0].at[1] + T[1].at[1] + T[2].at[1]) / 3]) : circleTan2(T, pt);
+      this.resetDrawing();
+      if (k) this.add({ type: 'circle', cx: r2(k.cx), cy: r2(k.cy), r: r2(k.r) });
+      else this.hooks.status?.(need === 3 ? 'Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.' : 'Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.');
+      this.drawPreview();
+      return;
+    }
+
     if (this.tool === 'slot') {
-      if (this.pts.length < 2) { this.pts.push(pt); this.ptRefs.push(sref); this.cur = pt; this.drawPreview(); this.updateInputs(); return; }
-      const [a, b] = this.pts;
+      if (this.pts.length < 2) {
+        this.pts.push(pt); this.ptRefs.push(sref);
+        // centre-point slot: the first click is the middle, the second one end
+        if (this.slotVar === 'c' && this.pts.length === 2) { const [m, e2] = this.pts; this.pts = [[2 * m[0] - e2[0], 2 * m[1] - e2[1]], e2]; this.ptRefs = [null, this.ptRefs[1]]; }
+        this.cur = pt; this.drawPreview(); this.updateInputs(); return;
+      }
+      let [a, b] = this.pts;
       const w = r2(2 * this.slotHalfWidth());
-      const refs = this.ptRefs;
+      let refs = this.ptRefs;
+      // overall-length slot: the two clicks are the outer ends
+      if (this.slotVar === 'l') {
+        const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (d <= w + 0.01) { this.resetDrawing(); this.hooks.status?.('Langloch: die Gesamtlänge muss größer sein als die Breite.'); this.drawPreview(); return; }
+        const u = [((b[0] - a[0]) / d) * (w / 2), ((b[1] - a[1]) / d) * (w / 2)];
+        a = [a[0] + u[0], a[1] + u[1]]; b = [b[0] - u[0], b[1] - u[1]]; refs = [];
+      }
       this.resetDrawing();
       if (w > 0) this.add({ type: 'slot', cx: r2((a[0] + b[0]) / 2), cy: r2((a[1] + b[1]) / 2), len: r2(Math.hypot(b[0] - a[0], b[1] - a[1])), w, rot: r2((Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI) },
         [['p0', refs[0]], ['p1', refs[1]]].filter(x => x[1]));
@@ -807,7 +849,44 @@ export class Sketcher {
       return;
     }
 
-    // three clicks: 3-point rectangle (edge, then width), 3-point circle, centre-point arc (centre, start, end)
+    // blend curve: from one open end to another, continuing both smoothly
+    if (this.tool === 'blend') {
+      const t = endTangent(this.entities, sref);
+      if (!t) { this.hooks.status?.('Verschmelzungskurve: das offene Ende einer Linie oder eines Bogens anklicken (der Punkt rastet ein).'); return; }
+      if (!this.pts.length) { this.pts = [t.p]; this.ptRefs = [sref]; this.arcT = t.T; this.cur = pt; this.drawPreview(); this.hooks.status?.('Erstes Ende gewählt – jetzt das zweite offene Ende anklicken.'); return; }
+      const q = sref === this.ptRefs[0] ? null : blendPts(this.pts[0], this.arcT, t.p, t.T), r0 = this.ptRefs[0];
+      this.resetDrawing();
+      if (q) this.add({ type: 'poly', curve: 'spline', pts: q, closed: false }, [['p0', r0], [`p${q.length - 1}`, sref]]);
+      this.drawPreview();
+      return;
+    }
+
+    // slot along an arc: centre, start, end of the centre line, then the width
+    if (this.tool === 'slota') {
+      if (this.pts.length < 3) { this.pts.push(pt); this.ptRefs.push(sref); this.cur = pt; this.drawPreview(); return; }
+      const [c0, s0, e0] = this.pts, q = arcSlot(c0, s0, e0, this.arcSlotHalf(pt));
+      this.resetDrawing();
+      if (!q) this.hooks.status?.('Langloch am Bogen: die Breite muss kleiner sein als der doppelte Radius, und Anfang und Ende dürfen nicht zusammenfallen.');
+      else {
+        const ids = q.map(() => uid('e'));
+        this.hooks.commitSketch(state.sketchId, sk => {
+          q.forEach((pts, i) => sk.entities.push({ id: ids[i], type: 'poly', curve: 'arc', pts, closed: false }));
+          q.forEach((_, i) => (sk.constraints ||= []).push({ id: uid('c'), type: 'coincident', refs: [`${ids[i]}:p2`, `${ids[(i + 1) % 4]}:p0`] }));
+        });
+      }
+      this.drawPreview();
+      return;
+    }
+
+    // three clicks: 3-point rectangle (edge, then width), 3-point circle, centre-point arc (centre, start, end), conic
+    if (this.tool === 'conic') {
+      if (this.pts.length < 2) { this.pts.push(pt); this.ptRefs.push(sref); this.cur = pt; this.drawPreview(); return; }
+      const [a, b] = this.pts, refs = this.ptRefs, q = conicPts(a, b, pt);
+      this.resetDrawing();
+      this.add({ type: 'poly', curve: 'spline', pts: q, closed: false }, [['p0', refs[0]], [`p${q.length - 1}`, refs[1]]].filter(x => x[1]));
+      this.drawPreview();
+      return;
+    }
     if (this.tool === 'rect3' || this.tool === 'circle3' || this.tool === 'arcc') {
       if (this.pts.length < 2) { this.pts.push(pt); this.ptRefs.push(sref); this.cur = pt; this.drawPreview(); return; }
       const [a, b] = this.pts, refs = this.ptRefs;
@@ -887,6 +966,11 @@ export class Sketcher {
   finishPolyline() {
     if (this.tool === 'line' && this.pts.length >= 2) this.addPoly(false);
     if (this.tool === 'spline' && this.pts.length >= 2) this.addPoly(false, 'spline');
+    // control-point spline: the clicked points steer the curve; it is stored as a spline through points on it
+    if (this.tool === 'splinecp' && this.pts.length >= 2) {
+      const q = bsplinePts(this.pts), refs = this.ptRefs;
+      if (q) this.add({ type: 'poly', curve: 'spline', pts: q, closed: false }, [['p0', refs[0]], [`p${q.length - 1}`, refs[refs.length - 1]]].filter(x => x[1]));
+    }
     this.resetDrawing();
     this.drawPreview();
   }
@@ -909,6 +993,27 @@ export class Sketcher {
     this.cur = null;
     this.drawPreview();
     return true;
+  }
+
+  // "Auftrennen": an open line or polyline becomes two pieces that still meet at the clicked place
+  breakClick(p) {
+    const r = breakAt(this.entities, p, this.vp.worldPerPixel() * 8);
+    if (!r) { this.hooks.status?.('Auftrennen: eine offene Linie oder einen Linienzug zwischen ihren Enden anklicken (geschlossene Formen zuerst mit Stutzen öffnen).'); return; }
+    const nid = uid('e');
+    this.selection = [];
+    this.selected = null;
+    this.hooks.commitSketch(state.sketchId, sk => {
+      const e = sk.entities.find(x => x.id === r.id);
+      if (!e) return;
+      const rest = [r.q.slice(), ...e.pts.slice(r.seg + 1)];
+      e.pts = [...e.pts.slice(0, r.seg + 1), r.q.slice()];
+      sk.entities.push({ ...e, id: nid, pts: rest });
+      sk.constraints = (sk.constraints || []).map(c => ({ ...c, refs: (c.refs || []).map(x => breakRef(x, r.id, r.seg, nid)) })).filter(c => c.refs.every(x => x != null));
+      sk.constraints.push({ id: uid('c'), type: 'coincident', refs: [`${r.id}:p${r.seg + 1}`, `${nid}:p0`] });
+    });
+    this.hooks.status?.('Aufgetrennt – die beiden Stücke hängen an der Stelle weiter zusammen. Maße und Abhängigkeiten der getrennten Strecke sind entfallen.');
+    this.cur = null;
+    this.drawPreview();
   }
 
   extendClick(p) {
@@ -1108,6 +1213,7 @@ export class Sketcher {
     const c = this.cur, a = this.pts[0];
     if (this.tool === 'line' && this.pts.length) line([...this.pts, c]);
     if (this.tool === 'spline' && this.pts.length) line(splinePts([...this.pts, c], false));
+    if (this.tool === 'splinecp' && this.pts.length) { line([...this.pts, c]); line(bsplinePts([...this.pts, c])); }
     if (this.tool === 'arc' && a) line(this.pts.length === 1 ? [a, c] : arcPts(a, c, this.pts[1]));
     if (this.tool === 'ellipse' && a) {
       if (this.pts.length === 1) line([a, c]);
@@ -1155,6 +1261,16 @@ export class Sketcher {
       else { const k = circleThrough(a, this.pts[1], c); if (k) line(ring(k)); else line([a, this.pts[1], c]); }
     }
     if (this.tool === 'arct' && a && this.arcT) { const q = tangentArc(a, this.arcT, c); line(q ? arcPts(q[0], q[1], q[2]) : [a, c]); }
+    if (this.tool === 'conic' && a) line(this.pts.length === 1 ? [a, c] : [...conicPts(a, this.pts[1], c)]);
+    if (this.tool === 'blend' && a && this.arcT) {
+      const t = endTangent(this.entities, this.snapRef), q = t && this.snapRef !== this.ptRefs[0] ? blendPts(a, this.arcT, t.p, t.T) : null;
+      line(q || [a, c]);
+    }
+    if (this.tool === 'slota' && a) {
+      if (this.pts.length === 1) line([a, c]);
+      else if (this.pts.length === 2) { const q = centerArc(a, this.pts[1], c); line([a, this.pts[1]]); if (q) line(arcPts(q[0], q[1], q[2])); }
+      else { const q = arcSlot(a, this.pts[1], this.pts[2], this.arcSlotHalf(c)); if (q) for (const s of q) line(arcPts(s[0], s[1], s[2])); }
+    }
     if (this.tool === 'arcc' && a) {
       if (this.pts.length === 1) line([a, c]);
       else { const q = centerArc(a, this.pts[1], c); line([a, this.pts[1]]); if (q) line(arcPts(q[0], q[1], q[2])); }

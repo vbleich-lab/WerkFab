@@ -82,7 +82,49 @@ export function planeRef(ref, features, depth = 0) {
 const v3 = a => new THREE.Vector3(...a.map(Number));
 const out = v => v.toArray().map(c => +c.toFixed(6) + 0);
 
+// place on a path (list of 3D points) at the share t of its length → { p, d } (point and direction of travel)
+export function pathAt(path, t) {
+  const P = (path || []).filter(q => Array.isArray(q) && q.length === 3).map(v3);
+  if (P.length < 2) return null;
+  const L = [0];
+  for (let i = 1; i < P.length; i++) L.push(L[i - 1] + P[i].distanceTo(P[i - 1]));
+  const len = L[L.length - 1];
+  if (len < 1e-9) return null;
+  const s = Math.max(0, Math.min(1, Number.isFinite(+t) ? +t : 0.5)) * len;
+  let i = 1;
+  while (i < P.length - 1 && L[i] < s) i++;
+  const seg = L[i] - L[i - 1];
+  if (seg < 1e-12) return null;
+  const d = P[i].clone().sub(P[i - 1]).normalize();
+  return { p: out(P[i - 1].clone().addScaledVector(d, s - L[i - 1])), d: out(d), len };
+}
+// where three planes meet → [x, y, z] or null (two of them parallel, or all three along one line)
+export function planes3Point(refs, features) {
+  const A = refs.map(r => planeRef(r, features));
+  if (A.some(a => !a)) return null;
+  const n = A.map(a => v3(a.n).normalize()), d = A.map((a, i) => n[i].dot(v3(a.o)));
+  const c12 = new THREE.Vector3().crossVectors(n[1], n[2]), det = n[0].dot(c12);
+  if (Math.abs(det) < 1e-9) return null;
+  const p = c12.multiplyScalar(d[0]).add(new THREE.Vector3().crossVectors(n[2], n[0]).multiplyScalar(d[1])).add(new THREE.Vector3().crossVectors(n[0], n[1]).multiplyScalar(d[2])).divideScalar(det);
+  return out(p);
+}
+// where the line through two points meets a plane → [x, y, z] or null (line lies along the plane)
+export function linePlanePoint(pts, ref, features) {
+  const A = planeRef(ref, features), P = (pts || []).filter(q => Array.isArray(q) && q.length === 3).map(v3);
+  if (!A || P.length < 2) return null;
+  const n = v3(A.n).normalize(), d = P[1].clone().sub(P[0]), k = n.dot(d);
+  if (Math.abs(k) < 1e-9 * Math.max(1, d.length())) return null;
+  return out(P[0].clone().addScaledVector(d, n.dot(v3(A.o).sub(P[0])) / k));
+}
+
 export function constructionPlane(f, features, depth = 0) {
+  if (f.kind === 'path') {
+    // square to a path at a share of its length
+    const a = pathAt(f.path, f.t);
+    if (!a) return null;
+    const n = v3(a.d), x = new THREE.Vector3().crossVectors(Math.abs(n.z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0), n).normalize();
+    return { o: a.p, x: out(x), n: a.d };
+  }
   if (f.kind === '3pt') {
     // plane through three points: origin at the first, x towards the second
     const P = (f.pts || []).filter(q => Array.isArray(q) && q.length === 3).map(v3);

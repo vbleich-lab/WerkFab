@@ -1,6 +1,6 @@
 // Measuring by clicking elements (js/measure.js): what an edge is, and what two elements say about each other.
 // Run: npm run test:measure
-import { circleFrom3, describeCurve, relate } from '../js/measure.js';
+import { circleFrom3, describeCurve, relate, similarGroups } from '../js/measure.js';
 
 const ok = (n, c, x = '') => { console.log((c ? 'OK   ' : 'FEHL ') + n + (x === '' ? '' : '  ' + x)); if (!c) process.exitCode = 1; };
 const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
@@ -54,4 +54,14 @@ const arc = (c, r, a0, a1, n = 24, z = 0) => Array.from({ length: n + 1 }, (_, i
   ok('Kreise nebeneinander: Mitte zu Mitte und Abstand der Ebenen', near(relate(c1, c3).centre.d, Math.hypot(30, 40, 20)) && near(relate(c1, c3).normal.d, 20));
   ok('Bohrungen auf einer Achse: Abstand der Öffnungen', near(relate({ kind: 'axis', p: [5, 5, 20], d: [0, 0, -1], r: 3 }, { kind: 'axis', p: [5, 5, 0], d: [0, 0, 1], r: 3 }).centre.d, 20));
   ok('Freiform: nichts zu sagen', Object.keys(relate(null, top)).length === 0);
+}
+
+// same bodies: volume and box, turned copies count
+{
+  const g = similarGroups([
+    { id: 'a', name: 'A', volume: 1000, dims: [10, 20, 5] }, { id: 'b', name: 'B', volume: 1000.0004, dims: [5, 10, 20] },
+    { id: 'c', name: 'C', volume: 1000, dims: [10, 10, 10] }, { id: 'd', name: 'D', volume: 500, dims: [10, 20, 5] }, { id: 'e', name: 'E', volume: 0, dims: [1, 1, 1] },
+  ]);
+  ok('Gleiche Körper: gedrehte Kopie gehört dazu, gleiches Volumen mit anderem Maß nicht', g.length === 1 && g[0].items.map(i => i.id).join('') === 'ab', JSON.stringify(g.map(x => x.items.map(i => i.id))));
+  ok('Gleiche Körper: nichts gleich → leer', similarGroups([{ id: 'a', volume: 1, dims: [1, 1, 1] }, { id: 'b', volume: 2, dims: [1, 1, 2] }]).length === 0);
 }

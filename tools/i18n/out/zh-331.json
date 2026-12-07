@@ -1,0 +1,8 @@
+{
+ "Flächengruppen": "面组",
+ "Flächengruppen: zusammenhängende Flächen des Netzes ohne Knick erkennen und farbig zeigen": "面组：识别网格中无折痕的相连面并以颜色显示",
+ "Knickwinkel, ab dem eine neue Gruppe beginnt": "开始新组的折痕角度",
+ "Dreiecke, die ohne schärferen Knick aneinanderliegen, bilden eine Gruppe: eine ebene Seite, eine Bohrungswand, eine Rundung. Kleiner Winkel = mehr und feinere Gruppen. Die Gruppen werden farbig gezeigt; ein zweiter Klick auf „Flächengruppen“ blendet sie aus.": "相邻且没有更尖锐折痕的三角形构成一个组：一个平面侧面、一个孔壁、一个圆角。角度越小，组越多、越细。各组以颜色显示；再次点击“面组”即可隐藏。",
+ "Zeigen": "显示",
+ "{0} Flächengruppen bei {1}° Knickwinkel in {2} Netz(en) – farbig gezeigt.": "折痕角度 {1}° 时，{2} 个网格中有 {0} 个面组 – 已以颜色显示。"
+}

@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Okrąg na dwóch liniach",
+ "Kreis an drei Linien": "Okrąg na trzech liniach",
+ "Mittelpunkt-Langloch": "Rowek ze środka",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Rowek ze środka: kliknij środek, jeden koniec, a następnie szerokość.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Rowek ze środka: środek, jeden koniec, szerokość",
+ "Gesamtlänge-Langloch": "Rowek o długości całkowitej",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Rowek o długości całkowitej: kliknij oba zewnętrzne końce, a następnie szerokość.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Rowek o długości całkowitej: oba zewnętrzne końce, szerokość",
+ "Eine gerade Linie der Skizze anklicken.": "Kliknij prostą linię szkicu.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Wybrano linię {0} z {1} – kliknij następną linię.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Wybrano obie linie – teraz kliknij tam, gdzie ma leżeć okrąg (odległość określa rozmiar).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Okrąg niemożliwy: trzy linie są równoległe lub przecinają się w jednym punkcie.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Okrąg niemożliwy: przy liniach równoległych kliknij między liniami.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Rowek: długość całkowita musi być większa niż szerokość."
+}

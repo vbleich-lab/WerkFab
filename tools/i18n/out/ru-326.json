@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "Щёлкните прямое ребро.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "Щёлкните грань в том месте, через которое должна проходить ось.",
+ "Zwei gerade Kanten nacheinander anklicken.": "Щёлкните два прямых ребра одно за другим.",
+ "Eine Fläche des Körpers anklicken.": "Щёлкните грань тела.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "Это ребро не прямое – щёлкните прямое ребро.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "Первое ребро выбрано – теперь щёлкните второе прямое ребро.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "Второе ребро лежит на линии первого – щёлкните другое ребро.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "Два ребра не лежат в одной плоскости (скрещиваются) – щёлкните другое второе ребро.",
+ "Achse durch Kante": "Ось через ребро",
+ "Achse lotrecht zur Fläche": "Ось перпендикулярно грани",
+ "Ebene durch zwei Kanten": "Плоскость через два ребра",
+ "Durch Kante": "Через ребро",
+ "Lotrecht zur Fläche": "Перпендикулярно грани",
+ "Kante wählen": "Выбрать ребро",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "Для плоскости через два ребра нужно тело с прямыми рёбрами.",
+ "Ebene durch 2 Kanten": "Плоскость через 2 ребра",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "Для оси через ребро нужно тело с прямым ребром.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "Для оси перпендикулярно грани нужно тело.",
+ "Kantenachse": "Ось ребра",
+ "Flächenachse": "Ось грани"
+}

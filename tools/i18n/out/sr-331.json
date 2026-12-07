@@ -1,0 +1,8 @@
+{
+ "Flächengruppen": "Групе површина",
+ "Flächengruppen: zusammenhängende Flächen des Netzes ohne Knick erkennen und farbig zeigen": "Групе површина: препознати повезане површине мреже без прегиба и приказати их у боји",
+ "Knickwinkel, ab dem eine neue Gruppe beginnt": "Угао прегиба од ког почиње нова група",
+ "Dreiecke, die ohne schärferen Knick aneinanderliegen, bilden eine Gruppe: eine ebene Seite, eine Bohrungswand, eine Rundung. Kleiner Winkel = mehr und feinere Gruppen. Die Gruppen werden farbig gezeigt; ein zweiter Klick auf „Flächengruppen“ blendet sie aus.": "Троуглови који се додирују без оштријег прегиба чине једну групу: равна страна, зид рупе, заобљење. Мањи угао = више и финијих група. Групе се приказују у боји; други клик на „Групе површина“ их сакрива.",
+ "Zeigen": "Прикажи",
+ "{0} Flächengruppen bei {1}° Knickwinkel in {2} Netz(en) – farbig gezeigt.": "{0} група површина при углу прегиба {1}° у {2} мрежи/мрежама – приказано у боји."
+}

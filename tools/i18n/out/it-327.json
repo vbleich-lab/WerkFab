@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Cerchio su due linee",
+ "Kreis an drei Linien": "Cerchio su tre linee",
+ "Mittelpunkt-Langloch": "Asola da punto centrale",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Asola da punto centrale: fare clic sul centro, su un'estremità, poi sulla larghezza.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Asola da punto centrale: centro, un'estremità, larghezza",
+ "Gesamtlänge-Langloch": "Asola a lunghezza totale",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Asola a lunghezza totale: fare clic sulle due estremità esterne, poi sulla larghezza.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Asola a lunghezza totale: entrambe le estremità esterne, larghezza",
+ "Eine gerade Linie der Skizze anklicken.": "Fare clic su una linea retta dello schizzo.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Linea {0} di {1} selezionata – fare clic sulla linea successiva.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Entrambe le linee selezionate – ora fare clic dove deve trovarsi il cerchio (la distanza determina la dimensione).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Nessun cerchio possibile: le tre linee sono parallele o si incontrano in un punto.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Nessun cerchio possibile: con linee parallele, fare clic tra le linee.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Asola: la lunghezza totale deve essere maggiore della larghezza."
+}

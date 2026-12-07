@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Щёлкните в модели: ребро выбирает свою замкнутую цепочку, дно кармана – карман, любая другая плоская грань – свои контуры; повторный щелчок снимает выбор.",
+ "Rohteilkonturen": "Контуры заготовки",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Ничего не выбрано – действует контур заготовки.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Ничего не выбрано – «Выбрать», затем щёлкните рёбра или грани в модели.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Эти контуры считаются для этой операции краем заготовки: бобышки и наружные контуры обрабатываются отсюда.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Карманы (контуры со стенками по всему периметру) выбираются изнутри, петли внутри них остаются как острова. Контуры бобышек или всей детали обрабатываются снаружи, от края заготовки. Глубина: до дна кармана или до основания бобышки; при нескольких контурах – самая низкая из этих высот."
+}

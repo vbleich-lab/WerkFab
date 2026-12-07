@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "לחצו במודל: קצה בוחר את השרשרת הסגורה שלו, תחתית כיס בוחרת את הכיס, כל פאה מישורית אחרת בוחרת את קווי המתאר שלה; לחיצה נוספת מסירה.",
+ "Rohteilkonturen": "קווי מתאר של חומר הגלם",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "לא נבחר דבר – חל קו המתאר של חומר הגלם.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "לא נבחר דבר – „בחירה“, ואז לחצו על קצוות או פאות במודל.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "קווי מתאר אלה נחשבים בפעולה זו כשפת חומר הגלם: בליטות וקווי מתאר חיצוניים מפונים מכאן.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "כיסים (קווי מתאר עם דפנות מכל הצדדים) מפונים מבפנים, לולאות בתוכם נשארות כאיים. קווי מתאר של בליטות או של החלק כולו מפונים מבחוץ, משפת חומר הגלם. עומק: עד תחתית הכיס או עד בסיס הבליטה; כשיש כמה קווי מתאר – הנמוך מבין הגבהים הללו."
+}

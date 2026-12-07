@@ -25,13 +25,14 @@ import { silhouette } from './projection.js';
 import { dropMissingFileSnaps, sheetBase, regenerate, regenerateAsync, estimateRegen, featureKey, sketchVisual, edgeMidpoint, edgeRefMatches, exportSTEP, bodyProps, interference, interferenceAsync, boxPairs, contactAsync, FEATURE_TYPES, OPS, SOLID_SOURCES, cylinderInfo, cylinderFaces, projectGeometry, clearTimelineCache, dropWaitingSnaps, profileItems, fineBody } from './model.js';
 import { Sketcher } from './sketcher.js';
 import { buildHeightmap, cornerOf } from './heightmap.js';
-import { generateSetup, stockTopAt, stockBotAt, opHeights, originOf, originLabel, orientationLabel, OP_TYPES, DRILL_CYCLES, ORIGINS, MULTI_OPS, RUN_OPS, CUSP_OPS, cuspStepover, cuspRadius, AXIS_MODES, SWARF_OPS, multiAxisOn, pivotOf, TOOL_TYPES, ORIENTATIONS, RAPID_FEED, setupMatrix, sketchHorizontalIn, OPS_3D, PROBE_MODES, MANUAL_KINDS, PATTERN_KINDS, orderByTool, opCells, toolBase, STOCK_MODES, STOCK_MATERIALS, BOUNDARY_MODES, setupBodies, heightSpec, HEIGHT_KEYS, HEIGHT_FROM, applyCutData, serialNumbers, serialText, FIT_OPS, fitOffset } from './cam.js';
+import { generateSetup, stockTopAt, stockBotAt, opHeights, originOf, originLabel, orientationLabel, OP_TYPES, DRILL_CYCLES, ORIGINS, MULTI_OPS, RUN_OPS, CUSP_OPS, cuspStepover, cuspRadius, AXIS_MODES, SWARF_OPS, multiAxisOn, pivotOf, TOOL_TYPES, ORIENTATIONS, RAPID_FEED, setupMatrix, sketchHorizontalIn, OPS_3D, PROBE_MODES, MANUAL_KINDS, MANUAL_MACHINE, PATTERN_KINDS, copyPattern, probeReport, orderByTool, opCells, toolBase, STOCK_MODES, STOCK_MATERIALS, BOUNDARY_MODES, setupBodies, heightSpec, HEIGHT_KEYS, HEIGHT_FROM, applyCutData, serialNumbers, serialText, FIT_OPS, fitOffset } from './cam.js';
 import { postProcess, runPost, allPosts, findPost, postForKind, copyPost, setPostLibrary, SECTIONS, VARIABLES, POST_PROPS, POST_PROP_GROUPS, postProps, propApplies, propType, COOLANT_MODES, mCodeLabel, postMCodes, postFamily } from './post.js';
 import { allMachines, findMachine, copyMachine, newMachine, machineChecks, KIN_TYPES, kinAngles } from './machines.js';
 import { StockSim, tiltedEdgeZ, defaultFluteLen, defaultHolderDia, defaultStickout } from './sim.js';
 import { exampleProject, exampleTurning, exampleMilling, exampleDesign } from './example.js';
 import { describeEntity, entityPolys, translateEntity, rotateEntity, scaleEntity, mirrorEntity as mirrorAbout, loopsAt, sameCell, cellShapes, allCells } from './profiles.js';
 import { meshInertia, rotateInertia, zipStore, findCylinders } from './mesh.js';
+import { FEM_MATERIALS, analyse as femAnalyse, solveStatic as femSolve, vonMises as femStress, optimise as femOptimise, skin as femSkin, nodeId as femNode } from './fem.js';
 import { applyCorners, cornerPlan, curveCorner, filletCurves, chamferCurves, unbridge, bridgeRadius, meetLines } from './sketchcorner.js';
 import { chainOf, offsetEntities, offsetSide } from './sketchoffset.js';
 import { parseDXF, writeDXF, writeDXFEntities } from './dxf.js';
@@ -40,7 +41,7 @@ import { inkFromRGBA, traceImage, toSketch, toSVG, toEntities, quantize, inkOfCo
 import { loadFonts, FONTS } from './fonts.js';
 import { solveSketch, lockedFields, sketchHandles, constraintFor, dimensionFor, dimBase, measure as measureDim, refKind, refEntity, CONSTRAINTS, GLYPH, DIM_KINDS } from './solver.js';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { BASE_PLANES, sketchPlane, planeLabel, planeOffset, planeFromFace, basis, toWorld, toLocal, planeMatrix as planeMatrixOf, constructionPlane, planeRef, constructionAxis, BASE_AXES } from './plane.js';
+import { BASE_PLANES, sketchPlane, planeLabel, planeOffset, planeFromFace, basis, toWorld, toLocal, planeMatrix as planeMatrixOf, constructionPlane, planeRef, constructionAxis, BASE_AXES, pathAt, planes3Point, linePlanePoint } from './plane.js';
 import { resolveProject, paramScope, evalExpr } from './params.js';
 import { ICONS } from './icons.js';
 import { getSettings, saveSettings, resetSettings, DEFAULTS, MOUSE_PRESETS, ACCENTS, DESIGNS, UI_FONTS, LOOK_KEYS, getProfiles, saveProfile, deleteProfile } from './settings.js';
@@ -51,7 +52,7 @@ import { parsePointCloud, cloudBounds, cloudHeights } from './pointcloud.js';
 import { GEAR_KINDS, CHAINS, gearInfo } from './gears.js';
 import { STD_FAMILIES, STD_LENGTHS, stdFamily, stdPartName, stdPartSteps, boltSizeFor, boltStack, boltHole } from './stdparts.js';
 import { unfoldFaces } from './unfold.js';
-import { flatBendMarks, flatPattern, polyEdges, polyArcs, bendAllowance, sheetK, sheetChecks, SHEET_RULES, nestParts, pressForce, SHEET_RM, holeCircle, collarPlan, cutProgram, CUT_CONTROLS, shellPattern, transitionPattern, tabSlots } from './sheetmetal.js';
+import { sheetCornerEdges, flatBendMarks, flatPattern, polyEdges, polyArcs, bendAllowance, sheetK, sheetChecks, SHEET_RULES, nestParts, pressForce, SHEET_RM, holeCircle, collarPlan, cutProgram, CUT_CONTROLS, shellPattern, transitionPattern, tabSlots } from './sheetmetal.js';
 import { TurnSim, TURN_OPS, turnCutShape, LatheStock } from './turning.js';
 import { CylSim, CylStock, cylPartMap } from './cylstock.js';
 import { WindowManager } from './windows.js';
@@ -67,7 +68,7 @@ import { RenderStudio, ENVIRONMENTS, RENDER_DEFAULTS } from './render.js';
 import { parseSTL, parseOBJ, weld as meshWeld, decodeMesh, encodeMesh, applyMatrix as meshApply, bounds as meshBounds, transform as meshTransform, flip as meshFlip, repair as meshRepair,
   smooth as meshSmooth, decimate as meshDecimate, cutPlane as meshCut, split as meshSplit, toGeometry as meshToGeometry, stats as meshStatsRaw, openEdgeLines as meshOpenEdgesRaw,
   mirror as meshMirror, combine as meshCombine, subdivide as meshSubdivide, sectionLoops as meshSection, fromGeometry as meshFromGeometry, boolean as meshBoolean, findRound as meshRound, toOBJ, to3MF, parse3MF, parsePLY,
-  offset as meshOffset, hollow as meshHollow, remesh as meshRemesh, overhangs as meshOverhangs } from './mesh.js';
+  offset as meshOffset, hollow as meshHollow, remesh as meshRemesh, overhangs as meshOverhangs, faceGroups as meshFaceGroups } from './mesh.js';
 // analysis results are cached per mesh object
 const meshMemo = (fn, wm = new WeakMap()) => m => { if (!wm.has(m)) wm.set(m, fn(m)); return wm.get(m); };
 const meshStats = meshMemo(meshStatsRaw), meshOpenEdges = meshMemo(meshOpenEdgesRaw);
@@ -826,7 +827,17 @@ function getCam() {
       try {
         const sk = camFaceSketch(o, rp.cam.setups.find(x => x.id === o.setup) || rp.cam.setups[0], m.bodies);
         extra.push(sk);
-        return { ...o, sketch: sk.id, entities: 'all' };
+        const out = { ...o, sketch: sk.id, entities: 'all' };
+        if (o.type === 'adaptive') out.stockContour = false;
+        if (o.type === 'adaptive' && o.stockOn !== false && o.stockSels?.length) {
+          try {
+            const ss = plainSel(camSelSketch({ ...o, sels: o.stockSels }, rp.cam.setups.find(x => x.id === o.setup) || rp.cam.setups[0], m.bodies));
+            ss.id = '__stk_' + o.id;
+            extra.push(ss);
+            out.stockSketch = ss.id;
+          } catch { /* nothing usable picked: the outline of the stock */ }
+        }
+        return out;
       } catch (err) { faceErr.set(o.id, err.message); return { ...o, sketch: '' }; }
     });
     rpc = { ...rp, features: [...rp.features, ...extra], cam: { ...rp.cam, ops } };
@@ -956,6 +967,21 @@ const zebraMat = new THREE.ShaderMaterial({
   fragmentShader: 'uniform float stripes; varying vec3 vN; varying vec3 vP; void main(){ vec3 r = reflect(normalize(vP), normalize(vN)); float s = smoothstep(0.45, 0.55, abs(fract(r.y * stripes) - 0.5) * 2.0); gl_FragColor = vec4(mix(vec3(0.07), vec3(0.96), s), 1.0); }',
   side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
 });
+// reflection of a studio around the part: a bright horizon band, three light panels above, a dark floor –
+// how the reflections run over the faces shows dents and kinks
+const envMat = new THREE.ShaderMaterial({
+  uniforms: { turn: { value: 0 } },
+  vertexShader: 'varying vec3 vN; varying vec3 vP; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vP = mv.xyz; gl_Position = projectionMatrix * mv; }',
+  fragmentShader: 'uniform float turn; varying vec3 vN; varying vec3 vP; void main(){ vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n; vec3 r = reflect(normalize(vP), n); float a = atan(r.x, -r.z) + turn; float e = asin(clamp(r.y, -1.0, 1.0)); vec3 sky = mix(vec3(0.62, 0.70, 0.80), vec3(0.20, 0.33, 0.55), smoothstep(0.0, 1.3, e)); vec3 floorC = mix(vec3(0.30, 0.29, 0.28), vec3(0.10, 0.10, 0.11), smoothstep(0.0, 1.2, -e)); vec3 c = e >= 0.0 ? sky : floorC; c = mix(c, vec3(0.97), 1.0 - smoothstep(0.02, 0.06, abs(e))); float pa = abs(fract(a / 2.0944) - 0.5) * 2.0944; float panel = (1.0 - smoothstep(0.30, 0.34, pa)) * smoothstep(0.50, 0.54, e) * (1.0 - smoothstep(0.95, 0.99, e)); c = mix(c, vec3(1.0), panel); float fr = pow(1.0 - max(dot(n, -normalize(vP)), 0.0), 3.0); gl_FragColor = vec4(mix(c * 0.92, vec3(0.9), fr * 0.25), 1.0); }',
+  side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+});
+// smallest radius: where the face bends tighter than the given radius
+const radMat = new THREE.ShaderMaterial({
+  uniforms: { kmax: { value: 0.5 } },
+  vertexShader: 'varying vec3 vN; varying vec3 vP; void main(){ vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+  fragmentShader: 'uniform float kmax; varying vec3 vN; varying vec3 vP; void main(){ vec3 n = normalize(vN); float k = length(fwidth(n)) / max(length(fwidth(vP)), 1e-6); vec3 c = k > kmax ? vec3(0.86, 0.22, 0.20) : k > kmax * 0.5 ? vec3(0.95, 0.78, 0.15) : vec3(0.62, 0.66, 0.70); gl_FragColor = vec4(c * (0.7 + 0.3 * abs(n.z)), 1.0); }',
+  side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+});
 const draftMat = new THREE.ShaderMaterial({
   uniforms: { dir: { value: new THREE.Vector3(0, 0, 1) }, minA: { value: Math.sin(Math.PI / 180) } },
   vertexShader: 'varying vec3 vW; void main(){ vW = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
@@ -979,6 +1005,16 @@ function analysisBanner() {
     const r = h('input', { type: 'range', min: 0.002, max: 0.5, step: 0.002, value: curvMat.uniforms.scale.value, style: 'width:140px' });
     r.oninput = () => { curvMat.uniforms.scale.value = +r.value; };
     showBanner(['Krümmung: blau = eben, grün = schwach, rot = stark gekrümmt.', h('span', { style: 'margin-left:10px' }, 'Bereich'), r, h('button', { onclick: () => setAnalysis(null) }, 'Schließen')]);
+  } else if (analysis.mode === 'envmap') {
+    const r = h('input', { type: 'range', min: 0, max: 6.28, step: 0.02, value: envMat.uniforms.turn.value, style: 'width:140px' });
+    r.oninput = () => { envMat.uniforms.turn.value = +r.value; vp.render?.(); };
+    showBanner(['Umgebungsspiegelung: der Körper spiegelt ein Studio mit Horizont und Lichtfeldern – Beulen und Knicke zeigen sich an verzogenen Spiegelbildern.', h('span', { style: 'margin-left:10px' }, 'Umgebung drehen'), r, h('button', { onclick: () => setAnalysis(null) }, 'Schließen')]);
+  } else if (analysis.mode === 'minrad') {
+    const inp = h('input', { type: 'number', value: analysis.rmin ?? 2, min: 0.05, step: 0.5, style: 'width:64px' });
+    inp.onchange = () => { analysis.rmin = Math.max(0.05, +inp.value || 2); radMat.uniforms.kmax.value = 1 / analysis.rmin; vp.render?.(); };
+    radMat.uniforms.kmax.value = 1 / (analysis.rmin ?? 2);
+    showBanner(['Mindestradius-Analyse · kleinster Radius', inp, 'mm  ', h('span', { style: 'color:#d64040' }, '■ enger als der Radius'), h('span', { style: 'color:#f2c726' }, '■ bis zum Doppelten'), h('span', { style: 'color:#9aa3ad' }, '■ weiter oder eben'),
+      h('button', { onclick: () => setAnalysis(null) }, 'Schließen')]);
   } else if (analysis.mode === 'compcolors') {
     showBanner(['Komponentenfarben: jeder Körper in einer eigenen Farbe.', h('button', { onclick: () => setAnalysis(null) }, 'Schließen')]);
   } else if (analysis.mode === 'access') {
@@ -998,6 +1034,8 @@ function setAnalysis(mode) {
 let camMats = null;
 function bodyMaterial(id) {
   if (analysis.mode === 'zebra' && state.workspace === 'design') return zebraMat;
+  if (analysis.mode === 'envmap' && state.workspace === 'design') return envMat;
+  if (analysis.mode === 'minrad' && state.workspace === 'design') return radMat;
   if (analysis.mode === 'curv' && state.workspace === 'design') return curvMat;
   if (analysis.mode === 'compcolors' && state.workspace === 'design') return compColourMat(id);
   if (analysis.mode === 'access' && state.workspace === 'design') return accessMat;
@@ -1426,10 +1464,13 @@ const SEL_BND = ['rough3d', 'adaptive3d', 'pocket3d', 'parallel3d', 'contour3d',
 const selBnd = op => !!op && SEL_BND.includes(op.type) && op.boundary === 'selection' && !(op.boundaryFaces || []).length && !(op.boundaryEdges || []).length;
 const selOp = op => !!op && (SEL_2D.includes(op.type) || selBnd(op));
 // the outlines alone, without what only the 2D contour reads (sides, open chains, own depths)
-const plainSel = sk => ({ id: sk.id, type: sk.type, name: sk.name, plane: sk.plane, entities: sk.entities, cam3d: sk.cam3d });
-let selKindUI = 'chain', selOpenUI = null;
+const plainSel = sk => ({ id: sk.id, type: sk.type, name: sk.name, plane: sk.plane, entities: sk.entities, cam3d: sk.cam3d, camBoss: sk.camBoss });
+// 'auto' (only while picking): an edge gives its closed chain, a pocket floor the pocket, any other flat face its outlines
+let selKindUI = 'auto', selOpenUI = null;
+const SEL_PICKS = { auto: 'Automatisch', ...SEL_KINDS };
 // the sets of an operation; older projects (op.edges, op.faces with one side for all) are read as sets
-function opSels(op) {
+function opSels(op, fld = 'sels') {
+  if (fld !== 'sels') return op[fld] || []; // "Rohteilkonturen" of 2D adaptive clearing
   if (Array.isArray(op.sels)) return op.sels;
   const inn = op.side === 'inside', out = [];
   for (const ref of op.edges || []) out.push({ kind: 'chain', ref, side: inn ? 'in' : 'out' });
@@ -1507,24 +1548,44 @@ function edgePtsAt(ref) {
   });
 }
 // does material stand above the height h right beside the loop, on the side away from the face (a wall)?
-function loopWalled(body, loop, up, h, outer) {
+function loopWalled(body, loop, up, h, outer) { return loopBeside(body, loop, up, h, outer).walled; }
+// … "boss": the material lies inside the loop – beside it the body is lower or ends (also behind a rounded or
+// chamfered edge); "foot": the height it falls to on its lower side – beside a boss, in a pocket (null with "ends":
+// nothing there, the outline of the body or an opening through it)
+function loopBeside(body, loop, up, h, outer) {
   const mesh = selMemo('mesh|' + body.id, () => { const mm = new THREE.Mesh(body.geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })); mm.updateMatrixWorld(); return mm; });
   const nw = new THREE.Vector3(), n = loop.length;
   for (let i = 0; i < n; i++) nw.add(new THREE.Vector3().crossVectors(loop[i], loop[(i + 1) % n]));
   const sgn = (nw.dot(up) > 0 ? 1 : -1) * (outer ? 1 : -1), rc = new THREE.Raycaster(), down = up.clone().negate();
   const step = Math.max(1, Math.floor(n / 24)), dir = new THREE.Vector3();
-  let tot = 0, wall = 0;
-  for (let i = 0; i < n; i += step) {
-    const a = loop[i], b = loop[(i + 1) % n];
-    if (a.distanceTo(b) < 1e-6) continue;
-    dir.subVectors(b, a).normalize().cross(up).multiplyScalar(sgn * 0.05);
-    const p = a.clone().add(b).multiplyScalar(0.5).add(dir);
-    rc.set(p.clone().addScaledVector(up, 1e4), down);
-    const hit = rc.intersectObject(mesh)[0];
-    tot++;
-    if (hit && hit.point.dot(up) > h + 0.02) wall++;
+  // heights of the body beside the loop, d away from it (null: nothing there)
+  const probe = d => {
+    const out = [];
+    for (let i = 0; i < n; i += step) {
+      const a = loop[i], b = loop[(i + 1) % n];
+      if (a.distanceTo(b) < 1e-6) continue;
+      dir.subVectors(b, a).normalize().cross(up).multiplyScalar(sgn * d);
+      rc.set(a.clone().add(b).multiplyScalar(0.5).add(dir).addScaledVector(up, 1e4), down);
+      const hit = rc.intersectObject(mesh)[0];
+      out.push(hit ? hit.point.dot(up) : null);
+    }
+    return out;
+  };
+  const near = probe(0.05), tot = near.length;
+  const walled = tot > 0 && near.filter(z => z != null && z > h + 0.02).length >= tot * 0.95;
+  if (walled || !tot) return { walled, boss: false, foot: null };
+  // higher inside than outside, a little further away: a boss; the other way round: a pocket
+  let score = 0, foot = Infinity, ends = false;
+  for (const d of [0.05, 0.3, 1]) {
+    const o = probe(d), q = probe(-d);
+    for (let k = 0; k < tot; k++) score += Math.sign(Math.round(((q[k] ?? h - 1e3) - (o[k] ?? h - 1e3)) / 0.02));
   }
-  return tot > 0 && wall >= tot * 0.95;
+  for (const d of [1, 3, 8]) {
+    const o = probe(score > 0 ? d : -d), under = o.filter(z => z != null && z < h - 0.02);
+    if (o.filter(z => z == null).length >= tot * 0.5) ends = true;
+    else if (under.length >= tot * 0.5) foot = Math.min(foot, Math.max(...under));
+  }
+  return { walled, boss: score > 0, foot: ends || foot === Infinity ? null : foot, ends };
 }
 // The hidden sketch of a contour selection: closed profiles with their side, open chains, and what to show.
 function camSelSketch(op, setup, bodies) {
@@ -1533,9 +1594,10 @@ function camSelSketch(op, setup, bodies) {
   const y = new THREE.Vector3().crossVectors(up, x);
   const loc = v => [+v.dot(x).toFixed(4), +v.dot(y).toFixed(4)];
   const area = pts => { let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; };
-  const ents = [], sides = {}, open = [], shown = [], low = {}, openLow = [];
+  const ents = [], sides = {}, open = [], shown = [], low = {}, openLow = [], boss = {}, plain = op.type !== 'contour';
   let bottom = Infinity, toBottom = false;
-  const addLoop = (l3, side, deep) => {
+  // body: the body the outline lies on (true: an outline with the material inside, like the silhouette)
+  const addLoop = (l3, side, deep, body = null) => {
     const pts = l3.map(loc).filter((q, i, arr) => {
       const a = arr[(i - 1 + arr.length) % arr.length], c = arr[(i + 1) % arr.length];
       return Math.abs((q[0] - a[0]) * (c[1] - a[1]) - (q[1] - a[1]) * (c[0] - a[0])) > 1e-6;
@@ -1544,7 +1606,21 @@ function camSelSketch(op, setup, bodies) {
     const id = 'f' + ents.length;
     ents.push({ id, type: 'poly', closed: true, pts });
     sides[id] = side;
-    const lz = Math.min(...l3.map(v => v.dot(up)));
+    let lz = Math.min(...l3.map(v => v.dot(up)));
+    // 2D adaptive: an outline without walls around it has the material inside (a boss, the part itself) and is
+    // cleared from the outside, down to its foot; any other is a pocket, cleared down to its floor
+    if (plain && body === true) boss[id] = true;
+    else if (plain && body) {
+      // (the upper edge of a pocket has the face around it, the lower edge of a boss the boss inside it)
+      const bs = loopBeside(body, l3, up, lz, true);
+      boss[id] = bs.boss;
+      if (bs.ends || bs.foot != null) {
+        const pa = body.geometry.attributes.position, v = new THREE.Vector3();
+        let lo = Infinity;
+        if (bs.foot == null) for (let i = 0; i < pa.count; i++) lo = Math.min(lo, v.fromBufferAttribute(pa, i).dot(up));
+        lz = bs.foot ?? lo;
+      }
+    }
     bottom = Math.min(bottom, lz);
     low[id] = side === 'out' && deep ? 'deep' : lz;
     if (side === 'out' && deep) toBottom = true;
@@ -1563,14 +1639,14 @@ function camSelSketch(op, setup, bodies) {
       if ((loops === 'outer' && !outer) || (loops === 'inner' && outer)) return;
       // (in a pocket an inner loop counts only when it is an island – not the mouth of a hole in the floor)
       if (pocket && !outer && !loopWalled(body, l, up, h, false)) return;
-      addLoop(l, sideOf(mode, outer), !pocket);
+      addLoop(l, sideOf(mode, outer), !pocket, pocket && outer ? null : body);
     });
   };
   const mine = setupBodies(bodies, setup);
   for (const q of opSels(op)) {
     if (q.kind === 'chain' && !q.open) {
       const ch = edgeChain(q.ref, up);
-      if (ch) addLoop(ch.loop, q.side === 'in' ? 'in' : 'out', true);
+      if (ch) addLoop(ch.loop, q.side === 'in' ? 'in' : 'out', true, bodies[ch.bi] || null);
     } else if (q.kind === 'chain') {
       const parts = (q.refs || []).map(edgePtsAt).filter(Boolean).filter((e, i, arr) => arr.findIndex(o => o.bi === e.bi && o.ei === e.ei) === i);
       if (!parts.length) continue;
@@ -1625,12 +1701,12 @@ function camSelSketch(op, setup, bodies) {
       res.polys.forEach((p, i) => {
         const outer = Math.sign(ar[i]) === sg, loops = q.loops || 'outer';
         if ((loops === 'outer' && !outer) || (loops === 'inner' && outer)) return;
-        addLoop(p.map(([u, w]) => new THREE.Vector3().addScaledVector(x, u).addScaledVector(y, w).addScaledVector(up, res.lo)), sideOf(q.side || 'startOut', outer), true);
+        addLoop(p.map(([u, w]) => new THREE.Vector3().addScaledVector(x, u).addScaledVector(y, w).addScaledVector(up, res.lo)), sideOf(q.side || 'startOut', outer), true, true);
       });
     }
   }
   if (!ents.length && !open.length) throw new Error('Keine Kontur gewählt – Auswahlart wählen und im Modell anklicken');
-  const sk = { id: '__faces_' + op.id, type: 'sketch', name: 'Konturauswahl', plane: { o: up.clone().multiplyScalar(bottom).toArray(), x: x.toArray(), n: up.toArray() }, entities: ents, camSides: sides, camOpen: open, cam3d: shown,
+  const sk = { id: '__faces_' + op.id, type: 'sketch', name: 'Konturauswahl', plane: { o: up.clone().multiplyScalar(bottom).toArray(), x: x.toArray(), n: up.toArray() }, entities: ents, camSides: sides, camOpen: open, cam3d: shown, camBoss: boss,
     camRise: Object.fromEntries(Object.entries(low).map(([k, v]) => [k, v === 'deep' ? v : +(v - bottom).toFixed(4)])), camOpenRise: openLow.map(v => +(v - bottom).toFixed(4)), camDeep: toBottom };
   if (toBottom) sk.camToModelBottom = true;
   return sk;
@@ -1643,8 +1719,12 @@ function selShown(op, setup) {
 // A click in the model while the contour selection is open (see the click handler).
 function camSelClick(op, e, hit, m) {
   const setup = state.project.cam.setups.find(s0 => s0.id === op.setup) || state.project.cam.setups[0], up = setupUp(setup);
-  const sub = state.pick.sub || 'chain', cur = opSels(op), n0 = cur.length;
-  const upd = fn => editOp(op.id, o => { o.geomSource = 'model'; o.sels = opSels(o).map(q => ({ ...q })); delete o.faces; delete o.edges; fn(o.sels); });
+  const fld = state.pick.fld || 'sels', auto = state.pick.sub === 'auto', cur = opSels(op, fld), n0 = cur.length;
+  let sub = auto ? 'chain' : state.pick.sub || 'chain';
+  const upd = fn => editOp(op.id, o => {
+    if (fld !== 'sels') { o[fld] = (o[fld] || []).map(q => ({ ...q })); return fn(o[fld]); }
+    o.geomSource = 'model'; o.sels = opSels(o).map(q => ({ ...q })); delete o.faces; delete o.edges; fn(o.sels);
+  });
   const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1e-3;
   if (sub === 'chain' || sub === 'open') {
     const eh = vp.raycast(e, edgePickObjects(), 6)[0];
@@ -1673,6 +1753,11 @@ function camSelClick(op, e, hit, m) {
     return upd(S => { const q = S[ti]; q.bodies = (q.bodies || []).includes(body.id) ? q.bodies.filter(b => b !== body.id) : [...(q.bodies || []), body.id]; });
   }
   if (fid == null || !flatFaces(body, up).has(fid)) return status('Nur ebene Flächen, die nach oben zum Werkzeug zeigen (waagerecht in diesem Setup).');
+  if (auto) {
+    // a floor with walls all round is a pocket; any other flat face gives its outlines
+    const L = faceLoops3D(body, fid), ar = L.map(l => Math.abs(l.reduce((a, v, i) => { const w = l[(i + 1) % l.length]; return a + new THREE.Vector3().crossVectors(v, w).dot(up); }, 0)));
+    if (L.length && loopWalled(body, L[ar.indexOf(Math.max(...ar))], up, L[0][0].dot(up), true)) sub = 'pockets';
+  }
   const kind = sub === 'pockets' ? 'pockets' : 'faces', p = faceRefPoint(body, hit.faceIndex);
   const isMe = r => { const fa = faceAt(r); return fa && fa.bi === bi && fa.fid === fid; };
   // a face that is already in a set of this kind goes out of it; otherwise into the set that is being filled
@@ -1786,14 +1871,16 @@ function holeAtRay(e, up, smallest = false) {
   return best;
 }
 
-function toggleCamPick(id) {
-  const on = !(state.pick?.mode === 'camfaces' && state.pick.id === id);
+function toggleCamPick(id, fld = null) {
+  const cur = state.pick?.mode === 'camfaces' && state.pick.id === id;
+  const on = !cur || (!!fld && (state.pick.fld || 'sels') !== fld);
   const op = on && camOp(id);
   if (op && op.type !== 'contour' && selOp(op) && selKindUI === 'open') selKindUI = 'chain';
-  state.pick = on ? { mode: 'camfaces', id, sub: selKindUI, sel: null } : null;
+  if (op && !selOp(op) && selKindUI === 'auto') { /* other operations pick faces as before */ }
+  state.pick = on ? { mode: 'camfaces', id, sub: selKindUI, sel: null, fld: fld || 'sels' } : null;
   if (on) tabState.op = 'geo';
   if (selOp(op)) {
-    const txt = { chain: 'Kante im Modell anklicken – ihre geschlossene Kette wird gewählt; erneut klicken entfernt sie.', open: 'Kanten nacheinander anklicken – sie bilden eine offene Kette; der Fräser läuft links von ihr (grüner Punkt = Anfang).', faces: 'Ebene Flächen anklicken – ihre Umrisse werden gefahren; erneut klicken entfernt.', pockets: 'Taschenböden anklicken – gefahren wird innen an den Wänden und um die Inseln.', sil: 'Körper anklicken – gefahren wird ihr Umriss aus Sicht des Werkzeugs.' }[selKindUI] || '';
+    const txt = { auto: 'Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.', chain: 'Kante im Modell anklicken – ihre geschlossene Kette wird gewählt; erneut klicken entfernt sie.', open: 'Kanten nacheinander anklicken – sie bilden eine offene Kette; der Fräser läuft links von ihr (grüner Punkt = Anfang).', faces: 'Ebene Flächen anklicken – ihre Umrisse werden gefahren; erneut klicken entfernt.', pockets: 'Taschenböden anklicken – gefahren wird innen an den Wänden und um die Inseln.', sil: 'Körper anklicken – gefahren wird ihr Umriss aus Sicht des Werkzeugs.' }[selKindUI] || '';
     showBanner([txt, h('button', { onclick: () => toggleCamPick(id) }, 'Fertig')]);
     return renderAll();
   }
@@ -1810,7 +1897,7 @@ function highlightedFaces() {
   if (state.workspace === 'cam') {
     const id = state.pick?.mode === 'camfaces' ? state.pick.id : state.sel?.kind === 'op' ? state.sel.id : null;
     const op = id && camOp(id);
-    if (op?.geomSource === 'model' && selOp(op) && Array.isArray(op.sels)) return op.sels.filter(q => q.kind === 'faces' || q.kind === 'pockets').flatMap(q => q.faces || []);
+    if (op?.geomSource === 'model' && selOp(op) && Array.isArray(op.sels)) return [...op.sels, ...(op.stockSels || [])].filter(q => q.kind === 'faces' || q.kind === 'pockets').flatMap(q => q.faces || []);
     return op && op.geomSource === 'model' ? op.faces || [] : [];
   }
   const pre = preFaceList();
@@ -1980,6 +2067,7 @@ function rebuildScene() {
     const am = xm ? (am0 ? xm.multiply(am0) : xm) : am0; // exploded view: moved on top of placement and joints
     if (am) { mesh.matrixAutoUpdate = false; mesh.matrix.copy(am); }
     mesh.userData = { cached: true, body: bi };
+    if (state.fem?.bodyId === b.id && !cam) mesh.visible = false;
     const edges = new THREE.LineSegments(b.edges, ghost ? matEdgeGhost : matEdge);
     edges.userData = { cached: true, body: bi, edges: true };
     vp.model.add(mesh);
@@ -2002,6 +2090,8 @@ function rebuildScene() {
     }
   }
   drawExplodeTrails();
+  drawPmi();
+  drawFem();
   // selected faces in blue (whole face)
   vp.clear(hoverGroup);
   hoverKey = null;
@@ -2022,7 +2112,7 @@ function rebuildScene() {
     const chainRefs = state.pick?.mode === 'opbound' ? cop?.boundaryEdges || [] : cop?.geomSource === 'model' ? cop.edges || [] : [];
     if (selOp(cop) && cop.geomSource === 'model' && Array.isArray(cop.sels) && state.pick?.mode !== 'opbound') {
       // the contour selection as it is resolved: every outline that will be run, open chains with a point at their start
-      for (const c of selShown(cop, st0)) {
+      for (const c of [...selShown(cop, st0), ...(cop.stockSels?.length ? selShown({ ...cop, id: cop.id + '#stk', sels: cop.stockSels }, st0) : [])]) {
         vp.paths.add(polyTubes(c.pts, matEdgeSelMesh, c.closed));
         if (!c.closed) {
           const dot = new THREE.Points(new THREE.BufferGeometry().setFromPoints([c.pts[0]]), new THREE.PointsMaterial({ color: 0x40c057, size: 11, sizeAttenuation: false, depthTest: false, transparent: true }));
@@ -2323,6 +2413,94 @@ function pointPickClick(e) {
     done = f[key].length >= n;
   });
   if (done) { state.pick = null; showBanner(null); renderAll(); } else pointPickBanner();
+}
+// Construction geometry from the model: an axis along a straight edge, an axis square to a face at the clicked
+// point, a plane through two straight edges. The picked ends are stored as points (like the two-point axis).
+function startGeomPick(id, sub) {
+  state.pick = { mode: 'cgeom', id, sub, first: null };
+  showBanner([{ edge: 'Gerade Kante anklicken.', normal: 'Fläche an der Stelle anklicken, durch die die Achse gehen soll.', planeedges: 'Zwei gerade Kanten nacheinander anklicken.',
+    facept: 'Fläche an der Stelle anklicken, an der die Ebene anliegen soll.', path: 'Kante anklicken, die der Pfad sein soll.', pt2edges: 'Zwei gerade Kanten nacheinander anklicken – der Punkt liegt in ihrem Schnittpunkt.',
+    ptcenter: 'Kreis- oder Bogenkante anklicken.', ptedge: 'Gerade Kante anklicken – der Punkt liegt dort, wo sie die Ebene trifft.', ucs: 'Fläche an der Stelle anklicken, an der das Koordinatensystem sitzen soll.' }[sub],
+    h('button', { onclick: () => { state.pick = null; showBanner(null); renderAll(); } }, 'Abbrechen')]);
+  renderAll();
+}
+function geomPickClick(e, meshes, m) {
+  const { id, sub } = state.pick, r5 = v => +v.toFixed(5);
+  const done = fn => { state.pick = null; showBanner(null); editFeature(id, fn); };
+  if (sub === 'normal' || sub === 'facept' || sub === 'ucs') {
+    const hit = vp.raycast(e, meshes)[0];
+    if (!hit) return status('Eine Fläche des Körpers anklicken.');
+    const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld), p = hit.point;
+    const at = (v, k) => [r5(p.x + v.x * k), r5(p.y + v.y * k), r5(p.z + v.z * k)];
+    if (sub === 'normal') return done(f => { f.pts = [at(n, 0), at(n, 10)]; });
+    // directions in the face: x as near to the world X as the face allows, y square to it
+    const wx = Math.abs(n.x) < 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
+    const x = wx.addScaledVector(n, -wx.dot(n)).normalize(), y = new THREE.Vector3().crossVectors(n, x).normalize();
+    if (sub === 'facept') return done(f => { f.pts = [at(n, 0), at(x, 10), at(y, 10)]; });
+    state.pick = null; showBanner(null);
+    const k = 1 + Math.max(0, ...state.project.features.map(q => +(/^KS(\d+) /.exec(q.name || '')?.[1] || 0))), pid = uid('po');
+    insertFeature({ id: pid, type: 'point', name: `KS${k} Ursprung`, x: at(n, 0)[0], y: at(n, 0)[1], z: at(n, 0)[2] });
+    [['X', x], ['Y', y], ['Z', n]].forEach(([nm, v]) => insertFeature({ id: uid('ax'), type: 'axis', kind: '2pt', name: `KS${k} ${nm}-Achse`, pts: [at(n, 0), at(v, 10)] }));
+    insertFeature({ id: uid('pl'), type: 'plane', kind: '3pt', name: `KS${k} Ebene`, pts: [at(n, 0), at(x, 10), at(y, 10)] });
+    state.sel = { kind: 'feature', id: pid };
+    status('Koordinatensystem gesetzt: Ursprungspunkt, drei Achsen und eine Ebene – als Bezug für Skizzen, Rotation, Muster und Ebenen.');
+    return renderAll();
+  }
+  const objs = edgePickObjects(), eh = objs.length ? vp.raycast(e, objs, 5)[0] : null, eb = eh && m.bodies[eh.object.userData.body];
+  const edge = eb?.shape?.edges?.[eb.segEdge[Math.floor(eh.index / 2)]];
+  if (!edge) return status(sub === 'path' || sub === 'ptcenter' ? 'Eine Kante anklicken.' : 'Gerade Kante anklicken.');
+  const P = t => { const q = edge.pointAt(t); return [r5(q.x), r5(q.y), r5(q.z)]; };
+  const sub3 = (u, v) => [u[0] - v[0], u[1] - v[1], u[2] - v[2]], dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+  if (sub === 'path') {
+    const path = Array.from({ length: 33 }, (_, i) => P(i / 32));
+    return done(f => { f.path = path; if (f.type === 'point') pointDerive(f, resolved().features); });
+  }
+  if (sub === 'ptcenter') {
+    // centre of the circle through three places of the edge; two more places must lie on it
+    const A = new THREE.Vector3(...P(0)), B = new THREE.Vector3(...P(1 / 3)), C3 = new THREE.Vector3(...P(2 / 3));
+    const u = B.clone().sub(A), v = C3.clone().sub(A), w = new THREE.Vector3().crossVectors(u, v), w2 = w.lengthSq();
+    if (w2 < 1e-12) return status('Diese Kante ist kein Kreis oder Bogen – eine runde Kante anklicken.');
+    const ctr = A.clone().add(new THREE.Vector3().crossVectors(w, u).multiplyScalar(v.lengthSq()).add(new THREE.Vector3().crossVectors(v, w).multiplyScalar(u.lengthSq())).divideScalar(2 * w2));
+    const rad = ctr.distanceTo(A);
+    if ([0.17, 0.5, 0.85].some(t => Math.abs(new THREE.Vector3(...P(t)).distanceTo(ctr) - rad) > 1e-3 * Math.max(1, rad))) return status('Diese Kante ist kein Kreis oder Bogen – eine runde Kante anklicken.');
+    return done(f => { [f.x, f.y, f.z] = [ctr.x, ctr.y, ctr.z].map(v => +v.toFixed(4)); });
+  }
+  const a = P(0), b = P(1), c = P(0.5), len = Math.hypot(...sub3(b, a));
+  if (len < 1e-6 || Math.hypot(c[0] - (a[0] + b[0]) / 2, c[1] - (a[1] + b[1]) / 2, c[2] - (a[2] + b[2]) / 2) > 1e-4 * Math.max(1, len)) return status('Diese Kante ist nicht gerade – eine gerade Kante anklicken.');
+  if (sub === 'edge') return done(f => { f.pts = [a, b]; });
+  if (sub === 'ptedge') return done(f => { f.pts = [a, b]; pointDerive(f, resolved().features); });
+  if (sub === 'pt2edges' && state.pick.first) {
+    // nearest places of the two lines: they must be the same place
+    const [p0, p1] = state.pick.first, d1 = sub3(p1, p0), d2 = sub3(b, a), r = sub3(p0, a);
+    const A2 = dot(d1, d1), B2 = dot(d1, d2), C2 = dot(d2, d2), D2 = dot(d1, r), E2 = dot(d2, r), den = A2 * C2 - B2 * B2;
+    if (den < 1e-9 * A2 * C2) return status('Die beiden Kanten sind parallel – sie haben keinen Schnittpunkt.');
+    const s = (B2 * E2 - C2 * D2) / den, t = (A2 * E2 - B2 * D2) / den;
+    const q1 = [p0[0] + s * d1[0], p0[1] + s * d1[1], p0[2] + s * d1[2]], q2 = [a[0] + t * d2[0], a[1] + t * d2[1], a[2] + t * d2[2]];
+    if (Math.hypot(...sub3(q1, q2)) > 1e-4 * Math.max(1, len)) return status('Die beiden Kanten treffen sich nicht (windschief) – eine andere zweite Kante anklicken.');
+    return done(f => { [f.x, f.y, f.z] = q1.map(r5); });
+  }
+  if (!state.pick.first) { state.pick.first = [a, b]; return status('Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.'); }
+  const [p0, p1] = state.pick.first, d = sub3(p1, p0), dl2 = dot(d, d);
+  const perp = q => { const v = sub3(q, p0), t = dot(v, d) / dl2; return [v[0] - t * d[0], v[1] - t * d[1], v[2] - t * d[2]]; };
+  const pa = perp(a), pb = perp(b), far = Math.hypot(...pa) >= Math.hypot(...pb) ? a : b, pf = far === a ? pa : pb, other = far === a ? b : a;
+  if (Math.hypot(...pf) < 1e-6) return status('Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.');
+  // both edges must lie in one plane (parallel or meeting, not skew)
+  const nrm = [d[1] * pf[2] - d[2] * pf[1], d[2] * pf[0] - d[0] * pf[2], d[0] * pf[1] - d[1] * pf[0]], nl = Math.hypot(...nrm);
+  if (Math.abs(dot(sub3(other, p0), nrm)) / nl > 1e-4 * Math.max(1, len)) return status('Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.');
+  done(f => { f.pts = [p0, p1, far]; });
+}
+// points that are worked out from other geometry: where three planes meet, where an edge meets a plane, a place on a path
+function pointDerive(f, features) {
+  const q = f.kind === 'planes3' ? planes3Point([f.base, f.base2, f.base3], features) : f.kind === 'edgeplane' ? linePlanePoint(f.pts, f.base, features) : f.kind === 'path' ? pathAt(f.path, f.t)?.p : null;
+  if (q) [f.x, f.y, f.z] = q.map(v => +v.toFixed(5));
+  return !!q;
+}
+function addUcs() {
+  if (state.sketchId) return;
+  if (!getModel().bodies.length) return status('Koordinatensystem an Fläche braucht einen Körper.');
+  state.pick = { mode: 'cgeom', id: null, sub: 'ucs', first: null };
+  showBanner(['Fläche an der Stelle anklicken, an der das Koordinatensystem sitzen soll.', h('button', { onclick: () => { state.pick = null; showBanner(null); renderAll(); } }, 'Abbrechen')]);
+  renderAll();
 }
 function axisCylClick(e, meshes, m) {
   const hit = vp.raycast(e, meshes)[0];
@@ -3384,6 +3562,10 @@ function toolbarTabs() {
       tgroup('ERSTELLEN', T('line', 'Linie', 'line', 'L'), T('rect', 'Rechteck', 'rect', 'R'), T('circle', 'Kreis', 'circle', 'C'), T('arc', '3-Punkt-Bogen', 'arc', 'A'), T('ngon', 'Polygon', 'ngon', 'G'),
         T('spline', 'Spline', 'spline', 'B'), dimBtn, T('ellipse', 'Ellipse', 'ellipse'), T('slot', 'Langloch', 'slot', 'U'), tbtn('text', 'Text', () => useSkTool('text'), sketcher.tool === 'text' ? 'active' : '', 'Text'),
         V('rectc', 'Mittelpunkt-Rechteck', 'rectc'), V('rect3', '3-Punkt-Rechteck', 'rect3'), V('circle2', '2-Punkt-Kreis', 'circle2'), V('circle3', '3-Punkt-Kreis', 'circle3'), V('arcc', 'Mittelpunkt-Bogen', 'arcc'), V('arct', 'Tangentialbogen', 'arct'),
+        V('spline', 'Konische Kurve', 'conic'), tbtn('spline', 'Kontrollpunkt-Spline', () => { useSkTool('splinecp'); if (sketcher.tool === 'splinecp') status('Kontrollpunkt-Spline: Steuerpunkte anklicken, mit Enter abschließen – die Kurve beginnt am ersten und endet am letzten Punkt.'); }, sketcher.tool === 'splinecp' ? 'active' : '', 'Kontrollpunkt-Spline: Kurve über Steuerpunkte'), V('slot', 'Langloch am Bogen', 'slota'),
+        V('circle2', 'Kreis an zwei Linien', 'circlet2'), V('circle3', 'Kreis an drei Linien', 'circlet3'),
+        tbtn('slot', 'Mittelpunkt-Langloch', () => { closeSkCmd(true); sketcher.setTool('slot'); sketcher.slotVar = 'c'; renderToolbar(); status('Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.'); }, '', 'Mittelpunkt-Langloch: Mitte, ein Ende, Breite'),
+        tbtn('slot', 'Gesamtlänge-Langloch', () => { closeSkCmd(true); sketcher.setTool('slot'); sketcher.slotVar = 'l'; renderToolbar(); status('Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.'); }, '', 'Gesamtlänge-Langloch: beide äußeren Enden, Breite'),
         tbtn('sketchMirror', 'Spiegeln', sketchMirror, sketcher.tool === 'mirror' ? 'active' : '', 'Spiegeln: Elemente wählen, dann die Spiegelachse anklicken (Vorschau)'),
         tbtn('patternCirc', 'Kreis-Muster', () => sketchPattern('circ'), sketcher.tool === 'pcirc' ? 'active' : '', 'Runde Anordnung: Elemente wählen, dann den Mittelpunkt zeigen (Vorschau)'),
         tbtn('patternRect', 'Rechteck-Muster', () => sketchPattern('rect'), sketcher.tool === 'prect' ? 'active' : '', 'Rechteckige Anordnung: Elemente wählen, dann den Abstand zeigen (Vorschau)'),
@@ -3392,6 +3574,8 @@ function toolbarTabs() {
         tbtn('section', 'Schnittkurven', () => startProject('cut'), sketcher.tool === 'project' && projectMode === 'cut' ? 'active' : '', 'Schnittkurven: Körper anklicken – wo die Skizzenebene ihn schneidet')),
       tgroup('ÄNDERN', tbtn('fillet', 'Abrunden', sketchFillet, sketcher.tool === 'fillet' ? 'active' : '', 'Abrunden: Ecken anklicken (Linienzug, Rechteck, zwei Linien)'),
         T('trim', 'Stutzen', 'trim', 'T'), tbtn('extend', 'Verlängern', () => useSkTool('extend'), sketcher.tool === 'extend' ? 'active' : '', 'Verlängern: offenes Linienende bis zur nächsten Kante'),
+        tbtn('trim', 'Auftrennen', () => useSkTool('break'), sketcher.tool === 'break' ? 'active' : '', 'Auftrennen: eine offene Linie an der angeklickten Stelle in zwei Stücke teilen'),
+        tbtn('spline', 'Verschmelzungskurve', () => useSkTool('blend'), sketcher.tool === 'blend' ? 'active' : '', 'Verschmelzungskurve: zwei offene Enden mit einer glatten Kurve verbinden'),
         tbtn('offset', 'Versatz', sketchOffset, sketcher.tool === 'offset' ? 'active' : '', 'Versatz: Konturen anklicken, Abstand eingeben (Vorschau) – auch offene Linienzüge'),
         tbtn('edgechamfer', 'Fase', sketchChamfer, sketcher.tool === 'chamfer' ? 'active' : '', 'Fase: Ecken anklicken (Linienzug, Rechteck, zwei Linien)'),
         tbtn('move', 'Verschieben/Kopieren', () => sketchMoveTool('xmove'), sketcher.tool === 'xmove' ? 'active' : '', 'Verschieben oder kopieren: Elemente wählen, dann Ausgangspunkt und Zielpunkt anklicken (Vorschau); der Weg lässt sich danach als Zahl ändern'),
@@ -3494,10 +3678,23 @@ function toolbarTabs() {
     const PRUEFEN = () => tgroup('PRÜFEN', tbtn('measure', 'Messen', toggleMeasure, state.pick?.mode === 'measure' ? 'active' : '', 'Messen (I)'), tbtn('section', 'Schnitt', toggleSection, state.section ? 'active' : ''),
       tbtn('zebra', 'Zebra', () => setAnalysis('zebra'), analysis.mode === 'zebra' ? 'active' : '', 'Zebra-Analyse: Stetigkeit der Flächenübergänge'),
       tbtn('draftAn', 'Entformung', () => setAnalysis('draft'), analysis.mode === 'draft' ? 'active' : '', 'Formschräge-Analyse: Entformbarkeit'),
-      tbtn('combine', 'Interferenz', runInterference, '', 'Überschneidungen zwischen Körpern finden'), tbtn('fit', 'Einpassen', fitView, '', 'Einpassen (F6)'));
+      tbtn('zebra', 'Umgebungsspiegelung', () => setAnalysis('envmap'), analysis.mode === 'envmap' ? 'active' : '', 'Umgebungsspiegelung: Flächengüte an den Spiegelbildern eines Studios'),
+      tbtn('curv', 'Mindestradius', () => setAnalysis('minrad'), analysis.mode === 'minrad' ? 'active' : '', 'Mindestradius-Analyse: wo die Fläche enger gekrümmt ist als ein Radius'),
+      tbtn('combine', 'Interferenz', runInterference, '', 'Überschneidungen zwischen Körpern finden'),
+      tbtn('measure', 'Bohrungsinfo', () => startPmi('hole'), state.pick?.mode === 'pmi' && state.pick.sub === 'hole' ? 'active' : '', 'Bohrungsinfo: Durchmesser und Länge einer Bohrung oder eines Zapfens als Anmerkung ans Modell setzen'),
+      tbtn('text', 'Anmerkung', () => startPmi('note'), state.pick?.mode === 'pmi' && state.pick.sub === 'note' ? 'active' : '', 'Anmerkung: einen Text an eine Stelle des Modells setzen'),
+      tbtn('removebody', 'Anmerkungen löschen', clearPmi, '', 'Alle Anmerkungen am Modell löschen'),
+      tbtn('compColors', 'Gleiche Körper', findSimilarBodies, '', 'Gleiche Körper suchen: Körper mit gleichem Volumen und gleichen Außenmaßen'),
+      tbtn('draftAn', 'Festigkeit', () => startFem('stress'), state.fem?.kind === 'stress' || (state.pick?.mode === 'fem' && state.pick.kind === 'stress') ? 'active' : '', 'Festigkeit prüfen: eine Fläche festhalten, eine belasten – Spannung und Verformung als grobe Abschätzung auf einem Würfelraster'),
+      tbtn('combine', 'Formoptimierung', () => startFem('shape'), state.fem?.kind === 'shape' || (state.pick?.mode === 'fem' && state.pick.kind === 'shape') ? 'active' : '', 'Formoptimierung: zeigt, welches Material für eine Last gebraucht wird und was wegfallen kann'), tbtn('fit', 'Einpassen', fitView, '', 'Einpassen (F6)'));
     const KONSTRUKTION = () => tgroup('KONSTRUIEREN', C('plane', 'Versatzebene', 'plane', { kind: 'offset' }), C('planeAngle', 'Ebene unter Winkel', 'plane', { kind: 'angle' }), C('planeMid', 'Mittelebene', 'plane', { kind: 'mid' }),
       C('plane3pt', 'Ebene durch drei Punkte', 'plane', { kind: '3pt' }), C('planeTangent', 'Tangentialebene', 'plane', { kind: 'tangent' }), C('axisCyl', 'Achse durch Zylinder', 'axis', { kind: 'cyl' }), C('axis2pt', 'Achse durch zwei Punkte', 'axis', { kind: '2pt' }),
-      C('axisPlanes', 'Achse durch zwei Ebenen', 'axis', { kind: 'planes' }), C('cpoint', 'Punkt', 'point'));
+      C('axisPlanes', 'Achse durch zwei Ebenen', 'axis', { kind: 'planes' }),
+      C('axis2pt', 'Achse durch Kante', 'axis', { kind: 'edge' }), C('axisCyl', 'Achse lotrecht zur Fläche', 'axis', { kind: 'normal' }), C('plane3pt', 'Ebene durch zwei Kanten', 'plane', { kind: '3pt', pick: 'edges' }),
+      C('planeTangent', 'Ebene an Fläche im Punkt', 'plane', { kind: '3pt', pick: 'facept' }), C('planeAngle', 'Ebene entlang Pfad', 'plane', { kind: 'path' }),
+      C('cpoint', 'Punkt', 'point'), C('cpoint', 'Punkt an zwei Kanten', 'point', { kind: 'edges2' }), C('cpoint', 'Punkt an drei Ebenen', 'point', { kind: 'planes3' }),
+      C('cpoint', 'Punkt in Kreismitte', 'point', { kind: 'center' }), C('cpoint', 'Punkt an Kante und Ebene', 'point', { kind: 'edgeplane' }), C('cpoint', 'Punkt entlang Pfad', 'point', { kind: 'path' }),
+      tbtn('axisPlanes', 'Koordinatensystem an Fläche', addUcs, state.pick?.mode === 'cgeom' && state.pick.sub === 'ucs' ? 'active' : '', 'Koordinatensystem an Fläche: Ursprungspunkt, drei Achsen und eine Ebene an der angeklickten Stelle'));
     const CONFIG = () => tgroup('KONFIGURIEREN', tbtn('params', 'Parameter ändern', () => select('params'), '', 'Parameter ändern: benannte Maße und Formeln'),
       tbtn('configTable', 'Konfigurationstabelle', configTable, '', 'Konfigurationstabelle: alle Varianten mit ihren Parameterwerten'),
       tbtn('configAdd', 'Konfigurieren', addConfigCmd, '', 'Konfigurieren: die jetzigen Parameterwerte als Variante speichern'));
@@ -3532,6 +3729,8 @@ function toolbarTabs() {
         tbtn('holeFind', 'Bohrungen erkennen', () => holesToFeatures(), '', 'Bohrungen erkennen: runde Bohrungen eines importierten oder umgewandelten Körpers werden wieder Bohrungsschritte mit änderbarem Durchmesser'),
         C('shell', 'Schale', 'shell'), C('combine', 'Kombinieren', 'combine'), C('split', 'Körper teilen', 'split'), C('scale', 'Skalieren', 'scale'),
         tbtn('removebody', 'Körper entfernen', () => createFeature('removebody'), '', 'Körper entfernen: ein Körper verschwindet ab hier aus dem Modell'),
+        tbtn('delface', 'Bohrungen entfernen', removeSmallHoles, '', 'Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen'),
+        tbtn('box', 'Durch Quader ersetzen', replaceByBox, '', 'Vereinfachen: den gewählten Körper durch den Quader seiner Außenmaße ersetzen'),
         tbtn('thicken', 'In Blech umwandeln', () => bodyToSheet(), '', 'In Blech umwandeln: einen Körper gleicher Dicke als Blech mit Abwicklung übernehmen'),
         tbtn('delete', 'Löschen', deleteSelectedCmd, '', 'Löschen: gewählten Schritt löschen, gewählten Körper entfernen (Entf)'),
         tbtn('appearance', 'Darstellung', openAppearance, appPanel ? 'active' : '', 'Darstellung (A)')),
@@ -3677,6 +3876,9 @@ function toolbarTabs() {
         tbtn('hem', 'Umkantung', () => sheetCmd('hem'), '', 'Umkantung (Saum): den Rand einer Lasche um 180° zurücklegen'),
         tbtn('fold', 'Falten', () => sheetCmd('fold'), '', 'Falten: das Blech an einer Skizzenlinie biegen'),
         tbtn('perforate', 'Perforieren', () => createFeature('perforate'), '', 'Perforieren: Lochfeld in einem Profil der Skizze'),
+        tbtn('split', 'Auftrennung', () => sheetRip(), state.pick?.mode === 'rip' ? 'active' : '', 'Auftrennung: einen schmalen Schlitz zwischen zwei Punkten durch das Blech schneiden, damit es sich abwickeln lässt'),
+        tbtn('fillet', 'Blechabrundung', () => sheetCorners('fillet'), '', 'Blechabrundung: alle Ecken des Blechs (Kanten in Dickenrichtung) auf einmal abrunden'),
+        tbtn('edgechamfer', 'Blechfase', () => sheetCorners('chamfer'), '', 'Blechfase: alle Ecken des Blechs (Kanten in Dickenrichtung) auf einmal fasen'),
         tbtn('thicken', 'In Blech umwandeln', () => bodyToSheet(), '', 'Einen Körper gleicher Dicke in ein Blech umwandeln: Dicke, Biegungen und Abwicklung werden erkannt'),
         tbtn('surfrevolve', 'Mantel', () => shellDialog(), '', 'Rohr- oder Kegelmantel aus gerolltem Blech'),
         tbtn('surfloft', 'Übergang', () => transitionDialog(), '', 'Übergangsstück von eckig auf rund')),
@@ -3706,6 +3908,7 @@ function toolbarTabs() {
         tbtn('mesh_frombody', 'Körper → Netz', () => bodyToMesh(), '', 'Einen Volumenkörper als Dreiecksnetz übernehmen')),
       tgroup('ÄNDERN', MO('mesh_repair', 'Reparieren', 'repair'), MO('mesh_reduce', 'Reduzieren', 'reduce'), MO('mesh_refine', 'Verfeinern', 'refine'), MO('mesh_smooth', 'Glätten', 'smooth'), MO('mesh_cut', 'Ebenenschnitt', 'cut'),
         MO('mesh_transform', 'Verschieben', 'transform'), MO('mesh_mirror', 'Spiegeln', 'mirror'), MO('mesh_combine', 'Vereinen', 'combine'), MO('mesh_boolean', 'Boolesch', 'boolean'), MO('mesh_flip', 'Normalen umk.', 'flip'), MO('mesh_split', 'Trennen', 'split'),
+        tbtn('compColors', 'Flächengruppen', () => toggleFaceGroups(), state.faceGroups ? 'active' : '', 'Flächengruppen: zusammenhängende Flächen des Netzes ohne Knick erkennen und farbig zeigen'),
         MO('mesh_remesh', 'Neu vernetzen', 'remesh'), MO('mesh_offset', 'Versatz', 'offset'), MO('mesh_hollow', 'Aushöhlen', 'hollow')),
       tgroup('3D-DRUCK', MO('mesh_layflat', 'Auf Fläche legen', 'layflat'),
         tbtn('mesh_overhang', 'Überhänge', toggleOverhang, state.overhang ? 'active' : '', 'Überhänge, die Stützen brauchen, rot zeigen'),
@@ -5043,7 +5246,7 @@ function propsSketchEdit(b) {
   // the variants of the tool in use, as in its dropdown
   const FAMILY = [
     [['rect', 'rect', 'Rechteck'], ['rect3', 'rect3', '3-Punkt-Rechteck'], ['rectc', 'rectc', 'Mittelpunkt-Rechteck']],
-    [['circle', 'circle', 'Kreis'], ['circle2', 'circle2', '2-Punkt-Kreis'], ['circle3', 'circle3', '3-Punkt-Kreis']],
+    [['circle', 'circle', 'Kreis'], ['circle2', 'circle2', '2-Punkt-Kreis'], ['circle3', 'circle3', '3-Punkt-Kreis'], ['circlet2', 'circle2', 'Kreis an zwei Linien'], ['circlet3', 'circle3', 'Kreis an drei Linien']],
     [['arc', 'arc', '3-Punkt-Bogen'], ['arcc', 'arcc', 'Mittelpunkt-Bogen'], ['arct', 'arct', 'Tangentialbogen']],
   ].find(fam => fam.some(v => v[0] === sketcher.tool));
   const projFam = sketcher.tool === 'project' ? [['face', 'project', 'Projizieren'], ['body', 'combine', 'Körperumriss projizieren'], ['cut', 'section', 'Schnittkurven']] : null;
@@ -5248,7 +5451,7 @@ function axisRefOptions(exceptId) {
   return [['X', 'X-Achse'], ['Y', 'Y-Achse'], ['Z', 'Z-Achse'], ...fs.slice(0, upto).filter(f => f.type === 'axis').map(f => [f.id, f.name])];
 }
 function propsAxis(b, f, ed) {
-  b.append(row('Typ', sel([['2pt', 'Durch zwei Punkte'], ['cyl', 'Durch Zylinder / Bohrung'], ['planes', 'Schnitt zweier Ebenen']], f.kind, v => ed(x => {
+  b.append(row('Typ', sel([['2pt', 'Durch zwei Punkte'], ['cyl', 'Durch Zylinder / Bohrung'], ['planes', 'Schnitt zweier Ebenen'], ['edge', 'Durch Kante'], ['normal', 'Lotrecht zur Fläche']], f.kind, v => ed(x => {
     x.kind = v;
     if (v === 'planes') { x.base ||= 'XY'; x.base2 ||= 'XZ'; delete x.pts; } else { x.pts ||= []; }
   }))));
@@ -5258,7 +5461,10 @@ function propsAxis(b, f, ed) {
     const picking = state.pick?.mode === 'axiscyl' && state.pick.id === f.id;
     b.append(row('Zylinder', h('span', null, f.pts?.length === 2 ? `Ø ${f2((f.r || 0) * 2)} mm` : 'noch nicht gewählt')),
       h('div', { class: 'btns' }, btn(picking ? 'Auswahl läuft …' : 'Zylinderfläche wählen', () => { state.pick = { mode: 'axiscyl', id: f.id }; showBanner(['Zylinderfläche oder Bohrung anklicken.', h('button', { onclick: () => { state.pick = null; showBanner(null); renderAll(); } }, 'Abbrechen')]); renderAll(); })));
-  } else b.append(...pointRows(f, ed, 'pts', 2, ['Punkt 1', 'Punkt 2']));
+  } else {
+    if (f.kind === 'edge' || f.kind === 'normal') b.append(h('div', { class: 'btns' }, btn(state.pick?.mode === 'cgeom' && state.pick.id === f.id ? 'Auswahl läuft …' : f.kind === 'edge' ? 'Kante wählen' : 'Fläche wählen', () => startGeomPick(f.id, f.kind))));
+    b.append(...pointRows(f, ed, 'pts', 2, ['Punkt 1', 'Punkt 2']));
+  }
   const ax = constructionAxis(f, resolved().features);
   b.append(row('Sichtbar', chk(!f.hidden, v => ed(x => (x.hidden = !v)))),
     ax ? h('p', { class: 'hint' }, `Richtung ${ax.d.map(v => f2(v)).join(' / ')} – nutzbar als Achse für Rotation, Kreis-Muster und Ebene unter Winkel.`) : h('p', { class: 'err' }, 'Achse kann nicht berechnet werden (Punkte fehlen, fallen zusammen oder Ebenen sind parallel).'));
@@ -5266,6 +5472,17 @@ function propsAxis(b, f, ed) {
 function propsPoint(b, f, ed) {
   const N = (label, key) => row(label, num(f[key], v => ed(x => (x[key] = v)), { unit: 'mm' }));
   const picking = state.pick?.mode === 'cpoints' && state.pick.id === f.id;
+  const gp = state.pick?.mode === 'cgeom' && state.pick.id === f.id, feats = resolved().features;
+  const PR = (label, key) => row(label, sel(planeRefOptions(f.id), f[key], v => ed(x => { x[key] = v; pointDerive(x, resolved().features); })));
+  const pickBtn = (label, sub) => h('div', { class: 'btns' }, btn(gp ? 'Auswahl läuft …' : label, () => startGeomPick(f.id, sub)));
+  if (f.kind === 'planes3') b.append(PR('Ebene 1', 'base'), PR('Ebene 2', 'base2'), PR('Ebene 3', 'base3'),
+    planes3Point([f.base, f.base2, f.base3], feats) ? '' : h('p', { class: 'err' }, 'Die drei Ebenen treffen sich nicht in einem Punkt (zwei sind parallel oder alle laufen durch eine Linie).'));
+  if (f.kind === 'edgeplane') b.append(pickBtn('Kante wählen', 'ptedge'), PR('Ebene', 'base'),
+    f.pts?.length === 2 && !linePlanePoint(f.pts, f.base, feats) ? h('p', { class: 'err' }, 'Die Kante läuft entlang der Ebene – sie trifft sie nicht in einem Punkt.') : '');
+  if (f.kind === 'path') b.append(pickBtn('Kante wählen', 'path'), row('Lage auf dem Pfad', num(Math.round((f.t ?? 0.5) * 1000) / 10, v => ed(x => { x.t = Math.max(0, Math.min(100, +v || 0)) / 100; pointDerive(x, resolved().features); }), { unit: '%' })));
+  if (f.kind === 'edges2') b.append(pickBtn('Kanten neu wählen', 'pt2edges'));
+  if (f.kind === 'center') b.append(pickBtn('Kante neu wählen', 'ptcenter'));
+  if (f.kind && f.kind !== 'edges2' && f.kind !== 'center') b.append(h('p', { class: 'hint' }, 'Der Punkt wird hier berechnet, sobald du Ebene, Kante oder Lage änderst. Späteren Änderungen am Modell folgt er nicht von selbst – dann hier neu wählen.'));
   b.append(N('X', 'x'), N('Y', 'y'), N('Z', 'z'),
     h('div', { class: 'btns' }, btn(picking ? 'Auswahl läuft …' : 'Am Modell wählen', () => startPointPick(f.id, 'xyz', 1))),
     row('Sichtbar', chk(!f.hidden, v => ed(x => (x.hidden = !v)))),
@@ -5273,7 +5490,7 @@ function propsPoint(b, f, ed) {
 }
 function propsPlane(b, f, ed) {
   const N = (label, key, opt = {}) => row(label, num(f[key], v => ed(x => (x[key] = v)), { unit: 'mm', ...opt }));
-  b.append(row('Typ', sel([['offset', 'Versatzebene'], ['angle', 'Ebene unter Winkel'], ['mid', 'Mittelebene'], ['3pt', 'Ebene durch drei Punkte'], ['tangent', 'Tangentialebene']], f.kind, v => ed(x => {
+  b.append(row('Typ', sel([['offset', 'Versatzebene'], ['angle', 'Ebene unter Winkel'], ['mid', 'Mittelebene'], ['3pt', 'Ebene durch drei Punkte'], ['tangent', 'Tangentialebene'], ['path', 'Ebene entlang Pfad']], f.kind, v => ed(x => {
     const keep = { id: x.id, type: x.type, name: x.name, hidden: x.hidden, suppressed: x.suppressed };
     for (const k of Object.keys(x)) delete x[k];
     Object.assign(x, keep, planeDefaults(f.base || 'XY', v));
@@ -5282,6 +5499,14 @@ function propsPlane(b, f, ed) {
     b.append(...pointRows(f, ed, 'pts', 3, ['Punkt 1 (Ursprung)', 'Punkt 2 (X-Richtung)', 'Punkt 3']),
       row('Sichtbar', chk(!f.hidden, v => ed(x => (x.hidden = !v)))),
       constructionPlane(f, resolved().features) ? h('p', { class: 'hint' }, 'Die Ebene geht durch alle drei Punkte; Skizzen darauf wandern mit, wenn du die Punkte änderst.') : h('p', { class: 'err' }, 'Drei Punkte wählen, die nicht auf einer Linie liegen.'));
+    return;
+  }
+  if (f.kind === 'path') {
+    const gp = state.pick?.mode === 'cgeom' && state.pick.id === f.id;
+    b.append(h('div', { class: 'btns' }, btn(gp ? 'Auswahl läuft …' : 'Kante wählen', () => startGeomPick(f.id, 'path'))),
+      row('Lage auf dem Pfad', num(Math.round((f.t ?? 0.5) * 1000) / 10, v => ed(x => (x.t = Math.max(0, Math.min(100, +v || 0)) / 100)), { unit: '%' })),
+      row('Sichtbar', chk(!f.hidden, v => ed(x => (x.hidden = !v)))),
+      constructionPlane(f, resolved().features) ? h('p', { class: 'hint' }, 'Die Ebene steht quer zur Kante; die Lage verschiebt sie vom Anfang (0 %) bis zum Ende (100 %). Skizzen darauf wandern mit.') : h('p', { class: 'err' }, 'Noch keine Kante gewählt.'));
     return;
   }
   if (f.kind === 'tangent') {
@@ -6662,6 +6887,9 @@ const testApi = {
   },
   bodies: () => getModel().bodies.map(b => b.id),
   meshes: () => getMeshes().bodies.map(b => b.id),
+  // start, middle and end of every edge of a body (to aim clicks at edges)
+  fem: () => (state.fem ? { kind: state.fem.kind, cubes: state.fem.cubes, max: state.fem.max, p95: state.fem.p95, umax: state.fem.umax, share: state.fem.share, gain: state.fem.gain, ms: Math.round(state.fem.ms) } : null),
+  edgePts: i => (getModel().bodies[i || 0]?.shape?.edges || []).map(e => [0, 0.5, 1].map(t => { const q = e.pointAt(t); return [q.x, q.y, q.z].map(v => +v.toFixed(3)); })),
   volume: id => { const b = getModel().bodies.find(x => x.id === id); try { return b && b.shape ? getKernelR().measureVolume(b.shape) : null; } catch (e) { return String(e.message || e); } },
   fit: () => fitView(),
   bodyEdges(bi = 0) {
@@ -6693,6 +6921,15 @@ const testApi = {
   replaceTool: id => openReplaceTool(id),
   camSelect(id) { state.workspace = 'cam'; tabState.op = 'geo'; select('op', id); },
   camSelPick(id, kind) { selKindUI = kind; if (state.pick) toggleCamPick(state.pick.id); toggleCamPick(id); },
+  // a click in the model at a point in space, as the mouse does it
+  clickAt(p) {
+    const v = new THREE.Vector3(...p).project(vp.camera), r = vp.canvas.getBoundingClientRect();
+    const o = { clientX: r.left + (v.x + 1) / 2 * r.width, clientY: r.top + (1 - v.y) / 2 * r.height, button: 0, bubbles: true, pointerId: 1 };
+    vp.canvas.dispatchEvent(new PointerEvent('pointermove', o)); vp.canvas.dispatchEvent(new PointerEvent('pointerdown', o)); vp.canvas.dispatchEvent(new PointerEvent('pointerup', o));
+    return [Math.round(o.clientX), Math.round(o.clientY)];
+  },
+  faceLoops(bi, fid) { return faceLoops3D(getModel().bodies[bi], fid).map(l => l.map(v => [+v.x.toFixed(3), +v.y.toFixed(3), +v.z.toFixed(3)])); },
+  pick: () => state.pick && { ...state.pick },
   camSelShown(id) { const op = camOp(id), st = state.project.cam.setups.find(x => x.id === op.setup) || state.project.cam.setups[0]; return selShown(op, st).map(c => ({ closed: c.closed, n: c.pts.length, z: +c.pts[0].z.toFixed(3) })); },
   flatFaces(bi = 0) { const b = getModel().bodies[bi], up = new THREE.Vector3(0, 0, 1), out = []; for (const [fid, hgt] of flatFaces(b, up)) { const t = b.faceOf.indexOf(fid); out.push({ fid, h: +hgt.toFixed(3), ref: faceRefPoint(b, t), loops: faceLoops3D(b, fid).length }); } return out; },
 };
@@ -7726,6 +7963,9 @@ async function nestDialog() {
       { key: 'feed', label: 'Vorschub', value: lc.feed ?? 1500, unit: 'mm/min' },
       { key: 'lead', label: 'Anschnitt', value: lc.lead ?? 3, unit: 'mm' },
       { key: 'pierce', label: 'Einstechzeit', value: lc.pierce ?? 0.5, unit: 's' },
+      { key: 'quality', label: 'Schnittmodus (Laser, Plasma, Wasserstrahl)', value: lc.quality ?? 'low', options: [['low', 'Schnell – voller Vorschub'], ['medium', 'Mittlere Qualität – 80 % Vorschub'], ['high', 'Hohe Qualität – 60 % Vorschub']] },
+      { key: 'smallLen', label: 'Kleine Konturen langsamer: bis Umfang (0 = aus)', value: lc.smallLen ?? 0, unit: 'mm' },
+      { key: 'smallPct', label: 'Vorschub in kleinen Konturen', value: lc.smallPct ?? 50, unit: '%' },
       { key: 'tabs', label: 'Haltestege je Umriss', value: lc.tabs ?? 0 },
       { key: 'tabW', label: 'Breite der Haltestege', value: lc.tabW ?? 0.5, unit: 'mm' },
       { key: 'holeTabs', label: 'Haltestege auch in Ausschnitten ab Umfang (0 = keine)', value: lc.holeTabs ?? 0, unit: 'mm' },
@@ -8383,9 +8623,15 @@ function propsSetup(b) {
         b.append(M2('Breite (X)', 'stockW', null, { min: 1 }), M2('Tiefe (Y)', 'stockD', null, { min: 1 }), M2('Höhe (Z)', 'stockH', null, { min: 1 }), M2('Rohteilversatz oben', 'marginTop', 1, { min: 0 }),
           h('p', { class: 'hint' }, 'Mittig um das Teil; die Oberkante liegt den Versatz über dem Teil.'));
         break;
-      case 'margin':
-        b.append(M2('Seitlicher Rohteilversatz', 'marginSide', 2, { min: 0 }), M2('Rohteilversatz oben', 'marginTop', 1, { min: 0 }), M2('Rohteilversatz unten', 'marginBottom', 0, { min: 0 }), M2('Aufrunden auf nächste(n/s)', 'stockRound', 0, { min: 0 }));
+      case 'margin': {
+        const om = ['none', 'all'].includes(s.stockOffMode) ? s.stockOffMode : 'sides';
+        b.append(row('Rohteilversatz', sel([['none', 'Kein zusätzliches Rohteil'], ['sides', 'Seitlich und oben/unten'], ['all', 'An allen Seiten gleich']], om, v => ed(x => { x.stockOffMode = v; if (v === 'all') x.marginAll ??= x.marginSide ?? 1; }))));
+        if (om === 'sides') b.append(M2('Seitlicher Rohteilversatz', 'marginSide', 2, { min: 0 }), M2('Rohteilversatz oben', 'marginTop', 1, { min: 0 }), M2('Rohteilversatz unten', 'marginBottom', 0, { min: 0 }));
+        if (om === 'all') b.append(M2('Rohteilversatz', 'marginAll', 1, { min: 0 }));
+        b.append(M2('Aufrunden auf nächste(n/s)', 'stockRound', 0, { min: 0 }));
+        if (om === 'none') b.append(h('p', { class: 'hint' }, 'Das Rohteil ist genau so groß wie das Teil. Oben wird dann nichts plangefräst, außen bleibt für die Kontur kein Span.'));
         break;
+      }
       case 'cylFixed':
         b.append(M2('Durchmesser', 'stockDia', null, { min: 0.1 }), M2('Länge', 'stockLen', null, { min: 0.1 }), M2('Rohteilversatz Vorderseite', 'stockFront', null, { min: 0, allowEmpty: true, ph: 'mittig' }));
         break;
@@ -8402,7 +8648,12 @@ function propsSetup(b) {
       case 'boundingSolid': {
         const bodies = getModel().bodies;
         b.append(row('Volumenkörper', sel([['', '– wählen –'], ...bodies.map(x => [x.id, x.name])], s.stockBody || '', v => ed(x => (x.stockBody = v || undefined)))));
-        if (mode === 'boundingSolid') b.append(M2('Seitlicher Rohteilversatz', 'marginSide', 0, { min: 0 }), M2('Rohteilversatz oben', 'marginTop', 0, { min: 0 }), M2('Rohteilversatz unten', 'marginBottom', 0, { min: 0 }));
+        if (mode === 'boundingSolid') {
+          const om = ['none', 'all'].includes(s.stockOffMode) ? s.stockOffMode : 'sides';
+          b.append(row('Rohteilversatz', sel([['none', 'Kein zusätzliches Rohteil'], ['sides', 'Seitlich und oben/unten'], ['all', 'An allen Seiten gleich']], om, v => ed(x => { x.stockOffMode = v; if (v === 'all') x.marginAll ??= x.marginSide ?? 1; }))));
+          if (om === 'sides') b.append(M2('Seitlicher Rohteilversatz', 'marginSide', 0, { min: 0 }), M2('Rohteilversatz oben', 'marginTop', 0, { min: 0 }), M2('Rohteilversatz unten', 'marginBottom', 0, { min: 0 }));
+          if (om === 'all') b.append(M2('Rohteilversatz', 'marginAll', 1, { min: 0 }));
+        }
         b.append(h('p', { class: 'hint' }, mode === 'solid' ? 'Der gewählte Körper ist das Rohteil (z. B. ein Guss- oder Schmiederohling). Er wird selbst nicht bearbeitet.' : 'Das Rohteil ist der Quader um den gewählten Körper (plus Versatz).'));
         if (!s.stockBody) b.append(h('p', { class: 'warn' }, 'Noch kein Körper gewählt – bis dahin gilt die relative Quadergröße.'));
         break;
@@ -8849,47 +9100,72 @@ const SEL_IC = {
   recog: '<svg viewBox="0 0 16 16"><path d="M1.5 4h13v9h-13z" fill="none" stroke="#868e96"/><path d="M3.5 6h4v3h-4zM9 8h3.5v3H9z" fill="#b2f2bb" stroke="#2f9e44"/></svg>',
   sil: '<svg viewBox="0 0 16 16"><path d="M5 10l3-5 3 5z" fill="#cfd4da"/><path d="M2 13l4-9h4l4 9z" fill="none" stroke="#2f9e44" stroke-width="1.4"/></svg>',
 };
-function contourSelUI(put, op, ed, model, bnd = false) {
-  const plain = op.type !== 'contour';
+function contourSelUI(put, op, ed, model, bnd = false, fld = 'sels') {
+  const plain = op.type !== 'contour', stockList = fld !== 'sels';
   if (plain && selKindUI === 'open') selKindUI = 'chain';
-  const picking = state.pick?.mode === 'camfaces' && state.pick.id === op.id;
-  const pickKind = (k, i = null) => { selKindUI = k; if (state.pick?.mode === 'camfaces' && state.pick.id === op.id) toggleCamPick(op.id); toggleCamPick(op.id); state.pick.sel = i; };
-  put('geo', row('Auswahlart', sel([...Object.entries(SEL_KINDS).filter(([k]) => !plain || k !== 'open'), ...(bnd ? [] : [['sketch', 'Skizzenprofile']])], model ? selKindUI : 'sketch', v => {
+  const picking = state.pick?.mode === 'camfaces' && state.pick.id === op.id && (state.pick.fld || 'sels') === fld;
+  const pickKind = (k, i = null) => { selKindUI = k; if (state.pick?.mode === 'camfaces' && state.pick.id === op.id) state.pick = null; toggleCamPick(op.id, fld); state.pick.sel = i; };
+  const kinds = [...Object.entries(SEL_PICKS).filter(([k]) => (!plain || k !== 'open') && (!stockList || !['pockets', 'recog'].includes(k))), ...(bnd || stockList ? [] : [['sketch', 'Skizzenprofile']])];
+  const choose = v => {
     if (v === 'sketch') { if (picking) toggleCamPick(op.id); return ed(x => { x.geomSource = 'sketch'; }); }
     selKindUI = v;
     if (picking) toggleCamPick(op.id);
     if (v === 'recog' || v === 'sil') {
       // nothing has to be clicked: all closed pockets, or the outline of the setup's model (bodies can be clicked for it)
       const has = opSels(op).some(q => q.kind === v);
-      ed(x => { x.geomSource = 'model'; x.sels = opSels(x).map(q => ({ ...q })); delete x.faces; delete x.edges; if (!has) x.sels.push(v === 'recog' ? { kind: 'recog' } : { kind: 'sil', bodies: [], loops: 'outer', side: 'startOut' }); if (v === 'sil' && x.type === 'adaptive') x.stockContour = true; });
+      ed(x => { x.geomSource = 'model'; x.sels = opSels(x).map(q => ({ ...q })); delete x.faces; delete x.edges; if (!has) x.sels.push(v === 'recog' ? { kind: 'recog' } : { kind: 'sil', bodies: [], loops: 'outer', side: 'startOut' }); });
       if (v === 'recog') return;
     } else if (!model) ed(x => { x.geomSource = 'model'; });
-    toggleCamPick(op.id);
-  })));
-  if (!model) return;
-  const sels = opSels(op);
-  const upd = fn => ed(x => { x.sels = opSels(x).map(q => ({ ...q })); delete x.faces; delete x.edges; fn(x.sels); });
+    toggleCamPick(op.id, fld);
+  };
+  // the stock contours fill their own list: recognised pockets and the silhouette go there as entries too
+  const chooseIn = v => {
+    if (!stockList || v !== 'sil') return choose(v);
+    selKindUI = v;
+    ed(x => { x[fld] = (x[fld] || []).map(q => ({ ...q })); if (!x[fld].some(q => q.kind === 'sil')) x[fld].push({ kind: 'sil', bodies: [], loops: 'outer', side: 'startOut' }); });
+    if (state.pick?.mode === 'camfaces' && state.pick.id === op.id) state.pick = null;
+    toggleCamPick(op.id, fld);
+  };
+  if (!model) { put('geo', row('Auswahlart', sel(kinds, 'sketch', choose))); return; }
+  const sels = opSels(op, fld);
+  // (the open entry is remembered with its list: pocket selection or stock contours)
+  const openI = typeof selOpenUI === 'string' && selOpenUI.startsWith(fld + ':') ? +selOpenUI.slice(fld.length + 1) : null;
+  const upd = fn => ed(x => {
+    if (stockList) { x[fld] = (x[fld] || []).map(q => ({ ...q })); return fn(x[fld]); }
+    x.sels = opSels(x).map(q => ({ ...q })); delete x.faces; delete x.edges; fn(x.sels);
+  });
   const drop = () => { if (state.pick?.mode === 'camfaces') state.pick.sel = null; selOpenUI = null; };
   const count = q => (q.kind === 'faces' || q.kind === 'pockets' ? (q.faces || []).length : q.kind === 'sil' ? (q.bodies || []).length : q.kind === 'chain' && q.open ? (q.refs || []).length : 0);
   put('geo',
-    h('div', { class: 'gsel' }, h('span', null, bnd ? 'Begrenzungsauswahl' : plain ? 'Taschenauswahl' : 'Konturauswahl'),
-      h('button', { class: 'pickbtn' + (picking ? ' on' : ''), html: PICK_IC + ' Auswählen', onclick: () => { if (selKindUI === 'recog') selKindUI = 'chain'; toggleCamPick(op.id); } }),
+    h('div', { class: 'gsel' }, h('span', null, stockList ? 'Rohteilkonturen' : bnd ? 'Begrenzungsauswahl' : plain ? 'Taschenauswahl' : 'Konturauswahl'),
+      h('button', { class: 'pickbtn' + (picking ? ' on' : ''), html: PICK_IC + (sels.length ? ` ${sels.length} gewählt` : ' Auswählen'), onclick: () => { if (selKindUI === 'recog' || (stockList && selKindUI === 'pockets')) selKindUI = 'auto'; toggleCamPick(op.id, fld); } }),
       sels.length ? h('button', { class: 'gx', title: 'Auswahl leeren', onclick: () => { drop(); upd(S => { S.length = 0; }); } }, '✕') : null),
     h('div', { class: 'glist' }, ...(sels.length ? sels.map((q, i) => {
-      const k = selKind(q), n = count(q), swap = j => { drop(); upd(S => { [S[i], S[j]] = [S[j], S[i]]; }); };
-      return h('div', { class: 'gitem' + (selOpenUI === i ? ' on' : '') }, h('span', { class: 'gic', html: SEL_IC[k] }),
-        h('span', { style: 'cursor:pointer', title: 'Einstellungen dieser Auswahl', onclick: () => { selOpenUI = selOpenUI === i ? null : i; renderProps(); } }, h('span', null, SEL_KINDS[k]), ' ' + (i + 1) + (n ? ' (' + n + ')' : '')),
-        q.kind === 'chain' && !plain ? h('button', { class: 'gx', title: 'Richtung umkehren', onclick: () => upd(S => { if (S[i].open) S[i].rev = !S[i].rev; else S[i].side = S[i].side === 'in' ? 'out' : 'in'; }) }, '⇄') : null,
-        i > 0 ? h('button', { class: 'gx', title: 'Nach oben', onclick: () => swap(i - 1) }, '↑') : null,
-        i < sels.length - 1 ? h('button', { class: 'gx', title: 'Nach unten', onclick: () => swap(i + 1) }, '↓') : null,
-        h('button', { class: 'gx', title: 'Entfernen', onclick: () => { drop(); upd(S => { S.splice(i, 1); }); } }, '✕'));
-    }) : [h('div', { class: 'gempty' }, 'Nichts gewählt – Auswahlart wählen, dann im Modell anklicken.')])));
-  const q = sels[selOpenUI];
-  if (!sels.length || !plain) { /* nothing to explain */ }
+      const k = selKind(q), n = count(q);
+      return h('div', { class: 'gitem' + (openI === i ? ' on' : ''), style: 'cursor:pointer', title: 'Eintrag wählen – die Leiste darunter verschiebt, entfernt oder bearbeitet ihn', onclick: () => { selOpenUI = openI === i ? null : fld + ':' + i; renderProps(); } }, h('span', { class: 'gic', html: SEL_IC[k] }),
+        h('span', null, h('span', null, SEL_KINDS[k]), ' ' + (i + 1) + (n ? ' (' + n + ')' : '')),
+        q.kind === 'chain' && !plain ? h('button', { class: 'gx', title: 'Richtung umkehren', onclick: e => { e.stopPropagation(); upd(S => { if (S[i].open) S[i].rev = !S[i].rev; else S[i].side = S[i].side === 'in' ? 'out' : 'in'; }); } }, '⇄') : null);
+    }) : [h('div', { class: 'gempty' }, stockList ? 'Nichts gewählt – es gilt der Umriss des Rohteils.' : plain ? 'Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.' : 'Nichts gewählt – Auswahlart wählen, dann im Modell anklicken.')])),
+    // quick buttons for the usual kinds, the list of all kinds, and what happens to the chosen entry
+    (() => {
+      const quick = (stockList ? ['chain', 'faces', 'sil'] : plain ? ['pockets', 'chain', 'faces'] : ['chain', 'open', 'faces']);
+      const swap = j => { const i = openI; upd(S => { [S[i], S[j]] = [S[j], S[i]]; }); selOpenUI = fld + ':' + j; renderProps(); };
+      const gb = (html, title, on, fn, dis = false) => { const b = h('button', { class: 'gbtn' + (on ? ' on' : ''), title, html, onclick: fn }); b.disabled = dis; return b; };
+      return h('div', { class: 'gbar' },
+        ...quick.map(k => gb(SEL_IC[k], SEL_KINDS[k], picking && state.pick.sub === k, () => chooseIn(k))),
+        sel(kinds, picking || !sels.length ? selKindUI : selKindUI, chooseIn),
+        gb('↑', 'Nach oben', false, () => swap(openI - 1), openI == null || openI < 1),
+        gb('↓', 'Nach unten', false, () => swap(openI + 1), openI == null || openI >= sels.length - 1),
+        gb('✕', 'Entfernen', false, () => { const i = openI; drop(); upd(S => { S.splice(i, 1); }); }, openI == null),
+        gb('⚙', 'Bearbeiten: im Modell weiter für diesen Eintrag wählen', false, () => pickKind(selKind(sels[openI]), openI), openI == null || ['recog'].includes(sels[openI]?.kind)));
+    })());
+  const q = sels[openI];
+  if (stockList) { if (sels.length) put('geo', h('p', { class: 'hint' }, 'Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.')); }
+  else if (!sels.length || !plain) { /* nothing to explain */ }
   else if (bnd) put('geo', h('p', { class: 'hint' }, 'Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.'));
-  else put('geo', h('p', { class: 'hint' }, 'Die gewählten Umrisse sind die Taschen: geräumt wird innerhalb bis auf die tiefste gewählte Höhe; Schleifen in einem Umriss bleiben als Inseln stehen.'));
+  else put('geo', h('p', { class: 'hint' }, 'Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.'));
   if (q && plain) {
-    const i = selOpenUI, k = selKind(q), set = (key, v) => upd(S => { S[i][key] = v; });
+    const i = openI, k = selKind(q), set = (key, v) => upd(S => { S[i][key] = v; });
     const again = lbl => h('div', { class: 'btns' }, btn(lbl, () => pickKind(k, i)));
     put('geo', sec(SEL_KINDS[k]));
     if (q.kind === 'faces') put('geo', row('Gleiche Ebene', chk(!!q.same, v => set('same', v))), row('Schleifen', sel(SEL_LOOPS, q.loops || 'all', v => set('loops', v))), again('Flächen wählen'));
@@ -8897,7 +9173,7 @@ function contourSelUI(put, op, ed, model, bnd = false) {
     else if (q.kind === 'recog') put('geo', h('p', { class: 'hint' }, 'Alle geschlossenen Taschen der Körper dieses Setups: ebene Böden, die ringsum von Wänden umgeben sind. Durchbrüche ohne Boden und zur Seite offene Taschen werden nicht erkannt – diese als Kette wählen.'));
     else if (q.kind === 'sil') put('geo', row('Schleifen', sel(SEL_LOOPS, q.loops || 'outer', v => set('loops', v))), again('Körper wählen'));
   } else if (q) {
-    const i = selOpenUI, k = selKind(q), set = (key, v) => upd(S => { S[i][key] = v; });
+    const i = openI, k = selKind(q), set = (key, v) => upd(S => { S[i][key] = v; });
     const again = lbl => h('div', { class: 'btns' }, btn(lbl, () => pickKind(k, i)));
     put('geo', sec(SEL_KINDS[k]));
     if (q.kind === 'chain') {
@@ -9000,6 +9276,11 @@ function propsOp(b, op) {
       probe ? row('Antasten', sel(Object.entries(PROBE_MODES), op.probeMode || 'z', v => ed(x => { x.probeMode = v; x.faces = []; }))) : null,
       SEL_2D.includes(op.type) ? null : row('Auswahl aus', sel([['model', hole ? 'Bohrungen im Modell' : 'Flächen im Modell'], ['sketch', 'Skizze']], op.geomSource || 'sketch', v => ed(x => { x.geomSource = v; x.faces ||= []; }))));
     if (SEL_2D.includes(op.type)) contourSelUI(put, op, ed, faceMode);
+    if (op.type === 'adaptive' && faceMode) {
+      const on = op.stockOn ?? !!(op.stockSels || []).length;
+      put('geo', row('Rohteilkonturen', chk(on, v => { if (!v && state.pick?.mode === 'camfaces' && state.pick.fld === 'stockSels') state.pick = null; ed(x => (x.stockOn = v)); })));
+      if (on) contourSelUI(put, op, ed, true, false, 'stockSels');
+    }
     else if (faceMode) {
       const what = hole ? 'Bohrungsauswahl' : op.type === 'contour' ? 'Konturauswahl' : 'Flächenauswahl';
       const item = (i) => hole ? `Bohrung ${i + 1}` : op.type === 'contour' ? `Geschlossene Kette ${i + 1}` : `Fläche ${i + 1}`;
@@ -9169,9 +9450,18 @@ function propsOp(b, op) {
       millCycleRow('Planfräsen über das ganze Rohteil – Heidenhain: CYCL DEF 232 (mäanderförmig).');
       break;
     case 'probe':
-      put('passes', N('Messtiefe', 'probeDepth', { min: 0 }), N('Sicherheitsabstand', 'probeClear', { min: 0.5 }),
+      put('passes', row('Verwendung', sel([['wcs', 'Nullpunkt setzen'], ['check', 'Maß prüfen (Toleranz)']], op.probeUse === 'check' ? 'check' : 'wcs', v => ed(x => (x.probeUse = v)))),
+        N('Messtiefe', 'probeDepth', { min: 0 }), N('Sicherheitsabstand', 'probeClear', { min: 0.5 }),
+        ...(op.probeUse === 'check' ? [
+          row('Obere Toleranz', num(op.probeTolUp ?? 0.05, v => ed(x => (x.probeTolUp = v)), { unit: 'mm' })),
+          row('Untere Toleranz', num(op.probeTolLow ?? -0.05, v => ed(x => (x.probeTolLow = v)), { unit: 'mm' })),
+          row('Bei Toleranzfehler anhalten', chk(op.probeStop !== false, v => ed(x => (x.probeStop = v)))),
+          r?.probe?.check ? h('div', { class: 'stats' }, h('span', null, 'Zulässig'), h('b', null, (v => `${f2(v + r.probe.check.low)} … ${f2(v + r.probe.check.up)} mm`)(r.probe.dia || (r.probe.mode === 'z' ? r.probe.z : r.probe.w)))) : null,
+          h('p', { class: 'hint' }, 'Der Nullpunkt bleibt, wie er ist. Die Steuerung misst und vergleicht mit dem zulässigen Maß: Heidenhain mit den Messzyklen 421 bis 424 und 427 (Messprotokoll, auf Wunsch Programmhalt), Renishaw meldet einen Alarm außerhalb der Toleranz. Das Sollmaß kommt aus dem Modell; beim Rechteck gilt die Toleranz für beide Seiten.'),
+        ] : [
         row('Bezugspunkt-Nr. (Q305)', num(op.probePreset ?? (g.setup.wcsOffset || 1), v => ed(x => (x.probePreset = v)), { unit: null, min: 0, int: true })),
         row('Übernahme (Q303)', sel([['1', 'Preset-Tabelle'], ['0', 'Nullpunkt-Tabelle']], String(op.probeTransfer ?? 1), v => ed(x => (x.probeTransfer = +v)))),
+        ]),
         r?.probe ? h('div', { class: 'stats' }, h('span', null, 'Messpunkt'), h('b', null, `X ${f2(r.probe.x)}  Y ${f2(r.probe.y)}  Z ${f2(r.probe.z)}`),
           r.probe.dia ? h('span', null, 'Durchmesser') : null, r.probe.dia ? h('b', null, `Ø ${f2(r.probe.dia)} mm`) : null,
           r.probe.w ? h('span', null, 'Größe') : null, r.probe.w ? h('b', null, `${f2(r.probe.w)} × ${f2(r.probe.l)} mm`) : null) : null,
@@ -9318,8 +9608,9 @@ function propsOp(b, op) {
     case 'adaptive':
       put('passes', dirRow(), stepoverPct('Optimale Belastung', '10'),
         h('p', { class: 'hint' }, 'Konstante seitliche Umschlingung statt Vollschnitt in Ecken. Typisch 8–15 % Ø seitlich bei 1–2 × Ø Zustellung in Z.'),
-        C('Rohteilkontur: Umriss des Rohteils', 'stockContour'),
-        op.stockContour ? h('p', { class: 'hint' }, 'Die gewählten Profile sind das Teil, das stehen bleibt. Geräumt wird alles zwischen ihnen und dem Umriss des Rohteils; das Werkzeug kommt von außen.') : null);
+        // (a selection in the model knows itself which outlines are bosses: the switch is for sketch profiles)
+        op.geomSource === 'model' ? null : C('Rohteilkontur: Umriss des Rohteils', 'stockContour'),
+        op.stockContour && op.geomSource !== 'model' ? h('p', { class: 'hint' }, 'Die gewählten Profile sind das Teil, das stehen bleibt. Geräumt wird alles zwischen ihnen und dem Umriss des Rohteils; das Werkzeug kommt von außen.') : null);
       put('passes', csec('Glättungsfilter', op.smoothing, v => ed(x => { x.smoothing = v; if (v && !(+x.smoothTol > 0)) x.smoothTol = 0.05; })));
       if (op.smoothing) put('passes', N('Glättungstoleranz', 'smoothTol', { min: 0.001 }));
       depthSec();
@@ -9403,6 +9694,8 @@ function propsOp(b, op) {
       break;
     case 'tfinish':
       put('passes', N('Ende Z', 'zEnd', { allowEmpty: true, ph: 'Teilunterkante' }), N('Aufmaß', 'stockToLeave'),
+        op.ctrlCycle ? null : row('Federschnitte', num(op.springPasses ?? 0, v => ed(x => (x.springPasses = v)), { unit: null, min: 0, max: 10, int: true })),
+        !op.ctrlCycle && +op.springPasses > 0 ? h('p', { class: 'hint' }, 'Dieselbe Kontur noch einmal ohne Zustellung: nimmt ab, was ein dünnes oder langes Teil beim ersten Schnitt weggedrückt hat.') : null,
         C('Als Steuerungszyklus ausgeben', 'ctrlCycle'),
         op.ctrlCycle ? h('p', { class: 'hint' }, 'Schlichtet entlang der Kontur des Schruppzyklus davor – Okuma: G87 (LAP), Fanuc: G70 P…Q…. Voraussetzung: Längsschruppen davor als Steuerungszyklus, gleiche Schneide (Schneidenradius) und gleiches Ende Z; sonst wird die Bahn ausgegeben. Vorschub: F im ersten Konturblock.') : null);
       break;
@@ -9697,7 +9990,15 @@ function propsOp(b, op) {
       put('passes', row('Art', sel(Object.entries(PATTERN_KINDS).filter(([k]) => k !== 'none'), pk, v => ed(x => (x.patKind = v)))));
       if (pk === 'linear') put('passes',
         PN('Anzahl Richtung 1', 'patN1', 2, { min: 1 }), PN('Abstand X', 'patDx1', 0, { unit: 'mm' }), PN('Abstand Y', 'patDy1', 0, { unit: 'mm' }),
-        PN('Anzahl Richtung 2', 'patN2', 1, { min: 1 }), PN('Abstand X (Richtung 2)', 'patDx2', 0, { unit: 'mm' }), PN('Abstand Y (Richtung 2)', 'patDy2', 0, { unit: 'mm' }));
+        PN('Anzahl Richtung 2', 'patN2', 1, { min: 1 }), PN('Abstand X (Richtung 2)', 'patDx2', 0, { unit: 'mm' }), PN('Abstand Y (Richtung 2)', 'patDy2', 0, { unit: 'mm' }),
+        row('Abstand gilt als', sel([['step', 'Abstand von Kopie zu Kopie'], ['extent', 'Gesamtstrecke (erste bis letzte Kopie)']], op.patSpacing || 'step', v => ed(x => (x.patSpacing = v)))),
+        C('Beidseitig (Richtung 1)', 'patBoth1', false), (+op.patN2 || 1) > 1 ? C('Beidseitig (Richtung 2)', 'patBoth2', false) : null);
+      if (pk === 'points') {
+        const ta = h('textarea', { class: 'manual-text no-i18n', rows: 4, spellcheck: false, placeholder: '40 0\n40 30' });
+        ta.value = op.patPts || '';
+        ta.addEventListener('change', () => ed(x => (x.patPts = ta.value)));
+        put('passes', h('div', { class: 'hint' }, 'Versatz X Y je Zeile (mm)'), ta, C('Original mitfräsen', 'patKeepFirst', true));
+      }
       if (pk === 'circular') put('passes',
         PN('Anzahl', 'patN1', 2, { min: 1 }), PN('Gesamtwinkel', 'patAngle', 360, { unit: '°' }),
         PN('Mitte X', 'patCx', 0, { unit: 'mm' }), PN('Mitte Y', 'patCy', 0, { unit: 'mm' }));
@@ -9706,6 +10007,15 @@ function propsOp(b, op) {
         (op.patAxis || 'x') === 'x' ? PN('Lage der Achse X', 'patCx', 0, { unit: 'mm' }) : PN('Lage der Achse Y', 'patCy', 0, { unit: 'mm' }),
         C('Original mitfräsen', 'patKeepFirst', true),
         h('p', { class: 'hint' }, 'Im Spiegelbild läuft das Werkzeug andersherum: aus Gleichlauf wird dort Gegenlauf. Die Radiuskorrektur der Steuerung wechselt die Seite mit.'));
+      {
+        // the same pattern for the other operations of the setup (one pattern over several operations)
+        const others = state.project.cam.ops.filter(o => o.setup === op.setup && o.id !== op.id && !['manual', 'probe'].includes(o.type) && !TURN_OPS[o.type]);
+        if (others.length) put('passes', h('div', { class: 'btns' }, btn('Muster auf alle Operationen des Setups übertragen', () => {
+          const src = JSON.parse(JSON.stringify(op)), ids = new Set(others.map(o => o.id));
+          commit(pp => { for (const o of pp.cam.ops) if (ids.has(o.id)) copyPattern(src, o); });
+          status(`Bahnmuster auf ${others.length} weitere Operation(en) übertragen – jede wiederholt jetzt ihre Bahn an denselben Stellen.`);
+        })));
+      }
       put('passes', h('p', { class: 'hint' }, `Die fertige Bahn wird an den weiteren Stellen wiederholt (Maße ab Werkstück-Nullpunkt). Das Modell und das Rohteil müssen dort Material haben – die Simulation zeigt es.${r?.pattern ? ` Hier: ${r.pattern.n}-mal.` : ''}`));
     }
   }
@@ -9867,16 +10177,21 @@ function propsManual(b, op, r, ed) {
     dwell: 'Die Maschine wartet die angegebene Zeit.',
     code: 'Die Zeilen werden unverändert ins Programm geschrieben und nicht geprüft. Sie müssen zur Steuerung passen; Simulation und Kollisionsprüfung kennen sie nicht.',
     message: 'Meldung auf dem Bildschirm der Steuerung: Fanuc und LinuxCNC als (MSG, …), Sinumerik als MSG("…"), sonst als Kommentar.',
+    alarm: 'Das Programm bleibt hier mit dem Text stehen: Fanuc als Alarm (#3000), sonst als Meldung mit Programmhalt (M0).',
+    callProg: 'Ruft ein Programm auf, das schon in der Steuerung liegt: Heidenhain CALL PGM, Sinumerik mit dem Namen, sonst M98 P mit der Programmnummer. Das Programm wird nicht geprüft und nicht simuliert.',
+    forceTool: 'Die nächste Operation ruft ihr Werkzeug neu auf, auch wenn es schon eingewechselt ist.',
   };
-  const area = h('textarea', { class: 'manual-text no-i18n', rows: k === 'code' ? 6 : 3, spellcheck: false, placeholder: k === 'code' ? 'M…' : '' });
+  const machineFn = MANUAL_MACHINE.includes(k);
+  if (machineFn) HINT[k] = 'Der Code für diese Funktion ist von Maschine zu Maschine verschieden (M-Befehl oder Zyklus aus dem Handbuch der Maschine). Er wird unverändert ausgegeben, davor steht die Funktion als Kommentar. Simulation und Kollisionsprüfung kennen ihn nicht.';
+  const area = h('textarea', { class: 'manual-text no-i18n', rows: k === 'code' ? 6 : 3, spellcheck: false, placeholder: k === 'code' || machineFn ? 'M…' : '' });
   area.value = op.manualText || '';
   area.addEventListener('change', () => ed(x => (x.manualText = area.value)));
   const kids = [
     sec('Manuelle NC'),
     row('Art', sel(Object.entries(MANUAL_KINDS), k, v => ed(x => (x.manualKind = v)))),
     k === 'dwell' ? row('Verweilzeit', num(op.manualSec ?? 1, v => ed(x => (x.manualSec = v)), { unit: 's', min: 0 })) : null,
-    k === 'dwell' || k === 'optstop' ? null : h('div', { class: 'hint' }, k === 'code' ? 'NC-Code' : k === 'stop' ? 'Hinweis für den Bediener (optional)' : 'Text'),
-    k === 'dwell' || k === 'optstop' ? null : area,
+    k === 'dwell' || k === 'optstop' || k === 'forceTool' ? null : h('div', { class: 'hint' }, k === 'code' || machineFn ? 'NC-Code' : k === 'stop' ? 'Hinweis für den Bediener (optional)' : k === 'callProg' ? 'Name oder Nummer des Programms' : 'Text'),
+    k === 'dwell' || k === 'optstop' || k === 'forceTool' ? null : area,
     h('p', { class: 'hint' }, HINT[k]),
     sec('Allgemein'),
     row('Name', txt(op.name, v => ed(x => (x.name = v)))),
@@ -12276,6 +12591,10 @@ function viewportClick(e) {
   if (state.pick?.mode === 'presspull') return pressPullPick(e, meshes, m);
   if (state.pick?.mode === 'cpoints') return pointPickClick(e);
   if (state.pick?.mode === 'axiscyl') return axisCylClick(e, meshes, m);
+  if (state.pick?.mode === 'cgeom') return geomPickClick(e, meshes, m);
+  if (state.pick?.mode === 'pmi') return pmiClick(e, meshes, m);
+  if (state.pick?.mode === 'rip') return ripClick(e, meshes, m);
+  if (state.pick?.mode === 'fem') return femClick(e, meshes, m);
   if (state.pick?.mode === 'joint') return jointPickClick(e, meshes, m);
   if (state.pick?.mode === 'jorigin') return jointOriginClick(e, meshes, m);
   if (SETUP_PICKS.includes(state.pick?.mode)) return setupPick(e, meshes, m);
@@ -12424,7 +12743,7 @@ function lastSolidSource() {
   return list[list.length - 1];
 }
 
-const planeDefaults = (ref, kind) => (kind === '3pt' ? { kind, pts: [] } : kind === 'tangent' ? { kind, pts: [], r: 0, base: ref, angle: 0 } : { kind, base: ref, ...(kind === 'offset' ? { offset: 20 } : kind === 'angle' ? { axis: 'x', angle: 45 } : { base2: 'XY', offset: undefined }) });
+const planeDefaults = (ref, kind) => (kind === '3pt' ? { kind, pts: [] } : kind === 'path' ? { kind, path: [], t: 0.5 } : kind === 'tangent' ? { kind, pts: [], r: 0, base: ref, angle: 0 } : { kind, base: ref, ...(kind === 'offset' ? { offset: 20 } : kind === 'angle' ? { axis: 'x', angle: 45 } : { base2: 'XY', offset: undefined }) });
 
 // which areas an extrusion / rotation starts with: the pre-selected ones; one area only → that one;
 // several → none yet, they are clicked (the command waits for them)
@@ -12591,7 +12910,9 @@ function createFeature(type, extra = {}) {
     const faceRef = r => 'face:' + JSON.stringify(preFacePlane(r));
     const onFace = preFl.length && ['offset', 'angle', 'mid'].includes(kind);
     const ref = onFace ? faceRef(preFl[0]) : state.sel?.kind === 'feature' && ['plane', 'sketch'].includes(feature(state.sel.id)?.type) ? state.sel.id : 'XY';
-    f = { ...planeDefaults(ref, kind), ...(onFace && kind === 'mid' && preFl.length > 1 ? { base2: faceRef(preFl[1]) } : {}), id, type, name: nextName(p.features, { offset: 'Versatzebene', angle: 'Winkelebene', mid: 'Mittelebene', '3pt': 'Ebene durch 3 Punkte', tangent: 'Tangentialebene' }[kind]) };
+    if (extra.pick === 'edges' && !hasBodies) return status('Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.');
+    if ((extra.pick === 'facept' || kind === 'path') && !hasBodies) return status(kind === 'path' ? 'Ebene entlang Pfad braucht einen Körper mit einer Kante.' : 'Ebene an Fläche braucht einen Körper.');
+    f = { ...planeDefaults(ref, kind), ...(onFace && kind === 'mid' && preFl.length > 1 ? { base2: faceRef(preFl[1]) } : {}), id, type, name: nextName(p.features, extra.pick === 'edges' ? 'Ebene durch 2 Kanten' : extra.pick === 'facept' ? 'Ebene an Fläche' : kind === 'path' ? 'Pfadebene' : { offset: 'Versatzebene', angle: 'Winkelebene', mid: 'Mittelebene', '3pt': 'Ebene durch 3 Punkte', tangent: 'Tangentialebene' }[kind]) };
     if (kind === 'tangent' && !hasBodies) return status('Tangentialebene braucht einen Körper mit Zylinderfläche.');
     // a second offset plane on the same reference would lie exactly on the first and look as if
     // nothing happened: step the default distance on until the plane is free
@@ -12608,9 +12929,13 @@ function createFeature(type, extra = {}) {
   } else if (type === 'axis') {
     const kind = extra.kind || '2pt';
     if (kind === 'cyl' && !hasBodies) return status('Achse durch Zylinder braucht einen Körper mit Zylinderfläche oder Bohrung.');
-    f = { ...base, kind, name: nextName(p.features, { cyl: 'Achse', '2pt': 'Achse', planes: 'Schnittachse' }[kind]), ...(kind === 'planes' ? { base: 'XY', base2: 'XZ' } : { pts: [] }) };
+    if ((kind === 'edge' || kind === 'normal') && !hasBodies) return status(kind === 'edge' ? 'Achse durch Kante braucht einen Körper mit einer geraden Kante.' : 'Achse lotrecht zur Fläche braucht einen Körper.');
+    f = { ...base, kind, name: nextName(p.features, { cyl: 'Achse', '2pt': 'Achse', planes: 'Schnittachse', edge: 'Kantenachse', normal: 'Flächenachse' }[kind]), ...(kind === 'planes' ? { base: 'XY', base2: 'XZ' } : { pts: [] }) };
   } else if (type === 'point') {
-    f = { ...base, x: 0, y: 0, z: 0 };
+    const kind = extra.kind;
+    if (kind && kind !== 'planes3' && !hasBodies) return status('Dieser Punkt braucht einen Körper mit Kanten.');
+    f = { ...base, x: 0, y: 0, z: 0, ...(kind ? { kind, name: nextName(p.features, { edges2: 'Kantenschnittpunkt', planes3: 'Ebenenschnittpunkt', center: 'Kreismitte', edgeplane: 'Durchstoßpunkt', path: 'Pfadpunkt' }[kind]) } : {}),
+      ...(kind === 'planes3' ? { base: 'XY', base2: 'XZ', base3: 'YZ' } : kind === 'edgeplane' ? { base: 'XY', pts: [] } : kind === 'path' ? { path: [], t: 0.5 } : {}) };
   } else if (type === 'emboss') {
     if (!hasBodies) return status('Prägen braucht einen Körper.');
     const preR = state.preRegions;
@@ -12655,6 +12980,12 @@ function createFeature(type, extra = {}) {
   else if (type === 'delface' || type === 'movefaces' || type === 'replaceface' || type === 'offsetface' || type === 'align' || type === 'shell' || type === 'draft' || type === 'thread' || type === 'thicken' || type === 'offsetsurf' || type === 'surftrim') togglePick('faces', id);
   else if (type === 'axis' && f.kind === 'cyl') { state.pick = { mode: 'axiscyl', id }; showBanner(['Zylinderfläche oder Bohrung anklicken.', h('button', { onclick: () => { state.pick = null; showBanner(null); renderAll(); } }, 'Abbrechen')]); renderAll(); }
   else if (type === 'axis' && f.kind === '2pt') startPointPick(id, 'pts', 2);
+  else if (type === 'axis' && (f.kind === 'edge' || f.kind === 'normal')) startGeomPick(id, f.kind);
+  else if (type === 'plane' && f.kind === '3pt' && extra.pick === 'edges') startGeomPick(id, 'planeedges');
+  else if (type === 'plane' && f.kind === '3pt' && extra.pick === 'facept') startGeomPick(id, 'facept');
+  else if (type === 'plane' && f.kind === 'path') startGeomPick(id, 'path');
+  else if (type === 'point' && f.kind === 'planes3') renderAll();
+  else if (type === 'point' && f.kind) startGeomPick(id, { edges2: 'pt2edges', center: 'ptcenter', edgeplane: 'ptedge', path: 'path' }[f.kind]);
   else if (type === 'plane' && f.kind === '3pt') startPointPick(id, 'pts', 3);
   else if (type === 'plane' && f.kind === 'tangent') { state.pick = { mode: 'axiscyl', id }; showBanner(['Zylinderfläche anklicken, an die die Ebene tangential anliegen soll.', h('button', { onclick: () => { state.pick = null; showBanner(null); renderAll(); } }, 'Abbrechen')]); renderAll(); }
   else if (type === 'point') startPointPick(id, 'xyz', 1);
@@ -13240,6 +13571,261 @@ function placedBodies(values = motionValues, only = null) {
 }
 
 let interferenceRun = null;
+// ----- notes on the model: sizes of a bore or boss, free text – kept in the design and shown in the 3D view -----
+function startPmi(sub) {
+  if (state.sketchId) return;
+  if (state.pick?.mode === 'pmi' && state.pick.sub === sub) { state.pick = null; showBanner(null); return renderAll(); }
+  if (!getModel().bodies.length) return status('Anmerkungen brauchen einen Körper.');
+  state.pick = { mode: 'pmi', sub };
+  showBanner([sub === 'hole' ? 'Bohrung oder Zapfen anklicken – Durchmesser und Länge werden als Anmerkung gesetzt.' : 'Stelle am Modell anklicken, an der die Anmerkung stehen soll.',
+    h('button', { onclick: () => { state.pick = null; showBanner(null); renderAll(); } }, 'Fertig')]);
+  renderAll();
+}
+async function pmiClick(e, meshes, m) {
+  const hit = vp.raycast(e, meshes)[0];
+  if (!hit) return status('Eine Fläche des Körpers anklicken.');
+  const at = hit.point.toArray().map(v => +v.toFixed(4));
+  let rows;
+  if (state.pick.sub === 'hole') {
+    const ci = cylinderInfo(m.bodies, at);
+    if (!ci) return status('Das ist keine Zylinderfläche – eine Bohrung oder einen Zapfen anklicken.');
+    rows = [['Ø', `${f2(ci.r * 2)} mm`], ['Länge', `${f2(Math.abs(ci.t1 - ci.t0))} mm`]];
+  } else {
+    const v = await askValue('Anmerkung', '');
+    if (v == null || !String(v).trim()) return;
+    rows = [['Anmerkung', String(v).trim()]];
+  }
+  commit(p => { (p.pmi ||= []).push({ id: uid('pm'), at, rows }); });
+  status(`Anmerkung gesetzt (${state.project.pmi.length} am Modell) – sie wird mit dem Design gespeichert.`);
+  rebuildScene();
+}
+function clearPmi() {
+  const n = state.project.pmi?.length || 0;
+  if (!n) return status('Am Modell sind keine Anmerkungen.');
+  commit(p => { p.pmi = []; });
+  status(`${n} Anmerkung(en) gelöscht – Rückgängig holt sie zurück.`);
+  rebuildScene();
+}
+function drawPmi() {
+  if (state.workspace !== 'design' || state.sketchId) return;
+  (state.project.pmi || []).forEach((n, i) => { if (Array.isArray(n.at) && Array.isArray(n.rows)) vp.paths.add(msCallout(n.at, n.rows.map(([a, b]) => [tr(a), b]), i, 'ms-pmi no-i18n')); });
+}
+// Vereinfachen: every bore up to a diameter is closed – the walls of the bores go into one "Fläche löschen" per body
+async function removeSmallHoles() {
+  if (state.sketchId) return;
+  if (modelBusy()) return status('Einen Moment – das Modell wird noch berechnet.');
+  const m = getModel();
+  if (!m.bodies.length) return status('Kein Körper vorhanden.');
+  const v = await formDialog('Bohrungen entfernen', [
+    { key: 'd', label: 'Bohrungen bis Durchmesser', value: state.holeRemoveLast ?? 10, unit: 'mm' },
+    { key: 'hint', hint: 'Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.' }], 'Entfernen');
+  if (!v) return;
+  const d = Math.max(0, +v.d || 0);
+  state.holeRemoveLast = d;
+  let list = [];
+  try { list = cylinderFaces(m.bodies); } catch { list = []; }
+  const only = selBodyId(), per = new Map(), walls = new Map(), r5 = p => p.map(x => +x.toFixed(5));
+  for (const q of list) {
+    if (q.outside || q.r * 2 > d + 1e-9 || (q.span != null && q.span < 3)) continue;
+    const b = m.bodies[q.bi];
+    if (!b || (only && b.id !== only)) continue;
+    if (!per.has(b.id)) { per.set(b.id, []); walls.set(b.id, []); }
+    per.get(b.id).push(r5(q.pt));
+    walls.get(b.id).push(q);
+  }
+  // the floors go too: the flat or conical end of a blind bore (its centre) and the step of a counterbore
+  // (the ring between two bores on one axis); a point that lies on no face is simply not used
+  for (const [id, W] of walls) {
+    const pts = per.get(id), at = (q, t, k = 0, u = [0, 0, 0]) => q.loc.map((c, i) => c + q.dir[i] * t + u[i] * k);
+    for (const a of W) {
+      const h0 = Math.abs(a.dir[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0], dn = h0[0] * a.dir[0] + h0[1] * a.dir[1] + h0[2] * a.dir[2];
+      const u0 = h0.map((c, i) => c - dn * a.dir[i]), ul = Math.hypot(...u0), u = u0.map(c => c / ul);
+      for (const t of [a.t0, a.t1]) {
+        pts.push(r5(at(a, t)));
+        for (const b of W) {
+          if (b === a || !(b.r > a.r + 1e-6)) continue;
+          const e = at(a, t), w = e.map((c, i) => c - b.loc[i]), tb = w[0] * b.dir[0] + w[1] * b.dir[1] + w[2] * b.dir[2];
+          const off = Math.hypot(...w.map((c, i) => c - tb * b.dir[i])), par = Math.abs(a.dir[0] * b.dir[0] + a.dir[1] * b.dir[1] + a.dir[2] * b.dir[2]);
+          if (off < 1e-4 && par > 1 - 1e-9 && tb > b.t0 - 1e-3 && tb < b.t1 + 1e-3) pts.push(r5(at(a, t, (a.r + b.r) / 2, u)));
+        }
+      }
+    }
+  }
+  if (!per.size) return status(`Keine Bohrung bis Ø ${f2(d)} mm gefunden.`);
+  requestFullKernel();
+  let n = 0;
+  for (const [body, faces] of per) { n += walls.get(body).length; insertFeature({ id: uid('de'), type: 'delface', name: nextName(state.project.features, 'Bohrungen entfernt'), faces, body }); }
+  state.sel = null;
+  status(`${n} Bohrungswand/-wände bis Ø ${f2(d)} mm entfernt (${per.size} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.`);
+  renderAll();
+}
+// Vereinfachen: a body becomes the box of its outer sizes (a new box, then the body is removed – both steps stay in the timeline)
+function replaceByBox() {
+  if (state.sketchId) return;
+  if (modelBusy()) return status('Einen Moment – das Modell wird noch berechnet.');
+  const m = getModel(), b = m.bodies.find(x => x.id === selBodyId()) || (m.bodies.length === 1 ? m.bodies[0] : null);
+  if (!b) return status(m.bodies.length ? 'Durch Quader ersetzen: zuerst den Körper anklicken.' : 'Kein Körper vorhanden.');
+  const pos = b.edges?.attributes?.position;
+  if (!pos?.count) return status('Die Außenmaße dieses Körpers lassen sich nicht bestimmen.');
+  const bb = new THREE.Box3().setFromBufferAttribute(pos), sz = bb.getSize(new THREE.Vector3()), r4 = v => +v.toFixed(4), p = state.project, name = bodyName(b);
+  if (Math.min(sz.x, sz.y, sz.z) < 1e-6) return status('Der Körper ist flach – ein Quader braucht drei Maße.');
+  insertFeature({ id: uid('bo'), type: 'box', name: nextName(p.features, 'Ersatzquader'), x: r4(bb.min.x), y: r4(bb.min.y), z: r4(bb.min.z), w: r4(sz.x), d: r4(sz.y), h: r4(sz.z), op: 'new' });
+  insertFeature({ id: uid('re'), type: 'removebody', name: nextName(state.project.features, FEATURE_TYPES.removebody), body: b.id });
+  state.sel = null;
+  status(`${name} durch einen Quader ${f2(sz.x)} × ${f2(sz.y)} × ${f2(sz.z)} mm ersetzt – der ursprüngliche Körper bleibt in der Zeitachse und lässt sich dort wieder holen.`);
+  renderAll();
+}
+// Festigkeit prüfen / Formoptimierung: one face is held, one carries the force; the body is filled with cubes
+// (js/fem.js). A rough estimate – stated as such everywhere.
+const femCancel = () => h('button', { onclick: () => { state.pick = null; state.fem = null; showBanner(null); renderAll(); } }, 'Abbrechen');
+function startFem(kind) {
+  if (state.sketchId) return;
+  if (state.fem || state.pick?.mode === 'fem') { state.fem = null; state.pick = null; showBanner(null); return renderAll(); }
+  if (modelBusy()) return status('Einen Moment – das Modell wird noch berechnet.');
+  if (!getModel().bodies.some(b => b.geometry && b.faceOf)) return status('Kein Körper vorhanden.');
+  state.pick = { mode: 'fem', kind, fixed: null };
+  showBanner([kind === 'shape' ? 'Formoptimierung: zuerst die Fläche anklicken, an der das Teil festgehalten wird.' : 'Festigkeit prüfen: zuerst die Fläche anklicken, an der das Teil festgehalten wird.', femCancel()]);
+  renderAll();
+}
+// triangles of a body (or of one of its faces) as flat positions, in model coordinates
+function femTris(body, face = null) {
+  const P = body.geometry.attributes.position, I = body.geometry.index, n = (I ? I.count : P.count) / 3, out = [];
+  for (let t = 0; t < n; t++) {
+    if (face != null && body.faceOf[t] !== face) continue;
+    for (let c = 0; c < 3; c++) { const q = I ? I.getX(3 * t + c) : 3 * t + c; out.push(P.getX(q), P.getY(q), P.getZ(q)); }
+  }
+  return out;
+}
+function femClick(e, meshes, m) {
+  const pk = state.pick, hit = vp.raycast(e, meshes)[0], body = hit ? m.bodies[hit.object.userData.body] : null;
+  if (!body?.faceOf || hit.faceIndex == null) return status('Eine Fläche des Körpers anklicken.');
+  const face = body.faceOf[hit.faceIndex], P = body.geometry.attributes.position, I = body.geometry.index, at = c => { const q = I ? I.getX(3 * hit.faceIndex + c) : 3 * hit.faceIndex + c; return new THREE.Vector3(P.getX(q), P.getY(q), P.getZ(q)); };
+  const A = at(0), n = at(1).sub(A).cross(at(2).sub(A)).normalize();
+  if (!pk.fixed) {
+    pk.fixed = { bodyId: body.id, face };
+    showBanner(['Jetzt die Fläche anklicken, auf die die Kraft wirkt.', femCancel()]);
+    return;
+  }
+  if (pk.fixed.bodyId !== body.id) return status('Beide Flächen müssen am selben Körper liegen.');
+  if (pk.fixed.face === face) return status('Die belastete Fläche muss eine andere sein als die festgehaltene.');
+  const job = { kind: pk.kind, body, fixedFace: pk.fixed.face, loadFace: face, normal: [n.x, n.y, n.z] };
+  state.pick = null; showBanner(null); renderAll();
+  femRun(job);
+}
+const FEM_DIRS = { in: 'auf die Fläche drücken', out: 'an der Fläche ziehen', xp: '+X', xm: '−X', yp: '+Y', ym: '−Y', zp: '+Z', zm: '−Z' };
+async function femRun(job) {
+  const shape = job.kind === 'shape', last = state.femLast || {};
+  const v = await formDialog(shape ? 'Formoptimierung' : 'Festigkeit prüfen', [
+    { key: 'mat', label: 'Werkstoff', options: Object.keys(FEM_MATERIALS).map(k => [k, `${MATERIALS[k].label} – E ${FEM_MATERIALS[k].E} MPa`]), value: last.mat || 'alu' },
+    { key: 'force', label: 'Kraft', value: last.force ?? 1000, unit: 'N' },
+    { key: 'dir', label: 'Richtung der Kraft', options: Object.entries(FEM_DIRS), value: last.dir || 'in' },
+    ...(shape ? [{ key: 'share', label: 'Material, das bleiben darf', value: last.share ?? 40, unit: '%' }] : []),
+    { key: 'n', label: 'Würfel entlang der längsten Seite', value: last.n ?? (shape ? 24 : 30) },
+    { key: 'hint', hint: shape
+      ? 'Der Körper wird mit Würfeln gefüllt; gesucht ist die steifste Form aus dem erlaubten Anteil des Materials. Das Ergebnis ist ein Vorschlag in Würfeln, keine fertige Konstruktion – die Form danach nachbauen und prüfen.'
+      : 'Der Körper wird mit Würfeln gefüllt und linear-elastisch gerechnet. Das ist eine grobe Abschätzung und kein Festigkeitsnachweis: Rundungen und dünne Wände werden nur so fein erfasst, wie die Würfel sind, und an der Einspannung und am Kraftangriff sind die Spannungen überzeichnet.' }], 'Rechnen');
+  if (!v) return;
+  const mat = FEM_MATERIALS[v.mat] || FEM_MATERIALS.alu, F = Math.abs(+v.force) || 1000, n = Math.max(4, Math.min(shape ? 40 : 60, Math.round(+v.n) || 24)), share = Math.max(5, Math.min(95, +v.share || 40));
+  state.femLast = { mat: v.mat, force: F, dir: v.dir, n, share };
+  const N = job.normal, dir = { in: [-N[0], -N[1], -N[2]], out: N, xp: [1, 0, 0], xm: [-1, 0, 0], yp: [0, 1, 0], ym: [0, -1, 0], zp: [0, 0, 1], zm: [0, 0, -1] }[v.dir] || [-N[0], -N[1], -N[2]];
+  status('Rechne … (das Fenster reagiert solange nicht)');
+  await new Promise(r => setTimeout(r, 40));
+  const t0 = performance.now(), a = femAnalyse({ tri: femTris(job.body), fixedTri: femTris(job.body, job.fixedFace), loadTri: femTris(job.body, job.loadFace), force: dir.map(c => c * F), n });
+  if (a.error === 'empty') return status('Der Körper ließ sich nicht mit Würfeln füllen (kein geschlossener Körper?).');
+  if (a.error === 'fixed') return status('An der festgehaltenen Fläche liegt kein Würfel – mehr Würfel wählen.');
+  if (a.error === 'load') return status('An der belasteten Fläche liegt kein Würfel, der nicht schon festgehalten ist – mehr Würfel oder eine andere Fläche wählen.');
+  const g = a.g, cubes = g.solid.reduce((x, y) => x + y, 0);
+  if (cubes > (shape ? 20000 : 60000)) return status(`Zu viele Würfel (${cubes.toLocaleString('de-DE')}) – weniger Würfel entlang der längsten Seite wählen.`);
+  const base = { kind: job.kind, bodyId: job.body.id, name: bodyName(job.body), g, cubes, mat: v.mat, force: F };
+  if (shape) {
+    const keep = new Uint8Array(g.nx * g.ny * g.nz);
+    for (let k = 0; k < g.nz; k++) for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
+      let hit = false;
+      for (let c = 0; c < 8 && !hit; c++) { const q = 3 * femNode(g, i + (c & 1), j + ((c >> 1) & 1), k + (c >> 2)); hit = !!(a.fixed[q] || a.load[q] || a.load[q + 1] || a.load[q + 2]); }
+      if (hit) keep[i + g.nx * (j + g.ny * k)] = 1;
+    }
+    const r = femOptimise(g, { E: mat.E, nu: mat.nu, fixed: a.fixed, load: a.load, volfrac: share / 100, iters: 30, keep });
+    const left = r.stay.reduce((x, y) => x + y, 0);
+    state.fem = { ...base, stay: r.stay, share: (100 * left) / cubes, steps: r.history.length, gain: r.history[0] / r.history[r.history.length - 1] };
+  } else {
+    const sol = femSolve(g, { E: mat.E, nu: mat.nu, fixed: a.fixed, load: a.load, tol: 1e-5, maxIter: 6000 }), vm = femStress(g, sol, mat), elemVal = new Float32Array(g.nx * g.ny * g.nz);
+    let max = 0, umax = 0;
+    for (let e = 0; e < vm.length; e++) { elemVal[sol.els.id[e]] = vm[e]; if (vm[e] > max) max = vm[e]; }
+    for (let i = 0; i < sol.u.length; i += 3) umax = Math.max(umax, Math.hypot(sol.u[i], sol.u[i + 1], sol.u[i + 2]));
+    // typical value away from the peaks: 95 % of the cubes lie below it
+    const sorted = Float64Array.from(vm).sort(), p95 = sorted[Math.min(sorted.length - 1, Math.floor(0.95 * sorted.length))];
+    state.fem = { ...base, elemVal, u: sol.u, max, p95, umax, yield: mat.yield, deform: true, exact: sol.res <= 2e-5, size: Math.max(g.nx, g.ny, g.nz) * g.h };
+  }
+  state.fem.ms = performance.now() - t0;
+  femBanner();
+  renderAll();
+}
+function femBanner() {
+  const r = state.fem;
+  if (!r) return;
+  const close = h('button', { onclick: () => { state.fem = null; showBanner(null); renderAll(); } }, 'Schließen');
+  if (r.kind === 'shape') {
+    showBanner([`Formoptimierung „${r.name}“: ${f2(r.share)} % des Materials bleiben (${r.cubes.toLocaleString('de-DE')} Würfel, ${r.steps} Schritte) – ${f2(r.gain)}-mal steifer als dieselbe Menge gleichmäßig verteilt. Ein Vorschlag, keine fertige Konstruktion.`,
+      h('button', { onclick: femToMesh }, 'Als Netz übernehmen'), close]);
+    return status('Formoptimierung fertig – grau ist das Material, das bleibt; der Körper selbst ist solange ausgeblendet.');
+  }
+  const sf = r.max > 0 ? r.yield / r.max : Infinity, c = h('input', { type: 'checkbox' });
+  c.checked = !!r.deform;
+  c.onchange = () => { r.deform = c.checked; renderAll(); };
+  showBanner([`Festigkeit „${r.name}“ (${MATERIALS[r.mat].label}, ${f2(r.force)} N): größte Spannung ${f2(r.max)} MPa, 95 % der Würfel unter ${f2(r.p95)} MPa, Streckgrenze etwa ${r.yield} MPa → Sicherheit ${sf > 99 ? '> 99' : f2(sf)}. Größte Verformung ${r.umax < 0.01 ? r.umax.toExponential(2) : f2(r.umax)} mm.`,
+    h('span', { style: 'color:#3b6fd6' }, '■ wenig'), h('span', { style: 'color:#3bb86b' }, '■'), h('span', { style: 'color:#f2c726' }, '■'), h('span', { style: 'color:#d64040' }, `■ ${f2(r.max)} MPa`),
+    h('label', null, c, ' Verformung überhöht zeigen'), close]);
+  status(`Grobe Abschätzung auf ${r.cubes.toLocaleString('de-DE')} Würfeln von ${f2(r.g.h)} mm – kein Festigkeitsnachweis; an der Einspannung und am Kraftangriff sind die Spannungen überzeichnet.${r.exact ? '' : ' Die Rechnung wurde vor der vollen Genauigkeit abgebrochen.'}`);
+}
+const matFem = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+function drawFem() {
+  const r = state.fem;
+  if (!r || state.workspace !== 'design' || state.sketchId) return;
+  const shape = r.kind === 'shape', sk = shape ? femSkin(r.g, { solid: r.stay }) : femSkin(r.g, { elemVal: r.elemVal, u: r.u, scale: r.deform && r.umax > 0 ? (0.06 * r.size) / r.umax : 0 });
+  const col = new Float32Array(sk.pos.length), ramp = [[0.23, 0.44, 0.84], [0.23, 0.72, 0.42], [0.95, 0.78, 0.15], [0.84, 0.25, 0.25]];
+  for (let i = 0; i < sk.val.length; i++) {
+    let c = [0.62, 0.66, 0.70];
+    if (!shape) { const t = Math.max(0, Math.min(0.9999, r.max > 0 ? sk.val[i] / r.max : 0)) * 3, k = Math.floor(t), w = t - k; c = ramp[k].map((x, d) => x + (ramp[k + 1][d] - x) * w); }
+    col[3 * i] = c[0]; col[3 * i + 1] = c[1]; col[3 * i + 2] = c[2];
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(sk.pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  geo.computeVertexNormals();
+  vp.paths.add(new THREE.Mesh(geo, matFem));
+}
+// the proposed shape as a mesh body (cubes), to build the real part around it
+async function femToMesh() {
+  const r = state.fem;
+  if (!r?.stay) return;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(femSkin(r.g, { solid: r.stay }).pos, 3));
+  const m = meshFromGeometry(geo), blob = await putBlob(encodeMesh(m)), id = uid('nm');
+  state.fem = null; showBanner(null);
+  commit(p => p.features.push({ id, type: 'meshimport', name: `${r.name} (Formvorschlag)`, file: `Formoptimierung „${r.name}“`, blob, unit: 'mm', yUp: false, center: false, floor: false, dx: 0, dy: 0, dz: 0 }));
+  select('feature', id);
+  status(`Formvorschlag als Netz übernommen – ${(m.idx.length / 3).toLocaleString('de-DE')} Dreiecke. Der Körper bleibt unverändert.`);
+}
+// bodies that are the same part: same volume and same box, however they are turned along the axes
+function findSimilarBodies() {
+  if (modelBusy()) return status('Einen Moment – das Modell wird noch berechnet.');
+  const bodies = getModel().bodies;
+  if (bodies.length < 2) return status('Gleiche Körper suchen braucht mindestens zwei Körper.');
+  const K = getKernelR(), items = bodies.map(b => {
+    let volume = 0, dims = null;
+    try { volume = b.shape ? +K.measureVolume(b.shape) : 0; } catch { volume = 0; }
+    const pos = b.edges?.attributes?.position;
+    if (pos?.count) { const bb = new THREE.Box3().setFromBufferAttribute(pos), sz = bb.getSize(new THREE.Vector3()); dims = [sz.x, sz.y, sz.z]; }
+    return { id: b.id, name: bodyName(b), volume, dims };
+  });
+  const groups = MS.similarGroups(items);
+  if (!groups.length) return status(`Keine gleichen Körper gefunden (${bodies.length} Körper verglichen: Volumen und Außenmaße).`);
+  const n = groups.reduce((a, g) => a + g.items.length, 0);
+  showBanner([`Gleiche Körper: ${groups.length} Gruppe(n), ${n} Körper.`,
+    ...groups.map(g => h('button', { class: 'no-i18n', title: `${f2(g.volume)} mm³ · ${g.dims.map(v => f2(v)).join(' × ')} mm`, onclick: () => { state.sel = { kind: 'body', id: g.items[0].id }; renderAll(); } }, `${g.items.length}× ${g.items.map(i => i.name).join(' = ')}`)),
+    h('button', { onclick: () => showBanner(null) }, 'Schließen')]);
+  status(`${groups.length} Gruppe(n) gleicher Körper gefunden – verglichen werden Volumen und Außenmaße; ein Klick auf eine Gruppe wählt ihren ersten Körper.`);
+}
 async function runInterference() {
   if (interferenceRun) { interferenceRun.stop = true; return; }
   if (modelBusy()) return status('Einen Moment – das Modell wird noch berechnet.');
@@ -13801,9 +14387,50 @@ async function xplDraw(full = true) {
       btn('Weiter auseinander', () => xplEdit(x => x.steps.forEach(s => { s.dist = Math.round(s.dist * 1.25 * 100) / 100; }))),
       btn('Näher', () => xplEdit(x => x.steps.forEach(s => { s.dist = Math.round(s.dist * 0.8 * 100) / 100; }))),
       h('span', { style: 'flex:1' }),
+      btn(xpl.rec ? 'Aufnahme beenden' : 'Video aufnehmen', () => xplVideo(), '', 'Einmal auseinander- und wieder zusammenfahren und als Video (WebM) speichern'),
       btn('Montageanleitung', () => assemblyInstructions(), 'primary', 'Eine Seite mit einem Bild je Montageschritt (Explosion rückwärts), druckbar und als PDF')),
     h('div', { style: 'display:flex;gap:8px;align-items:center' }, h('button', { class: 'xp-play', title: 'Zusammen- und auseinanderfahren', onclick: () => xplPlay() }, xpl.playing ? '❚❚' : '▶'), slider, h('span', { class: 'xp-u', style: 'min-width:60px;text-align:right' }, `${fmt(xpl.u)} / ${n}`)),
     h('p', { class: 'hint', style: 'margin:6px 0 0' }, 'Schieberegler links: zusammengebaut, rechts: ganz zerlegt. Rückwärts gelesen sind die Schritte die Montagereihenfolge. Die Konstruktion selbst wird nicht verschoben.'));
+}
+const VIDEO_MIME = ['video', 'webm'].join('/');
+// the exploded view as a film: still, apart, still, together – recorded from the 3D view and saved as WebM
+async function xplVideo() {
+  if (xpl.rec) { xpl.rec.stop(); return; }
+  const n = xplPlan().steps.length;
+  if (!n) return status('Zuerst Schritte anlegen (Automatisch oder + Schritt).');
+  const type = window.MediaRecorder && vp.canvas.captureStream ? ['vp9', 'vp8', ''].map(c => VIDEO_MIME + (c ? ['', 'codecs'].join(';') + '=' + c : '')).find(t => MediaRecorder.isTypeSupported(t)) : null;
+  if (!type) return status('Video aufnehmen wird auf diesem Gerät nicht unterstützt.');
+  const stream = vp.canvas.captureStream(30), rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 8e6 }), chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    xpl.rec = null;
+    stream.getTracks().forEach(t => t.stop());
+    const url = URL.createObjectURL(new Blob(chunks, { type: VIDEO_MIME }));
+    const a = h('a', { href: url, download: `${state.project.name || 'WerkFab'} – Explosion.webm` });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    status('Video gespeichert (WebM) – läuft in jedem Browser und lässt sich in Videoprogramme laden.');
+    xplDraw(true);
+  };
+  xpl.playing = false;
+  xpl.rec = rec;
+  await xplSet(0);
+  xplDraw(true);
+  rec.start();
+  status('Aufnahme läuft – die Ansicht während der Aufnahme nicht verdecken; Drehen und Zoomen wird mit aufgenommen.');
+  // times in seconds: still, apart, still, together, still
+  const T = [0.6, n * 0.8, 0.8, n * 0.8, 0.5], t0 = performance.now();
+  const tick = async now => {
+    if (xpl.rec !== rec || !xpl.el) { if (rec.state !== 'inactive') rec.stop(); return; }
+    let t = (now - t0) / 1000, u = 0, k = 0;
+    while (k < T.length && t > T[k]) t -= T[k++];
+    if (k >= T.length) { await xplSet(0); return rec.stop(); }
+    u = k === 0 ? 0 : k === 1 ? (t / T[1]) * n : k === 2 ? n : k === 3 ? n - (t / T[3]) * n : 0;
+    await xplSet(Math.max(0, Math.min(n, u)));
+    vp.render?.();
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
 function xplPlay() {
   const n = xplPlan().steps.length;
@@ -14694,6 +15321,65 @@ function filteredClick(e) {
   }
   // a click beside everything lets the chosen bodies go
   if (!hit && state.sel?.kind === 'body' && !(e.ctrlKey || e.metaKey || e.shiftKey)) { state.sel = null; state.selBodies = null; state.preFaces = null; status(''); renderAll(); }
+}
+// Auftrennung: a narrow slit between two points of a flat face, cut through the sheet (a sketch with the slit and
+// an extrusion that cuts – both stay editable in the timeline)
+async function sheetRip() {
+  if (state.sketchId) return;
+  if (state.pick?.mode === 'rip') { state.pick = null; showBanner(null); return renderAll(); }
+  const m = getModel(), b = m.bodies.find(x => x.id === selBodyId()) || m.bodies[m.bodies.length - 1];
+  if (!b) return status('Zuerst ein Blech erstellen.');
+  const t = sheetCornerEdges(b).t;
+  const v = await formDialog('Auftrennung', [
+    { key: 'gap', label: 'Spaltbreite', value: state.ripLast?.gap ?? 0.5, unit: 'mm' },
+    { key: 'depth', label: 'Tiefe (Blechdicke)', value: +f2(t || state.ripLast?.depth || 2), unit: 'mm' },
+    { key: 'hint', hint: 'Danach zwei Punkte auf derselben ebenen Fläche anklicken, zwischen denen das Blech aufgetrennt wird – Ecken und Kantenenden rasten ein. Der Schlitz ist eine Skizze mit einer Extrusion zum Ausschneiden und lässt sich in der Zeitachse ändern.' }], 'Punkte wählen');
+  if (!v) return;
+  const gap = Math.max(0.01, +v.gap || 0.5), depth = Math.max(0.01, +v.depth || 2);
+  state.ripLast = { gap, depth };
+  state.pick = { mode: 'rip', gap, depth, first: null };
+  showBanner(['Auftrennung: ersten Punkt auf einer ebenen Fläche des Blechs anklicken.', h('button', { onclick: () => { state.pick = null; showBanner(null); renderAll(); } }, 'Abbrechen')]);
+  renderAll();
+}
+function ripClick(e, meshes, m) {
+  const pk = state.pick, hit = vp.raycast(e, meshes)[0];
+  if (!hit) return status('Eine ebene Fläche des Blechs anklicken.');
+  const body = m.bodies[hit.object.userData.body], n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+  if (!body || !faceIsPlanar(body, body.faceOf[hit.faceIndex], n)) return status('Die Auftrennung braucht eine ebene Fläche.');
+  // corners and edge ends snap; the point is put onto the face plane
+  const sn = pickPoint3D(e), q = sn ? new THREE.Vector3(...sn) : hit.point.clone();
+  if (!pk.first) {
+    const p0 = q.clone().addScaledVector(n, -n.dot(q.clone().sub(hit.point)));
+    if (p0.distanceTo(q) > 0.05) p0.copy(hit.point);
+    pk.first = { p: p0, n, plane: planeFromFace(hit.point, n) };
+    showBanner(['Auftrennung: zweiten Punkt auf derselben Fläche anklicken.', h('button', { onclick: () => { state.pick = null; showBanner(null); renderAll(); } }, 'Abbrechen')]);
+    return;
+  }
+  const F = pk.first;
+  if (Math.abs(n.dot(F.n)) < 0.999 || Math.abs(F.n.dot(hit.point.clone().sub(F.p))) > 0.01) return status('Der zweite Punkt muss auf derselben ebenen Fläche liegen.');
+  let p1 = q.clone().addScaledVector(F.n, -F.n.dot(q.clone().sub(F.p)));
+  if (p1.distanceTo(q) > 0.05) p1 = hit.point.clone();
+  const B = basis({ plane: F.plane }), a = toLocal(B, F.p), b = toLocal(B, p1), dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+  if (L < 0.05) return status('Die beiden Punkte liegen aufeinander – einen anderen zweiten Punkt anklicken.');
+  const hx = (-dy / L) * pk.gap / 2, hy = (dx / L) * pk.gap / 2, r = x => +x.toFixed(4);
+  const pts = [[a[0] + hx, a[1] + hy], [b[0] + hx, b[1] + hy], [b[0] - hx, b[1] - hy], [a[0] - hx, a[1] - hy]].map(c => [r(c[0]), r(c[1])]);
+  state.pick = null; showBanner(null);
+  const sid = uid('sk'), xid = uid('ex');
+  insertFeature({ id: sid, type: 'sketch', name: nextName(state.project.features, 'Auftrennung'), plane: F.plane, entities: [{ id: uid('e'), type: 'poly', pts, closed: true }] });
+  insertFeature({ id: xid, type: 'extrude', name: nextName(state.project.features, 'Auftrennung'), sketch: sid, profiles: 'all', extent: 'one', distance: -r(pk.depth + 0.01), distance2: 5, op: 'cut' });
+  select('feature', xid);
+  status(`Aufgetrennt: Schlitz ${f2(pk.gap)} mm breit, ${f2(L)} mm lang, ${f2(pk.depth)} mm tief. Lage und Breite stehen in der Skizze, die Tiefe in der Extrusion.`);
+}
+function sheetCorners(type) {
+  if (state.sketchId) return;
+  const m = getModel(), b = m.bodies.find(x => x.id === selBodyId()) || m.bodies[m.bodies.length - 1];
+  if (!b) return status('Zuerst ein Blech erstellen.');
+  const r = sheetCornerEdges(b);
+  if (!r.edges.length) return status('Keine Blechecken gefunden – der Körper hat keine geraden Kanten in Dickenrichtung, an denen der Umriss abknickt.');
+  if (r.edges.length > 400) return status('Zu viele Ecken (mehr als 400) – die Kanten einzeln mit Verrundung oder Fase wählen.');
+  state.preEdges = r.edges.map(i => edgeMidpoint(b, i));
+  createFeature(type);
+  status(`${r.edges.length} Blechecken gewählt (Kanten in Dickenrichtung, ${f2(r.t)} mm) – Maß einstellen; einzelne Kanten per Klick ab- oder dazuwählen.`);
 }
 // an edge clicked without a command is remembered for Verrundung / Fase (Umschalt/Strg: more edges)
 function preEdgeClick(e) {
@@ -16161,6 +16847,7 @@ function mirrorEntity(sketchId, e, axis) {
 
 // ---------- setup sheet ----------
 // picture for the setup sheet: part, stock, datum and fixtures from the front right, without grid and toolpaths
+const chkHtmlWrap = (a, b) => a + b, f3 = v => String(+(+v).toFixed(4));
 function setupSheetShot() {
   const cam = vp.camera, keep = { pos: cam.position.clone(), up: cam.up.clone(), q: cam.quaternion.clone(), grid: vp.grid?.visible, paths: vp.paths.visible, sk: vp.sketches.visible };
   try {
@@ -16215,11 +16902,15 @@ function openSetupSheet() {
       const toolCell = op.type === 'manual' ? '–' : `T${t?.number ?? '?'} ${esc(tr(t?.name ?? ''))}`;
       return `<tr${mn?.kind === 'stop' ? ' class="stop"' : ''}><td>${esc(tr(op.name))}</td><td>${esc(op.type === 'manual' ? MANUAL_KINDS[mn?.kind || op.manualKind] || OP_TYPES.manual : OP_TYPES[op.type])}</td><td>${toolCell}</td><td>${op.enabled === false ? 'inaktiv' : r?.error ? '⚠ ' + esc(tr(r.error)) : op.type === 'manual' && !(r?.time > 0) ? '' : fmtTime(r?.time || 0)}</td><td>${minZ == null ? '' : f2(minZ)}</td><td${r?.reach?.touch ? ' class="bad"' : ''}>${r?.reach ? f2(r.reach.need) : ''}</td><td>${esc(notes.filter(Boolean).join(' · '))}</td></tr>`;
     }).join('');
-    return `<h2>${esc(st.name)} – ${esc(tr(ORIENTATIONS[st.orientation]))}</h2>
+    // inspection sheet: the sizes the probe checks, with room for the measured value
+    const chk = probeReport(g.ops.map(op => ({ name: tr(op.name), probe: g.results.get(op.id)?.probe })), originOf(st, s).z);
+    const chkHtml = !chk.length ? '' : `<h3>${esc(tr('Prüfbericht (Antasten)'))}</h3><table><tr><th>Operation</th><th>${esc(tr('Merkmal'))}</th><th>${esc(tr('Sollmaß'))}</th><th>${esc(tr('Toleranz'))}</th><th>${esc(tr('Kleinstmaß'))}</th><th>${esc(tr('Größtmaß'))}</th><th>${esc(tr('Istmaß'))}</th><th>${esc(tr('in Ordnung'))}</th></tr>${chk.map(c => `<tr><td>${esc(c.op)}</td><td>${esc(tr(c.what))}</td><td>${f3(c.nominal)}</td><td>${c.up >= 0 ? '+' : ''}${f3(c.up)} / ${c.low >= 0 ? '+' : ''}${f3(c.low)}</td><td>${f3(c.min)}</td><td>${f3(c.max)}</td><td style="min-width:70px"></td><td style="min-width:50px"></td></tr>`).join('')}</table>
+      <p class="meta">${esc(tr('Die Maschine misst diese Maße mit dem Taster und vergleicht sie mit Kleinst- und Größtmaß. Das Istmaß aus dem Messprotokoll der Steuerung hier eintragen.'))}</p>`;
+    return chkHtmlWrap(`<h2>${esc(st.name)} – ${esc(tr(ORIENTATIONS[st.orientation]))}</h2>
       <table class="kv"><tr><th>Rohteil</th><td>${f2(s.maxX - s.minX)} × ${f2(s.maxY - s.minY)} × ${f2(s.top - s.bottom)} mm</td></tr>
       <tr><th>Nullpunkt</th><td>${esc(ORIGINS[st.origin])}</td></tr>
       <tr><th>${esc(tr('Sicherheits-/Rückzugshöhe'))}</th><td>${esc(tr(`${st.safeZ} / ${st.retract} mm über Rohteil`))}</td></tr></table>
-      <table><tr><th>Operation</th><th>Strategie</th><th>Werkzeug</th><th>Zeit</th><th>${esc(tr('tiefstes Z'))}</th><th>${esc(tr('Ausspannlänge mind.'))}</th><th>Hinweis</th></tr>${rows}</table>`;
+      <table><tr><th>Operation</th><th>Strategie</th><th>Werkzeug</th><th>Zeit</th><th>${esc(tr('tiefstes Z'))}</th><th>${esc(tr('Ausspannlänge mind.'))}</th><th>Hinweis</th></tr>${rows}</table>`, chkHtml);
   }).join('');
   // the tools as a table for a spreadsheet (semicolons and decimal commas, as German Excel reads them)
   // languages with a decimal comma: semicolons and decimal commas; the others: commas and decimal points
@@ -19034,6 +19725,39 @@ function printBlock(mb) {
       btn('Auf Fläche legen', () => createMeshOp('layflat', mb.id)),
       btn('An Slicer senden', () => sendToSlicer([mb]), 'primary')));
 }
+// face groups of the meshes in colours (flat sides, walls, roundings): what belongs together without a kink
+const FG_COLOURS = ['#4e79a7', '#f28e2b', '#59a14f', '#e15759', '#76b7b2', '#edc948', '#b07aa1', '#ff9da7', '#9c755f', '#bab0ac', '#86bcb6', '#d37295'].map(c => new THREE.Color(c));
+const matFaceGroups = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+async function toggleFaceGroups() {
+  if (state.faceGroups) { state.faceGroups = null; status(''); return renderAll(); }
+  const ms = getMeshes().bodies.filter(x => !state.hiddenBodies.has(x.id));
+  if (!ms.length) return status('Kein Netz – zuerst einfügen oder einen Körper umwandeln.');
+  const v = await formDialog('Flächengruppen', [
+    { key: 'angle', label: 'Knickwinkel, ab dem eine neue Gruppe beginnt', value: state.faceGroupsLast ?? 30, unit: '°' },
+    { key: 'hint', hint: 'Dreiecke, die ohne schärferen Knick aneinanderliegen, bilden eine Gruppe: eine ebene Seite, eine Bohrungswand, eine Rundung. Kleiner Winkel = mehr und feinere Gruppen. Die Gruppen werden farbig gezeigt; ein zweiter Klick auf „Flächengruppen“ blendet sie aus.' }], 'Zeigen');
+  if (!v) return;
+  const ang = Math.max(1, Math.min(179, +v.angle || 30));
+  state.faceGroupsLast = ang;
+  state.faceGroups = ang;
+  const n = ms.reduce((s, x) => s + meshFaceGroups(x.mesh, ang).count, 0);
+  status(`${n} Flächengruppen bei ${f2(ang)}° Knickwinkel in ${ms.length} Netz(en) – farbig gezeigt.`);
+  renderAll();
+}
+function faceGroupsMesh(mb, ang) {
+  const I = mb.mesh.idx, P = mb.mesh.pos, fg = meshFaceGroups(mb.mesh, ang), pos = new Float32Array(I.length * 3), col = new Float32Array(I.length * 3);
+  for (let i = 0; i < I.length; i++) {
+    const c = FG_COLOURS[fg.group[(i / 3) | 0] % FG_COLOURS.length];
+    pos[3 * i] = P[3 * I[i]]; pos[3 * i + 1] = P[3 * I[i] + 1]; pos[3 * i + 2] = P[3 * I[i] + 2];
+    col[3 * i] = c.r; col[3 * i + 1] = c.g; col[3 * i + 2] = c.b;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  const o = new THREE.Mesh(g, matFaceGroups);
+  o.renderOrder = 7;
+  return o;
+}
 function toggleOverhang() {
   state.overhang = !state.overhang;
   if (state.overhang) {
@@ -19351,6 +20075,7 @@ function drawMeshes() {
       const w = new THREE.LineSegments(new THREE.WireframeGeometry(mb.geometry), matMeshWire);
       vp.meshes.add(w);
     }
+    if (state.faceGroups && state.workspace === 'design' && mb.mesh.idx.length < 3000000) { const fgm = faceGroupsMesh(mb, state.faceGroups); fgm.matrix.copy(mesh.matrix); fgm.matrixAutoUpdate = mesh.matrixAutoUpdate; fgm.position.copy(mesh.position); fgm.quaternion.copy(mesh.quaternion); fgm.scale.copy(mesh.scale); vp.meshes.add(fgm); }
     if (state.overhang && state.workspace === 'design') {
       const oh = meshOverhangs(mb.mesh, +getSettings().overhangAngle || 45);
       if (oh.tris.length) {

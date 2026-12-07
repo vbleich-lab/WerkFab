@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Kliknite u modelu: brid odabire svoj zatvoreni lanac, dno džepa odabire džep, svaka druga ravna ploha svoje obrise; ponovni klik uklanja.",
+ "Rohteilkonturen": "Konture pripremka",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Ništa nije odabrano – vrijedi obris pripremka.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Ništa nije odabrano – „Odaberi“, zatim kliknite bridove ili plohe u modelu.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Ovi obrisi za ovu operaciju vrijede kao rub pripremka: čepovi i vanjske konture čiste se odavde.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Džepovi (obrisi sa stijenkama uokolo) čiste se iznutra, petlje u njima ostaju kao otoci. Obrisi čepova ili cijelog dijela čiste se izvana, od ruba pripremka. Dubina: do dna džepa ili do podnožja čepa, kod više obrisa najniža od tih visina."
+}

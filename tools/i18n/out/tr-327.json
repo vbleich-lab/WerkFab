@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "İki çizgiye teğet daire",
+ "Kreis an drei Linien": "Üç çizgiye teğet daire",
+ "Mittelpunkt-Langloch": "Merkez noktalı oblong delik",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Merkez noktalı oblong delik: merkeze, bir uca, ardından genişliğe tıklayın.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Merkez noktalı oblong delik: merkez, bir uç, genişlik",
+ "Gesamtlänge-Langloch": "Toplam uzunluklu oblong delik",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Toplam uzunluklu oblong delik: iki dış uca, ardından genişliğe tıklayın.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Toplam uzunluklu oblong delik: iki dış uç, genişlik",
+ "Eine gerade Linie der Skizze anklicken.": "Eskizdeki düz bir çizgiye tıklayın.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Çizgi {0} / {1} seçildi – sonraki çizgiye tıklayın.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "İki çizgi de seçildi – şimdi dairenin olması gereken yere tıklayın (mesafe boyutu belirler).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Daire oluşturulamıyor: üç çizgi paralel veya tek bir noktada kesişiyor.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Daire oluşturulamıyor: paralel çizgilerde çizgilerin arasına tıklayın.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Oblong delik: toplam uzunluk genişlikten büyük olmalıdır."
+}

@@ -1030,3 +1030,48 @@ const near = (a, b, tol = 1e-3) => Math.abs(a - b) <= tol;
     ok('Überhänge: ein Würfel hat keine (Unterseite liegt auf der Platte)', oh.area < 1e-6 && near(oh.plate, 400, 0.01), `${oh.area} / Platte ${oh.plate}`);
   }
 }
+
+// Blechabrundung / Blechfase: the corner edges of a sheet
+{
+  const { sheetCornerEdges } = await import('../js/sheetmetal.js');
+  const line = (a, b) => ({ pointAt: t => ({ x: a[0] + t * (b[0] - a[0]), y: a[1] + t * (b[1] - a[1]), z: a[2] + t * (b[2] - a[2]) }) });
+  // quarter arc about (cx, cy) in the plane z, from angle a0 to a1
+  const arc = (cx, cy, r, a0, a1, z) => ({ pointAt: t => ({ x: cx + r * Math.cos(a0 + t * (a1 - a0)), y: cy + r * Math.sin(a0 + t * (a1 - a0)), z }) });
+  // flat sheet 100 × 60 × 2: twelve edges, four of them across the thickness
+  const C = [[0, 0], [100, 0], [100, 60], [0, 60]], E = [];
+  for (let i = 0; i < 4; i++) { const p = C[i], q = C[(i + 1) % 4]; E.push(line([...p, 0], [...q, 0]), line([...p, 2], [...q, 2]), line([...p, 0], [...p, 2])); }
+  const r = sheetCornerEdges({ shape: { edges: E } });
+  ok('Blechecken: flaches Blech – Dicke 2, vier Kanten', r.t === 2 && r.edges.length === 4 && r.edges.join() === '2,5,8,11', JSON.stringify(r));
+  // outline with one rounded corner: the two edges across the thickness at the ends of the arc are no corners
+  const E2 = [];
+  const add = (a, b) => E2.push(line([...a, 0], [...b, 0]), line([...a, 2], [...b, 2]));
+  add([0, 0], [90, 0]); add([100, 10], [100, 60]); add([100, 60], [0, 60]); add([0, 60], [0, 0]);
+  E2.push(arc(90, 10, 10, -Math.PI / 2, 0, 0), arc(90, 10, 10, -Math.PI / 2, 0, 2));
+  for (const p of [[0, 0], [90, 0], [100, 10], [100, 60], [0, 60]]) E2.push(line([...p, 0], [...p, 2]));
+  const r2 = sheetCornerEdges({ shape: { edges: E2 } });
+  ok('Blechecken: Übergänge in einen Radius zählen nicht', r2.edges.length === 3 && r2.edges.join() === '10,13,14', JSON.stringify(r2));
+  ok('Blechecken: Körper ohne Kanten', sheetCornerEdges({}).edges.length === 0);
+}
+
+// cutting mode: quality slows the cut, small contours slower still
+{
+  const { cutProgram } = await import('../js/sheetmetal.js');
+  const sq = [[10, 10], [60, 10], [60, 40], [10, 40]], hole = [[30, 20], [30, 30], [40, 30], [40, 20]];
+  const o = { mode: 'laser', kerf: 0.2, feed: 1000, lead: 3, pierce: 0, thickness: 2 };
+  const a = cutProgram([sq, hole], o), b = cutProgram([sq, hole], { ...o, quality: 'high' }), c = cutProgram([sq, hole], { ...o, quality: 'medium', smallLen: 60, smallPct: 50 });
+  const F = p => [...new Set(p.text.split('\n').map(l => / F([\d.]+)/.exec(l)?.[1]).filter(Boolean))].join(',');
+  ok('Schnittmodus: ohne Angabe voller Vorschub, nichts verlangsamt', F(a) === '1000' && a.slowed === 0, F(a));
+  ok('Schnittmodus: hohe Qualität = 60 % Vorschub, Zeit entsprechend länger', F(b) === '600' && Math.abs(b.minutes / a.minutes - 1 / 0.6) < 0.02, F(b) + ' ' + b.minutes / a.minutes);
+  ok('Schnittmodus: kleiner Ausschnitt mit halbem Vorschub (400), Umriss mit 800', F(c) === '400,800' && c.slowed === 1, F(c));
+  ok('Schnittmodus: beim Fräsen ohne Wirkung', F(cutProgram([sq], { mode: 'mill', kerf: 3, feed: 600, lead: 4, thickness: 2, step: 2, quality: 'high' })).includes('600'));
+}
+
+// face groups of a mesh
+{
+  // cube 0..1: 8 points, 12 triangles
+  const pos = new Float32Array([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1]);
+  const idx = new Uint32Array([0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]);
+  const g = M.faceGroups({ pos, idx }, 30);
+  ok('Flächengruppen: Würfel = 6 Gruppen zu je 2 Dreiecken', g.count === 6 && g.sizes.every(n => n === 2) && g.group[0] === g.group[1] && g.group[1] !== g.group[2], JSON.stringify(g.sizes));
+  ok('Flächengruppen: über 90° Knickwinkel wird alles eine Gruppe', M.faceGroups({ pos, idx }, 100).count === 1);
+}

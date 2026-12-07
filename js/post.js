@@ -10,7 +10,7 @@
 //   lines starting with "#"   become comments in the post's comment format
 //   lines starting with spaces are continuation lines (never numbered)
 //   a line that is empty after substitution is dropped (literal empty lines are kept)
-import { originOf, originLabel, orientationLabel, OP_TYPES, setupMatrix } from './cam.js';
+import { originOf, originLabel, orientationLabel, OP_TYPES, setupMatrix, MANUAL_KINDS, MANUAL_MACHINE } from './cam.js';
 
 export const VARIABLES = {
   'Programm': { project: 'Projektname', setup: 'Setup-Name', orientation: 'Ausrichtung des Setups', pgm: 'Programmname (Großbuchstaben, ohne Sonderzeichen)', prognum: 'Programmnummer', wcs: 'WKS-Versatz (G54 … G59)', wcsh: 'WKS-Nummer (Okuma G15 H…)', comment: 'Programmkommentar aus dem Setup', date: 'Datum/Uhrzeit', origin: 'Nullpunkt', machine: 'Maschine' },
@@ -50,6 +50,7 @@ export const SECTIONS = [
   ['cylOn', 'Drehen: Zylinder-Interpolation ein ({cylr} = Radius; leer = Z/C ohne)'], ['cylOff', 'Drehen: Zylinder-Interpolation aus'],
   ['yOn', 'Drehen: Y-Achse ein (Ebene X/Y; hier auch die C-Klemmung der Maschine eintragen)'], ['yOff', 'Drehen: Y-Achse aus'],
   ['probeZ', 'Antasten: Z-Fläche'], ['probeBore', 'Antasten: Bohrung'], ['probeBoss', 'Antasten: Zapfen'], ['probeRectOut', 'Antasten: Rechteck außen'], ['probeRectIn', 'Antasten: Rechtecktasche innen'],
+  ['checkZ', 'Prüfen: Z-Fläche'], ['checkBore', 'Prüfen: Bohrung'], ['checkBoss', 'Prüfen: Zapfen'], ['checkRectOut', 'Prüfen: Rechteck außen'], ['checkRectIn', 'Prüfen: Rechtecktasche innen'],
 ];
 export const CYCLE_KEYS = { drill: 'cycleDrill', dwell: 'cycleDwell', peck: 'cyclePeck', chip: 'cycleChip', tap: 'cycleTap', tapLeft: 'cycleTapLeft', ream: 'cycleReam', bore: 'cycleBore', boredwell: 'cycleBoreDwell', finebore: 'cycleFineBore', tapbreak: 'cycleTapBreak', tapbreakLeft: 'cycleTapBreakLeft', backbore: 'cycleBackBore' };
 
@@ -113,6 +114,12 @@ export const BUILTIN_POSTS = [
     probeBoss: 'G0 X{cx} Y{cy}\nG0 Z{zsafe}\nG65 P9810 Z{zabove} F{pfeed}\nG65 P9814 D{dia} Z{zmeas} S{wcsn}\nG65 P9810 Z{zsafe} F{pfeed}',
     probeRectOut: 'G0 X{cx} Y{cy}\nG0 Z{zsafe}\nG65 P9810 Z{zabove} F{pfeed}\nG65 P9812 X{w} Z{zmeas} S{wcsn}\nG65 P9812 Y{l} Z{zmeas} S{wcsn}\nG65 P9810 Z{zsafe} F{pfeed}',
     probeRectIn: 'G0 X{cx} Y{cy}\nG0 Z{zsafe}\nG65 P9810 Z{zmeas} F{pfeed}\nG65 P9812 X{w} S{wcsn}\nG65 P9812 Y{l} S{wcsn}\nG65 P9810 Z{zsafe} F{pfeed}',
+    // the same cycles for checking a size: nominal in the middle of the tolerance band, H = half the band (alarm outside)
+    checkZ: 'G0 X{cx} Y{cy}\nG0 Z{zsafe}\nG65 P9810 Z{zabove} F{pfeed}\nG65 P9811 Z{zmid} H{tol}\nG65 P9810 Z{zsafe} F{pfeed}',
+    checkBore: 'G0 X{cx} Y{cy}\nG0 Z{zsafe}\nG65 P9810 Z{zmeas} F{pfeed}\nG65 P9814 D{dmid} H{tol}\nG65 P9810 Z{zsafe} F{pfeed}',
+    checkBoss: 'G0 X{cx} Y{cy}\nG0 Z{zsafe}\nG65 P9810 Z{zabove} F{pfeed}\nG65 P9814 D{dmid} Z{zmeas} H{tol}\nG65 P9810 Z{zsafe} F{pfeed}',
+    checkRectOut: 'G0 X{cx} Y{cy}\nG0 Z{zsafe}\nG65 P9810 Z{zabove} F{pfeed}\nG65 P9812 X{wmid} Z{zmeas} H{tol}\nG65 P9812 Y{lmid} Z{zmeas} H{tol}\nG65 P9810 Z{zsafe} F{pfeed}',
+    checkRectIn: 'G0 X{cx} Y{cy}\nG0 Z{zsafe}\nG65 P9810 Z{zmeas} F{pfeed}\nG65 P9812 X{wmid} H{tol}\nG65 P9812 Y{lmid} H{tol}\nG65 P9810 Z{zsafe} F{pfeed}',
     // start and tool change: Z to the reference point first (no tool length offset is active at the start)
     header: `%\nO1000\n${HEADER_INFO}\nG90 G94 G17\nG21\nG54\nG91 G28 Z0\nG90`,
     // tool length offset with the first move in Z (without it the control positions the spindle nose)
@@ -165,6 +172,12 @@ export const BUILTIN_POSTS = [
     probeBoss: 'TCH PROBE 413 BZPKT KREIS AUSSEN ~\n  Q321={cx} ;MITTE 1. ACHSE ~\n  Q322={cy} ;MITTE 2. ACHSE ~\n  Q262={dia} ;SOLL-DURCHMESSER ~\n  Q325=+0 ;STARTWINKEL ~\n  Q247=+90 ;WINKELSCHRITT ~\n  Q261={zmeas} ;MESSHOEHE ~\n  Q320={sdist} ;SICHERHEITS-ABST. ~\n  Q260={zsafe} ;SICHERE HOEHE ~\n  Q301=+1 ;FAHREN AUF S. HOEHE ~\n  Q305={preset} ;NR. IN TABELLE ~\n  Q331={cx} ;BEZUGSPUNKT ~\n  Q332={cy} ;BEZUGSPUNKT ~\n  Q303={transfer} ;MESSWERT-UEBERGABE ~\n  Q381=+0 ;ANTASTEN TS-ACHSE ~\n  Q382=+0 ;1. KO. FUER TS-ACHSE ~\n  Q383=+0 ;2. KO. FUER TS-ACHSE ~\n  Q384=+0 ;3. KO. FUER TS-ACHSE ~\n  Q333=+0 ;BEZUGSPUNKT ~\n  Q423=+4 ;ANZAHL MESSPUNKTE ~\n  Q365=+1 ;VERFAHRART',
     probeRectOut: 'TCH PROBE 411 BZPKT RECHT. AUS. ~\n  Q321={cx} ;MITTE 1. ACHSE ~\n  Q322={cy} ;MITTE 2. ACHSE ~\n  Q323={w} ;1. SEITEN-LAENGE ~\n  Q324={l} ;2. SEITEN-LAENGE ~\n  Q261={zmeas} ;MESSHOEHE ~\n  Q320={sdist} ;SICHERHEITS-ABST. ~\n  Q260={zsafe} ;SICHERE HOEHE ~\n  Q301=+1 ;FAHREN AUF S. HOEHE ~\n  Q305={preset} ;NR. IN TABELLE ~\n  Q331={cx} ;BEZUGSPUNKT ~\n  Q332={cy} ;BEZUGSPUNKT ~\n  Q303={transfer} ;MESSWERT-UEBERGABE ~\n  Q381=+0 ;ANTASTEN TS-ACHSE ~\n  Q382=+0 ;1. KO. FUER TS-ACHSE ~\n  Q383=+0 ;2. KO. FUER TS-ACHSE ~\n  Q384=+0 ;3. KO. FUER TS-ACHSE ~\n  Q333=+0 ;BEZUGSPUNKT',
     probeRectIn: 'TCH PROBE 410 BZPKT RECHT. INNEN ~\n  Q321={cx} ;MITTE 1. ACHSE ~\n  Q322={cy} ;MITTE 2. ACHSE ~\n  Q323={w} ;1. SEITEN-LAENGE ~\n  Q324={l} ;2. SEITEN-LAENGE ~\n  Q261={zmeas} ;MESSHOEHE ~\n  Q320={sdist} ;SICHERHEITS-ABST. ~\n  Q260={zsafe} ;SICHERE HOEHE ~\n  Q301=+1 ;FAHREN AUF S. HOEHE ~\n  Q305={preset} ;NR. IN TABELLE ~\n  Q331={cx} ;BEZUGSPUNKT ~\n  Q332={cy} ;BEZUGSPUNKT ~\n  Q303={transfer} ;MESSWERT-UEBERGABE ~\n  Q381=+0 ;ANTASTEN TS-ACHSE ~\n  Q382=+0 ;1. KO. FUER TS-ACHSE ~\n  Q383=+0 ;2. KO. FUER TS-ACHSE ~\n  Q384=+0 ;3. KO. FUER TS-ACHSE ~\n  Q333=+0 ;BEZUGSPUNKT',
+    // measuring cycles with tolerance check (421 to 424, 427): the control compares with the largest and smallest size
+    checkZ: 'TCH PROBE 427 MESSEN KOORDINATE ~\n  Q263={cx} ;1. PUNKT 1. ACHSE ~\n  Q264={cy} ;1. PUNKT 2. ACHSE ~\n  Q261={z} ;MESSHOEHE ~\n  Q320={sdist} ;SICHERHEITS-ABST. ~\n  Q272=+3 ;MESSACHSE ~\n  Q267=-1 ;VERFAHRRICHTUNG ~\n  Q260={zsafe} ;SICHERE HOEHE ~\n  Q281=+1 ;MESSPROTOKOLL ~\n  Q288={zmax} ;GROESSTMASS ~\n  Q289={zmin} ;KLEINSTMASS ~\n  Q309={stopq} ;PGM-STOP BEI FEHLER ~\n  Q330=+0 ;WERKZEUG',
+    checkBore: 'TCH PROBE 421 MESSEN BOHRUNG ~\n  Q273={cx} ;MITTE 1. ACHSE ~\n  Q274={cy} ;MITTE 2. ACHSE ~\n  Q262={dia} ;SOLL-DURCHMESSER ~\n  Q325=+0 ;STARTWINKEL ~\n  Q247=+90 ;WINKELSCHRITT ~\n  Q261={zmeas} ;MESSHOEHE ~\n  Q320={sdist} ;SICHERHEITS-ABST. ~\n  Q260={zsafe} ;SICHERE HOEHE ~\n  Q301=+1 ;FAHREN AUF S. HOEHE ~\n  Q275={dmax} ;GROESSTMASS ~\n  Q276={dmin} ;KLEINSTMASS ~\n  Q279=+0 ;TOLERANZ 1. MITTE ~\n  Q280=+0 ;TOLERANZ 2. MITTE ~\n  Q281=+1 ;MESSPROTOKOLL ~\n  Q309={stopq} ;PGM-STOP BEI FEHLER ~\n  Q330=+0 ;WERKZEUG ~\n  Q423=+4 ;ANZAHL MESSPUNKTE ~\n  Q365=+1 ;VERFAHRART',
+    checkBoss: 'TCH PROBE 422 MESSEN KREIS AUSSEN ~\n  Q273={cx} ;MITTE 1. ACHSE ~\n  Q274={cy} ;MITTE 2. ACHSE ~\n  Q262={dia} ;SOLL-DURCHMESSER ~\n  Q325=+0 ;STARTWINKEL ~\n  Q247=+90 ;WINKELSCHRITT ~\n  Q261={zmeas} ;MESSHOEHE ~\n  Q320={sdist} ;SICHERHEITS-ABST. ~\n  Q260={zsafe} ;SICHERE HOEHE ~\n  Q301=+1 ;FAHREN AUF S. HOEHE ~\n  Q275={dmax} ;GROESSTMASS ~\n  Q276={dmin} ;KLEINSTMASS ~\n  Q279=+0 ;TOLERANZ 1. MITTE ~\n  Q280=+0 ;TOLERANZ 2. MITTE ~\n  Q281=+1 ;MESSPROTOKOLL ~\n  Q309={stopq} ;PGM-STOP BEI FEHLER ~\n  Q330=+0 ;WERKZEUG ~\n  Q423=+4 ;ANZAHL MESSPUNKTE ~\n  Q365=+1 ;VERFAHRART',
+    checkRectOut: 'TCH PROBE 424 MESSEN RECHTECK AUS. ~\n  Q273={cx} ;MITTE 1. ACHSE ~\n  Q274={cy} ;MITTE 2. ACHSE ~\n  Q282={w} ;1. SEITEN-LAENGE ~\n  Q283={l} ;2. SEITEN-LAENGE ~\n  Q261={zmeas} ;MESSHOEHE ~\n  Q320={sdist} ;SICHERHEITS-ABST. ~\n  Q260={zsafe} ;SICHERE HOEHE ~\n  Q301=+1 ;FAHREN AUF S. HOEHE ~\n  Q284={wmax} ;GROESSTMASS 1. SEITE ~\n  Q285={wmin} ;KLEINSTMASS 1. SEITE ~\n  Q286={lmax} ;GROESSTMASS 2. SEITE ~\n  Q287={lmin} ;KLEINSTMASS 2. SEITE ~\n  Q279=+0 ;TOLERANZ 1. MITTE ~\n  Q280=+0 ;TOLERANZ 2. MITTE ~\n  Q281=+1 ;MESSPROTOKOLL ~\n  Q309={stopq} ;PGM-STOP BEI FEHLER ~\n  Q330=+0 ;WERKZEUG',
+    checkRectIn: 'TCH PROBE 423 MESSEN RECHTECK INN. ~\n  Q273={cx} ;MITTE 1. ACHSE ~\n  Q274={cy} ;MITTE 2. ACHSE ~\n  Q282={w} ;1. SEITEN-LAENGE ~\n  Q283={l} ;2. SEITEN-LAENGE ~\n  Q261={zmeas} ;MESSHOEHE ~\n  Q320={sdist} ;SICHERHEITS-ABST. ~\n  Q260={zsafe} ;SICHERE HOEHE ~\n  Q301=+1 ;FAHREN AUF S. HOEHE ~\n  Q284={wmax} ;GROESSTMASS 1. SEITE ~\n  Q285={wmin} ;KLEINSTMASS 1. SEITE ~\n  Q286={lmax} ;GROESSTMASS 2. SEITE ~\n  Q287={lmin} ;KLEINSTMASS 2. SEITE ~\n  Q279=+0 ;TOLERANZ 1. MITTE ~\n  Q280=+0 ;TOLERANZ 2. MITTE ~\n  Q281=+1 ;MESSPROTOKOLL ~\n  Q309={stopq} ;PGM-STOP BEI FEHLER ~\n  Q330=+0 ;WERKZEUG',
     decimals: 3, trimZeros: false, signed: true, modalCodes: false, feedAfterRapid: true, separator: ' ',
     comment: '; {text}', asciiComments: true, arcs: true, useDrillCycle: true, resetModalPerOp: true, coolantPerOp: false,
     lineNumbers: { enabled: true, start: 0, step: 1, prefix: '', comments: true },
@@ -1139,6 +1152,27 @@ export function runPost(def, project, gen, opts = {}) {
         if (fam === 'sinumerik') rawLine('MSG(' + JSON.stringify(txt) + ')');
         else if ((fam === 'fanuc' && !okuma) || /linuxcnc/.test(String(def.id))) rawLine('(MSG, ' + txt + ')');
         else W.expand('# ' + txt);
+      } else if (mn.kind === 'alarm') {
+        // the program must not run on: an alarm of the control where there is one, otherwise the message and a halt
+        const txt = ascii(plain(mn.text)).replace(/[()\x22\n]/g, ' ').trim();
+        if (fam === 'fanuc' && !okuma) rawLine('#3000=1 (' + txt.slice(0, 26) + ')');
+        else { if (fam === 'sinumerik') rawLine('MSG(' + JSON.stringify(txt) + ')'); else W.expand('# ' + txt); rawLine('M0'); respin = tool !== null; cool = 'off'; }
+      } else if (mn.kind === 'callProg') {
+        const name = ascii(plain(mn.text)).trim().split(/\s+/)[0];
+        if (fam === 'heidenhain') rawLine('CALL PGM ' + name);
+        else if (fam === 'sinumerik') rawLine(name.replace(/[^A-Za-z0-9_]/g, '_'));
+        else if (/^\d+$/.test(name)) rawLine('M98 P' + name);
+        else { rawLine('M98 <' + name + '>'); warnings.push(`${op.name}: Programmaufruf mit Namen – viele Steuerungen dieser Art erwarten eine Programmnummer`); }
+        W.resetModal();
+        warnings.push(`${op.name}: Das aufgerufene Programm wird nicht geprüft – es muss das Werkzeug in sicherer Lage zurückgeben`);
+      } else if (mn.kind === 'forceTool') {
+        tool = null;
+      } else if (MANUAL_MACHINE.includes(mn.kind)) {
+        W.expand('# ' + ascii(MANUAL_KINDS[mn.kind]));
+        for (const line of String(mn.text).split('\n')) if (line.trim()) rawLine(line.trim());
+        W.resetModal();
+        if (!codeWarned) warnings.push('Durchgereichter NC-Code wird unverändert ausgegeben und nicht geprüft – er muss zur Steuerung passen und darf das Werkzeug nicht in eine unbekannte Lage bringen');
+        codeWarned = true;
       } else if (mn.kind === 'code') {
         for (const line of String(mn.text).split('\n')) if (line.trim()) rawLine(line.trim());
         W.resetModal();
@@ -1220,10 +1254,14 @@ export function runPost(def, project, gen, opts = {}) {
     // ---- touch probe cycles ----
     if (probe) {
       const pr = r.probe;
-      const tpl = def[{ z: 'probeZ', bore: 'probeBore', boss: 'probeBoss', rectOut: 'probeRectOut', rectIn: 'probeRectIn' }[pr.mode]];
+      const ck = pr.check;
+      const tpl = def[(ck ? 'check' : 'probe') + pr.mode[0].toUpperCase() + pr.mode.slice(1)];
       if (!P.probeCycles) return;
       if (!tpl) { warnings.push(`${op.name}: Dieser Postprozessor hat keinen Tastzyklus für „${pr.mode}“ – übersprungen`); return; }
+      const lim = (v, pre) => (ck ? { [pre + 'max']: v + ck.up, [pre + 'min']: v + ck.low, [pre + 'mid']: v + (ck.up + ck.low) / 2 } : {});
       const pv = {
+        ...lim(pr.dia || 0, 'd'), ...lim(pr.w || 0, 'w'), ...lim(pr.l || 0, 'l'), ...lim(pr.z - o.z, 'z'),
+        ...(ck ? { tol: String(+((ck.up - ck.low) / 2).toFixed(4)), stopq: ck.stop ? '+1' : '+0' } : {}),
         ...tv, cx: pr.x - o.x, cy: pr.y - o.y, z: pr.z - o.z, zmeas: pr.zMeas - o.z, dia: pr.dia || 0, w: pr.w || 0, l: pr.l || 0,
         sdist: pr.clearance, zclear: clear - o.z, zsafe: safe - o.z, zabove: pr.z + pr.clearance - o.z,
         preset: '+' + Math.round(+(op.probePreset ?? setup.wcsOffset ?? 1) || 0), transfer: (+(op.probeTransfer ?? 1) < 0 ? '' : '+') + Math.round(+(op.probeTransfer ?? 1)), wcsn: String(Math.round(+setup.wcsOffset || 1)), pfeed: String(Math.round(+P.probeFeed || 300)),

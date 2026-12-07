@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Remover furos",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Simplificar: fechar todos os furos até um diâmetro",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Modo de corte (laser, plasma, jato de água)",
+ "Schnell – voller Vorschub": "Rápido – avanço total",
+ "Mittlere Qualität – 80 % Vorschub": "Qualidade média – 80 % de avanço",
+ "Hohe Qualität – 60 % Vorschub": "Qualidade alta – 60 % de avanço",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Contornos pequenos mais lentos: até o perímetro (0 = desligado)",
+ "Vorschub in kleinen Konturen": "Avanço em contornos pequenos",
+ "Bohrungen bis Durchmesser": "Furos até o diâmetro",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Todos os furos redondos até este diâmetro são fechados (como etapa “Excluir face” por corpo, pode ser desfeito a qualquer momento). Se um corpo estiver clicado, vale apenas para ele. As informações de rosca e ajuste dos furos são perdidas.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Nenhum furo até Ø {0} mm encontrado.",
+ "Bohrungen entfernt": "Furos removidos",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "{0} parede(s) de furo até Ø {1} mm removida(s) ({2} etapa(s) “Excluir face”). Se a linha do tempo indicar um erro, um dos furos não pode ser fechado dessa forma – escolha então um diâmetro menor."
+}

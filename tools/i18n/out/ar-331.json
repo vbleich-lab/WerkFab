@@ -1,0 +1,8 @@
+{
+ "Flächengruppen": "مجموعات الأوجه",
+ "Flächengruppen: zusammenhängende Flächen des Netzes ohne Knick erkennen und farbig zeigen": "مجموعات الأوجه: اكتشاف أوجه الشبكة المتصلة بدون انكسار وعرضها بالألوان",
+ "Knickwinkel, ab dem eine neue Gruppe beginnt": "زاوية الانكسار التي تبدأ عندها مجموعة جديدة",
+ "Dreiecke, die ohne schärferen Knick aneinanderliegen, bilden eine Gruppe: eine ebene Seite, eine Bohrungswand, eine Rundung. Kleiner Winkel = mehr und feinere Gruppen. Die Gruppen werden farbig gezeigt; ein zweiter Klick auf „Flächengruppen“ blendet sie aus.": "المثلثات المتجاورة بدون انكسار أكثر حدة تشكّل مجموعة واحدة: جانب مستوٍ، جدار ثقب، استدارة. زاوية أصغر = مجموعات أكثر وأدق. تُعرض المجموعات بالألوان؛ النقر مرة ثانية على «مجموعات الأوجه» يخفيها.",
+ "Zeigen": "عرض",
+ "{0} Flächengruppen bei {1}° Knickwinkel in {2} Netz(en) – farbig gezeigt.": "{0} مجموعة أوجه عند زاوية انكسار {1}° في {2} شبكة – معروضة بالألوان."
+}

@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "Klik tepi lurus.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "Klik muka pada tempat yang perlu dilalui paksi.",
+ "Zwei gerade Kanten nacheinander anklicken.": "Klik dua tepi lurus satu demi satu.",
+ "Eine Fläche des Körpers anklicken.": "Klik satu muka jasad.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "Tepi ini tidak lurus – klik tepi lurus.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "Tepi pertama dipilih – kini klik tepi lurus kedua.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "Tepi kedua terletak pada garis tepi pertama – klik tepi lain.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "Kedua-dua tepi tidak terletak pada satu satah (pencong) – klik tepi kedua yang lain.",
+ "Achse durch Kante": "Paksi melalui tepi",
+ "Achse lotrecht zur Fläche": "Paksi serenjang dengan muka",
+ "Ebene durch zwei Kanten": "Satah melalui dua tepi",
+ "Durch Kante": "Melalui tepi",
+ "Lotrecht zur Fläche": "Serenjang dengan muka",
+ "Kante wählen": "Pilih tepi",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "Satah melalui dua tepi memerlukan jasad dengan tepi lurus.",
+ "Ebene durch 2 Kanten": "Satah melalui 2 tepi",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "Paksi melalui tepi memerlukan jasad dengan satu tepi lurus.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "Paksi serenjang dengan muka memerlukan jasad.",
+ "Kantenachse": "Paksi tepi",
+ "Flächenachse": "Paksi muka"
+}

@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Fare clic nel modello: uno spigolo seleziona la sua catena chiusa, un fondo di tasca la tasca, ogni altra faccia piana i suoi contorni; un nuovo clic rimuove.",
+ "Rohteilkonturen": "Contorni del grezzo",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Nessuna selezione – vale il contorno del grezzo.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Nessuna selezione – «Seleziona», poi fare clic su spigoli o facce nel modello.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Per questa operazione questi contorni valgono come bordo del grezzo: rilievi e contorni esterni vengono liberati a partire da qui.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Le tasche (contorni con pareti tutt’intorno) vengono svuotate all’interno; gli anelli al loro interno restano come isole. I contorni di rilievi o dell’intero pezzo vengono liberati dall’esterno, a partire dal bordo del grezzo. Profondità: fino al fondo della tasca o al piede del rilievo; con più contorni, la più bassa di queste altezze."
+}

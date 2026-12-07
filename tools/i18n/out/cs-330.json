@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Odstranit díry",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Zjednodušit: zavřít všechny díry do určitého průměru",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Režim řezání (laser, plazma, vodní paprsek)",
+ "Schnell – voller Vorschub": "Rychle – plný posuv",
+ "Mittlere Qualität – 80 % Vorschub": "Střední kvalita – 80 % posuvu",
+ "Hohe Qualität – 60 % Vorschub": "Vysoká kvalita – 60 % posuvu",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Malé kontury pomaleji: do obvodu (0 = vypnuto)",
+ "Vorschub in kleinen Konturen": "Posuv v malých konturách",
+ "Bohrungen bis Durchmesser": "Díry do průměru",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Všechny kruhové díry do tohoto průměru se zavřou (jako krok „Smazat plochu“ pro každé těleso, lze kdykoli vrátit zpět). Je-li kliknuto na těleso, platí to jen pro něj. Údaje o závitu a uložení děr se přitom ztratí.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Nenalezena žádná díra do Ø {0} mm.",
+ "Bohrungen entfernt": "Díry odstraněny",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "Odstraněno stěn děr do Ø {1} mm: {0} (kroků „Smazat plochu“: {2}). Hlásí-li časová osa chybu, některou z děr takto zavřít nelze – zvolte pak menší průměr."
+}

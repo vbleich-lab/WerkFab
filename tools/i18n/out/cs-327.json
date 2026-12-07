@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Kružnice ke dvěma úsečkám",
+ "Kreis an drei Linien": "Kružnice ke třem úsečkám",
+ "Mittelpunkt-Langloch": "Drážka ze středu",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Drážka ze středu: klikněte na střed, jeden konec a potom na šířku.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Drážka ze středu: střed, jeden konec, šířka",
+ "Gesamtlänge-Langloch": "Drážka podle celkové délky",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Drážka podle celkové délky: klikněte na oba vnější konce a potom na šířku.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Drážka podle celkové délky: oba vnější konce, šířka",
+ "Eine gerade Linie der Skizze anklicken.": "Klikněte na přímou úsečku skici.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Vybrána úsečka {0} z {1} – klikněte na další úsečku.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Obě úsečky vybrány – nyní klikněte tam, kde má kružnice ležet (vzdálenost určuje velikost).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Kružnici nelze vytvořit: tři úsečky jsou rovnoběžné nebo se protínají v jednom bodě.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Kružnici nelze vytvořit: u rovnoběžných úseček klikněte mezi ně.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Drážka: celková délka musí být větší než šířka."
+}

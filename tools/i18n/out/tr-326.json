@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "Düz bir kenara tıklayın.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "Yüzeye, eksenin geçmesi gereken noktada tıklayın.",
+ "Zwei gerade Kanten nacheinander anklicken.": "İki düz kenara art arda tıklayın.",
+ "Eine Fläche des Körpers anklicken.": "Gövdenin bir yüzeyine tıklayın.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "Bu kenar düz değil – düz bir kenara tıklayın.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "İlk kenar seçildi – şimdi ikinci düz kenara tıklayın.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "İkinci kenar birincinin doğrusu üzerinde – başka bir kenara tıklayın.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "İki kenar aynı düzlemde değil (aykırı) – ikinci kenar olarak başka bir kenara tıklayın.",
+ "Achse durch Kante": "Kenardan geçen eksen",
+ "Achse lotrecht zur Fläche": "Yüzeye dik eksen",
+ "Ebene durch zwei Kanten": "İki kenardan geçen düzlem",
+ "Durch Kante": "Kenardan geçen",
+ "Lotrecht zur Fläche": "Yüzeye dik",
+ "Kante wählen": "Kenar seçin",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "İki kenardan geçen düzlem için düz kenarlı bir gövde gerekir.",
+ "Ebene durch 2 Kanten": "2 kenardan geçen düzlem",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "Kenardan geçen eksen için düz bir kenarı olan bir gövde gerekir.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "Yüzeye dik eksen için bir gövde gerekir.",
+ "Kantenachse": "Kenar ekseni",
+ "Flächenachse": "Yüzey ekseni"
+}

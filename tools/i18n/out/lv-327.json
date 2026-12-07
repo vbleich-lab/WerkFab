@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Riņķis pie divām līnijām",
+ "Kreis an drei Linien": "Riņķis pie trim līnijām",
+ "Mittelpunkt-Langloch": "Viduspunkta garcaurums",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Viduspunkta garcaurums: noklikšķiniet uz vidus, viena gala un pēc tam uz platuma.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Viduspunkta garcaurums: vidus, viens gals, platums",
+ "Gesamtlänge-Langloch": "Kopgaruma garcaurums",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Kopgaruma garcaurums: noklikšķiniet uz abiem ārējiem galiem un pēc tam uz platuma.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Kopgaruma garcaurums: abi ārējie gali, platums",
+ "Eine gerade Linie der Skizze anklicken.": "Noklikšķiniet uz taisnas skices līnijas.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Izvēlēta līnija {0} no {1} – noklikšķiniet uz nākamās līnijas.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Abas līnijas izvēlētas – tagad noklikšķiniet tur, kur jāatrodas riņķim (attālums nosaka izmēru).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Riņķis nav iespējams: trīs līnijas ir paralēlas vai krustojas vienā punktā.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Riņķis nav iespējams: paralēlu līniju gadījumā noklikšķiniet starp līnijām.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Garcaurums: kopgarumam jābūt lielākam par platumu."
+}

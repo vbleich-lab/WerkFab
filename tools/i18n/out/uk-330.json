@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Видалити отвори",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Спростити: закрити всі отвори до заданого діаметра",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Режим різання (лазер, плазма, гідроабразивне різання)",
+ "Schnell – voller Vorschub": "Швидко – повна подача",
+ "Mittlere Qualität – 80 % Vorschub": "Середня якість – подача 80 %",
+ "Hohe Qualität – 60 % Vorschub": "Висока якість – подача 60 %",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Малі контури повільніше: до периметра (0 = вимк.)",
+ "Vorschub in kleinen Konturen": "Подача в малих контурах",
+ "Bohrungen bis Durchmesser": "Отвори до діаметра",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Усі круглі отвори до цього діаметра закриваються (як крок «Видалити грань» для кожного тіла, будь-коли можна скасувати). Якщо клацнуто тіло, дія стосується лише його. Дані про різьбу та посадку отворів при цьому втрачаються.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Отворів до Ø {0} mm не знайдено.",
+ "Bohrungen entfernt": "Отвори видалено",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "Видалено стінок отворів до Ø {1} mm: {0} (кроків «Видалити грань»: {2}). Якщо часова шкала повідомляє про помилку, один з отворів так закрити не можна – тоді виберіть менший діаметр."
+}

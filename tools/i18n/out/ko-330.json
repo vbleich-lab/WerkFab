@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "구멍 제거",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "단순화: 지정한 지름까지의 모든 구멍 닫기",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "절단 모드(레이저, 플라즈마, 워터젯)",
+ "Schnell – voller Vorschub": "빠름 – 이송 속도 100 %",
+ "Mittlere Qualität – 80 % Vorschub": "중간 품질 – 이송 속도 80 %",
+ "Hohe Qualität – 60 % Vorschub": "높은 품질 – 이송 속도 60 %",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "작은 윤곽은 느리게: 둘레 상한(0 = 끔)",
+ "Vorschub in kleinen Konturen": "작은 윤곽의 이송 속도",
+ "Bohrungen bis Durchmesser": "구멍 지름 상한",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "이 지름까지의 모든 원형 구멍을 닫습니다(바디마다 “면 삭제” 단계로 추가되며 언제든지 실행 취소할 수 있습니다). 바디를 클릭한 경우 해당 바디에만 적용됩니다. 구멍의 나사 및 끼워맞춤 정보는 사라집니다.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Ø {0} mm 이하의 구멍을 찾지 못했습니다.",
+ "Bohrungen entfernt": "구멍 제거됨",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "Ø {1} mm 이하의 구멍 벽 {0}개를 제거했습니다(“면 삭제” 단계 {2}개). 타임라인에 오류가 표시되면 구멍 중 하나를 이 방법으로 닫을 수 없는 것입니다. 그럴 때는 지름을 더 작게 선택하십시오."
+}

@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "穴を除去",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "簡略化: 指定直径までのすべての穴を閉じる",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "切断モード（レーザー、プラズマ、ウォータージェット）",
+ "Schnell – voller Vorschub": "高速 – 送り速度 100 %",
+ "Mittlere Qualität – 80 % Vorschub": "中品質 – 送り速度 80 %",
+ "Hohe Qualität – 60 % Vorschub": "高品質 – 送り速度 60 %",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "小さい輪郭を低速に: 周長の上限（0 = オフ）",
+ "Vorschub in kleinen Konturen": "小さい輪郭での送り速度",
+ "Bohrungen bis Durchmesser": "穴の直径上限",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "この直径までのすべての丸穴を閉じます（ボディごとに「面を削除」のステップとして追加され、いつでも元に戻せます）。ボディをクリックしている場合は、そのボディだけが対象です。穴のねじとはめあいの情報は失われます。",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Ø {0} mm までの穴は見つかりませんでした。",
+ "Bohrungen entfernt": "穴を除去済み",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "Ø {1} mm までの穴の壁面を {0} 個除去しました（「面を削除」のステップ {2} 個）。タイムラインがエラーを示す場合は、いずれかの穴をこの方法では閉じられません。その場合は直径を小さくしてください。"
+}

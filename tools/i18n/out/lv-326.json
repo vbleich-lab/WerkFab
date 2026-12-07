@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "Noklikšķiniet uz taisnas malas.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "Noklikšķiniet uz skaldnes vietā, caur kuru jāiet asij.",
+ "Zwei gerade Kanten nacheinander anklicken.": "Noklikšķiniet uz divām taisnām malām pēc kārtas.",
+ "Eine Fläche des Körpers anklicken.": "Noklikšķiniet uz ķermeņa skaldnes.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "Šī mala nav taisna – noklikšķiniet uz taisnas malas.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "Pirmā mala izvēlēta – tagad noklikšķiniet uz otras taisnās malas.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "Otrā mala atrodas uz pirmās malas taisnes – noklikšķiniet uz citas malas.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "Abas malas neatrodas vienā plaknē (šķērsas) – kā otro noklikšķiniet uz citas malas.",
+ "Achse durch Kante": "Ass caur malu",
+ "Achse lotrecht zur Fläche": "Ass perpendikulāri skaldnei",
+ "Ebene durch zwei Kanten": "Plakne caur divām malām",
+ "Durch Kante": "Caur malu",
+ "Lotrecht zur Fläche": "Perpendikulāri skaldnei",
+ "Kante wählen": "Izvēlieties malu",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "Plaknei caur divām malām nepieciešams ķermenis ar taisnām malām.",
+ "Ebene durch 2 Kanten": "Plakne caur 2 malām",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "Asij caur malu nepieciešams ķermenis ar taisnu malu.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "Asij perpendikulāri skaldnei nepieciešams ķermenis.",
+ "Kantenachse": "Malas ass",
+ "Flächenachse": "Skaldnes ass"
+}

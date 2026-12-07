@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "请单击一条直边。",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "请在轴应穿过的位置单击面。",
+ "Zwei gerade Kanten nacheinander anklicken.": "请依次单击两条直边。",
+ "Eine Fläche des Körpers anklicken.": "请单击实体的一个面。",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "此边不是直边 – 请单击一条直边。",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "已选择第一条边 – 现在请单击第二条直边。",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "第二条边位于第一条边所在的直线上 – 请单击另一条边。",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "两条边不在同一平面内（异面） – 请单击另一条边作为第二条边。",
+ "Achse durch Kante": "过边的轴",
+ "Achse lotrecht zur Fläche": "垂直于面的轴",
+ "Ebene durch zwei Kanten": "过两条边的平面",
+ "Durch Kante": "过边",
+ "Lotrecht zur Fläche": "垂直于面",
+ "Kante wählen": "选择边",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "过两条边的平面需要一个带直边的实体。",
+ "Ebene durch 2 Kanten": "过 2 条边的平面",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "过边的轴需要一个带直边的实体。",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "垂直于面的轴需要一个实体。",
+ "Kantenachse": "边轴",
+ "Flächenachse": "面轴"
+}

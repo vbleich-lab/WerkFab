@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "Klik op een rechte rand.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "Klik op het vlak op de plek waar de as doorheen moet gaan.",
+ "Zwei gerade Kanten nacheinander anklicken.": "Klik achter elkaar op twee rechte randen.",
+ "Eine Fläche des Körpers anklicken.": "Klik op een vlak van het lichaam.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "Deze rand is niet recht – klik op een rechte rand.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "Eerste rand gekozen – klik nu op de tweede rechte rand.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "De tweede rand ligt op de lijn van de eerste – klik op een andere rand.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "De twee randen liggen niet in één vlak (kruisend) – klik op een andere tweede rand.",
+ "Achse durch Kante": "As door rand",
+ "Achse lotrecht zur Fläche": "As loodrecht op vlak",
+ "Ebene durch zwei Kanten": "Vlak door twee randen",
+ "Durch Kante": "Door rand",
+ "Lotrecht zur Fläche": "Loodrecht op vlak",
+ "Kante wählen": "Rand kiezen",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "Vlak door twee randen heeft een lichaam met rechte randen nodig.",
+ "Ebene durch 2 Kanten": "Vlak door 2 randen",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "As door rand heeft een lichaam met een rechte rand nodig.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "As loodrecht op vlak heeft een lichaam nodig.",
+ "Kantenachse": "Randas",
+ "Flächenachse": "Vlakas"
+}

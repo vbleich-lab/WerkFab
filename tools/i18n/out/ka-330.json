@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "ხვრელების მოშორება",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "გამარტივება: ყველა ხვრელის დახურვა მითითებულ დიამეტრამდე",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "ჭრის რეჟიმი (ლაზერი, პლაზმა, წყლის ჭავლი)",
+ "Schnell – voller Vorschub": "სწრაფი – სრული მიწოდება",
+ "Mittlere Qualität – 80 % Vorschub": "საშუალო ხარისხი – 80 % მიწოდება",
+ "Hohe Qualität – 60 % Vorschub": "მაღალი ხარისხი – 60 % მიწოდება",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "მცირე კონტურები უფრო ნელა: პერიმეტრამდე (0 = გამორთული)",
+ "Vorschub in kleinen Konturen": "მიწოდება მცირე კონტურებში",
+ "Bohrungen bis Durchmesser": "ხვრელები დიამეტრამდე",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "ამ დიამეტრამდე ყველა მრგვალი ხვრელი იხურება (ბიჯის „წახნაგის წაშლა“ სახით თითოეულ სხეულზე, ნებისმიერ დროს შეიძლება გაუქმდეს). თუ სხეულზეა დაწკაპუნებული, ეს მხოლოდ მას ეხება. ხვრელების ხრახნისა და ჩასმის მონაცემები ამ დროს იკარგება.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Ø {0} mm-მდე ხვრელი ვერ მოიძებნა.",
+ "Bohrungen entfernt": "ხვრელები მოშორებულია",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "მოშორებულია ხვრელის {0} კედელი Ø {1} mm-მდე ({2} ბიჯი „წახნაგის წაშლა“). თუ დროის ღერძი შეცდომას აჩვენებს, ერთ-ერთი ხვრელი ასე ვერ დაიხურება – მაშინ აირჩიეთ უფრო მცირე დიამეტრი."
+}

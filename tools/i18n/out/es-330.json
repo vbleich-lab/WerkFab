@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Eliminar agujeros",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Simplificar: cerrar todos los agujeros hasta un diámetro",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Modo de corte (láser, plasma, chorro de agua)",
+ "Schnell – voller Vorschub": "Rápido – avance completo",
+ "Mittlere Qualität – 80 % Vorschub": "Calidad media – 80 % de avance",
+ "Hohe Qualität – 60 % Vorschub": "Calidad alta – 60 % de avance",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Contornos pequeños más lentos: hasta perímetro (0 = desactivado)",
+ "Vorschub in kleinen Konturen": "Avance en contornos pequeños",
+ "Bohrungen bis Durchmesser": "Agujeros hasta diámetro",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Se cierran todos los agujeros redondos hasta este diámetro (como paso «Eliminar cara» por cuerpo, se puede deshacer en cualquier momento). Si se ha hecho clic en un cuerpo, solo se aplica a él. Los datos de rosca y ajuste de los agujeros se pierden.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "No se ha encontrado ningún agujero hasta Ø {0} mm.",
+ "Bohrungen entfernt": "Agujeros eliminados",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "{0} pared(es) de agujero hasta Ø {1} mm eliminada(s) ({2} paso(s) «Eliminar cara»). Si la línea de tiempo indica un error, uno de los agujeros no se puede cerrar así – elija entonces un diámetro menor."
+}

@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Bulatan pada dua garisan",
+ "Kreis an drei Linien": "Bulatan pada tiga garisan",
+ "Mittelpunkt-Langloch": "Lubang panjang titik tengah",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Lubang panjang titik tengah: klik pusat, satu hujung, kemudian lebar.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Lubang panjang titik tengah: pusat, satu hujung, lebar",
+ "Gesamtlänge-Langloch": "Lubang panjang panjang keseluruhan",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Lubang panjang panjang keseluruhan: klik kedua-dua hujung luar, kemudian lebar.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Lubang panjang panjang keseluruhan: kedua-dua hujung luar, lebar",
+ "Eine gerade Linie der Skizze anklicken.": "Klik satu garisan lurus pada lakaran.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Garisan {0} daripada {1} dipilih – klik garisan seterusnya.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Kedua-dua garisan dipilih – kini klik di tempat bulatan patut terletak (jarak menentukan saiz).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Bulatan tidak dapat dibuat: ketiga-tiga garisan selari atau bertemu pada satu titik.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Bulatan tidak dapat dibuat: bagi garisan selari, klik di antara garisan.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Lubang panjang: panjang keseluruhan mesti lebih besar daripada lebar."
+}

@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Klik i modellen: en kant vælger sin lukkede kæde, en lommebund vælger lommen, enhver anden plan flade sine omrids; klik igen for at fjerne.",
+ "Rohteilkonturen": "Råemnekonturer",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Intet valgt – råemnets omrids gælder.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Intet valgt – „Vælg“, klik derefter på kanter eller flader i modellen.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Disse omrids gælder for denne operation som råemnets kant: tappe og yderkonturer frilægges herfra.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Lommer (omrids med vægge hele vejen rundt) ryddes indvendigt, sløjfer i dem bliver stående som øer. Omrids af tappe eller af hele emnet frilægges udefra, fra råemnets kant. Dybde: ned til lommens bund eller tappens fod; ved flere omrids den laveste af disse højder."
+}

@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "モデル内をクリック：エッジはその閉じたチェーンを、ポケットの底面はポケットを、その他の平面はその輪郭を選択します。もう一度クリックすると解除されます。",
+ "Rohteilkonturen": "ストック輪郭",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "何も選択されていません – ストックの輪郭が適用されます。",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "何も選択されていません –「選択」を押してから、モデル内のエッジまたは面をクリックしてください。",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "この操作では、これらの輪郭がストックの縁として扱われます。ボスと外側輪郭はここから除去されます。",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "ポケット（周囲を壁で囲まれた輪郭）は内側を除去し、その中のループはアイランドとして残ります。ボスまたは部品全体の輪郭は、ストックの縁から外側を除去します。深さ：ポケットの底またはボスの根元まで。輪郭が複数ある場合は、これらの高さのうち最も低いもの。"
+}

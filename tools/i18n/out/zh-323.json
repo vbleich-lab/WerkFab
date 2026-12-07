@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "在模型中单击：边选择其封闭链，型腔底面选择该型腔，其他任何平面选择其外形轮廓；再次单击可移除。",
+ "Rohteilkonturen": "毛坯轮廓",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "未选择 – 采用毛坯的外形轮廓。",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "未选择 – 点击“选择”，然后在模型中单击边或面。",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "在此工序中，这些外形轮廓视为毛坯的边界：凸台和外轮廓从这里开始清除余料。",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "型腔（四周有壁的外形轮廓）从内部清除，其中的环保留为岛屿。凸台或整个零件的外形轮廓从外部清除，自毛坯边界开始。深度：到型腔底面或凸台根部；有多个外形轮廓时，取这些高度中最低的一个。"
+}

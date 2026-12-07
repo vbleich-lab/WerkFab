@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Удалить отверстия",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Упростить: закрыть все отверстия до заданного диаметра",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Режим резки (лазер, плазма, гидроабразивная струя)",
+ "Schnell – voller Vorschub": "Быстро – полная подача",
+ "Mittlere Qualität – 80 % Vorschub": "Среднее качество – подача 80 %",
+ "Hohe Qualität – 60 % Vorschub": "Высокое качество – подача 60 %",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Малые контуры медленнее: до периметра (0 = выкл.)",
+ "Vorschub in kleinen Konturen": "Подача в малых контурах",
+ "Bohrungen bis Durchmesser": "Отверстия до диаметра",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Все круглые отверстия до этого диаметра закрываются (как шаг «Удалить грань» для каждого тела, в любой момент можно отменить). Если щёлкнуто тело, действие применяется только к нему. Данные о резьбе и посадке отверстий при этом теряются.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Отверстий до Ø {0} mm не найдено.",
+ "Bohrungen entfernt": "Отверстия удалены",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "Удалено стенок отверстий до Ø {1} mm: {0} (шагов «Удалить грань»: {2}). Если временная шкала сообщает об ошибке, одно из отверстий так закрыть нельзя – тогда выберите меньший диаметр."
+}

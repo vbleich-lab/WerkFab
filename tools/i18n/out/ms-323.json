@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Klik dalam model: satu tepi memilih rantai tertutupnya, lantai poket memilih poket, mana-mana muka rata lain memilih garis luarnya; klik sekali lagi untuk membuang.",
+ "Rohteilkonturen": "Kontur bahan mentah",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Tiada yang dipilih – garis luar bahan mentah digunakan.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Tiada yang dipilih – “Pilih”, kemudian klik tepi atau muka dalam model.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Untuk operasi ini, garis luar ini dianggap sebagai tepi bahan mentah: bos dan kontur luar dibersihkan bermula dari sini.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Poket (garis luar dengan dinding di sekeliling) dibersihkan di bahagian dalam, gelung di dalamnya kekal sebagai pulau. Garis luar bos atau keseluruhan bahagian dibersihkan dari luar, bermula dari tepi bahan mentah. Kedalaman: hingga ke lantai poket atau kaki bos; bagi beberapa garis luar, yang paling rendah antara ketinggian ini."
+}

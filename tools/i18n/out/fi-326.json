@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "Napsauta suoraa reunaa.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "Napsauta pintaa kohdasta, jonka kautta akselin tulee kulkea.",
+ "Zwei gerade Kanten nacheinander anklicken.": "Napsauta kahta suoraa reunaa peräkkäin.",
+ "Eine Fläche des Körpers anklicken.": "Napsauta kappaleen pintaa.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "Tämä reuna ei ole suora – napsauta suoraa reunaa.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "Ensimmäinen reuna valittu – napsauta nyt toista suoraa reunaa.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "Toinen reuna on ensimmäisen reunan suoralla – napsauta jotakin muuta reunaa.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "Reunat eivät ole samassa tasossa (ristikkäiset) – napsauta toiseksi reunaksi jotakin muuta reunaa.",
+ "Achse durch Kante": "Akseli reunan kautta",
+ "Achse lotrecht zur Fläche": "Akseli kohtisuoraan pintaan",
+ "Ebene durch zwei Kanten": "Taso kahden reunan kautta",
+ "Durch Kante": "Reunan kautta",
+ "Lotrecht zur Fläche": "Kohtisuoraan pintaan",
+ "Kante wählen": "Valitse reuna",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "Taso kahden reunan kautta vaatii kappaleen, jossa on suoria reunoja.",
+ "Ebene durch 2 Kanten": "Taso 2 reunan kautta",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "Akseli reunan kautta vaatii kappaleen, jossa on suora reuna.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "Akseli kohtisuoraan pintaan vaatii kappaleen.",
+ "Kantenachse": "Reuna-akseli",
+ "Flächenachse": "Pinta-akseli"
+}

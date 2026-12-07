@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "دائرة مماسة لخطين",
+ "Kreis an drei Linien": "دائرة مماسة لثلاثة خطوط",
+ "Mittelpunkt-Langloch": "ثقب مستطيل من المركز",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "ثقب مستطيل من المركز: انقر على المركز، ثم أحد الطرفين، ثم العرض.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "ثقب مستطيل من المركز: المركز، أحد الطرفين، العرض",
+ "Gesamtlänge-Langloch": "ثقب مستطيل بالطول الكلي",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "ثقب مستطيل بالطول الكلي: انقر على الطرفين الخارجيين، ثم العرض.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "ثقب مستطيل بالطول الكلي: الطرفان الخارجيان، العرض",
+ "Eine gerade Linie der Skizze anklicken.": "انقر على خط مستقيم في الرسم التخطيطي.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "تم اختيار الخط {0} من {1} – انقر على الخط التالي.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "تم اختيار الخطين – انقر الآن حيث يجب أن تقع الدائرة (المسافة تحدد الحجم).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "لا يمكن إنشاء دائرة: الخطوط الثلاثة متوازية أو تلتقي في نقطة واحدة.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "لا يمكن إنشاء دائرة: في حالة الخطوط المتوازية انقر بين الخطين.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "ثقب مستطيل: يجب أن يكون الطول الكلي أكبر من العرض."
+}

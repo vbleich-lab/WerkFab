@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Gaten verwijderen",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Vereenvoudigen: alle gaten tot een diameter sluiten",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Snijmodus (laser, plasma, waterstraal)",
+ "Schnell – voller Vorschub": "Snel – volle voeding",
+ "Mittlere Qualität – 80 % Vorschub": "Gemiddelde kwaliteit – 80 % voeding",
+ "Hohe Qualität – 60 % Vorschub": "Hoge kwaliteit – 60 % voeding",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Kleine contouren langzamer: tot omtrek (0 = uit)",
+ "Vorschub in kleinen Konturen": "Voeding in kleine contouren",
+ "Bohrungen bis Durchmesser": "Gaten tot diameter",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Alle ronde gaten tot deze diameter worden gesloten (als stap ‘Vlak verwijderen’ per lichaam, altijd ongedaan te maken). Is er een lichaam aangeklikt, dan geldt het alleen daarvoor. Schroefdraad- en passingsgegevens van de gaten gaan daarbij verloren.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Geen gat tot Ø {0} mm gevonden.",
+ "Bohrungen entfernt": "Gaten verwijderd",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "{0} gatwand(en) tot Ø {1} mm verwijderd ({2} stap(pen) ‘Vlak verwijderen’). Meldt de tijdlijn een fout, dan kan een van de gaten zo niet worden gesloten – kies dan een kleinere diameter."
+}

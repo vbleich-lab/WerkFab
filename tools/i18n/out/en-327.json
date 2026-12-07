@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Circle on two lines",
+ "Kreis an drei Linien": "Circle on three lines",
+ "Mittelpunkt-Langloch": "Center point slot",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Center point slot: click the center, one end, then the width.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Center point slot: center, one end, width",
+ "Gesamtlänge-Langloch": "Overall length slot",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Overall length slot: click the two outer ends, then the width.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Overall length slot: both outer ends, width",
+ "Eine gerade Linie der Skizze anklicken.": "Click a straight line of the sketch.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Line {0} of {1} selected – click the next line.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Both lines selected – now click where the circle should lie (the distance sets the size).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "No circle possible: the three lines are parallel or meet in one point.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "No circle possible: with parallel lines, click between the lines.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Slot: the overall length must be greater than the width."
+}

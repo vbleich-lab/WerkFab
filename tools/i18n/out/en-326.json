@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "Click a straight edge.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "Click the face at the spot the axis should pass through.",
+ "Zwei gerade Kanten nacheinander anklicken.": "Click two straight edges one after the other.",
+ "Eine Fläche des Körpers anklicken.": "Click a face of the body.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "This edge is not straight – click a straight edge.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "First edge selected – now click the second straight edge.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "The second edge lies on the line of the first – click another edge.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "The two edges do not lie in one plane (skew) – click another second edge.",
+ "Achse durch Kante": "Axis through edge",
+ "Achse lotrecht zur Fläche": "Axis perpendicular to face",
+ "Ebene durch zwei Kanten": "Plane through two edges",
+ "Durch Kante": "Through edge",
+ "Lotrecht zur Fläche": "Perpendicular to face",
+ "Kante wählen": "Select edge",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "Plane through two edges needs a body with straight edges.",
+ "Ebene durch 2 Kanten": "Plane through 2 edges",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "Axis through edge needs a body with a straight edge.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "Axis perpendicular to face needs a body.",
+ "Kantenachse": "Edge axis",
+ "Flächenachse": "Face axis"
+}

@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Klik in het model: een rand selecteert zijn gesloten keten, een kamerbodem de kamer, elk ander vlak oppervlak zijn omtrekken; opnieuw klikken verwijdert.",
+ "Rohteilkonturen": "Contouren van het ruwe materiaal",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Niets geselecteerd – de omtrek van het ruwe materiaal geldt.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Niets geselecteerd – „Selecteren“, klik daarna op randen of vlakken in het model.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Deze omtrekken gelden voor deze bewerking als rand van het ruwe materiaal: tappen en buitencontouren worden van hieruit vrijgeruimd.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Kamers (omtrekken met wanden rondom) worden binnenin geruimd, lussen daarin blijven als eilanden staan. Omtrekken van tappen of van het hele onderdeel worden van buitenaf vrijgeruimd, vanaf de rand van het ruwe materiaal. Diepte: tot de bodem van de kamer of de voet van de tap; bij meerdere omtrekken de laagste van deze hoogten."
+}

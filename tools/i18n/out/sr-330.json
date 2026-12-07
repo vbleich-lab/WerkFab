@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Уклони рупе",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Поједностави: затвори све рупе до одређеног пречника",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Режим сечења (ласер, плазма, водени млаз)",
+ "Schnell – voller Vorschub": "Брзо – пуни посмак",
+ "Mittlere Qualität – 80 % Vorschub": "Средњи квалитет – 80 % посмака",
+ "Hohe Qualität – 60 % Vorschub": "Висок квалитет – 60 % посмака",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Мале контуре спорије: до обима (0 = искључено)",
+ "Vorschub in kleinen Konturen": "Посмак у малим контурама",
+ "Bohrungen bis Durchmesser": "Рупе до пречника",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Све округле рупе до овог пречника се затварају (као корак „Обриши површ“ по телу, може се опозвати у сваком тренутку). Ако је кликнуто тело, важи само за њега. Подаци о навоју и налегању рупа се притом губе.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Није пронађена ниједна рупа до Ø {0} mm.",
+ "Bohrungen entfernt": "Рупе уклоњене",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "Уклоњено зидова рупа до Ø {1} mm: {0} (корака „Обриши површ“: {2}). Ако временска линија пријави грешку, једна од рупа се не може овако затворити – тада изаберите мањи пречник."
+}

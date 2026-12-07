@@ -1,0 +1,8 @@
+{
+ "Flächengruppen": "Групи граней",
+ "Flächengruppen: zusammenhängende Flächen des Netzes ohne Knick erkennen und farbig zeigen": "Групи граней: знайти зв'язані грані сітки без зламу й показати їх кольором",
+ "Knickwinkel, ab dem eine neue Gruppe beginnt": "Кут зламу, з якого починається нова група",
+ "Dreiecke, die ohne schärferen Knick aneinanderliegen, bilden eine Gruppe: eine ebene Seite, eine Bohrungswand, eine Rundung. Kleiner Winkel = mehr und feinere Gruppen. Die Gruppen werden farbig gezeigt; ein zweiter Klick auf „Flächengruppen“ blendet sie aus.": "Трикутники, що прилягають один до одного без різкішого зламу, утворюють одну групу: плоска сторона, стінка отвору, скруглення. Менший кут = більше груп, і вони дрібніші. Групи показуються кольором; повторне клацання на «Групи граней» приховує їх.",
+ "Zeigen": "Показати",
+ "{0} Flächengruppen bei {1}° Knickwinkel in {2} Netz(en) – farbig gezeigt.": "Груп граней: {0} за кута зламу {1}° у сітках ({2}) – показано кольором."
+}

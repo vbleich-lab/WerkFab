@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "Kliknite ravni brid.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "Kliknite plohu na mjestu kroz koje os treba prolaziti.",
+ "Zwei gerade Kanten nacheinander anklicken.": "Kliknite dva ravna brida jedan za drugim.",
+ "Eine Fläche des Körpers anklicken.": "Kliknite jednu plohu tijela.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "Ovaj brid nije ravan – kliknite ravni brid.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "Prvi brid je odabran – sada kliknite drugi ravni brid.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "Drugi brid leži na pravcu prvoga – kliknite neki drugi brid.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "Ta dva brida ne leže u istoj ravnini (mimoilazni su) – kliknite neki drugi brid kao drugi.",
+ "Achse durch Kante": "Os kroz brid",
+ "Achse lotrecht zur Fläche": "Os okomita na plohu",
+ "Ebene durch zwei Kanten": "Ravnina kroz dva brida",
+ "Durch Kante": "Kroz brid",
+ "Lotrecht zur Fläche": "Okomito na plohu",
+ "Kante wählen": "Odaberite brid",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "Ravnina kroz dva brida zahtijeva tijelo s ravnim bridovima.",
+ "Ebene durch 2 Kanten": "Ravnina kroz 2 brida",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "Os kroz brid zahtijeva tijelo s ravnim bridom.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "Os okomita na plohu zahtijeva tijelo.",
+ "Kantenachse": "Os brida",
+ "Flächenachse": "Os plohe"
+}

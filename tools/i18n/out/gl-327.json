@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Círculo en dúas liñas",
+ "Kreis an drei Linien": "Círculo en tres liñas",
+ "Mittelpunkt-Langloch": "Rañura por punto central",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Rañura por punto central: prema no centro, nun extremo e despois na largura.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Rañura por punto central: centro, un extremo, largura",
+ "Gesamtlänge-Langloch": "Rañura por lonxitude total",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Rañura por lonxitude total: prema nos dous extremos exteriores e despois na largura.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Rañura por lonxitude total: ambos os extremos exteriores, largura",
+ "Eine gerade Linie der Skizze anklicken.": "Prema nunha liña recta do esbozo.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Liña {0} de {1} seleccionada – prema na liña seguinte.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Ambas as liñas seleccionadas – prema agora onde debe quedar o círculo (a distancia determina o tamaño).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Non é posible ningún círculo: as tres liñas son paralelas ou córtanse nun punto.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Non é posible ningún círculo: con liñas paralelas, prema entre as liñas.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Rañura: a lonxitude total debe ser maior ca a largura."
+}

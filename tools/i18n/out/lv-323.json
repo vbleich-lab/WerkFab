@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Noklikšķiniet modelī: šķautne izvēlas savu slēgto ķēdi, kabatas dibens – kabatu, jebkura cita plakana virsma – savas aprises; atkārtots klikšķis noņem.",
+ "Rohteilkonturen": "Sagataves kontūras",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Nekas nav izvēlēts – tiek izmantota sagataves aprise.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Nekas nav izvēlēts – „Izvēlēties“, pēc tam noklikšķiniet uz šķautnēm vai virsmām modelī.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Šīs aprises šajā operācijā tiek uzskatītas par sagataves malu: izciļņi un ārējās kontūras tiek atbrīvotas no šejienes.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Kabatas (aprises ar sienām visapkārt) tiek iztīrītas no iekšpuses, cilpas tajās paliek kā salas. Izciļņu vai visas detaļas aprises tiek atbrīvotas no ārpuses, sākot no sagataves malas. Dziļums: līdz kabatas dibenam vai izciļņa pamatnei; vairāku aprišu gadījumā – zemākais no šiem augstumiem."
+}

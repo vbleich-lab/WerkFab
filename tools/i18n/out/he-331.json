@@ -1,0 +1,8 @@
+{
+ "Flächengruppen": "קבוצות פאות",
+ "Flächengruppen: zusammenhängende Flächen des Netzes ohne Knick erkennen und farbig zeigen": "קבוצות פאות: זיהוי פאות רציפות של הרשת ללא שבירה והצגתן בצבעים",
+ "Knickwinkel, ab dem eine neue Gruppe beginnt": "זווית השבירה שממנה מתחילה קבוצה חדשה",
+ "Dreiecke, die ohne schärferen Knick aneinanderliegen, bilden eine Gruppe: eine ebene Seite, eine Bohrungswand, eine Rundung. Kleiner Winkel = mehr und feinere Gruppen. Die Gruppen werden farbig gezeigt; ein zweiter Klick auf „Flächengruppen“ blendet sie aus.": "משולשים הצמודים זה לזה ללא שבירה חדה יותר יוצרים קבוצה אחת: צד מישורי, דופן קדח, עיגול. זווית קטנה יותר = קבוצות רבות ועדינות יותר. הקבוצות מוצגות בצבעים; לחיצה שנייה על ״קבוצות פאות״ מסתירה אותן.",
+ "Zeigen": "הצגה",
+ "{0} Flächengruppen bei {1}° Knickwinkel in {2} Netz(en) – farbig gezeigt.": "{0} קבוצות פאות בזווית שבירה של {1}° ב-{2} רשתות – מוצגות בצבעים."
+}

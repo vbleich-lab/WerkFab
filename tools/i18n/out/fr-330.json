@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Supprimer les perçages",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Simplifier : fermer tous les perçages jusqu'à un diamètre",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Mode de coupe (laser, plasma, jet d'eau)",
+ "Schnell – voller Vorschub": "Rapide – pleine avance",
+ "Mittlere Qualität – 80 % Vorschub": "Qualité moyenne – 80 % d'avance",
+ "Hohe Qualität – 60 % Vorschub": "Haute qualité – 60 % d'avance",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Petits contours plus lents : jusqu'au périmètre (0 = désactivé)",
+ "Vorschub in kleinen Konturen": "Avance dans les petits contours",
+ "Bohrungen bis Durchmesser": "Perçages jusqu'au diamètre",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Tous les perçages ronds jusqu'à ce diamètre sont fermés (sous forme d'étape « Supprimer la face » par corps, annulable à tout moment). Si un corps est cliqué, cela ne s'applique qu'à lui. Les indications de filetage et d'ajustement des perçages sont alors perdues.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Aucun perçage jusqu'à Ø {0} mm trouvé.",
+ "Bohrungen entfernt": "Perçages supprimés",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "{0} paroi(s) de perçage jusqu'à Ø {1} mm supprimée(s) ({2} étape(s) « Supprimer la face »). Si la chronologie signale une erreur, l'un des perçages ne peut pas être fermé ainsi – choisissez alors un diamètre plus petit."
+}

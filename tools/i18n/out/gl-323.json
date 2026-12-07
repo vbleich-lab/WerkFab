@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Prema no modelo: unha aresta selecciona a súa cadea pechada, un fondo de caixa a caixa, calquera outra cara plana os seus contornos; un novo clic quítao.",
+ "Rohteilkonturen": "Contornos do bruto",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Nada seleccionado: aplícase o contorno do bruto.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Nada seleccionado: «Seleccionar» e despois prema en arestas ou caras do modelo.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Para esta operación, estes contornos contan como bordo do bruto: os resaltes e os contornos exteriores despéxanse desde aquí.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "As caixas (contornos con paredes arredor) baléiranse por dentro; os bucles que conteñen quedan como illas. Os contornos de resaltes ou de toda a peza despéxanse desde fóra, a partir do bordo do bruto. Profundidade: ata o fondo da caixa ou o pé do resalte; con varios contornos, a máis baixa destas alturas."
+}

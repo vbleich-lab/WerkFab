@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "انقر على حافة مستقيمة.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "انقر على الوجه في الموضع الذي يجب أن يمر منه المحور.",
+ "Zwei gerade Kanten nacheinander anklicken.": "انقر على حافتين مستقيمتين واحدة تلو الأخرى.",
+ "Eine Fläche des Körpers anklicken.": "انقر على وجه من الجسم.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "هذه الحافة ليست مستقيمة – انقر على حافة مستقيمة.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "تم اختيار الحافة الأولى – انقر الآن على الحافة المستقيمة الثانية.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "الحافة الثانية تقع على خط الحافة الأولى – انقر على حافة أخرى.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "الحافتان لا تقعان في مستوى واحد (متخالفتان) – انقر على حافة ثانية أخرى.",
+ "Achse durch Kante": "محور عبر حافة",
+ "Achse lotrecht zur Fläche": "محور عمودي على الوجه",
+ "Ebene durch zwei Kanten": "مستوى عبر حافتين",
+ "Durch Kante": "عبر حافة",
+ "Lotrecht zur Fläche": "عمودي على الوجه",
+ "Kante wählen": "اختر حافة",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "مستوى عبر حافتين يتطلب جسمًا بحواف مستقيمة.",
+ "Ebene durch 2 Kanten": "مستوى عبر 2 من الحواف",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "محور عبر حافة يتطلب جسمًا له حافة مستقيمة.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "محور عمودي على الوجه يتطلب جسمًا.",
+ "Kantenachse": "محور الحافة",
+ "Flächenachse": "محور الوجه"
+}

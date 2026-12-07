@@ -1,0 +1,8 @@
+{
+ "Flächengruppen": "Virsmu grupas",
+ "Flächengruppen: zusammenhängende Flächen des Netzes ohne Knick erkennen und farbig zeigen": "Virsmu grupas: atpazīt tīkla saistītās virsmas bez lūzuma un parādīt tās krāsās",
+ "Knickwinkel, ab dem eine neue Gruppe beginnt": "Lūzuma leņķis, no kura sākas jauna grupa",
+ "Dreiecke, die ohne schärferen Knick aneinanderliegen, bilden eine Gruppe: eine ebene Seite, eine Bohrungswand, eine Rundung. Kleiner Winkel = mehr und feinere Gruppen. Die Gruppen werden farbig gezeigt; ein zweiter Klick auf „Flächengruppen“ blendet sie aus.": "Trijstūri, kas piekļaujas cits citam bez asāka lūzuma, veido vienu grupu: plakana mala, cauruma siena, noapaļojums. Mazāks leņķis = vairāk un smalkākas grupas. Grupas tiek rādītas krāsās; otrs klikšķis uz „Virsmu grupas“ tās paslēpj.",
+ "Zeigen": "Rādīt",
+ "{0} Flächengruppen bei {1}° Knickwinkel in {2} Netz(en) – farbig gezeigt.": "{0} virsmu grupas pie {1}° lūzuma leņķa {2} tīklā(-os) – parādītas krāsās."
+}

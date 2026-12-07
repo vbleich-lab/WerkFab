@@ -109,3 +109,17 @@ export function relate(a, b) {
   }
   return out;
 }
+
+// Bodies of the same shape: same volume and same box (sides sorted, so a turned copy counts too).
+// items: [{ id, name, volume, dims: [a, b, c] }] → groups of two or more
+export function similarGroups(items, tol = 1e-3) {
+  const eq = (a, b) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b));
+  const groups = [];
+  for (const it of items) {
+    if (!(it.volume > 0) || !it.dims) continue;
+    const d = [...it.dims].sort((a, b) => a - b);
+    const g = groups.find(x => eq(x.volume, it.volume) && x.dims.every((v, i) => eq(v, d[i])));
+    if (g) g.items.push(it); else groups.push({ volume: it.volume, dims: d, items: [it] });
+  }
+  return groups.filter(g => g.items.length > 1);
+}

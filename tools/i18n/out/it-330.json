@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Rimuovi fori",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Semplifica: chiudi tutti i fori fino a un diametro",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Modalità di taglio (laser, plasma, getto d'acqua)",
+ "Schnell – voller Vorschub": "Veloce – avanzamento pieno",
+ "Mittlere Qualität – 80 % Vorschub": "Qualità media – 80 % di avanzamento",
+ "Hohe Qualität – 60 % Vorschub": "Qualità alta – 60 % di avanzamento",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Profili piccoli più lenti: fino al perimetro (0 = disattivato)",
+ "Vorschub in kleinen Konturen": "Avanzamento nei profili piccoli",
+ "Bohrungen bis Durchmesser": "Fori fino al diametro",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Tutti i fori rotondi fino a questo diametro vengono chiusi (come passaggio «Elimina faccia» per ogni corpo, annullabile in qualsiasi momento). Se è stato fatto clic su un corpo, vale solo per quello. Le indicazioni di filettatura e accoppiamento dei fori vanno perse.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Nessun foro fino a Ø {0} mm trovato.",
+ "Bohrungen entfernt": "Fori rimossi",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "{0} parete/i di foro fino a Ø {1} mm rimossa/e ({2} passaggio/i «Elimina faccia»). Se la timeline segnala un errore, uno dei fori non può essere chiuso in questo modo – scegliere allora un diametro più piccolo."
+}

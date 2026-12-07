@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "יש ללחוץ על קצה ישר.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "יש ללחוץ על הפאה במקום שדרכו הציר אמור לעבור.",
+ "Zwei gerade Kanten nacheinander anklicken.": "יש ללחוץ על שני קצוות ישרים בזה אחר זה.",
+ "Eine Fläche des Körpers anklicken.": "יש ללחוץ על פאה של הגוף.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "הקצה הזה אינו ישר – יש ללחוץ על קצה ישר.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "הקצה הראשון נבחר – כעת יש ללחוץ על הקצה הישר השני.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "הקצה השני נמצא על הקו של הראשון – יש ללחוץ על קצה אחר.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "שני הקצוות אינם נמצאים במישור אחד (מצטלבים) – יש ללחוץ על קצה שני אחר.",
+ "Achse durch Kante": "ציר דרך קצה",
+ "Achse lotrecht zur Fläche": "ציר ניצב לפאה",
+ "Ebene durch zwei Kanten": "מישור דרך שני קצוות",
+ "Durch Kante": "דרך קצה",
+ "Lotrecht zur Fläche": "ניצב לפאה",
+ "Kante wählen": "בחרו קצה",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "מישור דרך שני קצוות דורש גוף עם קצוות ישרים.",
+ "Ebene durch 2 Kanten": "מישור דרך 2 קצוות",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "ציר דרך קצה דורש גוף עם קצה ישר.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "ציר ניצב לפאה דורש גוף.",
+ "Kantenachse": "ציר קצה",
+ "Flächenachse": "ציר פאה"
+}

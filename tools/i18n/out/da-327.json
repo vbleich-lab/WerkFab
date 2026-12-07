@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Cirkel på to linjer",
+ "Kreis an drei Linien": "Cirkel på tre linjer",
+ "Mittelpunkt-Langloch": "Midtpunkt-langhul",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Midtpunkt-langhul: klik på midten, den ene ende og derefter bredden.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Midtpunkt-langhul: midte, den ene ende, bredde",
+ "Gesamtlänge-Langloch": "Totallængde-langhul",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Totallængde-langhul: klik på de to ydre ender og derefter bredden.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Totallængde-langhul: begge ydre ender, bredde",
+ "Eine gerade Linie der Skizze anklicken.": "Klik på en lige linje i skitsen.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Linje {0} af {1} valgt – klik på den næste linje.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Begge linjer valgt – klik nu der, hvor cirklen skal ligge (afstanden bestemmer størrelsen).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Ingen cirkel mulig: de tre linjer er parallelle eller mødes i ét punkt.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Ingen cirkel mulig: ved parallelle linjer skal du klikke mellem linjerne.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Langhul: totallængden skal være større end bredden."
+}

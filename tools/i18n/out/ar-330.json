@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "إزالة الثقوب",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "تبسيط: إغلاق جميع الثقوب حتى قطر معيّن",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "وضع القطع (ليزر، بلازما، نفث الماء)",
+ "Schnell – voller Vorschub": "سريع – معدل تغذية كامل",
+ "Mittlere Qualität – 80 % Vorschub": "جودة متوسطة – معدل تغذية 80 %",
+ "Hohe Qualität – 60 % Vorschub": "جودة عالية – معدل تغذية 60 %",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "الكفافات الصغيرة أبطأ: حتى المحيط (0 = إيقاف)",
+ "Vorschub in kleinen Konturen": "معدل التغذية في الكفافات الصغيرة",
+ "Bohrungen bis Durchmesser": "الثقوب حتى القطر",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "تُغلق جميع الثقوب المستديرة حتى هذا القطر (كخطوة «حذف وجه» لكل جسم، ويمكن التراجع عنها في أي وقت). إذا تم النقر على جسم، فينطبق ذلك عليه فقط. تُفقد بذلك بيانات سن اللولب والتوافق الخاصة بالثقوب.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "لم يُعثر على أي ثقب حتى Ø {0} mm.",
+ "Bohrungen entfernt": "تمت إزالة الثقوب",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "تمت إزالة {0} من جدران الثقوب حتى Ø {1} mm (عدد خطوات «حذف وجه»: {2}). إذا أبلغ الخط الزمني عن خطأ، فلا يمكن إغلاق أحد الثقوب بهذه الطريقة – اختر عندئذٍ قطرًا أصغر."
+}

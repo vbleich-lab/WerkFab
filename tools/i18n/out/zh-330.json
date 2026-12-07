@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "移除孔",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "简化：封闭直径不超过指定值的所有孔",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "切割模式（激光、等离子、水刀）",
+ "Schnell – voller Vorschub": "快速 – 全进给速度",
+ "Mittlere Qualität – 80 % Vorschub": "中等质量 – 80 % 进给速度",
+ "Hohe Qualität – 60 % Vorschub": "高质量 – 60 % 进给速度",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "小轮廓减速：周长上限（0 = 关闭）",
+ "Vorschub in kleinen Konturen": "小轮廓中的进给速度",
+ "Bohrungen bis Durchmesser": "孔的直径上限",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "直径不超过此值的所有圆孔都将被封闭（每个实体作为一个“删除面”步骤，可随时撤销）。如果已点击某个实体，则仅对该实体生效。孔的螺纹和配合信息将因此丢失。",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "未找到直径不超过 Ø {0} mm 的孔。",
+ "Bohrungen entfernt": "已移除孔",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "已移除 {0} 个直径不超过 Ø {1} mm 的孔壁（{2} 个“删除面”步骤）。如果时间轴报告错误，则其中某个孔无法以这种方式封闭 – 请选择更小的直径。"
+}

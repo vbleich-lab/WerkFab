@@ -304,6 +304,12 @@ function genTurnOp(op, t, st, prof, ctx = {}) {
       P.rapid(clearX, zTop + 1); P.rapid(sp[0][0] + 0.5, zTop + 1);
       P.feed(sp[0][0], sp[0][1], t.plunge);
       for (const [x, z] of sp.slice(1)) P.feed(x, z, t.feed);
+      // "Federschnitte": the same contour again without infeed (takes off what the part sprang away)
+      for (let k = Math.min(10, Math.max(0, Math.round(+op.springPasses || 0))); k > 0; k--) {
+        P.feed(P.p.x + 1, P.p.z, t.feed); P.rapid(clearX, P.p.z); P.rapid(clearX, zTop + 1); P.rapid(sp[0][0] + 0.5, zTop + 1);
+        P.feed(sp[0][0], sp[0][1], t.plunge);
+        for (const [x, z] of sp.slice(1)) P.feed(x, z, t.feed);
+      }
       P.feed(P.p.x + 1, P.p.z, t.feed); P.rapid(clearX, P.p.z); P.rapid(clearX, clearZ);
       break;
     }

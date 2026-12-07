@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Noņemt caurumus",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Vienkāršot: aizvērt visus caurumus līdz noteiktam diametram",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Griešanas režīms (lāzers, plazma, ūdens strūkla)",
+ "Schnell – voller Vorschub": "Ātri – pilna padeve",
+ "Mittlere Qualität – 80 % Vorschub": "Vidēja kvalitāte – 80 % padeve",
+ "Hohe Qualität – 60 % Vorschub": "Augsta kvalitāte – 60 % padeve",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Mazas kontūras lēnāk: līdz perimetram (0 = izslēgts)",
+ "Vorschub in kleinen Konturen": "Padeve mazās kontūrās",
+ "Bohrungen bis Durchmesser": "Caurumi līdz diametram",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Visi apaļie caurumi līdz šim diametram tiek aizvērti (kā solis „Dzēst skaldni“ katram ķermenim, jebkurā laikā atsaucams). Ja ir noklikšķināts uz ķermeņa, tas attiecas tikai uz to. Caurumu vītnes un sēžas dati pie tam tiek zaudēti.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Nav atrasts neviens caurums līdz Ø {0} mm.",
+ "Bohrungen entfernt": "Caurumi noņemti",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "Noņemtas cauruma sienas līdz Ø {1} mm: {0} (soļi „Dzēst skaldni“: {2}). Ja laika josla ziņo par kļūdu, kādu no caurumiem šādi nevar aizvērt – tad izvēlieties mazāku diametru."
+}

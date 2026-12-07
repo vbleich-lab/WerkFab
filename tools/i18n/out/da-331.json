@@ -1,0 +1,8 @@
+{
+ "Flächengruppen": "Fladegrupper",
+ "Flächengruppen: zusammenhängende Flächen des Netzes ohne Knick erkennen und farbig zeigen": "Fladegrupper: find sammenhængende flader i nettet uden knæk, og vis dem i farver",
+ "Knickwinkel, ab dem eine neue Gruppe beginnt": "Knækvinkel, hvorfra en ny gruppe begynder",
+ "Dreiecke, die ohne schärferen Knick aneinanderliegen, bilden eine Gruppe: eine ebene Seite, eine Bohrungswand, eine Rundung. Kleiner Winkel = mehr und feinere Gruppen. Die Gruppen werden farbig gezeigt; ein zweiter Klick auf „Flächengruppen“ blendet sie aus.": "Trekanter, der støder op til hinanden uden et skarpere knæk, danner én gruppe: en plan side, en hulvæg, en runding. Mindre vinkel = flere og finere grupper. Grupperne vises i farver; et andet klik på »Fladegrupper« skjuler dem.",
+ "Zeigen": "Vis",
+ "{0} Flächengruppen bei {1}° Knickwinkel in {2} Netz(en) – farbig gezeigt.": "{0} fladegrupper ved {1}° knækvinkel i {2} net – vist i farver."
+}

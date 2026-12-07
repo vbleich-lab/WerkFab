@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Delikleri kaldır",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Basitleştir: belirli bir çapa kadar tüm delikleri kapat",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Kesme modu (lazer, plazma, su jeti)",
+ "Schnell – voller Vorschub": "Hızlı – tam ilerleme",
+ "Mittlere Qualität – 80 % Vorschub": "Orta kalite – % 80 ilerleme",
+ "Hohe Qualität – 60 % Vorschub": "Yüksek kalite – % 60 ilerleme",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Küçük konturlar daha yavaş: çevreye kadar (0 = kapalı)",
+ "Vorschub in kleinen Konturen": "Küçük konturlarda ilerleme",
+ "Bohrungen bis Durchmesser": "Çapa kadar delikler",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Bu çapa kadar tüm yuvarlak delikler kapatılır (gövde başına bir “Yüzeyi sil” adımı olarak, istenildiği zaman geri alınabilir). Bir gövde tıklanmışsa yalnızca o gövde için geçerlidir. Deliklerin diş ve geçme bilgileri bu sırada kaybolur.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Ø {0} mm'ye kadar delik bulunamadı.",
+ "Bohrungen entfernt": "Delikler kaldırıldı",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "Ø {1} mm'ye kadar {0} delik duvarı kaldırıldı ({2} “Yüzeyi sil” adımı). Zaman çizelgesi hata bildirirse deliklerden biri bu şekilde kapatılamıyordur – o zaman daha küçük bir çap seçin."
+}

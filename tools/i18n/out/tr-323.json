@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Modelde tıklayın: bir kenar kendi kapalı zincirini, bir cep tabanı cebi, diğer her düz yüzey kendi dış hatlarını seçer; tekrar tıklamak kaldırır.",
+ "Rohteilkonturen": "Ham parça konturları",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Hiçbir şey seçilmedi – ham parçanın dış hattı geçerlidir.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Hiçbir şey seçilmedi – “Seç”, ardından modelde kenarlara veya yüzeylere tıklayın.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Bu dış hatlar bu operasyon için ham parçanın kenarı sayılır: çıkıntılar ve dış konturlar buradan başlayarak boşaltılır.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Cepler (çevresi duvarlarla kapalı dış hatlar) içeriden boşaltılır, içlerindeki döngüler ada olarak kalır. Çıkıntıların veya tüm parçanın dış hatları dışarıdan, ham parçanın kenarından başlayarak boşaltılır. Derinlik: cebin tabanına veya çıkıntının dibine kadar; birden fazla dış hatta bu yüksekliklerin en alçağı."
+}

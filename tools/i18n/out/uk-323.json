@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Клацніть у моделі: ребро вибирає свій замкнений ланцюжок, дно кишені – кишеню, будь-яка інша плоска грань – свої контури; повторне клацання знімає вибір.",
+ "Rohteilkonturen": "Контури заготовки",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Нічого не вибрано – діє контур заготовки.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Нічого не вибрано – «Вибрати», потім клацніть ребра або грані в моделі.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Ці контури вважаються для цієї операції краєм заготовки: бобишки та зовнішні контури обробляються звідси.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Кишені (контури зі стінками по всьому периметру) вибираються зсередини, петлі в них залишаються як острови. Контури бобишок або всієї деталі обробляються ззовні, від краю заготовки. Глибина: до дна кишені або до основи бобишки; за кількох контурів – найнижча з цих висот."
+}

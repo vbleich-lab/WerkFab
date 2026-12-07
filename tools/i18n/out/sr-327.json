@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Кружница на две линије",
+ "Kreis an drei Linien": "Кружница на три линије",
+ "Mittelpunkt-Langloch": "Издужени отвор из центра",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Издужени отвор из центра: кликнути центар, један крај, затим ширину.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Издужени отвор из центра: центар, један крај, ширина",
+ "Gesamtlänge-Langloch": "Издужени отвор по укупној дужини",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Издужени отвор по укупној дужини: кликнути оба спољна краја, затим ширину.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Издужени отвор по укупној дужини: оба спољна краја, ширина",
+ "Eine gerade Linie der Skizze anklicken.": "Кликнути праву линију скице.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Изабрана линија {0} од {1} – кликнути следећу линију.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Обе линије изабране – сада кликнути тамо где кружница треба да лежи (растојање одређује величину).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Кружница није могућа: три линије су паралелне или се секу у једној тачки.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Кружница није могућа: код паралелних линија кликнути између линија.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Издужени отвор: укупна дужина мора бити већа од ширине."
+}

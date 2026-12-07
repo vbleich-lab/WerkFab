@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Cercle sur deux lignes",
+ "Kreis an drei Linien": "Cercle sur trois lignes",
+ "Mittelpunkt-Langloch": "Rainure par point central",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Rainure par point central : cliquer sur le centre, une extrémité, puis la largeur.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Rainure par point central : centre, une extrémité, largeur",
+ "Gesamtlänge-Langloch": "Rainure par longueur totale",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Rainure par longueur totale : cliquer sur les deux extrémités extérieures, puis la largeur.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Rainure par longueur totale : les deux extrémités extérieures, largeur",
+ "Eine gerade Linie der Skizze anklicken.": "Cliquer sur une ligne droite de l'esquisse.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Ligne {0} sur {1} sélectionnée – cliquer sur la ligne suivante.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Les deux lignes sont sélectionnées – cliquer maintenant à l'endroit où le cercle doit se trouver (la distance détermine la taille).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Aucun cercle possible : les trois lignes sont parallèles ou se coupent en un seul point.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Aucun cercle possible : avec des lignes parallèles, cliquer entre les lignes.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Rainure : la longueur totale doit être supérieure à la largeur."
+}

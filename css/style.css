@@ -961,6 +961,13 @@ select option:disabled { color: var(--muted); }
 .pickbtn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--input); color: var(--text); font-size: 12px; }
 .pickbtn:hover { border-color: var(--accent); }
 .pickbtn.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: var(--accent-soft); }
+.gbar { display: flex; align-items: center; gap: 3px; margin: 2px 0 8px; }
+.gbar select { flex: 1; min-width: 0; height: 24px; }
+.gbtn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 1px solid transparent; border-radius: 3px; background: none; color: var(--text); font-size: 13px; }
+.gbtn svg { width: 16px; height: 16px; }
+.gbtn:hover:not(:disabled) { border-color: var(--accent); }
+.gbtn.on { border-color: var(--accent); background: var(--accent-soft); }
+.gbtn:disabled { opacity: 0.35; }
 .gx { border: 0; background: none; color: var(--muted); font-size: 13px; padding: 2px 4px; }
 .gx:hover { color: var(--danger); }
 .glist { border: 1px solid var(--line); border-radius: 3px; background: var(--bg); margin-bottom: 8px; max-height: 160px; overflow: auto; }

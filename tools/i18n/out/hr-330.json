@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Ukloni provrte",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Pojednostavi: zatvori sve provrte do određenog promjera",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Način rezanja (laser, plazma, vodeni mlaz)",
+ "Schnell – voller Vorschub": "Brzo – puni posmak",
+ "Mittlere Qualität – 80 % Vorschub": "Srednja kvaliteta – 80 % posmaka",
+ "Hohe Qualität – 60 % Vorschub": "Visoka kvaliteta – 60 % posmaka",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Male konture sporije: do opsega (0 = isključeno)",
+ "Vorschub in kleinen Konturen": "Posmak u malim konturama",
+ "Bohrungen bis Durchmesser": "Provrti do promjera",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Svi okrugli provrti do ovog promjera se zatvaraju (kao korak „Izbriši plohu“ po tijelu, može se poništiti u svakom trenutku). Ako je kliknuto tijelo, vrijedi samo za njega. Podaci o navoju i dosjedu provrta pritom se gube.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Nije pronađen nijedan provrt do Ø {0} mm.",
+ "Bohrungen entfernt": "Provrti uklonjeni",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "Uklonjeno stijenki provrta do Ø {1} mm: {0} (koraka „Izbriši plohu“: {2}). Ako vremenska crta prijavi pogrešku, jedan od provrta ne može se ovako zatvoriti – tada odaberite manji promjer."
+}

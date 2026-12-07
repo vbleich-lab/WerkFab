@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Click in the model: an edge selects its closed chain, a pocket floor the pocket, any other flat face its outlines; click again to remove.",
+ "Rohteilkonturen": "Stock contours",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Nothing selected – the outline of the stock applies.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Nothing selected – “Select”, then click edges or faces in the model.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "For this operation these outlines count as the edge of the stock: bosses and outer contours are cleared starting from here.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Pockets (outlines with walls all round) are cleared on the inside; loops within them stay as islands. Outlines of bosses or of the whole part are cleared from the outside, starting at the edge of the stock. Depth: down to the floor of the pocket or the foot of the boss; with several outlines the lowest of these heights."
+}

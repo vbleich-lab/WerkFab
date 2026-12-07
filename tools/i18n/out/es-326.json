@@ -1,0 +1,22 @@
+{
+ "Gerade Kante anklicken.": "Haga clic en una arista recta.",
+ "Fläche an der Stelle anklicken, durch die die Achse gehen soll.": "Haga clic en la cara en el punto por el que debe pasar el eje.",
+ "Zwei gerade Kanten nacheinander anklicken.": "Haga clic en dos aristas rectas, una tras otra.",
+ "Eine Fläche des Körpers anklicken.": "Haga clic en una cara del cuerpo.",
+ "Diese Kante ist nicht gerade – eine gerade Kante anklicken.": "Esta arista no es recta – haga clic en una arista recta.",
+ "Erste Kante gewählt – jetzt die zweite gerade Kante anklicken.": "Primera arista seleccionada – ahora haga clic en la segunda arista recta.",
+ "Die zweite Kante liegt auf der Linie der ersten – eine andere Kante anklicken.": "La segunda arista está sobre la línea de la primera – haga clic en otra arista.",
+ "Die beiden Kanten liegen nicht in einer Ebene (windschief) – eine andere zweite Kante anklicken.": "Las dos aristas no están en un mismo plano (se cruzan) – haga clic en otra segunda arista.",
+ "Achse durch Kante": "Eje a través de arista",
+ "Achse lotrecht zur Fläche": "Eje perpendicular a la cara",
+ "Ebene durch zwei Kanten": "Plano a través de dos aristas",
+ "Durch Kante": "A través de arista",
+ "Lotrecht zur Fläche": "Perpendicular a la cara",
+ "Kante wählen": "Seleccionar arista",
+ "Ebene durch zwei Kanten braucht einen Körper mit geraden Kanten.": "Plano a través de dos aristas necesita un cuerpo con aristas rectas.",
+ "Ebene durch 2 Kanten": "Plano a través de 2 aristas",
+ "Achse durch Kante braucht einen Körper mit einer geraden Kante.": "Eje a través de arista necesita un cuerpo con una arista recta.",
+ "Achse lotrecht zur Fläche braucht einen Körper.": "Eje perpendicular a la cara necesita un cuerpo.",
+ "Kantenachse": "Eje de arista",
+ "Flächenachse": "Eje de cara"
+}

@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "עיגול על שני קווים",
+ "Kreis an drei Linien": "עיגול על שלושה קווים",
+ "Mittelpunkt-Langloch": "חריץ לפי נקודת מרכז",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "חריץ לפי נקודת מרכז: לחץ על המרכז, על קצה אחד ואז על הרוחב.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "חריץ לפי נקודת מרכז: מרכז, קצה אחד, רוחב",
+ "Gesamtlänge-Langloch": "חריץ לפי אורך כולל",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "חריץ לפי אורך כולל: לחץ על שני הקצוות החיצוניים ואז על הרוחב.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "חריץ לפי אורך כולל: שני הקצוות החיצוניים, רוחב",
+ "Eine gerade Linie der Skizze anklicken.": "לחץ על קו ישר בסקיצה.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "קו {0} מתוך {1} נבחר – לחץ על הקו הבא.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "שני הקווים נבחרו – כעת לחץ במקום שבו העיגול אמור להיות (המרחק קובע את הגודל).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "לא ניתן ליצור עיגול: שלושת הקווים מקבילים או נפגשים בנקודה אחת.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "לא ניתן ליצור עיגול: בקווים מקבילים יש ללחוץ בין הקווים.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "חריץ: האורך הכולל חייב להיות גדול מהרוחב."
+}

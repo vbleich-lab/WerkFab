@@ -1,0 +1,8 @@
+{
+ "Flächengruppen": "Gruppi di facce",
+ "Flächengruppen: zusammenhängende Flächen des Netzes ohne Knick erkennen und farbig zeigen": "Gruppi di facce: riconoscere le facce contigue della mesh senza piega e mostrarle a colori",
+ "Knickwinkel, ab dem eine neue Gruppe beginnt": "Angolo di piega oltre il quale inizia un nuovo gruppo",
+ "Dreiecke, die ohne schärferen Knick aneinanderliegen, bilden eine Gruppe: eine ebene Seite, eine Bohrungswand, eine Rundung. Kleiner Winkel = mehr und feinere Gruppen. Die Gruppen werden farbig gezeigt; ein zweiter Klick auf „Flächengruppen“ blendet sie aus.": "I triangoli che si toccano senza una piega più netta formano un gruppo: un lato piano, la parete di un foro, un arrotondamento. Angolo più piccolo = gruppi più numerosi e più fini. I gruppi vengono mostrati a colori; un secondo clic su «Gruppi di facce» li nasconde.",
+ "Zeigen": "Mostra",
+ "{0} Flächengruppen bei {1}° Knickwinkel in {2} Netz(en) – farbig gezeigt.": "{0} gruppi di facce con angolo di piega di {1}° in {2} mesh – mostrati a colori."
+}

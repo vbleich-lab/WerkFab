@@ -107,3 +107,21 @@ const near = (a, b, rel = 1e-6) => Math.abs(a - b) <= rel * Math.max(1, Math.abs
   const all = holeCentres(sk, { points: 'all' }), some = holeCentres(sk, { points: ['p'] });
   ok('Bohrung: Mittelpunkte aus Kreisen und Skizzenpunkten', all.length === 2 && all.some(q => q[0] === -30 && q[1] === 15) && some.length === 1 && some[0][0] === -30, JSON.stringify(all));
 }
+
+// construction geometry: place on a path, three planes, edge and plane, plane square to a path
+{
+  const J = JSON.stringify;
+  const { pathAt, planes3Point, linePlanePoint, constructionPlane } = await import('../js/plane.js');
+  const path = [[0, 0, 0], [10, 0, 0], [10, 10, 0]];
+  const a = pathAt(path, 0.75);
+  ok('Pfad: Ort und Richtung bei 75 %', J(a.p) === J([10, 5, 0]) && J(a.d) === J([0, 1, 0]) && a.len === 20, J(a));
+  ok('Pfad: Anfang, Ende, zu kurz', J(pathAt(path, 0).p) === J([0, 0, 0]) && J(pathAt(path, 1).p) === J([10, 10, 0]) && pathAt([[1, 1, 1]], 0.5) === null);
+  const feats = [{ id: 'p1', type: 'plane', kind: 'offset', base: 'XY', offset: 7 }, { id: 'p2', type: 'plane', kind: 'offset', base: 'XZ', offset: 3 }];
+  const q = planes3Point(['p1', 'p2', 'YZ'], feats);
+  ok('Punkt an drei Ebenen', !!q && q[0] === 0 && Math.abs(q[1]) === 3 && q[2] === 7, J(q));
+  ok('Punkt an drei Ebenen: zwei parallel → null', planes3Point(['p1', 'XY', 'YZ'], feats) === null);
+  ok('Punkt an Kante und Ebene', J(linePlanePoint([[2, 3, 0], [2, 3, 1]], 'p1', feats)) === J([2, 3, 7]) && linePlanePoint([[0, 0, 1], [5, 0, 1]], 'p1', feats) === null);
+  const pl = constructionPlane({ kind: 'path', path, t: 0.25 }, feats);
+  ok('Ebene entlang Pfad: quer zur Kante', !!pl && J(pl.o) === J([5, 0, 0]) && J(pl.n) === J([1, 0, 0]) && Math.abs(pl.x[0]) < 1e-9, J(pl));
+  ok('Ebene entlang Pfad ohne Kante → null', constructionPlane({ kind: 'path', path: [], t: 0.5 }, feats) === null);
+}

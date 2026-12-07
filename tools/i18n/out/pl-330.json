@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Usuń otwory",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Uprość: zamknij wszystkie otwory do określonej średnicy",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Tryb cięcia (laser, plazma, strumień wody)",
+ "Schnell – voller Vorschub": "Szybko – pełny posuw",
+ "Mittlere Qualität – 80 % Vorschub": "Średnia jakość – 80 % posuwu",
+ "Hohe Qualität – 60 % Vorschub": "Wysoka jakość – 60 % posuwu",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Małe kontury wolniej: do obwodu (0 = wyłączone)",
+ "Vorschub in kleinen Konturen": "Posuw w małych konturach",
+ "Bohrungen bis Durchmesser": "Otwory do średnicy",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Wszystkie okrągłe otwory do tej średnicy zostaną zamknięte (jako krok „Usuń ścianę” dla każdej bryły, można to cofnąć w dowolnej chwili). Jeśli kliknięto bryłę, dotyczy to tylko niej. Dane gwintu i pasowania otworów zostaną przy tym utracone.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Nie znaleziono żadnego otworu do Ø {0} mm.",
+ "Bohrungen entfernt": "Otwory usunięte",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "Usunięte ścianki otworów do Ø {1} mm: {0} (kroki „Usuń ścianę”: {2}). Jeśli oś czasu zgłasza błąd, jednego z otworów nie da się w ten sposób zamknąć – wybierz wtedy mniejszą średnicę."
+}

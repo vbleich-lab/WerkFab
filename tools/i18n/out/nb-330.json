@@ -1,0 +1,15 @@
+{
+ "Bohrungen entfernen": "Fjern hull",
+ "Vereinfachen: alle Bohrungen bis zu einem Durchmesser schließen": "Forenkle: lukk alle hull opp til en diameter",
+ "Schnittmodus (Laser, Plasma, Wasserstrahl)": "Skjæremodus (laser, plasma, vannskjæring)",
+ "Schnell – voller Vorschub": "Rask – full mating",
+ "Mittlere Qualität – 80 % Vorschub": "Middels kvalitet – 80 % mating",
+ "Hohe Qualität – 60 % Vorschub": "Høy kvalitet – 60 % mating",
+ "Kleine Konturen langsamer: bis Umfang (0 = aus)": "Små konturer langsommere: opp til omkrets (0 = av)",
+ "Vorschub in kleinen Konturen": "Mating i små konturer",
+ "Bohrungen bis Durchmesser": "Hull opp til diameter",
+ "Alle runden Bohrungen bis zu diesem Durchmesser werden geschlossen (als Schritt „Fläche löschen“ je Körper, jederzeit rückgängig). Ist ein Körper angeklickt, gilt es nur für ihn. Gewinde- und Passungsangaben der Bohrungen gehen dabei verloren.": "Alle runde hull opp til denne diameteren lukkes (som et trinn «Slett flate» per kropp, kan angres når som helst). Er en kropp klikket, gjelder det bare for den. Gjenge- og pasningsangivelsene til hullene går tapt.",
+ "Keine Bohrung bis Ø {0} mm gefunden.": "Fant ingen hull opp til Ø {0} mm.",
+ "Bohrungen entfernt": "Hull fjernet",
+ "{0} Bohrungswand/-wände bis Ø {1} mm entfernt ({2} Schritt(e) „Fläche löschen“). Meldet die Zeitachse einen Fehler, lässt sich eine der Bohrungen so nicht schließen – dann den Durchmesser kleiner wählen.": "{0} hullvegg(er) opp til Ø {1} mm fjernet ({2} trinn «Slett flate»). Melder tidslinjen en feil, kan ett av hullene ikke lukkes på denne måten – velg da en mindre diameter."
+}

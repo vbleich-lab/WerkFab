@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Círculo en dos líneas",
+ "Kreis an drei Linien": "Círculo en tres líneas",
+ "Mittelpunkt-Langloch": "Ranura por punto central",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Ranura por punto central: haga clic en el centro, en un extremo y luego en la anchura.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Ranura por punto central: centro, un extremo, anchura",
+ "Gesamtlänge-Langloch": "Ranura por longitud total",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Ranura por longitud total: haga clic en los dos extremos exteriores y luego en la anchura.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Ranura por longitud total: ambos extremos exteriores, anchura",
+ "Eine gerade Linie der Skizze anklicken.": "Haga clic en una línea recta del boceto.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Línea {0} de {1} seleccionada – haga clic en la línea siguiente.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Ambas líneas seleccionadas – ahora haga clic donde debe quedar el círculo (la distancia determina el tamaño).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "No es posible ningún círculo: las tres líneas son paralelas o se cortan en un punto.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "No es posible ningún círculo: con líneas paralelas, haga clic entre las líneas.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Ranura: la longitud total debe ser mayor que la anchura."
+}

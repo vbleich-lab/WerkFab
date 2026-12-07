@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Коло за двома лініями",
+ "Kreis an drei Linien": "Коло за трьома лініями",
+ "Mittelpunkt-Langloch": "Паз за центральною точкою",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Паз за центральною точкою: клацніть центр, один кінець, потім ширину.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Паз за центральною точкою: центр, один кінець, ширина",
+ "Gesamtlänge-Langloch": "Паз за загальною довжиною",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Паз за загальною довжиною: клацніть обидва зовнішні кінці, потім ширину.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Паз за загальною довжиною: обидва зовнішні кінці, ширина",
+ "Eine gerade Linie der Skizze anklicken.": "Клацніть пряму лінію ескіза.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Вибрано лінію {0} з {1} – клацніть наступну лінію.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Обидві лінії вибрано – тепер клацніть там, де має лежати коло (відстань визначає розмір).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Коло неможливе: три лінії паралельні або перетинаються в одній точці.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Коло неможливе: за паралельних ліній клацніть між лініями.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Паз: загальна довжина має бути більшою за ширину."
+}

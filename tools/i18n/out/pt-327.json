@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "Círculo em duas linhas",
+ "Kreis an drei Linien": "Círculo em três linhas",
+ "Mittelpunkt-Langloch": "Rasgo pelo centro",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "Rasgo pelo centro: clique no centro, em uma extremidade e depois na largura.",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "Rasgo pelo centro: centro, uma extremidade, largura",
+ "Gesamtlänge-Langloch": "Rasgo pelo comprimento total",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "Rasgo pelo comprimento total: clique nas duas extremidades externas e depois na largura.",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "Rasgo pelo comprimento total: ambas as extremidades externas, largura",
+ "Eine gerade Linie der Skizze anklicken.": "Clique em uma linha reta do esboço.",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "Linha {0} de {1} selecionada – clique na próxima linha.",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "Ambas as linhas selecionadas – agora clique onde o círculo deve ficar (a distância define o tamanho).",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "Nenhum círculo possível: as três linhas são paralelas ou se encontram em um ponto.",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "Nenhum círculo possível: com linhas paralelas, clique entre as linhas.",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "Rasgo: o comprimento total deve ser maior que a largura."
+}

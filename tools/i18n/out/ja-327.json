@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "2本の線に接する円",
+ "Kreis an drei Linien": "3本の線に接する円",
+ "Mittelpunkt-Langloch": "中心点長穴",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "中心点長穴:中心、一方の端、次に幅をクリックします。",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "中心点長穴:中心、一方の端、幅",
+ "Gesamtlänge-Langloch": "全長長穴",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "全長長穴:両方の外側の端、次に幅をクリックします。",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "全長長穴:両方の外側の端、幅",
+ "Eine gerade Linie der Skizze anklicken.": "スケッチの直線をクリックします。",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "線 {0}/{1} を選択しました – 次の線をクリックします。",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "両方の線を選択しました – 円を配置する位置をクリックします（距離で大きさが決まります）。",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "円を作成できません:3本の線が平行であるか、1点で交わっています。",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "円を作成できません:平行な線の場合は線の間をクリックします。",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "長穴:全長は幅より大きくなければなりません。"
+}

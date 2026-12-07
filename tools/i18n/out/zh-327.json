@@ -1,0 +1,16 @@
+{
+ "Kreis an zwei Linien": "两线相切圆",
+ "Kreis an drei Linien": "三线相切圆",
+ "Mittelpunkt-Langloch": "中心点槽",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, dann die Breite anklicken.": "中心点槽：依次单击中心、一端，然后单击宽度。",
+ "Mittelpunkt-Langloch: Mitte, ein Ende, Breite": "中心点槽：中心、一端、宽度",
+ "Gesamtlänge-Langloch": "总长槽",
+ "Gesamtlänge-Langloch: die beiden äußeren Enden, dann die Breite anklicken.": "总长槽：单击两个外端，然后单击宽度。",
+ "Gesamtlänge-Langloch: beide äußeren Enden, Breite": "总长槽：两个外端、宽度",
+ "Eine gerade Linie der Skizze anklicken.": "单击草图中的一条直线。",
+ "Linie {0} von {1} gewählt – die nächste Linie anklicken.": "已选择第 {0} 条线（共 {1} 条）– 单击下一条线。",
+ "Beide Linien gewählt – jetzt dorthin klicken, wo der Kreis liegen soll (der Abstand bestimmt die Größe).": "两条线均已选择 – 现在单击圆应在的位置（距离决定大小）。",
+ "Kein Kreis möglich: die drei Linien sind parallel oder treffen sich in einem Punkt.": "无法生成圆：三条线平行或相交于一点。",
+ "Kein Kreis möglich: bei parallelen Linien zwischen die Linien klicken.": "无法生成圆：对于平行线，请在两线之间单击。",
+ "Langloch: die Gesamtlänge muss größer sein als die Breite.": "槽：总长必须大于宽度。"
+}

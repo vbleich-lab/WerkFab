@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Napsauta mallissa: särmä valitsee suljetun ketjunsa, taskun pohja taskun, mikä tahansa muu tasopinta ääriviivansa; uusi napsautus poistaa valinnan.",
+ "Rohteilkonturen": "Aihion ääriviivat",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Ei valintaa – käytetään aihion ääriviivaa.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Ei valintaa – ”Valitse”, napsauta sitten särmiä tai pintoja mallissa.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Nämä ääriviivat ovat tässä operaatiossa aihion reuna: tapit ja ulkoääriviivat avataan tästä lähtien.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Taskut (ääriviivat, joita seinämät ympäröivät joka puolelta) tyhjennetään sisältä, niiden sisällä olevat silmukat jäävät saarekkeiksi. Tappien tai koko kappaleen ääriviivat avataan ulkopuolelta, aihion reunasta alkaen. Syvyys: taskun pohjaan tai tapin juureen asti; useilla ääriviivoilla näistä korkeuksista alin."
+}

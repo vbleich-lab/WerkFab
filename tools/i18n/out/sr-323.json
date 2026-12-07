@@ -1,0 +1,8 @@
+{
+ "Im Modell anklicken: eine Kante wählt ihre geschlossene Kette, ein Taschenboden die Tasche, jede andere ebene Fläche ihre Umrisse; erneut klicken entfernt.": "Кликните у моделу: ивица бира свој затворени ланац, дно џепа бира џеп, свака друга равна површ своје обрисе; поновни клик уклања.",
+ "Rohteilkonturen": "Контуре припремка",
+ "Nichts gewählt – es gilt der Umriss des Rohteils.": "Ништа није изабрано – важи обрис припремка.",
+ "Nichts gewählt – „Auswählen“, dann Kanten oder Flächen im Modell anklicken.": "Ништа није изабрано – „Изабери“, затим кликните на ивице или површи у моделу.",
+ "Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.": "Ови обриси за ову операцију важе као руб припремка: чепови и спољне контуре чисте се одавде.",
+ "Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.": "Џепови (обриси са зидовима свуда около) чисте се изнутра, петље у њима остају као острва. Обриси чепова или целог дела чисте се споља, од руба припремка. Дубина: до дна џепа или до подножја чепа, код више обриса најнижа од тих висина."
+}
