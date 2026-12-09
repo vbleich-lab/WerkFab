@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "Odabir u toku – kliknite tijelo …",
+ "Im Modell anklicken": "Klikni u modelu",
+ "Zu teilender Körper": "Tijelo koje se dijeli",
+ "Schneidkörper": "Rezno tijelo",
+ "Schneidkörper behalten": "Zadrži rezno tijelo",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "Dio tijela koji leži u reznom tijelu postaje zasebno tijelo; ostatak ostaje izvorno tijelo. Oba tijela mogu se kliknuti u modelu.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "Kliknite rezno tijelo – tijelo kojim se dijeli.",
+ "Den Körper anklicken, der geteilt werden soll.": "Kliknite tijelo koje treba podijeliti.",
+ "Einen Körper anklicken.": "Kliknite tijelo.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "Rezno tijelo mora biti drugo tijelo, a ne ono koje se dijeli.",
+ "Schneidkörper gewählt.": "Rezno tijelo odabrano.",
+ "Körper gewählt.": "Tijelo odabrano.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "Novo mjerenje – Esc još jednom završava mjerenje.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "Odaberite rezno tijelo – drugo tijelo, a ne ono koje se dijeli",
+ "Der Schneidkörper trifft den Körper nicht": "Rezno tijelo ne siječe tijelo",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "Rezno tijelo obuhvata cijelo tijelo – nema šta da se podijeli"
+}

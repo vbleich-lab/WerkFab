@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "Идёт выбор – щёлкните тело …",
+ "Im Modell anklicken": "Щёлкнуть в модели",
+ "Zu teilender Körper": "Разделяемое тело",
+ "Schneidkörper": "Режущее тело",
+ "Schneidkörper behalten": "Сохранить режущее тело",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "Часть тела, лежащая внутри режущего тела, становится отдельным телом; остальное остаётся исходным. Оба тела можно выбрать щелчком в модели.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "Щёлкните режущее тело – тело, которым выполняется разделение.",
+ "Den Körper anklicken, der geteilt werden soll.": "Щёлкните тело, которое нужно разделить.",
+ "Einen Körper anklicken.": "Щёлкните тело.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "Режущее тело должно отличаться от разделяемого.",
+ "Schneidkörper gewählt.": "Режущее тело выбрано.",
+ "Körper gewählt.": "Тело выбрано.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "Новое измерение – повторное нажатие Esc завершает измерение.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "Выберите режущее тело – не то, которое разделяется",
+ "Der Schneidkörper trifft den Körper nicht": "Режущее тело не задевает тело",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "Режущее тело охватывает всё тело – делить нечего"
+}

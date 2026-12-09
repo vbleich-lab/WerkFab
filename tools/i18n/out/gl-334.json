@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "Selección en curso – prema nun corpo …",
+ "Im Modell anklicken": "Premer no modelo",
+ "Zu teilender Körper": "Corpo a dividir",
+ "Schneidkörper": "Corpo de corte",
+ "Schneidkörper behalten": "Conservar o corpo de corte",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "A parte do corpo que queda dentro do corpo de corte pasa a ser un corpo propio; o resto segue a ser o orixinal. Os dous corpos pódense seleccionar premendo no modelo.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "Prema no corpo de corte: o corpo co que se divide.",
+ "Den Körper anklicken, der geteilt werden soll.": "Prema no corpo que se vai dividir.",
+ "Einen Körper anklicken.": "Prema nun corpo.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "O corpo de corte debe ser distinto do corpo a dividir.",
+ "Schneidkörper gewählt.": "Corpo de corte seleccionado.",
+ "Körper gewählt.": "Corpo seleccionado.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "Nova medición – prema Esc outra vez para rematar a medición.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "Seleccione o corpo de corte – un corpo distinto do que se divide",
+ "Der Schneidkörper trifft den Körper nicht": "O corpo de corte non toca o corpo",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "O corpo de corte envolve todo o corpo – non queda nada que dividir"
+}

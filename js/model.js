@@ -2121,6 +2121,20 @@ function runFeature(f0, ctx) {
   if (f.type === 'split') {
     const b = bodies.find(x => x.id === f.body) || bodies[bodies.length - 1];
     if (!b) fail('Kein Körper');
+    // with a cutting body: what lies inside it becomes a body of its own
+    if (f.by === 'body') {
+      if (!f.tool) return; // still being chosen
+      const t = bodies.find(x => x.id === f.tool);
+      if (!t || t === b) fail('Schneidkörper wählen – einen anderen Körper als den zu teilenden');
+      const vol = s => { try { return s && hasSolid(s) ? Math.abs(R.measureVolume(s)) : 0; } catch { return 0; } };
+      const v0 = vol(b.shape), inside = b.shape.clone().intersect(t.shape.clone()), rest = b.shape.clone().cut(t.shape.clone()), vi = vol(inside), vr = vol(rest);
+      if (!(vi > 1e-6 * v0)) fail('Der Schneidkörper trifft den Körper nicht');
+      if (!(vr > 1e-6 * v0)) fail('Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen');
+      b.shape = rest;
+      bodies.splice(bodies.indexOf(b) + 1, 0, { id: f.id, name: '', shape: inside });
+      if (f.keepTool === false) bodies.splice(bodies.indexOf(t), 1);
+      return;
+    }
     const pos = b.shape.clone().cutPlane(f.plane || 'XY', +f.offset || 0, 'positive');
     const neg = b.shape.clone().cutPlane(f.plane || 'XY', +f.offset || 0, 'negative');
     if (!pos || !neg) fail('Die Ebene schneidet den Körper nicht');

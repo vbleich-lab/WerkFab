@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "Selecting – click a body …",
+ "Im Modell anklicken": "Click in the model",
+ "Zu teilender Körper": "Body to split",
+ "Schneidkörper": "Cutting body",
+ "Schneidkörper behalten": "Keep cutting body",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "The part of the body that lies inside the cutting body becomes a separate body; the rest remains the original. Both bodies can be clicked in the model.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "Click the cutting body – the body used for splitting.",
+ "Den Körper anklicken, der geteilt werden soll.": "Click the body to be split.",
+ "Einen Körper anklicken.": "Click a body.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "The cutting body must be a different body from the one to split.",
+ "Schneidkörper gewählt.": "Cutting body selected.",
+ "Körper gewählt.": "Body selected.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "New measurement – press Esc again to stop measuring.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "Select cutting body – a body other than the one to split",
+ "Der Schneidkörper trifft den Körper nicht": "The cutting body does not intersect the body",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "The cutting body encloses the whole body – nothing left to split"
+}

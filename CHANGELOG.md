@@ -1,5 +1,12 @@
 # Änderungen
 
+## v1.0.0-rc.60 – 2026-12-09
+
+- **Körper teilen mit Schneidkörper:** Der zu teilende Körper und der Schneidkörper werden im Modell angeklickt (oder in der Liste gewählt). Was im Schneidkörper liegt, wird ein eigener Körper; der Schneidkörper kann bleiben oder entfallen. Das Teilen an einer Ebene gibt es weiterhin.
+- **2D-Adaptiv, gewählte Flächen:** Eine angeklickte Fläche wird jetzt selbst bearbeitet – innerhalb ihres Umrisses, bis auf ihre Höhe; Öffnungen in der Fläche bleiben ausgespart. Bisher wurde bei Flächen mit freiem Rand außen herum geräumt. Das Räumen um einen Zapfen oder ein Teil von außen gibt es weiter über die Kante (Geschlossene Kette), die Silhouette oder die Rohteilkonturen.
+- **Bilder in den Hinweisen der Fertigung:** Wer mit der Maus auf einer Fräs- oder Drehoperation in der Werkzeugleiste stehen bleibt, sieht über der Erklärung ein kleines Bild: Teil, Bahn und Werkzeug der Operation. Bei den 5-Achs-Operationen steht das Werkzeug schräg. Abschaltbar mit den Hinweisen in den Einstellungen.
+- **Messen, Esc in zwei Stufen:** Das erste Esc verwirft die laufende Messung und beginnt eine neue, das zweite beendet das Messen.
+
 ## v1.0.0-rc.59 – 2026-12-07
 
 - **Netz, Direktbearbeitung:** In der Ansicht „Flächengruppen“ lassen sich Gruppen anklicken (Strg/Umschalt: mehrere) und dann verschieben (entlang der Flächennormale oder um ΔX, ΔY, ΔZ) oder löschen – jeweils als Schritt in der Zeitachse. „Kombinieren“ fasst gewählte Gruppen zu einer zusammen.

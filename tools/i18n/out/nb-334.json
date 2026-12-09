@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "Valg pågår – klikk på en kropp …",
+ "Im Modell anklicken": "Klikk i modellen",
+ "Zu teilender Körper": "Kropp som skal deles",
+ "Schneidkörper": "Skjærekropp",
+ "Schneidkörper behalten": "Behold skjærekroppen",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "Den delen av kroppen som ligger i skjærekroppen, blir en egen kropp; resten forblir den opprinnelige. Begge kroppene kan klikkes i modellen.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "Klikk på skjærekroppen – kroppen det deles med.",
+ "Den Körper anklicken, der geteilt werden soll.": "Klikk på kroppen som skal deles.",
+ "Einen Körper anklicken.": "Klikk på en kropp.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "Skjærekroppen må være en annen kropp enn den som skal deles.",
+ "Schneidkörper gewählt.": "Skjærekropp valgt.",
+ "Körper gewählt.": "Kropp valgt.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "Ny måling – Esc én gang til avslutter målingen.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "Velg skjærekropp – en annen kropp enn den som skal deles",
+ "Der Schneidkörper trifft den Körper nicht": "Skjærekroppen treffer ikke kroppen",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "Skjærekroppen omslutter hele kroppen – det er ingenting å dele"
+}

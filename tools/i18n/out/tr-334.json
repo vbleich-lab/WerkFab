@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "Seçim sürüyor – bir gövdeye tıklayın …",
+ "Im Modell anklicken": "Modelde tıkla",
+ "Zu teilender Körper": "Bölünecek gövde",
+ "Schneidkörper": "Kesme gövdesi",
+ "Schneidkörper behalten": "Kesme gövdesini koru",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "Gövdenin kesme gövdesi içinde kalan kısmı ayrı bir gövde olur; geri kalanı özgün gövde olarak kalır. Her iki gövde de modelde tıklanabilir.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "Kesme gövdesine tıklayın – bölmede kullanılan gövde.",
+ "Den Körper anklicken, der geteilt werden soll.": "Bölünecek gövdeye tıklayın.",
+ "Einen Körper anklicken.": "Bir gövdeye tıklayın.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "Kesme gövdesi, bölünecek gövdeden farklı bir gövde olmalıdır.",
+ "Schneidkörper gewählt.": "Kesme gövdesi seçildi.",
+ "Körper gewählt.": "Gövde seçildi.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "Yeni ölçüm – Esc'ye bir kez daha basmak ölçmeyi bitirir.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "Kesme gövdesini seçin – bölünecek gövdeden farklı bir gövde",
+ "Der Schneidkörper trifft den Körper nicht": "Kesme gövdesi gövdeye değmiyor",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "Kesme gövdesi tüm gövdeyi sarıyor – bölünecek bir şey kalmıyor"
+}

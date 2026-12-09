@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "Valg i gang – klik på et legeme …",
+ "Im Modell anklicken": "Klik i modellen",
+ "Zu teilender Körper": "Legeme, der skal deles",
+ "Schneidkörper": "Skærelegeme",
+ "Schneidkörper behalten": "Behold skærelegeme",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "Den del af legemet, der ligger i skærelegemet, bliver et selvstændigt legeme; resten forbliver det oprindelige. Begge legemer kan klikkes i modellen.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "Klik på skærelegemet – det legeme, der deles med.",
+ "Den Körper anklicken, der geteilt werden soll.": "Klik på det legeme, der skal deles.",
+ "Einen Körper anklicken.": "Klik på et legeme.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "Skærelegemet skal være et andet legeme end det, der skal deles.",
+ "Schneidkörper gewählt.": "Skærelegeme valgt.",
+ "Körper gewählt.": "Legeme valgt.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "Ny måling – Esc én gang til afslutter målingen.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "Vælg skærelegeme – et andet legeme end det, der skal deles",
+ "Der Schneidkörper trifft den Körper nicht": "Skærelegemet rammer ikke legemet",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "Skærelegemet omslutter hele legemet – der er intet at dele"
+}

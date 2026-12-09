@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "선택 중 – 바디를 클릭하세요 …",
+ "Im Modell anklicken": "모델에서 클릭",
+ "Zu teilender Körper": "분할할 바디",
+ "Schneidkörper": "절단 바디",
+ "Schneidkörper behalten": "절단 바디 유지",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "바디 중 절단 바디 안에 있는 부분은 별도의 바디가 되고, 나머지는 원래 바디로 남습니다. 두 바디 모두 모델에서 클릭할 수 있습니다.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "절단 바디를 클릭하세요 – 분할에 사용할 바디입니다.",
+ "Den Körper anklicken, der geteilt werden soll.": "분할할 바디를 클릭하세요.",
+ "Einen Körper anklicken.": "바디를 클릭하세요.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "절단 바디는 분할할 바디와 다른 바디여야 합니다.",
+ "Schneidkörper gewählt.": "절단 바디를 선택했습니다.",
+ "Körper gewählt.": "바디를 선택했습니다.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "새 측정 – Esc를 한 번 더 누르면 측정이 끝납니다.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "절단 바디 선택 – 분할할 바디가 아닌 다른 바디",
+ "Der Schneidkörper trifft den Körper nicht": "절단 바디가 바디에 닿지 않습니다",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "절단 바디가 바디 전체를 감싸고 있습니다 – 분할할 것이 없습니다"
+}

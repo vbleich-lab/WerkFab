@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "Pemilihan sedang berjalan – klik jasad …",
+ "Im Modell anklicken": "Klik dalam model",
+ "Zu teilender Körper": "Jasad untuk dipisahkan",
+ "Schneidkörper": "Jasad pemotong",
+ "Schneidkörper behalten": "Kekalkan jasad pemotong",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "Bahagian jasad yang berada di dalam jasad pemotong menjadi jasad tersendiri; selebihnya kekal sebagai jasad asal. Kedua-dua jasad boleh diklik dalam model.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "Klik jasad pemotong – jasad yang digunakan untuk memisahkan.",
+ "Den Körper anklicken, der geteilt werden soll.": "Klik jasad yang hendak dipisahkan.",
+ "Einen Körper anklicken.": "Klik satu jasad.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "Jasad pemotong mestilah jasad yang berlainan daripada jasad yang dipisahkan.",
+ "Schneidkörper gewählt.": "Jasad pemotong dipilih.",
+ "Körper gewählt.": "Jasad dipilih.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "Ukuran baharu – tekan Esc sekali lagi untuk menamatkan pengukuran.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "Pilih jasad pemotong – jasad selain yang hendak dipisahkan",
+ "Der Schneidkörper trifft den Körper nicht": "Jasad pemotong tidak mengenai jasad",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "Jasad pemotong melingkungi seluruh jasad – tiada apa-apa untuk dipisahkan"
+}

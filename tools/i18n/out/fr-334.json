@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "Sélection en cours – cliquez sur un corps …",
+ "Im Modell anklicken": "Cliquer dans le modèle",
+ "Zu teilender Körper": "Corps à diviser",
+ "Schneidkörper": "Corps de coupe",
+ "Schneidkörper behalten": "Conserver le corps de coupe",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "La partie du corps située dans le corps de coupe devient un corps à part ; le reste demeure le corps d’origine. Les deux corps peuvent être choisis d’un clic dans le modèle.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "Cliquez sur le corps de coupe – le corps qui sert à diviser.",
+ "Den Körper anklicken, der geteilt werden soll.": "Cliquez sur le corps à diviser.",
+ "Einen Körper anklicken.": "Cliquez sur un corps.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "Le corps de coupe doit être différent du corps à diviser.",
+ "Schneidkörper gewählt.": "Corps de coupe choisi.",
+ "Körper gewählt.": "Corps choisi.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "Nouvelle mesure – appuyez encore sur Esc pour terminer la mesure.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "Choisir le corps de coupe – un corps autre que celui à diviser",
+ "Der Schneidkörper trifft den Körper nicht": "Le corps de coupe ne touche pas le corps",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "Le corps de coupe englobe tout le corps – il ne reste rien à diviser"
+}

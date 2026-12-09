@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "Триває вибір – клацніть тіло …",
+ "Im Modell anklicken": "Клацнути в моделі",
+ "Zu teilender Körper": "Тіло, яке розділяється",
+ "Schneidkörper": "Різальне тіло",
+ "Schneidkörper behalten": "Зберегти різальне тіло",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "Частина тіла, що лежить усередині різального тіла, стає окремим тілом; решта залишається початковим. Обидва тіла можна вибрати клацанням у моделі.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "Клацніть різальне тіло – тіло, яким виконується розділення.",
+ "Den Körper anklicken, der geteilt werden soll.": "Клацніть тіло, яке потрібно розділити.",
+ "Einen Körper anklicken.": "Клацніть тіло.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "Різальне тіло має відрізнятися від того, яке розділяється.",
+ "Schneidkörper gewählt.": "Різальне тіло вибрано.",
+ "Körper gewählt.": "Тіло вибрано.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "Нове вимірювання – повторне натискання Esc завершує вимірювання.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "Виберіть різальне тіло – не те, яке розділяється",
+ "Der Schneidkörper trifft den Körper nicht": "Різальне тіло не зачіпає тіло",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "Різальне тіло охоплює все тіло – ділити нічого"
+}

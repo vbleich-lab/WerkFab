@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "მიმდინარეობს არჩევა – დააწკაპუნეთ სხეულზე …",
+ "Im Modell anklicken": "მოდელში დაწკაპუნება",
+ "Zu teilender Körper": "გასაყოფი სხეული",
+ "Schneidkörper": "მჭრელი სხეული",
+ "Schneidkörper behalten": "მჭრელი სხეულის შენარჩუნება",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "სხეულის ის ნაწილი, რომელიც მჭრელ სხეულშია, ცალკე სხეული ხდება; დანარჩენი თავდაპირველ სხეულად რჩება. ორივე სხეულზე შეიძლება მოდელში დაწკაპუნება.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "დააწკაპუნეთ მჭრელ სხეულზე – სხეულზე, რომლითაც იყოფა.",
+ "Den Körper anklicken, der geteilt werden soll.": "დააწკაპუნეთ სხეულზე, რომელიც უნდა გაიყოს.",
+ "Einen Körper anklicken.": "დააწკაპუნეთ სხეულზე.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "მჭრელი სხეული გასაყოფი სხეულისგან განსხვავებული უნდა იყოს.",
+ "Schneidkörper gewählt.": "მჭრელი სხეული არჩეულია.",
+ "Körper gewählt.": "სხეული არჩეულია.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "ახალი გაზომვა – Esc კიდევ ერთხელ ასრულებს გაზომვას.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "აირჩიეთ მჭრელი სხეული – გასაყოფისგან განსხვავებული სხეული",
+ "Der Schneidkörper trifft den Körper nicht": "მჭრელი სხეული სხეულს არ ეხება",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "მჭრელი სხეული მთელ სხეულს მოიცავს – გასაყოფი არაფერი რჩება"
+}

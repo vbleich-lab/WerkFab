@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "Probíhá výběr – klikněte na těleso …",
+ "Im Modell anklicken": "Kliknout v modelu",
+ "Zu teilender Körper": "Dělené těleso",
+ "Schneidkörper": "Řezné těleso",
+ "Schneidkörper behalten": "Zachovat řezné těleso",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "Část tělesa ležící v řezném tělese se stane samostatným tělesem; zbytek zůstane původním. Na obě tělesa lze kliknout v modelu.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "Klikněte na řezné těleso – těleso, kterým se dělí.",
+ "Den Körper anklicken, der geteilt werden soll.": "Klikněte na těleso, které se má rozdělit.",
+ "Einen Körper anklicken.": "Klikněte na těleso.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "Řezné těleso musí být jiné těleso než to, které se dělí.",
+ "Schneidkörper gewählt.": "Řezné těleso zvoleno.",
+ "Körper gewählt.": "Těleso zvoleno.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "Nové měření – dalším stiskem Esc měření ukončíte.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "Zvolte řezné těleso – jiné těleso než to, které se dělí",
+ "Der Schneidkörper trifft den Körper nicht": "Řezné těleso se tělesa nedotýká",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "Řezné těleso obklopuje celé těleso – není co dělit"
+}

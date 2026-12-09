@@ -1527,6 +1527,26 @@ body.tb-moving, body.tb-moving * { cursor: grabbing !important; user-select: non
 .tipbox kbd { flex: none; font: 11px/1 "Roboto Mono", monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 2px 5px; background: var(--input); color: var(--text); }
 .tipbox .tip-body { color: var(--muted); }
 .tipbox .tip-head + .tip-body { margin-top: 3px; }
+/* Bild der Operation im Hinweis (js/opart.js) */
+.tipbox.has-art { width: 262px; max-width: 262px; }
+.tipbox .tip-art { margin: -1px -4px 7px; border-radius: 4px; background: var(--input); overflow: hidden; }
+.opart { display: block; width: 100%; height: auto; }
+.opart .oa-part { fill: color-mix(in srgb, var(--muted) 34%, var(--panel)); stroke: var(--muted); stroke-width: 1; stroke-linejoin: round; }
+.opart .oa-side { fill: color-mix(in srgb, var(--muted) 52%, var(--panel)); stroke: var(--muted); stroke-width: 1; stroke-linejoin: round; }
+.opart .oa-side2 { fill: color-mix(in srgb, var(--muted) 66%, var(--panel)); stroke: var(--muted); stroke-width: 1; stroke-linejoin: round; }
+.opart .oa-faint { fill: none; stroke: var(--muted); stroke-width: .7; opacity: .45; }
+.opart .oa-stock { fill: color-mix(in srgb, var(--muted) 10%, transparent); stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+.opart .oa-cut { fill: color-mix(in srgb, var(--accent) 22%, var(--panel)); stroke: var(--muted); stroke-width: 1; stroke-linejoin: round; }
+.opart .oa-hole { fill: var(--input); stroke: var(--muted); stroke-width: 1; }
+.opart .oa-path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.opart .oa-thick { stroke-width: 2.6; }
+.opart .oa-guide { fill: none; stroke: #e0872a; stroke-width: 2.4; stroke-linecap: round; }
+.opart .oa-band { fill: none; stroke: var(--accent); stroke-width: 5; opacity: .75; }
+.opart .oa-rapid { fill: none; stroke: #d9a31a; stroke-width: 1.2; stroke-dasharray: 3 3; }
+.opart .oa-axis { fill: none; stroke: var(--muted); stroke-width: .9; stroke-dasharray: 9 3 2 3; }
+.opart .oa-tool { fill: #f0a030; stroke: #9a5d08; stroke-width: 1; stroke-linejoin: round; fill-opacity: .92; }
+.opart .oa-holder { fill: #8b96a3; stroke: #5d6772; stroke-width: 1; }
+.opart .oa-stylus { fill: none; stroke: #5d6772; stroke-width: 2.4; stroke-linecap: round; }
 @keyframes tipIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 
 /* "Anzeige": settings of the workpiece display, a small window inside the view */

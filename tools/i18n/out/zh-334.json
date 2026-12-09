@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "正在选择 – 请单击实体 …",
+ "Im Modell anklicken": "在模型中单击",
+ "Zu teilender Körper": "要分割的实体",
+ "Schneidkörper": "切割实体",
+ "Schneidkörper behalten": "保留切割实体",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "实体位于切割实体内的部分成为独立实体；其余部分仍为原实体。两个实体都可以在模型中单击选择。",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "单击切割实体 – 用来分割的实体。",
+ "Den Körper anklicken, der geteilt werden soll.": "单击要分割的实体。",
+ "Einen Körper anklicken.": "单击一个实体。",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "切割实体必须是与要分割的实体不同的实体。",
+ "Schneidkörper gewählt.": "已选择切割实体。",
+ "Körper gewählt.": "已选择实体。",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "新测量 – 再按一次 Esc 结束测量。",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "选择切割实体 – 不同于要分割实体的其他实体",
+ "Der Schneidkörper trifft den Körper nicht": "切割实体未与实体相交",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "切割实体包住了整个实体 – 没有可分割的部分"
+}

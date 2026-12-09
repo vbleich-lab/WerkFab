@@ -4,6 +4,7 @@ import { state, onChange, commit, undo, redo, undoDepth, revertTo, setUndoLimit,
 import { Viewport } from './viewport.js';
 import { loadKernel, R as OC } from './kernel.js';
 import { TIPS, OP_TIPS, tipParts, initTips } from './tips.js';
+import { opArt } from './opart.js';
 import { LANGS, lang as uiLang, langChoice, setLanguage, t as tr, tHtml, deText, deAttr } from './i18n.js';
 import { initUpdates, checkForUpdates } from './update.js';
 import { AGENT_TOOLS, agentCall } from './agent.js';
@@ -1683,7 +1684,9 @@ function camSelSketch(op, setup, bodies) {
       if ((loops === 'outer' && !outer) || (loops === 'inner' && outer)) return;
       // (in a pocket an inner loop counts only when it is an island – not the mouth of a hole in the floor)
       if (pocket && !outer && !loopWalled(body, l, up, h, false)) return;
-      addLoop(l, sideOf(mode, outer), !pocket, pocket && outer ? null : body);
+      // 2D adaptive, a chosen face: the face itself is machined, down to its own height – its outline is the border,
+      // its openings stay out (clearing round a boss from the outside: pick its edge, or the silhouette)
+      addLoop(l, sideOf(mode, outer), !pocket, (pocket && outer) || (plain && !pocket) ? null : body);
     });
   };
   const mine = setupBodies(bodies, setup);
@@ -3266,10 +3269,15 @@ function tbtn(icon, label, onClick, cls = '', title = '') {
   const run = e => { if (!/active/.test(cls)) lastCmd = { icon, label, fn: onClick }; onClick(e); };
   const b = h('button', { class: 'tbtn ' + cls, onclick: run, title: title || label, html: ICONS[icon] + `<span>${label}</span>` });
   b.dataset.icon = icon;
+  if (ART_LABEL[label]) b.dataset.art = /^5-Achs|^Wälzfräsen/.test(label) ? [ART_LABEL[label], 5].join('+') : ART_LABEL[label];
   return hinted(b, label, title);
 }
+// pictures in the hints (js/opart.js) for the operations that are not added by their plain kind
+const ART_LABEL = { 'Tauchschruppen': 'plunge3d', 'Rotationskontur': 'rotary', '5-Achs-Simultan Parallel': 'parallel3d', '5-Achs-Simultan HSC-Kontur': 'scallop3d', '5-Achs-Simultan Fluss': 'flow3d',
+  '5-Achs-Simultan Spirale': 'spiral3d', '5-Achs-Simultan Radial': 'radial3d', '5-Achs-Simultan Kontur': 'contour3d', '5-Achs-Simultan Hohlkehle': 'pencil3d', '5-Achs-Simultan Projizieren': 'project3d',
+  '5-Achs-Simultan Flächen-Morph': 'morph3d', '5-Achs-Wälzfräsen': 'contour3d', 'Wälzfräsen in mehreren Durchgängen': 'contour3d', 'Mehrachs-Schruppen': 'rough3d', '3+2-Schruppen': 'rough3d' };
 // a tooltip that only repeats the name gets its short explanation from TIPS (shown by js/tips.js)
-const withHint = (el, hint) => { if (hint) el.dataset.hint = hint; return el; };
+const withHint = (el, hint, art) => { if (hint) el.dataset.hint = hint; if (art) el.dataset.art = art; return el; };
 function hinted(b, label, title, hint = TIPS[label]) {
   if (hint && !tipParts(title || label).body.length) b.dataset.hint = hint;
   return b;
@@ -3482,7 +3490,7 @@ function setShortcutPinned(b, on) {
   saveJ('openfab.shortcuts.v1', tbShortcuts);
 }
 // key shown next to a command: user binding first, else the built-in one from the tooltip "(E)"
-initTips(() => getSettings().tooltips !== false);
+initTips(() => getSettings().tooltips !== false, opArt);
 const builtinKey = b => (b.title.match(/\(([A-Z])\)/) || [])[1] || '';
 const cmdKey = b => tbKeys[cmdId(b)] ?? builtinKey(b);
 
@@ -3503,7 +3511,7 @@ function openToolDrop(g) {
       withHint(h('button', {
         class: 'tdrop-item' + (it.classList.contains('active') ? ' active' : ''), title: it.title,
         html: it.innerHTML, onclick: () => { closeToolDrop(); it.click(); },
-      }), it.dataset.hint),
+      }), it.dataset.hint, it.dataset.art),
       cmdKey(it) ? h('span', { class: 'tdrop-key' }, cmdKey(it)) : null,
       h('button', { class: 'tdrop-more', title: 'Optionen', onclick: e => { e.stopPropagation(); openPinMenu(row, g, it); } }, '⋮'));
     return row;
@@ -3980,7 +3988,7 @@ function toolbarTabs() {
     if (fusionButtons().length) tabs['MODELL'].push(ADDINS());
     return tabs;
   }
-  const A = (icon, label, type) => hinted(tbtn(icon, label, () => addOp(type)), label, '', OP_TIPS[type]);
+  const A = (icon, label, type) => { const b = hinted(tbtn(icon, label, () => addOp(type)), label, '', OP_TIPS[type]); b.dataset.art = type; return b; };
   tabs['FRÄSEN'] = [
     SETUP(),
     tgroup('2D-FRÄSEN', A('face', 'Planfräsen', 'face'), A('contour', '2D-Kontur', 'contour'), A('pocket', '2D-Tasche', 'pocket'), A('adaptive', '2D-Adaptiv', 'adaptive'), A('chamfer2d', '2D-Fase', 'chamfer'), A('slot', 'Nut', 'slot'), A('circle', 'Kreistasche', 'circular'), A('trace', 'Gravieren', 'trace'), A('text', 'V-Gravur', 'vcarve')),
@@ -7686,12 +7694,37 @@ function propsDraft(b, f, ed) {
 }
 
 function propsSplit(b, f, ed) {
+  const picking = k => state.pick?.mode === 'fbody' && state.pick.id === f.id && state.pick.key === k;
+  const pick = k => h('div', { class: 'btns' }, btn(picking(k) ? 'Auswahl läuft – Körper anklicken …' : 'Im Modell anklicken', () => (picking(k) ? (state.pick = null, showBanner(null), renderAll()) : startBodyPick(f.id, k))));
+  const others = bodyOptions().filter(([id]) => id !== f.body && id !== f.id);
   b.append(
-    row('Körper', sel(bodyOptions(), f.body, v => ed(x => (x.body = v)))),
+    row('Zu teilender Körper', sel(bodyOptions().filter(([id]) => id !== f.id), f.body, v => ed(x => (x.body = v)))), pick('body'),
+    row('Teilen mit', sel([['plane', 'Ebene'], ['body', 'Schneidkörper']], f.by || 'plane', v => ed(x => (x.by = v)))));
+  if (f.by === 'body') b.append(
+    row('Schneidkörper', sel([['', '– wählen –'], ...others], f.tool || '', v => ed(x => (x.tool = v)))), pick('tool'),
+    row('Schneidkörper behalten', chk(f.keepTool !== false, v => ed(x => (x.keepTool = v)))),
+    h('p', { class: 'hint' }, 'Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.'));
+  else b.append(
     row('Trennebene', sel([['XY', 'XY (waagerecht)'], ['XZ', 'XZ'], ['YZ', 'YZ']], f.plane || 'XY', v => ed(x => (x.plane = v)))),
     row('Versatz', num(f.offset || 0, v => ed(x => (x.offset = v)), { unit: 'mm' })),
-    h('p', { class: 'hint' }, 'Teilt den Körper an der Ebene in zwei Körper.'),
-  );
+    h('p', { class: 'hint' }, 'Teilt den Körper an der Ebene in zwei Körper.'));
+}
+// a body of a step is chosen by a click in the model (key: the field it goes into)
+function startBodyPick(id, key, then = null) {
+  state.pick = { mode: 'fbody', id, key, then };
+  showBanner([key === 'tool' ? 'Schneidkörper anklicken – der Körper, mit dem geteilt wird.' : 'Den Körper anklicken, der geteilt werden soll.', h('button', { onclick: () => { state.pick = null; showBanner(null); renderAll(); } }, 'Fertig')]);
+  renderAll();
+}
+function featureBodyClick(e, meshes, m) {
+  const pk = state.pick, f = feature(pk.id), hit = vp.raycast(e, meshes)[0], hb = hit ? m.bodies[hit.object.userData.body] : null;
+  if (!hb || !f) return status('Einen Körper anklicken.');
+  // the piece this step has cut off counts as the body it came from
+  const bid = hb.id === f.id ? f.body : hb.id;
+  if (pk.key === 'tool' && bid === f.body) return status('Der Schneidkörper muss ein anderer Körper sein als der zu teilende.');
+  editFeature(pk.id, x => { x[pk.key] = bid; if (pk.key === 'tool') x.by = 'body'; else if (x.tool === bid) x.tool = ''; });
+  if (pk.then) return startBodyPick(pk.id, pk.then);
+  state.pick = null; showBanner(null); renderAll();
+  status(pk.key === 'tool' ? 'Schneidkörper gewählt.' : 'Körper gewählt.');
 }
 
 function propsFreeform(b, f, ed) {
@@ -12701,6 +12734,7 @@ function viewportClick(e) {
   if (state.pick?.mode === 'cgeom') return geomPickClick(e, meshes, m);
   if (state.pick?.mode === 'pmi') return pmiClick(e, meshes, m);
   if (state.pick?.mode === 'rip') return ripClick(e, meshes, m);
+  if (state.pick?.mode === 'fbody') return featureBodyClick(e, meshes, m);
   if (state.pick?.mode === 'bendjoin') return bendJoinClick(e, m);
   if (state.pick?.mode === 'fem') return femClick(e, meshes, m);
   if (state.pick?.mode === 'iso') return isoClick(e, meshes, m);
@@ -12937,7 +12971,7 @@ function createFeature(type, extra = {}) {
     f = { ...base, angle: 3, z: f2(m.box.min.z), faces: [] };
   } else if (type === 'split') {
     if (!hasBodies) return status('Zuerst einen Körper erstellen.');
-    f = { ...base, body: selBodyId() || m.bodies[m.bodies.length - 1].id, plane: 'XY', offset: f2((m.box.min.z + m.box.max.z) / 2) };
+    f = { ...base, body: selBodyId() || m.bodies[m.bodies.length - 1].id, by: m.bodies.length > 1 ? 'body' : 'plane', tool: '', keepTool: true, plane: 'XY', offset: f2((m.box.min.z + m.box.max.z) / 2) };
   } else if (type === 'freeform') {
     f = { ...base, x: 0, y: 0, w: 100, d: 80, base: 0, smooth: true, op: hasBodies ? 'join' : 'new',
       heights: [[15, 18, 22, 18, 15], [18, 26, 32, 26, 18], [15, 18, 22, 18, 15]] };
@@ -13094,6 +13128,7 @@ function createFeature(type, extra = {}) {
   else if (type === 'plane' && f.kind === '3pt' && extra.pick === 'edges') startGeomPick(id, 'planeedges');
   else if (type === 'plane' && f.kind === '3pt' && extra.pick === 'facept') startGeomPick(id, 'facept');
   else if (type === 'plane' && f.kind === 'path') startGeomPick(id, 'path');
+  else if (type === 'split' && f.by === 'body') startBodyPick(id, selBodyId() ? 'tool' : 'body', selBodyId() ? null : 'tool');
   else if (type === 'point' && f.kind === 'planes3') renderAll();
   else if (type === 'point' && f.kind) startGeomPick(id, { edges2: 'pt2edges', center: 'ptcenter', edgeplane: 'ptedge', path: 'path' }[f.kind]);
   else if (type === 'plane' && f.kind === '3pt') startPointPick(id, 'pts', 3);
@@ -17830,6 +17865,8 @@ window.addEventListener('keydown', e => {
     else if (dialogTarget()?.kind === 'feature' && (!state.pick || (state.pick.mode !== 'measure' && state.pick.id === dialogTarget().id))) { measureReset(); dialogCancel(); }
     // an operation that was just added: Esc takes it away again (an existing one only loses its pick)
     else if (dlg.fresh && dialogTarget()?.kind === 'op' && (!state.pick || state.pick.id === dialogTarget().id)) { measureReset(); dialogCancel(); }
+    else if (state.pick?.mode === 'measure' && (measure.a || measure.b)) { measureReset(); rebuildScene(); status('Neue Messung – Esc noch einmal beendet das Messen.'); }
+    else if (state.pick?.mode === 'measure') { toggleMeasure(); status(''); }
     else if (state.pick) { state.pick = null; measureReset(); showBanner(null); renderAll(); }
     else if (state.preRegions || state.preEdges || preFaceList().length) { state.preRegions = null; state.preEdges = null; state.preFaces = null; status(''); rebuildScene(); }
     else if (state.sketchId) {

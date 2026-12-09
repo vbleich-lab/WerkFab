@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "Trwa wybór – kliknij bryłę …",
+ "Im Modell anklicken": "Kliknij w modelu",
+ "Zu teilender Körper": "Bryła do podziału",
+ "Schneidkörper": "Bryła tnąca",
+ "Schneidkörper behalten": "Zachowaj bryłę tnącą",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "Część bryły leżąca w bryle tnącej staje się osobną bryłą; reszta pozostaje bryłą pierwotną. Obie bryły można kliknąć w modelu.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "Kliknij bryłę tnącą – bryłę, którą wykonuje się podział.",
+ "Den Körper anklicken, der geteilt werden soll.": "Kliknij bryłę, która ma zostać podzielona.",
+ "Einen Körper anklicken.": "Kliknij bryłę.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "Bryła tnąca musi być inną bryłą niż dzielona.",
+ "Schneidkörper gewählt.": "Wybrano bryłę tnącą.",
+ "Körper gewählt.": "Wybrano bryłę.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "Nowy pomiar – ponowne naciśnięcie Esc kończy mierzenie.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "Wybierz bryłę tnącą – inną bryłę niż dzielona",
+ "Der Schneidkörper trifft den Körper nicht": "Bryła tnąca nie styka się z bryłą",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "Bryła tnąca obejmuje całą bryłę – nie ma czego dzielić"
+}

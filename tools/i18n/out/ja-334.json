@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "選択中 – ボディをクリック …",
+ "Im Modell anklicken": "モデル内でクリック",
+ "Zu teilender Körper": "分割するボディ",
+ "Schneidkörper": "切断ボディ",
+ "Schneidkörper behalten": "切断ボディを保持",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "ボディのうち切断ボディの内側にある部分が別のボディになり、残りは元のボディのままです。どちらのボディもモデル内でクリックして選択できます。",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "切断ボディをクリック – 分割に使うボディです。",
+ "Den Körper anklicken, der geteilt werden soll.": "分割するボディをクリックしてください。",
+ "Einen Körper anklicken.": "ボディをクリックしてください。",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "切断ボディは、分割するボディとは別のボディにしてください。",
+ "Schneidkörper gewählt.": "切断ボディを選択しました。",
+ "Körper gewählt.": "ボディを選択しました。",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "新規計測 – もう一度 Esc を押すと計測を終了します。",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "切断ボディを選択 – 分割するボディ以外のボディ",
+ "Der Schneidkörper trifft den Körper nicht": "切断ボディがボディに当たっていません",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "切断ボディがボディ全体を包んでいます – 分割するものがありません"
+}

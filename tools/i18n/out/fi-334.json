@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "Valinta käynnissä – napsauta kappaletta …",
+ "Im Modell anklicken": "Napsauta mallissa",
+ "Zu teilender Körper": "Jaettava kappale",
+ "Schneidkörper": "Leikkaava kappale",
+ "Schneidkörper behalten": "Säilytä leikkaava kappale",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "Leikkaavan kappaleen sisään jäävästä osasta tulee oma kappale; loppu säilyy alkuperäisenä. Molempia kappaleita voi napsauttaa mallissa.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "Napsauta leikkaavaa kappaletta – kappaletta, jolla jaetaan.",
+ "Den Körper anklicken, der geteilt werden soll.": "Napsauta kappaletta, joka jaetaan.",
+ "Einen Körper anklicken.": "Napsauta kappaletta.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "Leikkaavan kappaleen on oltava eri kappale kuin jaettava.",
+ "Schneidkörper gewählt.": "Leikkaava kappale valittu.",
+ "Körper gewählt.": "Kappale valittu.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "Uusi mittaus – Esc uudelleen lopettaa mittaamisen.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "Valitse leikkaava kappale – eri kappale kuin jaettava",
+ "Der Schneidkörper trifft den Körper nicht": "Leikkaava kappale ei osu kappaleeseen",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "Leikkaava kappale sulkee sisäänsä koko kappaleen – jaettavaa ei jää"
+}

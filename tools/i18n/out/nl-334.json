@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "Selectie actief – klik op een lichaam …",
+ "Im Modell anklicken": "In het model klikken",
+ "Zu teilender Körper": "Te splitsen lichaam",
+ "Schneidkörper": "Snijlichaam",
+ "Schneidkörper behalten": "Snijlichaam behouden",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "Het deel van het lichaam dat in het snijlichaam ligt, wordt een eigen lichaam; de rest blijft het oorspronkelijke. Beide lichamen kunnen in het model worden aangeklikt.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "Klik op het snijlichaam – het lichaam waarmee wordt gesplitst.",
+ "Den Körper anklicken, der geteilt werden soll.": "Klik op het lichaam dat moet worden gesplitst.",
+ "Einen Körper anklicken.": "Klik op een lichaam.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "Het snijlichaam moet een ander lichaam zijn dan het te splitsen lichaam.",
+ "Schneidkörper gewählt.": "Snijlichaam gekozen.",
+ "Körper gewählt.": "Lichaam gekozen.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "Nieuwe meting – nogmaals Esc beëindigt het meten.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "Snijlichaam kiezen – een ander lichaam dan het te splitsen lichaam",
+ "Der Schneidkörper trifft den Körper nicht": "Het snijlichaam raakt het lichaam niet",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "Het snijlichaam omsluit het hele lichaam – er valt niets te splitsen"
+}

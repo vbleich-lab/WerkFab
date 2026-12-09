@@ -204,7 +204,8 @@ export function tipFor(el, title) {
   return p;
 }
 
-export function initTips(enabled = () => true) {
+// art: key (data-art of the element) → a picture as SVG text, shown above the explanation
+export function initTips(enabled = () => true, art = () => '') {
   const box = document.createElement('div');
   box.className = 'tipbox';
   box.hidden = true;
@@ -221,9 +222,11 @@ export function initTips(enabled = () => true) {
   const show = el => {
     if (!el.isConnected) return hide();
     const text = held.get(el) || '';
-    const p = tipFor(el, text);
+    const pic = el.dataset.art ? art(el.dataset.art) : '';
+    const p = tipFor(el, text) || (pic ? { head: (el.textContent || '').trim(), key: '', body: [] } : null);
     if (!p) return;
-    box.innerHTML = (p.head ? `<div class="tip-head"><b>${esc(p.head)}</b>${p.key ? `<kbd>${esc(p.key)}</kbd>` : ''}</div>` : '')
+    box.classList.toggle('has-art', !!pic);
+    box.innerHTML = (pic ? `<div class="tip-art">${pic}</div>` : '') + (p.head ? `<div class="tip-head"><b>${esc(p.head)}</b>${p.key ? `<kbd>${esc(p.key)}</kbd>` : ''}</div>` : '')
       + p.body.map(s => `<div class="tip-body">${esc(s)}</div>`).join('');
     box.hidden = false;
     const r = el.getBoundingClientRect(), w = box.offsetWidth, hgt = box.offsetHeight, W = innerWidth, H = innerHeight;
@@ -235,12 +238,12 @@ export function initTips(enabled = () => true) {
   };
   document.addEventListener('mouseover', e => {
     if (!enabled()) return;
-    const el = e.target.closest?.('[title], [data-hint]');
+    const el = e.target.closest?.('[title], [data-hint], [data-art]');
     if (el === cur) return;
     hide();
     if (!el || el.closest('.tipbox') || /^(INPUT|TEXTAREA|SELECT|OPTION)$/.test(el.tagName)) return;
     const title = el.getAttribute('title') || '';
-    if (!title && !el.dataset.hint) return;
+    if (!title && !el.dataset.hint && !el.dataset.art) return;
     cur = el;
     held.set(el, title);
     el.removeAttribute('title'); // the browser's own tooltip would come on top of ours

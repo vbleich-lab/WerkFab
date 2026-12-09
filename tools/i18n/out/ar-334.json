@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "التحديد جارٍ – انقر على جسم …",
+ "Im Modell anklicken": "انقر في النموذج",
+ "Zu teilender Körper": "الجسم المراد تقسيمه",
+ "Schneidkörper": "جسم القطع",
+ "Schneidkörper behalten": "الاحتفاظ بجسم القطع",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "الجزء من الجسم الواقع داخل جسم القطع يصبح جسمًا مستقلًا؛ والباقي يبقى الجسم الأصلي. يمكن النقر على كلا الجسمين في النموذج.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "انقر على جسم القطع – الجسم الذي يتم التقسيم به.",
+ "Den Körper anklicken, der geteilt werden soll.": "انقر على الجسم المراد تقسيمه.",
+ "Einen Körper anklicken.": "انقر على جسم.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "يجب أن يكون جسم القطع جسمًا مختلفًا عن الجسم المراد تقسيمه.",
+ "Schneidkörper gewählt.": "تم اختيار جسم القطع.",
+ "Körper gewählt.": "تم اختيار الجسم.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "قياس جديد – اضغط Esc مرة أخرى لإنهاء القياس.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "اختر جسم القطع – جسمًا غير الجسم المراد تقسيمه",
+ "Der Schneidkörper trifft den Körper nicht": "جسم القطع لا يتقاطع مع الجسم",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "جسم القطع يحيط بالجسم كله – لا يبقى شيء للتقسيم"
+}

@@ -1,0 +1,20 @@
+{
+ "Auswahl läuft – Körper anklicken …": "בחירה פעילה – לחצו על גוף …",
+ "Im Modell anklicken": "לחיצה במודל",
+ "Zu teilender Körper": "הגוף לפיצול",
+ "Schneidkörper": "גוף חותך",
+ "Schneidkörper behalten": "שמירת הגוף החותך",
+ "Was vom Körper im Schneidkörper liegt, wird ein eigener Körper; der Rest bleibt der ursprüngliche. Beide Körper lassen sich im Modell anklicken.": "החלק של הגוף שנמצא בתוך הגוף החותך הופך לגוף נפרד; השאר נשאר הגוף המקורי. אפשר ללחוץ על שני הגופים במודל.",
+ "Schneidkörper anklicken – der Körper, mit dem geteilt wird.": "לחצו על הגוף החותך – הגוף שבאמצעותו מפצלים.",
+ "Den Körper anklicken, der geteilt werden soll.": "לחצו על הגוף שיש לפצל.",
+ "Einen Körper anklicken.": "לחצו על גוף.",
+ "Der Schneidkörper muss ein anderer Körper sein als der zu teilende.": "הגוף החותך חייב להיות גוף אחר מהגוף לפיצול.",
+ "Schneidkörper gewählt.": "הגוף החותך נבחר.",
+ "Körper gewählt.": "הגוף נבחר.",
+ "{0} – E {1} MPa": "{0} – E {1} MPa",
+ "■ {0} MPa": "■ {0} MPa",
+ "Neue Messung – Esc noch einmal beendet das Messen.": "מדידה חדשה – לחיצה נוספת על Esc מסיימת את המדידה.",
+ "Schneidkörper wählen – einen anderen Körper als den zu teilenden": "בחרו גוף חותך – גוף אחר מהגוף לפיצול",
+ "Der Schneidkörper trifft den Körper nicht": "הגוף החותך אינו נוגע בגוף",
+ "Der Schneidkörper umschließt den ganzen Körper – es bleibt nichts zu teilen": "הגוף החותך מקיף את כל הגוף – לא נשאר מה לפצל"
+}
