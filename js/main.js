@@ -5,6 +5,7 @@ import { Viewport } from './viewport.js';
 import { loadKernel, R as OC } from './kernel.js';
 import { TIPS, OP_TIPS, tipParts, initTips } from './tips.js';
 import { opArt } from './opart.js';
+import { filingOf, hasFiling, filingText, filePlace, placePath, matchDoc, filingValues } from './filing.js';
 import { LANGS, lang as uiLang, langChoice, setLanguage, t as tr, tHtml, deText, deAttr } from './i18n.js';
 import { initUpdates, checkForUpdates } from './update.js';
 import { AGENT_TOOLS, agentCall } from './agent.js';
@@ -74,7 +75,7 @@ import { parseSTL, parseOBJ, weld as meshWeld, decodeMesh, encodeMesh, applyMatr
 // analysis results are cached per mesh object
 const meshMemo = (fn, wm = new WeakMap()) => m => { if (!wm.has(m)) wm.set(m, fn(m)); return wm.get(m); };
 const meshStats = meshMemo(meshStatsRaw), meshOpenEdges = meshMemo(meshOpenEdgesRaw);
-import { listDocs, getDoc, discardDoc, hasModel, storeCurrent, saveVersion, loadCurrent, loadVersion, renameDoc, deleteDoc, thumbnail, folderSupported, folderInfo, initFolder, unlockFolder, setFolder, syncFolder, flushFolder } from './docs.js';
+import { listDocs, getDoc, discardDoc, hasModel, storeCurrent, saveVersion, loadCurrent, loadVersion, renameDoc, setFiling, deleteDoc, thumbnail, folderSupported, folderInfo, initFolder, unlockFolder, setFolder, syncFolder, flushFolder } from './docs.js';
 
 const $ = s => document.querySelector(s);
 
@@ -1509,7 +1510,7 @@ const SEL_BND = ['rough3d', 'adaptive3d', 'pocket3d', 'parallel3d', 'contour3d',
 const selBnd = op => !!op && SEL_BND.includes(op.type) && op.boundary === 'selection' && !(op.boundaryFaces || []).length && !(op.boundaryEdges || []).length;
 const selOp = op => !!op && (SEL_2D.includes(op.type) || selBnd(op));
 // the outlines alone, without what only the 2D contour reads (sides, open chains, own depths)
-const plainSel = sk => ({ id: sk.id, type: sk.type, name: sk.name, plane: sk.plane, entities: sk.entities, cam3d: sk.cam3d, camBoss: sk.camBoss });
+const plainSel = sk => ({ id: sk.id, type: sk.type, name: sk.name, plane: sk.plane, entities: sk.entities, cam3d: sk.cam3d, camBoss: sk.camBoss, camOpen: sk.camOpen, camOpenSide: sk.camOpenSide, camKeep: sk.camKeep });
 // 'auto' (only while picking): an edge gives its closed chain, a pocket floor the pocket, any other flat face its outlines
 let selKindUI = 'auto', selOpenUI = null;
 const SEL_PICKS = { auto: 'Automatisch', ...SEL_KINDS };
@@ -1639,7 +1640,7 @@ function camSelSketch(op, setup, bodies) {
   const y = new THREE.Vector3().crossVectors(up, x);
   const loc = v => [+v.dot(x).toFixed(4), +v.dot(y).toFixed(4)];
   const area = pts => { let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; };
-  const ents = [], sides = {}, open = [], shown = [], low = {}, openLow = [], boss = {}, plain = op.type !== 'contour';
+  const ents = [], sides = {}, open = [], shown = [], low = {}, openLow = [], openSide = [], keep = [], boss = {}, plain = op.type !== 'contour';
   let bottom = Infinity, toBottom = false;
   // body: the body the outline lies on (true: an outline with the material inside, like the silhouette)
   const addLoop = (l3, side, deep, body = null) => {
@@ -1705,7 +1706,37 @@ function camSelSketch(op, setup, bodies) {
       const pts = l3.map(loc).filter((p, i, arr) => !i || Math.hypot(p[0] - arr[i - 1][0], p[1] - arr[i - 1][1]) > 1e-4);
       if (pts.length < 2) throw new Error('Offene Kette: die Kante steht in diesem Setup senkrecht');
       open.push(pts);
-      openLow.push(Math.min(...l3.map(v => v.dot(up))));
+      let oz = Math.min(...l3.map(v => v.dot(up)));
+      if (plain) {
+        // 2D adaptive, "open pocket": the chain is a wall of the part. The side where the body stands higher is the
+        // part, the other one is cleared – down to the height the body has there (the chain may be the upper edge)
+        const body = bodies[parts[0].bi];
+        const mesh = selMemo('mesh|' + body.id, () => { const mm = new THREE.Mesh(body.geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })); mm.updateMatrixWorld(); return mm; });
+        const rc = new THREE.Raycaster(), down = up.clone().negate(), dir = new THREE.Vector3(), step = Math.max(1, Math.floor(l3.length / 16));
+        let score = 0;
+        const lows = [];
+        for (const d of [0.05, 0.3, 1]) for (let i = 0; i + 1 < l3.length; i += step) {
+          const a = l3[i], b = l3[i + 1];
+          if (a.distanceTo(b) < 1e-6) continue;
+          const hAt = s => { dir.subVectors(b, a).normalize().cross(up).multiplyScalar(s * d); rc.set(a.clone().add(b).multiplyScalar(0.5).add(dir).addScaledVector(up, 1e4), down); const hit = rc.intersectObject(mesh)[0]; return hit ? hit.point.dot(up) : null; };
+          const hR = hAt(1), hL = hAt(-1), k = Math.sign(Math.round(((hL ?? -1e6) - (hR ?? -1e6)) / 0.02));
+          score += k;
+          if (d === 1 && k) lows.push(k > 0 ? hR : hL);
+        }
+        openSide.push(score > 0 ? 'R' : 'L');
+        const under = lows.filter(z => z != null && z < oz - 0.02);
+        if (lows.length && under.length >= lows.length * 0.5) oz = Math.max(...under);
+        // what of the part stands higher than this floor is kept: its outline seen from above
+        keep.push(...selMemo('keep|' + mine.map(b => b.id).join(',') + '|' + oz.toFixed(3) + '|' + upKey(up), () => {
+          const T = [], v = new THREE.Vector3();
+          for (const b of mine) {
+            const idx = b.geometry.index.array, pos = b.geometry.attributes.position;
+            for (let t = 0; t < idx.length / 3; t++) if (Math.max(...[0, 1, 2].map(k => v.fromBufferAttribute(pos, idx[t * 3 + k]).dot(up))) > oz + 0.02) T.push([pos, idx[t * 3], idx[t * 3 + 1], idx[t * 3 + 2]]);
+          }
+          return T.length ? silhouette(T.length, (t, k) => v.fromBufferAttribute(T[t][0], T[t][k + 1]), w => [w.dot(x), w.dot(y)]).map(p => p.pts) : [];
+        }));
+      }
+      openLow.push(oz);
       bottom = Math.min(bottom, openLow[openLow.length - 1]);
       shown.push({ pts: l3, closed: false });
     } else if (q.kind === 'faces' || q.kind === 'pockets') {
@@ -1753,7 +1784,7 @@ function camSelSketch(op, setup, bodies) {
     }
   }
   if (!ents.length && !open.length) throw new Error('Keine Kontur gewählt – Auswahlart wählen und im Modell anklicken');
-  const sk = { id: '__faces_' + op.id, type: 'sketch', name: 'Konturauswahl', plane: { o: up.clone().multiplyScalar(bottom).toArray(), x: x.toArray(), n: up.toArray() }, entities: ents, camSides: sides, camOpen: open, cam3d: shown, camBoss: boss,
+  const sk = { id: '__faces_' + op.id, type: 'sketch', name: 'Konturauswahl', plane: { o: up.clone().multiplyScalar(bottom).toArray(), x: x.toArray(), n: up.toArray() }, entities: ents, camSides: sides, camOpen: open, camOpenSide: openSide, camKeep: keep, cam3d: shown, camBoss: boss,
     camRise: Object.fromEntries(Object.entries(low).map(([k, v]) => [k, v === 'deep' ? v : +(v - bottom).toFixed(4)])), camOpenRise: openLow.map(v => +(v - bottom).toFixed(4)), camDeep: toBottom };
   if (toBottom) sk.camToModelBottom = true;
   return sk;
@@ -4366,10 +4397,14 @@ function renderTree() {
       eye: { on: !allHidden, toggle: () => setBodyHidden(m.bodies.map(b => b.id), !allHidden) },
       oncontext: e => ctxMenu(e.clientX, e.clientY, [
         { label: 'Projekt umbenennen', onclick: async () => { const v = await askValue('Projektname', p.name); if (v && v.trim()) commit(pp => (pp.name = v.trim()), 'meta'); } },
+        { label: 'Ablage: Kunde, Projekt, Teilenummer …', onclick: () => filingDialog() },
         { label: 'Alle einblenden', onclick: () => { state.hiddenBodies.clear(); setSketchesHidden(p.features.filter(f => f.type === 'sketch').map(f => f.id), false); } },
         { label: 'Alles einpassen', onclick: fitView },
       ], p.name) }));
     if (!O('root')) return;
+    // filing: customer, project, part number and where the design is stored
+    t.append(node({ svg: SVG.folder, name: `Ablage: ${hasFiling(p) ? filingText(p) : '–'}`, depth: 1, onclick: () => filingDialog(),
+      extra: h('span', { class: 'op-meta', title: 'Speicherort der Designs' }, folderInfo().state === 'none' ? 'im Programm' : `Ordner „${folderInfo().name}“`) }));
     // document settings
     t.append(node({ svg: SVG.folder, name: 'Dokumenteinstellungen', depth: 1, open: O('docset'), okey: 'docset' }));
     if (O('docset')) {
@@ -9303,7 +9338,7 @@ function contourSelUI(put, op, ed, model, bnd = false, fld = 'sels') {
   if (stockList) { if (sels.length) put('geo', h('p', { class: 'hint' }, 'Diese Umrisse gelten für diese Operation als Rand des Rohteils: Zapfen und Außenkonturen werden von hier aus freigeräumt.')); }
   else if (!sels.length || !plain) { /* nothing to explain */ }
   else if (bnd) put('geo', h('p', { class: 'hint' }, 'Die gewählten Umrisse begrenzen die Bearbeitung: gefräst wird nur innerhalb; Schleifen in einem Umriss bleiben ausgespart.'));
-  else put('geo', h('p', { class: 'hint' }, 'Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.'));
+  else put('geo', h('p', { class: 'hint' }, 'Taschen (Umrisse mit Wänden ringsum) werden innen geräumt, Schleifen darin bleiben als Inseln stehen. Umrisse von Zapfen oder des ganzen Teils werden von außen freigeräumt, vom Rand des Rohteils her. Tiefe: bis zum Boden der Tasche oder zum Fuß des Zapfens, bei mehreren Umrissen die tiefste dieser Höhen.'), h('p', { class: 'hint' }, 'Offene Kette (offene Tasche): Die Kontur ist eine Wand des Teils. Das Rohteil auf ihrer freien Seite wird weggeräumt, der Fräser kommt von außerhalb des Rohteils. Was vom Teil dort höher steht, bleibt stehen.'));
   if (q && plain) {
     const i = openI, k = selKind(q), set = (key, v) => upd(S => { S[i][key] = v; });
     const again = lbl => h('div', { class: 'btns' }, btn(lbl, () => pickKind(k, i)));
@@ -19268,7 +19303,7 @@ const TABS_KEY = 'openfab.tabs.v1';
 let openTabs = (() => { try { return (JSON.parse(localStorage.getItem(TABS_KEY)) || []).filter(t => t && t.id); } catch { return []; } })();
 const saveTabs = () => { try { localStorage.setItem(TABS_KEY, JSON.stringify(openTabs)); } catch { /* storage unavailable */ } };
 const cleanSnap = new Map(); // docId -> project JSON at the last save/open (for the "unsaved" dot)
-let dataOpen = false, dataFilter = '', versionsOf = null;
+let dataOpen = false, dataFilter = '', dataCust = '', dataProj = '', versionsOf = null;
 
 const docThumb = () => thumbnail(vp.renderer, vp.scene, vp.camera, isDark() ? '#2a323b' : '#e4e9ee');
 // the open design goes to the store while it is worked on; whether it differs from the state it was opened or saved
@@ -19389,19 +19424,70 @@ async function refreshFolder() {
   folderReport(r);
 }
 // the row "Speicherort" of the data panel
-function storageRow() {
+function storageRow(after) {
   const f = folderInfo();
+  const then = fn => async () => { await fn(); after?.(); };
   const pick = h('select', { class: 'dp-store-sel', title: 'Wo die Designs gespeichert werden' },
     h('option', { value: 'app', selected: f.state === 'none' }, 'Im Programm (dieser Computer)'),
     f.state !== 'none' ? h('option', { value: 'dir', selected: true }, `Ordner: ${f.name}`) : null,
     h('option', { value: 'pick' }, f.state === 'none' ? 'Ordner wählen …' : 'Anderen Ordner wählen …'));
-  pick.onchange = () => { const v = pick.value; if (v === 'pick') { pick.value = f.state === 'none' ? 'app' : 'dir'; chooseFolder(); } else if (v === 'app' && f.state !== 'none') leaveFolder(); };
+  pick.onchange = () => { const v = pick.value; if (v === 'pick') { pick.value = f.state === 'none' ? 'app' : 'dir'; then(chooseFolder)(); } else if (v === 'app' && f.state !== 'none') then(leaveFolder)(); };
   return h('div', { class: 'dp-store' },
     h('div', { class: 'dp-store-row' }, h('label', null, 'Speicherort'), pick,
       f.state === 'ok' ? h('button', { class: 'dp-ico', title: 'Ordner neu einlesen', onclick: refreshFolder }, '⟳') : null),
     f.state === 'locked' ? h('div', { class: 'dp-store-warn' }, `Der Ordner „${f.name}“ ist nach dem Neustart noch nicht freigegeben – bis dahin wird nur im Programm gespeichert.`,
-      h('button', { class: 'dp-btn primary', onclick: reconnectFolder }, 'Ordner verbinden')) : null,
-    f.state === 'ok' ? h('div', { class: 'dp-store-note' }, 'Jedes Design liegt als .ofab-Datei im Ordner und wird nach jeder Änderung neu geschrieben. Dateien, die dort hineinkopiert werden, erscheinen hier.') : null);
+      h('button', { class: 'dp-btn primary', onclick: then(reconnectFolder) }, 'Ordner verbinden')) : null,
+    f.state === 'ok' ? h('div', { class: 'dp-store-note' }, 'Jedes Design liegt als .ofab-Datei im Ordner – mit Kunde und Projekt in den Unterordnern Kunde/Projekt, die Teilenummer steht vorn im Dateinamen. Die Datei wird nach jeder Änderung neu geschrieben. Dateien, die dort hineinkopiert werden, erscheinen hier.') : null);
+}
+
+// "Ablage": name, customer, project and part number of a design (id: a design of the data panel that is not open;
+// without it the open design) and where the designs are stored. The values in use are offered for choosing.
+async function filingDialog(id) {
+  const active = !id || id === state.project.docId;
+  let docs = [];
+  try { docs = await listDocs(); } catch { /* store unavailable */ }
+  const rec = active ? null : docs.find(d => d.id === id);
+  if (!active && !rec) return;
+  const cur = filingOf(active ? state.project : rec), name0 = active ? state.project.name : rec.name;
+  const { body, foot, close } = modalWin(tr(`Ablage: ${name0}`), 500);
+  const vals = filingValues(docs);
+  const field = (value, list, ph) => {
+    const inp = h('input', { type: 'text', value, placeholder: ph, style: 'width:100%' });
+    if (list?.length) { const dl = h('datalist', { id: 'fl' + uid('') }, ...list.map(v => h('option', { value: v }))); inp.setAttribute('list', dl.id); body.append(dl); }
+    return inp;
+  };
+  const nameI = field(name0, null, ''), custI = field(cur.customer, vals.customers, 'z. B. Firma'), projI = field(cur.project, vals.projects, 'z. B. Auftrag oder Baugruppe'), partI = field(cur.partNo, vals.partNos, 'z. B. Zeichnungsnummer');
+  const where = h('div', { class: 'hint', style: 'margin:6px 0 0;overflow-wrap:anywhere' });
+  const show = () => {
+    const f = { customer: custI.value, project: projI.value, partNo: partI.value }, pl = filePlace(nameI.value, f), fo = folderInfo();
+    where.textContent = fo.state === 'none' ? 'Gespeichert wird im Programm auf diesem Computer. Mit einem Ordner als Speicherort liegt jedes Design als Datei unter Kunde/Projekt.'
+      : `Datei: ${fo.name}/${placePath(pl, pl.base + '.ofab')}`;
+  };
+  for (const i of [nameI, custI, projI, partI]) i.oninput = show;
+  const store = h('div', { class: 'fl-store' });
+  const drawStore = () => { store.replaceChildren(storageRow(() => { drawStore(); show(); })); };
+  drawStore(); show();
+  body.append(row('Name', nameI), row('Kunde', custI), row('Projekt', projI), row('Teilenummer', partI), store, where,
+    h('p', { class: 'hint' }, 'Im Datenpanel lassen sich alle Designs nach Kunde, Projekt und Teilenummer suchen und filtern.'));
+  const apply = async () => {
+    const f = filingOf({ customer: custI.value, project: projI.value, partNo: partI.value }), nm = nameI.value.trim() || name0;
+    close();
+    if (active) {
+      commit(p => { p.name = nm; if (hasFiling(f)) p.filing = f; else delete p.filing; }, 'meta');
+      ensureDocId(state.project);
+      await keepDoc(state.project, docThumb()).catch(() => {});
+      const t = openTabs.find(x => x.id === state.project.docId); if (t) { t.name = nm; saveTabs(); }
+    } else {
+      await setFiling(id, f, nm);
+      const t = openTabs.find(x => x.id === id); if (t) { t.name = nm; saveTabs(); }
+    }
+    renderDocTabs(); renderAll();
+    if (dataOpen) renderDataPanel();
+    status(hasFiling(f) ? `Ablage von „${nm}“: ${filingText(f)}` : `„${nm}“ hat keine Ablage mehr.`);
+  };
+  for (const i of [nameI, custI, projI, partI]) i.onkeydown = e => { if (e.key === 'Enter') apply(); };
+  foot.append(btn('Abbrechen', close), btn('OK', apply, 'primary'));
+  setTimeout(() => custI.focus(), 0);
 }
 
 async function openAsNewDoc(project) {
@@ -19557,8 +19643,15 @@ async function renderDataPanel() {
   if (!dataOpen) return;
   let docs = [];
   try { docs = await listDocs(); } catch { /* IndexedDB unavailable */ }
-  const q = dataFilter.toLowerCase();
-  const search = h('input', { type: 'search', placeholder: 'Designs suchen', value: dataFilter, class: 'dp-search' });
+  const search = h('input', { type: 'search', placeholder: 'Suchen: Name, Kunde, Projekt, Teilenummer', title: 'Mehrere Wörter grenzen die Suche ein, z. B. Kunde und Teilenummer', value: dataFilter, class: 'dp-search' });
+  const vals = filingValues(docs);
+  if (dataCust && !vals.customers.includes(dataCust)) dataCust = '';
+  const projs = filingValues(docs, dataCust).projects;
+  if (dataProj && !projs.includes(dataProj)) dataProj = '';
+  const fsel = (all, list, value, set) => { const s = h('select', { class: 'dp-store-sel' }, h('option', { value: '' }, all), ...list.map(v => h('option', { value: v, selected: v === value }, v))); s.onchange = () => { set(s.value); renderDataPanel(); }; return s; };
+  const filters = vals.customers.length || vals.projects.length ? h('div', { class: 'dp-filter' },
+    fsel('Alle Kunden', vals.customers, dataCust, v => { dataCust = v; }), fsel('Alle Projekte', projs, dataProj, v => { dataProj = v; })) : null;
+  const shown = docs.filter(d => matchDoc(d, dataFilter, { customer: dataCust, project: dataProj }));
   search.oninput = () => { dataFilter = search.value; renderDataPanel().then(() => { const s = $('#dataPanel .dp-search'); s?.focus(); s?.setSelectionRange(s.value.length, s.value.length); }); };
   const card = d => {
     const last = d.versions?.at(-1);
@@ -19566,6 +19659,7 @@ async function renderDataPanel() {
     const menu = e => { e.preventDefault(); e.stopPropagation(); ctxMenu(e.clientX, e.clientY, [
       { label: 'Öffnen', onclick: () => openTabFor(d.id) },
       { label: 'Umbenennen', onclick: async () => { const v = await askValue('Neuer Name', d.name); if (!v?.trim()) return; if (active) commit(p => (p.name = v.trim()), 'meta'); else await renameDoc(d.id, v.trim()); const t = openTabs.find(x => x.id === d.id); if (t) { t.name = v.trim(); saveTabs(); } renderDocTabs(); renderDataPanel(); } },
+      { label: 'Ablage: Kunde, Projekt, Teilenummer …', onclick: () => filingDialog(d.id) },
       { label: 'Duplizieren', onclick: async () => { const p = await loadCurrent(d.id); if (!p) return; p.docId = uid('doc'); p.name += ' (Kopie)'; await storeCurrent(p, d.thumb, { keep: true }); renderDataPanel(); } },
       { label: `Versionen (${d.versions?.length || 0})`, disabled: !d.versions?.length, onclick: () => { versionsOf = versionsOf === d.id ? null : d.id; renderDataPanel(); } },
       { label: 'Exportieren (.ofab)', onclick: async () => { const p = await loadCurrent(d.id); if (p) download(`${(p.name || 'design').replace(/[^\w\-äöüÄÖÜß ]+/g, '_')}.ofab`, JSON.stringify(withBlobs(p), null, 1), 'application/json'); } },
@@ -19581,6 +19675,7 @@ async function renderDataPanel() {
       d.thumb ? h('img', { class: 'dp-thumb', src: d.thumb, alt: '' }) : h('div', { class: 'dp-thumb dp-nothumb' }, '◆'),
       h('div', { class: 'dp-info' },
         h('div', { class: 'dp-name' }, d.name || 'Unbenannt'),
+        hasFiling(d) ? h('div', { class: 'dp-filing', title: 'Kunde › Projekt › Teilenummer' }, filingText(d)) : null,
         folderInfo().state === 'ok' && d.file && d.dir === folderInfo().name ? h('div', { class: 'dp-file', title: 'Datei im Ordner' }, d.file) : null,
         h('div', { class: 'dp-meta' }, last ? h('span', { class: 'dp-v', title: 'Versionen anzeigen', onclick: e => { e.stopPropagation(); versionsOf = versionsOf === d.id ? null : d.id; renderDataPanel(); } }, `V${last.v}`) : h('span', { class: 'dp-v none', title: 'Noch nicht gespeichert (Strg+S)' }, 'V–'), ' ', ago(d.updated))),
       h('button', { class: 'dp-more', title: 'Mehr', onclick: menu }, '⋯'));
@@ -19610,9 +19705,10 @@ async function renderDataPanel() {
       h('button', { class: 'dp-btn', onclick: () => $('#fileInput').click(), title: 'Datei von diesem Computer öffnen: Design (.ofab), STEP, IGES, STL, OBJ, 3MF, PLY oder Fusion-Datei' }, 'Hochladen')),
     storageRow(),
     search,
-    h('div', { class: 'dp-title' }, `Meine Designs · ${docs.length}`, h('small', null, folderInfo().state === 'ok' ? `im Ordner „${folderInfo().name}“` : 'auf diesem Computer')),
-    h('div', { class: 'dp-list' }, ...docs.filter(d => !q || (d.name || '').toLowerCase().includes(q)).map(card),
-      docs.length ? null : h('p', { class: 'hint', style: 'padding:10px' }, 'Noch keine Designs gespeichert.')),
+    filters,
+    h('div', { class: 'dp-title' }, shown.length === docs.length ? `Meine Designs · ${docs.length}` : `Meine Designs · ${shown.length} von ${docs.length}`, h('small', null, folderInfo().state === 'ok' ? `im Ordner „${folderInfo().name}“` : 'auf diesem Computer')),
+    h('div', { class: 'dp-list' }, ...shown.map(card),
+      docs.length ? (shown.length ? null : h('p', { class: 'hint', style: 'padding:10px' }, 'Kein Design passt zur Suche.')) : h('p', { class: 'hint', style: 'padding:10px' }, 'Noch keine Designs gespeichert.')),
   );
 }
 async function openTabFor(id) {

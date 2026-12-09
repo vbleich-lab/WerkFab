@@ -1,0 +1,5 @@
+{
+ "Offene Tasche: auf der freien Seite der Kontur liegt kein Rohteil": "Åpen lomme: det er ikke noe råemne på den frie siden av konturen",
+ "Offene Tasche: auf der freien Seite der Kontur ist kein Platz für das Werkzeug": "Åpen lomme: det er ikke plass til verktøyet på den frie siden av konturen",
+ "Offene Kette (offene Tasche): Die Kontur ist eine Wand des Teils. Das Rohteil auf ihrer freien Seite wird weggeräumt, der Fräser kommt von außerhalb des Rohteils. Was vom Teil dort höher steht, bleibt stehen.": "Åpen kjede (åpen lomme): Konturen er en vegg på delen. Råemnet på den frie siden fjernes, fresen kommer inn fra utsiden av råemnet. Det av delen som står høyere der, blir stående."
+}

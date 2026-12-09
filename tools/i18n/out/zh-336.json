@@ -1,0 +1,5 @@
+{
+ "Offene Tasche: auf der freien Seite der Kontur liegt kein Rohteil": "开放型腔：轮廓的自由侧没有毛坯",
+ "Offene Tasche: auf der freien Seite der Kontur ist kein Platz für das Werkzeug": "开放型腔：轮廓的自由侧没有容纳工具的空间",
+ "Offene Kette (offene Tasche): Die Kontur ist eine Wand des Teils. Das Rohteil auf ihrer freien Seite wird weggeräumt, der Fräser kommt von außerhalb des Rohteils. Was vom Teil dort höher steht, bleibt stehen.": "开放链（开放型腔）：轮廓是零件的一面壁。其自由侧的毛坯被清除，铣刀从毛坯外部进入。零件在该处更高的部分予以保留。"
+}

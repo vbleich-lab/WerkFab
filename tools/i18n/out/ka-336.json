@@ -1,0 +1,5 @@
+{
+ "Offene Tasche: auf der freien Seite der Kontur liegt kein Rohteil": "ღია ჯიბე: კონტურის თავისუფალ მხარეს ნამზადი არ არის",
+ "Offene Tasche: auf der freien Seite der Kontur ist kein Platz für das Werkzeug": "ღია ჯიბე: კონტურის თავისუფალ მხარეს ხელსაწყოსთვის ადგილი არ არის",
+ "Offene Kette (offene Tasche): Die Kontur ist eine Wand des Teils. Das Rohteil auf ihrer freien Seite wird weggeräumt, der Fräser kommt von außerhalb des Rohteils. Was vom Teil dort höher steht, bleibt stehen.": "ღია ჯაჭვი (ღია ჯიბე): კონტური დეტალის კედელია. მის თავისუფალ მხარეს არსებული ნამზადი მოიხსნება, ფრეზი ნამზადის გარედან შემოდის. დეტალის ის ნაწილი, რომელიც იქ უფრო მაღლა დგას, რჩება."
+}

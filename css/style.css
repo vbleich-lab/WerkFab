@@ -1575,6 +1575,10 @@ body.tb-moving, body.tb-moving * { cursor: grabbing !important; user-select: non
 .dp-ico:hover { background: var(--hover); }
 .dp-store-note { color: var(--muted); font-size: 11px; margin-top: 5px; line-height: 1.35; }
 .dp-store-warn { margin-top: 6px; padding: 6px 8px; border: 1px solid var(--accent-line); border-radius: 4px; background: var(--accent-soft); font-size: 11.5px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.fl-store .dp-store { padding: 4px 0 0; }
+.fl-store .dp-store-row label { width: 118px; }
+.dp-filter { display: flex; gap: 6px; margin: 0 12px 8px; }
+.dp-filing { color: var(--accent); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dp-file { color: var(--muted); font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* report of an imported Fusion timeline */
 .fus-list { overflow: auto; padding: 4px 16px 10px; display: grid; gap: 2px; font-size: 12px; }

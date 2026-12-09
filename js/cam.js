@@ -482,7 +482,7 @@ function opGeometry(op, project, allowEmpty = false) {
   }
   // contour selection in the model (see main.js camSelSketch): open chains, the side of each closed profile
   const open = (sk.camOpen || []).map(o => o.map(X.tr)).filter(o => o.length >= 2);
-  if (!items.length && !allowEmpty) throw new Error('Keine geschlossenen Profile ausgewählt');
+  if (!items.length && !allowEmpty && !(open.length && op.type === 'adaptive')) throw new Error('Keine geschlossenen Profile ausgewählt');
   return { sk, X, items, open, ...buildRegions(items) };
 }
 
@@ -1625,14 +1625,58 @@ function genAdaptive(op, t, P, h, project, stock) {
   // are cleared from the outside; "Rohteilkonturen" replace the outline of the stock for that
   const bossIds = project.features.find(f => f.id === op.sketch)?.camBoss;
   const top = !op.stockContour && bossIds ? g.items.filter(i => bossIds[i.e.id] && !g.items.some(o => o !== i && pointInPoly(i.poly[0], o.poly))) : [];
-  if (op.stockContour || top.length) {
-    // "Rohteilkontur": the profiles are the part that stays; everything between them and the outline of the stock
-    // is cleared, and the cutter may come in from outside the stock
+  // the outline of the stock: its box, or the "Rohteilkonturen" of the operation
+  const stockOutline = () => {
     let sb = [toC([[stock.minX, stock.minY], [stock.maxX, stock.minY], [stock.maxX, stock.maxY], [stock.minX, stock.maxY]])];
     if (op.stockSketch && project.features.some(f => f.id === op.stockSketch)) {
       const own = unionEvenOdd(opGeometry({ ...op, sketch: op.stockSketch, entities: 'all' }, project, true).items.map(i => toC(i.poly)));
       if (own.length) sb = own;
     }
+    return sb;
+  };
+  if (g.open.length && !op.stockContour && !top.length) {
+    // "open pocket": an open chain is a wall of the part. The stock on its free side is cleared (camOpenSide: left or
+    // right of the chain), and the cutter comes in from outside the stock. Beyond its ends the chain counts as
+    // running on straight, so nothing behind the wall is touched.
+    const R = t.dia / 2 + (+op.stockToLeave || 0), sb = stockOutline(), big = offsetPaths(sb, t.dia / 2 + 1);
+    const far = Math.hypot(stock.maxX - stock.minX, stock.maxY - stock.minY) + 2 * t.dia + 10;
+    const band = (pts, d) => { const L = CL(), co = new L.ClipperOffset(2, 0.01 * S), out = new L.Paths(); co.AddPath(toC(pts), L.JoinType.jtRound, L.EndType.etOpenButt); co.Execute(out, d * S); return out; };
+    let mat = [], free = [], walls = [];
+    g.open.forEach((o, k) => {
+      const dirOf = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+      const d0 = dirOf(o[1], o[0]), d1 = dirOf(o[o.length - 2], o[o.length - 1]);
+      const ext = [[o[0][0] + d0[0] * far, o[0][1] + d0[1] * far], ...o, [o[o.length - 1][0] + d1[0] * far, o[o.length - 1][1] + d1[1] * far]];
+      const slit = band(ext, 0.003), sgn = g.sk.camOpenSide?.[k] === 'R' ? -1 : 1;
+      // the piece of the stock that lies on the free side: the one a point just beside the chain is in
+      const pieces = paths => clip(paths, slit, 'ctDifference').map(fromC);
+      const pm = pieces(sb), pf = pieces(big);
+      let hit = null;
+      for (const d of [0.05, 0.5, 2]) {
+        for (let i = 0; i + 1 < o.length && !hit; i++) {
+          const u = dirOf(o[i], o[i + 1]), q = [(o[i][0] + o[i + 1][0]) / 2 - u[1] * sgn * d, (o[i][1] + o[i + 1][1]) / 2 + u[0] * sgn * d];
+          if (pm.some(pc => pointInPoly(q, pc))) hit = q;
+        }
+        if (hit) break;
+      }
+      if (!hit) return;
+      mat.push(...pm.filter(pc => pointInPoly(hit, pc)).map(toC));
+      free.push(...pf.filter(pc => pointInPoly(hit, pc)).map(toC));
+      walls.push(...band(ext, R));
+    });
+    if (!mat.length) throw new Error('Offene Tasche: auf der freien Seite der Kontur liegt kein Rohteil');
+    const closed = region;
+    region = clip(mat, closed, 'ctUnion');
+    allowed = clip(clip(free, null, 'ctUnion'), walls, 'ctDifference');
+    // what of the part stands higher than the floor on the free side (camKeep: its outlines) is not touched
+    const keepC = unionEvenOdd((g.sk.camKeep || []).filter(q => q.length > 2).map(q => toC(q.map(g.X.tr))));
+    if (keepC.length) { region = clip(region, keepC, 'ctDifference'); allowed = clip(allowed, offsetPaths(keepC, R), 'ctDifference'); }
+    if (!allowed.length) throw new Error('Offene Tasche: auf der freien Seite der Kontur ist kein Platz für das Werkzeug');
+    // closed profiles chosen with it are pockets as usual; islands in the cleared part stay
+    if (closed.length) { const inP = offsetPaths(closed, -R); if (inP.length) allowed = clip(allowed, inP, 'ctUnion'); }
+  } else if (op.stockContour || top.length) {
+    // "Rohteilkontur": the profiles are the part that stays; everything between them and the outline of the stock
+    // is cleared, and the cutter may come in from outside the stock
+    const sb = stockOutline();
     const part = top.length ? clip(top.map(i => toC(i.poly)), null, 'ctUnion') : region;
     // (what lies in such an outline belongs to the part: openings of the chosen face, pockets of another depth)
     const pockets = top.length ? unionEvenOdd(g.items.filter(i => !top.includes(i) && !top.some(o => pointInPoly(i.poly[0], o.poly))).map(i => toC(i.poly))) : [];

@@ -1,0 +1,5 @@
+{
+ "Offene Tasche: auf der freien Seite der Kontur liegt kein Rohteil": "Відкрита кишеня: на вільному боці контуру немає заготовки",
+ "Offene Tasche: auf der freien Seite der Kontur ist kein Platz für das Werkzeug": "Відкрита кишеня: на вільному боці контуру немає місця для інструмента",
+ "Offene Kette (offene Tasche): Die Kontur ist eine Wand des Teils. Das Rohteil auf ihrer freien Seite wird weggeräumt, der Fräser kommt von außerhalb des Rohteils. Was vom Teil dort höher steht, bleibt stehen.": "Розімкнений ланцюжок (відкрита кишеня): контур є стінкою деталі. Заготовка на його вільному боці знімається, фреза заходить ззовні заготовки. Те, що в деталі там вище, залишається."
+}

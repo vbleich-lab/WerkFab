@@ -1,0 +1,5 @@
+{
+ "Offene Tasche: auf der freien Seite der Kontur liegt kein Rohteil": "열린 포켓: 윤곽의 열린 쪽에 소재가 없습니다",
+ "Offene Tasche: auf der freien Seite der Kontur ist kein Platz für das Werkzeug": "열린 포켓: 윤곽의 열린 쪽에 공구가 들어갈 공간이 없습니다",
+ "Offene Kette (offene Tasche): Die Kontur ist eine Wand des Teils. Das Rohteil auf ihrer freien Seite wird weggeräumt, der Fräser kommt von außerhalb des Rohteils. Was vom Teil dort höher steht, bleibt stehen.": "열린 체인 (열린 포켓): 윤곽은 부품의 벽입니다. 열린 쪽의 소재가 제거되며, 커터는 소재 바깥에서 진입합니다. 그곳에서 부품이 더 높게 솟은 부분은 그대로 남습니다."
+}

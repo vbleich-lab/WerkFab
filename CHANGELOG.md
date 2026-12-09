@@ -1,5 +1,13 @@
 # Änderungen
 
+## v1.0.0-rc.61 – 2026-12-09
+
+- **Ablage nach Kunde, Projekt und Teilenummer:** Jedes Design kann einen Kunden, ein Projekt und eine Teilenummer tragen. Eingetragen wird das im Browser unter dem Dateinamen (Eintrag „Ablage“, auch per Rechtsklick) oder im Datenpanel; dort lässt sich auch der Speicherort wählen (im Programm oder ein Ordner). Bereits verwendete Kunden und Projekte werden zur Auswahl angeboten.
+- **Suchen und Filtern im Datenpanel:** Die Suche findet Designs nach Name, Kunde, Projekt und Teilenummer (mehrere Wörter grenzen ein); dazu gibt es eine Auswahl nach Kunde und Projekt.
+- **Ordner als Speicherort:** Die Dateien liegen in Unterordnern Kunde/Projekt, die Teilenummer steht vorn im Dateinamen – so sind sie auch im Dateimanager zu finden. Ändert sich die Ablage, zieht die Datei um; leere Ordner werden entfernt. Dateien, die von außen in diese Unterordner gelegt werden, übernehmen Kunde und Projekt aus den Ordnernamen.
+
+- **2D-Adaptiv, offene Tasche:** Mit der Auswahlart „Offene Kette“ wird eine offene Kontur als Wand des Teils genommen: Das Rohteil auf ihrer freien Seite wird weggeräumt, der Fräser kommt von außerhalb des Rohteils. Welche Seite frei ist, erkennt das Programm am Modell (dort steht das Teil tiefer); gewählt werden kann die Kante am Fuß oder oben an der Wand, gefräst wird bis auf den Boden daneben. Was vom Teil auf der freien Seite höher steht, bleibt stehen. Über die Enden hinaus gilt die Kontur als gerade verlängert.
+
 ## v1.0.0-rc.60 – 2026-12-09
 
 - **Körper teilen mit Schneidkörper:** Der zu teilende Körper und der Schneidkörper werden im Modell angeklickt (oder in der Liste gewählt). Was im Schneidkörper liegt, wird ein eigener Körper; der Schneidkörper kann bleiben oder entfallen. Das Teilen an einer Ebene gibt es weiterhin.

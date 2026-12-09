@@ -1,6 +1,7 @@
 // Local document store (data panel, but on this computer):
 // every design is kept in IndexedDB with its saved versions and a thumbnail.
 import { withBlobs, takeBlobs } from './interop.js';
+import { filingOf, hasFiling, filePlace, placePath, splitPath, filingFromPath } from './filing.js';
 const DB = 'openfab.docs';
 let dbp = null;
 function db() {
@@ -46,7 +47,7 @@ export async function storeCurrent(project, thumb, opts = {}) {
   const had = await getDoc(project.docId);
   const old = had || { id: project.docId, versions: [], created: Date.now(), temp: !opts.keep };
   const cur = JSON.stringify(project);
-  const rec = { ...old, name: project.name, updated: Date.now(), current: cur, empty: !project.features?.length, ...(thumb ? { thumb } : {}) };
+  const rec = { ...old, name: project.name, ...filingOf(project), updated: Date.now(), current: cur, empty: !project.features?.length, ...(thumb ? { thumb } : {}) };
   if (opts.clean != null && opts.clean !== cur && !rec.dirty) { rec.dirty = true; if (opts.clean) rec.base = opts.clean; }
   if (rec.dirty && rec.base === cur) { rec.dirty = false; delete rec.base; }
   await tx('docs', 'readwrite', s => s.put(rec));
@@ -72,7 +73,7 @@ export async function discardDoc(id) {
   if (rec.temp) { await deleteDoc(id); return null; }
   if (rec.dirty && rec.base) {
     const p = JSON.parse(rec.base);
-    Object.assign(rec, { current: rec.base, name: p.name || rec.name, empty: !p.features?.length, dirty: false });
+    Object.assign(rec, { current: rec.base, name: p.name || rec.name, ...filingOf(p), empty: !p.features?.length, dirty: false });
     delete rec.base;
     await tx('docs', 'readwrite', s => s.put(rec));
     await mirrorNow(id, p);
@@ -107,11 +108,23 @@ export async function renameDoc(id, name) {
   await mirrorNow(id, p);
 }
 
+// customer, project and part number of a design that is not open (the open one is changed in the project itself)
+export async function setFiling(id, filing, name) {
+  const rec = await getDoc(id);
+  if (!rec) return;
+  const p = JSON.parse(rec.current), f = filingOf(filing);
+  if (hasFiling(f)) p.filing = f; else delete p.filing;
+  if (name?.trim()) p.name = name.trim();
+  Object.assign(rec, f, { name: p.name, current: JSON.stringify(p) });
+  await tx('docs', 'readwrite', s => s.put(rec));
+  await mirrorNow(id, p);
+}
+
 export async function deleteDoc(id) {
   const rec = await getDoc(id);
   clearTimeout(mirrorTimers.get(id)); mirrorTimers.delete(id);
   await chain;
-  if (dirState === 'ok' && rec?.file && rec.dir === dir.name) await dir.removeEntry(rec.file).catch(() => {});
+  if (dirState === 'ok' && rec?.file && rec.dir === dir.name) await removeFile(rec.file);
   await tx(['docs', 'versions'], 'readwrite', (docs, vers) => {
     docs.delete(id);
     for (const v of rec?.versions || []) vers.delete(`${id}@${v.v}`);
@@ -137,8 +150,9 @@ export function thumbnail(renderer, scene, camera, bg = '#3a434d', w = 240, h = 
 
 // ---------- storage folder ----------
 // The designs can also live in a folder of the computer (a network drive, a synced folder, a USB stick): every
-// design is a file "<name>.ofab" there, written again after each change. Files put into the folder from outside
-// show up as designs. The saved versions (Strg+S) stay in the program's own store.
+// design is a file "<name>.ofab" there, written again after each change – with a customer and a project it lies in
+// "<customer>/<project>/", with a part number that stands in front of the name. Files put into the folder (or its
+// subfolders) from outside show up as designs. The saved versions (Strg+S) stay in the program's own store.
 let dir = null, dirState = 'none'; // none | ok | locked (the browser asks again for the permission after a restart)
 const fsDb = () => new Promise((res, rej) => { const r = indexedDB.open('openfab.fs', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
 export const folderSupported = () => typeof window !== 'undefined' && !!window.showDirectoryPicker;
@@ -164,10 +178,24 @@ export async function setFolder(handle) {
   try { const d = await fsDb(); d.transaction('h', 'readwrite').objectStore('h').put(dir, 'docs'); } catch { /* not remembered */ }
   return folderInfo();
 }
-const safeFile = name => (String(name || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_').replace(/[. ]+$/, '').trim() || 'Unbenannt').slice(0, 80);
 const fileText = project => JSON.stringify(withBlobs(project), null, 1);
-async function writeFile(name, text) {
-  const fh = await dir.getFileHandle(name, { create: true });
+// the folder a path lies in (subfolders are made when create is set); null when it does not exist
+async function dirOf(dirs, create) {
+  let d = dir;
+  for (const n of dirs) { try { d = await d.getDirectoryHandle(n, { create }); } catch (err) { if (create) throw err; return null; } }
+  return d;
+}
+async function removeFile(path) {
+  const { dirs, file } = splitPath(path);
+  const d = await dirOf(dirs, false);
+  if (!d) return;
+  await d.removeEntry(file).catch(() => {});
+  // folders that are empty now go too (a folder with something in it refuses, and stays)
+  for (let i = dirs.length; i > 0; i--) { const up = await dirOf(dirs.slice(0, i - 1), false); if (!up) break; try { await up.removeEntry(dirs[i - 1]); } catch { break; } }
+}
+async function writeFile(path, text) {
+  const { dirs, file: name } = splitPath(path);
+  const fh = await (await dirOf(dirs, true)).getFileHandle(name, { create: true });
   const w = await fh.createWritable();
   await w.write(text);
   await w.close();
@@ -189,16 +217,16 @@ function mirrorNow(id, project) {
     if (!rec || dirState !== 'ok') return;
     const p = project || JSON.parse(rec.current);
     const here = rec.dir === dir.name ? rec.file : null;
-    const base = safeFile(rec.name);
+    const place = filePlace(rec.name, rec), base = placePath(place, place.base);
     let name = here;
-    if (!here || here.replace(/( \(\d+\))?\.ofab$/i, '') !== base) {
+    if (!here || here.replace(/( \(\d+\))?\.ofab$/i, '').toLowerCase() !== base.toLowerCase()) {
       const taken = new Set((await listDocs()).filter(r => r.id !== id && r.dir === dir.name && r.file).map(r => r.file.toLowerCase()));
       name = base + '.ofab';
       for (let i = 2; taken.has(name.toLowerCase()); i++) name = `${base} (${i}).ofab`;
     }
     try {
       await writeFile(name, fileText(p));
-      if (here && here !== name) await dir.removeEntry(here).catch(() => {});
+      if (here && here !== name) await removeFile(here);
       const now = await getDoc(id);
       if (now) await tx('docs', 'readwrite', s => s.put({ ...now, file: name, dir: dir.name, synced: Date.now() }));
     } catch (err) { if (err?.name === 'NotAllowedError') dirState = 'locked'; }
@@ -219,7 +247,14 @@ export async function syncFolder(activeId) {
   await flushFolder();
   const files = new Map();
   try {
-    for await (const [name, hd] of dir.entries()) if (hd.kind === 'file' && /\.ofab$/i.test(name)) files.set(name, hd);
+    // the folder itself and two levels below it (customer, project)
+    const walk = async (d, pre, depth) => {
+      for await (const [name, hd] of d.entries()) {
+        if (hd.kind === 'file' && /\.ofab$/i.test(name)) files.set(pre + name, hd);
+        else if (hd.kind === 'directory' && depth < 2 && !name.startsWith('.')) await walk(hd, pre + name + '/', depth + 1);
+      }
+    };
+    await walk(dir, '', 0);
   } catch (err) { if (err?.name === 'NotAllowedError') dirState = 'locked'; return out; }
   const recs = await listDocs();
   const put = rec => tx('docs', 'readwrite', s => s.put(rec));
@@ -235,7 +270,7 @@ export async function syncFolder(activeId) {
           if (!Array.isArray(p.features)) continue;
           await takeBlobs(p);
           p.docId = rec.id;
-          Object.assign(rec, { name: p.name || rec.name, current: JSON.stringify(p), updated: file.lastModified, synced: Date.now() });
+          Object.assign(rec, { name: p.name || rec.name, ...filingOf(p), current: JSON.stringify(p), updated: file.lastModified, synced: Date.now() });
           await put(rec);
           out.updated++;
         }
@@ -247,14 +282,16 @@ export async function syncFolder(activeId) {
       const known = p.docId && recs.find(r => r.id === p.docId);
       if (known && !(known.dir === dir.name && known.file && files.has(known.file))) {
         // the file of a design that is already here: they belong together, the newer state counts
-        if (known.id !== activeId && file.lastModified > known.updated + 3000) Object.assign(known, { name: p.name || known.name, current: JSON.stringify(p), updated: file.lastModified });
+        if (known.id !== activeId && file.lastModified > known.updated + 3000) Object.assign(known, { name: p.name || known.name, ...filingOf(p), current: JSON.stringify(p), updated: file.lastModified });
         Object.assign(known, { file: name, dir: dir.name, synced: Date.now() });
         await put(known);
         continue;
       }
       if (known || !p.docId) p.docId = 'doc_' + Math.random().toString(36).slice(2, 9); // a copy of a design, or a file without a number
-      if (!p.name || known) p.name = name.replace(/\.ofab$/i, '');
-      const fresh = { id: p.docId, name: p.name, versions: [], created: file.lastModified, updated: file.lastModified, current: JSON.stringify(p), file: name, dir: dir.name, synced: Date.now() };
+      if (!p.name || known) p.name = splitPath(name).file.replace(/\.ofab$/i, '');
+      // a file without filing in it: the folders it lies in say customer and project
+      if (!hasFiling(p) && hasFiling(filingFromPath(name))) p.filing = filingFromPath(name);
+      const fresh = { id: p.docId, name: p.name, ...filingOf(p), versions: [], created: file.lastModified, updated: file.lastModified, current: JSON.stringify(p), file: name, dir: dir.name, synced: Date.now() };
       await put(fresh);
       recs.push(fresh);
       out.added++;
