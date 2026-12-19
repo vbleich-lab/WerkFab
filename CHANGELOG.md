@@ -1,5 +1,11 @@
 # Änderungen
 
+## v1.0.0-rc.69 – 2026-12-19
+
+### Fertigung
+- **2D-Adaptiv und Adaptives Schruppen, gerade Bahnen**: Die Bahnen liefen in leichten Wellen, auch entlang gerader Kanten – das belastet den Fräser ungleichmäßig. Jetzt ist jede Bahn die genaue Linie, auf der der Fräser die eingestellte Breite von der Materialfront abnimmt: entlang einer geraden Kante eine gerade Linie (ein Satz im NC-Programm), um eine Ecke ein Bogen, vom Eintauchkreis aus runde Ringe. Die Bahnen liegen genau um die radiale Zustellung auseinander. Krümel an Wänden und in Ecken werden nicht mehr in kleinen Schritten angefahren, wenn sie die Bahn entlang der Kontur ohnehin mitnimmt.
+- **Adaptives Schruppen, nur wo Rohteil steht**: Wo das Rohteil am Bauteil endet (kein Aufmaß an der Seite), wird nichts mehr bearbeitet. Die Bahn entlang der Kontur läuft nur noch an den Stellen, an denen zu Beginn der Ebene Material unter dem Fräser lag, und der Umlauf in der Luft außen um das Rohteil entfällt.
+
 ## v1.0.0-rc.68 – 2026-12-16
 
 ### Erklärungen mit Bildern im ganzen Programm
