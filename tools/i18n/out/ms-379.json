@@ -1,0 +1,19 @@
+{
+ "Zierrille": "Alur hiasan",
+ "Kontur drehen": "Larik kontur",
+ "Reduzierter Vorschub zur Mitte": "Suapan dikurangkan ke arah pusat",
+ "Ab Durchmesser": "Di bawah diameter",
+ "Von vorne nach hinten": "Dari depan ke belakang",
+ "Von hinten nach vorne": "Dari belakang ke depan",
+ "Anzahl der Querzustellungen": "Bilangan langkah sisi",
+ "Querzustellung": "Langkah sisi",
+ "Federschnitt": "Laluan spring",
+ "Rückzug auf Kurve": "Undur ke lengkung",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "Hujung alat mengikut lengkung lakaran yang terletak pada satah melalui paksi putaran – jarak ke paksi ialah jejari. Untuk bentuk yang tiada dalam model: alur pelepasan, alur hiasan. Geometri mata pemotong tidak diambil kira; lengkung ialah laluan hujung alat.",
+ "Fasenwinkel": "Sudut chamfer",
+ "Fasendurchgang umkehren": "Balikkan laluan chamfer",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "Hujung alat mengikut lengkung lakaran melalui paksi putaran",
+ "Kontur drehen (Skizze)": "Larik kontur (lakaran)",
+ "Kontur drehen braucht ein Außenwerkzeug": "Melarik kontur memerlukan alat luaran",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "Lakaran mesti terletak pada satah melalui paksi putaran"
+}

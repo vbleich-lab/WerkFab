@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "בדיקת משטח (מספר נקודות ב-Z)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "בדיקת משטח: אין נקודת מדידה על הפאה – הקטינו את המרחק מהשפה",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "בדיקת משטח מודדת מול סבילות – בחרו בשימוש „בדיקת מידה“",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "בקוד NC יש מציין מקום ללא ערך: ",
+ "Fläche prüfen": "בדיקת משטח",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "מדידת פאה מישורית בכמה נקודות ב-Z מול סבילות",
+ "Anzahl der Messpunkte": "מספר נקודות המדידה",
+ "Messpunkte": "נקודות מדידה",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "מפזר את נקודות המדידה באופן אחיד על הפאה המישורית שנבחרה ומודד כל אחת ב-Z מול הסבילות – כך רואים אם הפאה מישורית ובגובה הנכון.",
+ "Greifposition Z": "מיקום אחיזה Z",
+ "Rückzugsposition Z": "מיקום נסיגה Z",
+ "Zugabstand": "מרחק משיכה",
+ "Vorschublänge": "אורך הזנה",
+ "Spindeln anhalten": "עצירת צירים"
+}

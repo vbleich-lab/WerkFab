@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Kanal tornalama kaba",
+ "Stechdrehen Schlichten": "Kanal tornalama finiş",
+ "Fase drehen": "Pah tornalama",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "İki kapalı kılavuz eğri arasında pasolar tek bir kesintisiz spirale dönüşür. Açık kılavuz eğrilerde ve giriş veya çıkış pasolarıyla ayrı pasolar olarak kalır.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Konturu kanal açma kalemiyle kaba işler: paso payıyla birlikte kontura kadar yan yana dalışlar. Tornalama kaleminin giremediği alttan boşaltmalar ve kanallar için.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Konturu kanal açma kalemiyle finiş işler: kesici kenar hiçbir zaman bir duvarda yukarı sürtünmesin diye her iki uçtan en derin noktaya doğru aşağı.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Parçanın ön kenarını ve takıma bakan her omzu 45° pahlar – Başlangıç Z ile Bitiş Z arasında.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Konturu kanal açma kalemiyle ön boşaltma – yan yana dalışlar",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Konturu kanal açma kalemiyle finiş işle, iki taraftan aşağı doğru",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Tornalanan parçanın ön kenarını ve omuzlarını pahla",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "Kanal tornalama için dış kanal açma kalemi gerekir",
+ "Start Z muss über Ende Z liegen": "Başlangıç Z, Bitiş Z'nin üzerinde olmalıdır",
+ "Kein Material zwischen Start Z und Ende Z": "Başlangıç Z ile Bitiş Z arasında malzeme yok",
+ "Keine Kontur zwischen Start Z und Ende Z": "Başlangıç Z ile Bitiş Z arasında kontur yok",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Pah tornalama için dış tornalama kalemi gerekir",
+ "Keine Kante für eine Fase gefunden": "Pah için kenar bulunamadı"
+}

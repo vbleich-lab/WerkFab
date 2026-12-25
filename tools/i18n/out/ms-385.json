@@ -1,0 +1,17 @@
+{
+ "Mindestradius-Analyse: wo ein Fräser mit diesem Radius nicht hinkommt": "Analisis jejari minimum: tempat pemotong berjejari ini tidak sampai",
+ "Formschräge-Analyse: steile und flache Flächen": "Analisis sudut tarikan: muka curam dan rata",
+ "Berechnen": "Jana",
+ "Alle Werkzeugwege neu berechnet.": "Semua laluan alat telah dikira semula.",
+ "Berechnen: alle Werkzeugwege des Dokuments neu erzeugen": "Jana: jana semula semua laluan alat dalam dokumen",
+ "Neuer Ordner": "Folder baharu",
+ "Erst eine Operation wählen, die in einen Ordner soll.": "Pilih dahulu operasi yang hendak dimasukkan ke dalam folder.",
+ "Neuer Ordner: die gewählte Operation in einen Ordner legen – Ordner fassen Operationen im Browser zusammen": "Folder baharu: masukkan operasi terpilih ke dalam folder – folder mengumpulkan operasi dalam pelayar",
+ "Neues Muster": "Corak baharu",
+ "Erst eine Operation wählen, deren Bahn als Muster wiederholt werden soll.": "Pilih dahulu operasi yang laluannya hendak diulang sebagai corak.",
+ "Diese Operation lässt sich nicht als Muster wiederholen.": "Operasi ini tidak boleh diulang sebagai corak.",
+ "Neues Muster: die Bahn der gewählten Operation als Raster, Kreis oder gespiegelt wiederholen": "Corak baharu: ulang laluan operasi terpilih sebagai grid, bulatan atau cerminan",
+ "Erst eine Operation wählen, aus deren Bahn Durchgänge entfallen sollen.": "Pilih dahulu operasi yang laluan hantarannya hendak digugurkan.",
+ "Durchgänge, die entfallen (z. B. 1-3, 7; leer = keine):": "Laluan yang digugurkan (cth. 1-3, 7; kosong = tiada):",
+ "Durchgänge löschen: einzelne Durchgänge aus der Bahn der gewählten Operation weglassen": "Padam laluan: tinggalkan laluan individu daripada laluan alat operasi terpilih"
+}

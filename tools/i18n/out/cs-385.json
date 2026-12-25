@@ -1,0 +1,17 @@
+{
+ "Mindestradius-Analyse: wo ein Fräser mit diesem Radius nicht hinkommt": "Analýza minimálního poloměru: kam se fréza s tímto poloměrem nedostane",
+ "Formschräge-Analyse: steile und flache Flächen": "Analýza úkosů: strmé a ploché plochy",
+ "Berechnen": "Vypočítat",
+ "Alle Werkzeugwege neu berechnet.": "Všechny dráhy nástroje byly přepočítány.",
+ "Berechnen: alle Werkzeugwege des Dokuments neu erzeugen": "Vypočítat: znovu vytvořit všechny dráhy nástroje v dokumentu",
+ "Neuer Ordner": "Nová složka",
+ "Erst eine Operation wählen, die in einen Ordner soll.": "Nejprve vyberte operaci, která má přijít do složky.",
+ "Neuer Ordner: die gewählte Operation in einen Ordner legen – Ordner fassen Operationen im Browser zusammen": "Nová složka: vložit vybranou operaci do složky – složky seskupují operace v prohlížeči",
+ "Neues Muster": "Nový vzor",
+ "Erst eine Operation wählen, deren Bahn als Muster wiederholt werden soll.": "Nejprve vyberte operaci, jejíž dráha se má opakovat jako vzor.",
+ "Diese Operation lässt sich nicht als Muster wiederholen.": "Tuto operaci nelze opakovat jako vzor.",
+ "Neues Muster: die Bahn der gewählten Operation als Raster, Kreis oder gespiegelt wiederholen": "Nový vzor: opakovat dráhu vybrané operace jako mřížku, kruhově nebo zrcadlově",
+ "Erst eine Operation wählen, aus deren Bahn Durchgänge entfallen sollen.": "Nejprve vyberte operaci, z jejíž dráhy mají být vypuštěny průchody.",
+ "Durchgänge, die entfallen (z. B. 1-3, 7; leer = keine):": "Vypuštěné průchody (např. 1-3, 7; prázdné = žádné):",
+ "Durchgänge löschen: einzelne Durchgänge aus der Bahn der gewählten Operation weglassen": "Smazat průchody: vynechat jednotlivé průchody z dráhy vybrané operace"
+}

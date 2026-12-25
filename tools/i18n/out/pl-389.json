@@ -1,0 +1,7 @@
+{
+ "Für die Fase einen Fasenfräser (V) wählen": "Do fazy wybierz frez do fazowania (V)",
+ "Fase: Seitliche Kompensation „Links“ oder „Rechts“ wählen": "Faza: wybierz kompensację boczną „Lewy” lub „Prawy”",
+ "Fasenspitzenversatz": "Przesunięcie wierzchołka fazowania",
+ "Ein Fasenfräser neben der Kurve bricht die Kante, auf der die Kurve liegt – in einem Durchgang. Die Tiefe ergibt sich aus der Fasenbreite; die Spitze läuft um den Fasenspitzenversatz tiefer, als die Fase reicht.": "Frez do fazowania obok krzywej łamie krawędź, na której leży krzywa – w jednym przejściu. Głębokość wynika z szerokości fazy; wierzchołek schodzi głębiej, niż sięga faza, o przesunięcie wierzchołka fazowania.",
+ "Gegenlauf: gefräst wird von oben nach unten. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.": "Frezowanie przeciwbieżne: gwint jest frezowany z góry na dół. M6 = średnica nominalna Ø 6, skok 1; M8 = 8 / 1,25; M10 = 10 / 1,5."
+}

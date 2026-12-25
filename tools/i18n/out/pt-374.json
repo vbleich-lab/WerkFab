@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Usar abertura de rasgo",
+ "Nutbreite": "Largura do rasgo",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Após o mergulho, a ferramenta primeiro abre um rasgo desta largura ao longo da área e depois avança do rasgo em direção às paredes.",
+ "Maximaler Flächenkontaktabstand": "Distância máxima sem recuo",
+ "Minimaler Flächenkontaktabstand": "Folga mínima sem recuo",
+ "Nie": "Nunca",
+ "Immer": "Sempre",
+ "Verbindungsvorschub": "Avanço sem corte",
+ "{0} (Übergangsvorschub)": "{0} (avanço de transição)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Entre dois cortes, a ferramenta permanece embaixo e se desloca em arco pela área já liberada, elevada pela altura de elevação e com o avanço sem corte. Percursos maiores que a distância máxima sem recuo passam pela altura de recuo. “Manter ferramenta embaixo” pondera essa distância: 50 % = como informada, “Sempre” = sem limite, “Nunca” = todo percurso pela altura de recuo. A folga mínima sem recuo mantém a ferramenta afastada das paredes durante o trajeto.",
+ "Rampenverjüngungswinkel": "Ângulo de conicidade da rampa",
+ "Minimaler Rampendurchmesser": "Diâmetro mínimo da rampa"
+}

@@ -482,6 +482,7 @@ export function exampleAll() {
     box('jbB', 'Gelenkschiene', JX, JY, 0, 292, 22, 6),
     ...blocks,
     ...M.features, ...D.features,
+    { id: 'D_skp', type: 'sketch', name: 'Zierrille', hidden: true, plane: { o: [0, 0, ZT], x: [1, 0, 0], n: [0, -1, 0] }, entities: [{ id: 'zr', type: 'poly', closed: false, pts: [[15.3, 22], [14.7, 20], [14.7, 14], [15.3, 12]] }] },
     // driven tools on the lathe: contours on the face and on a plane beside the shaft that is wrapped on it
     sk('D_skF1', 'Kontur Planfläche', { o: [0, 0, 70 + ZT], x: [1, 0, 0], n: [0, 0, 1] }, [{ id: 'f1', type: 'circle', cx: 0, cy: 0, r: 7.2 }]),
     sk('D_skF2', 'Tasche Planfläche', { o: [0, 0, 70 + ZT], x: [1, 0, 0], n: [0, 0, 1] }, [{ id: 'f2', type: 'rect', x: 5.6, y: -2, w: 3.4, h: 4, r: 1.2 }]),
@@ -530,6 +531,10 @@ export function exampleAll() {
     { ...o, id: 'D_lv1', setup: sT.id, type: 'tlive', name: 'Lochkreis axial', tool: 'L8', dir: 'axial', pitchDia: 14.5, count: 4, startAngle: 45, depth: 5, peck: 2 },
     { ...o, id: 'D_lv2', setup: sT.id, type: 'tlive', name: 'Querbohrungen', tool: 'L8', dir: 'radial', z: 15 + ZT, angles: '0; 120; 240', depth: 8 },
     { ...o, id: 'D_ms1', setup: sT.id, type: 'tslot', name: 'Passfedernuten', tool: 'L9', zStart: 28 + ZT, zEnd: 10 + ZT, depth: 3, count: 2, startAngle: 0, stepdown: 1.5 },
+    { ...o, id: 'D_gr1', setup: sT.id, type: 'tgrough', name: 'Stechdrehen Schruppen', tool: 'L2', zStart: 44 + ZT, zEnd: 36 + ZT, stockToLeave: 0.2 },
+    { ...o, id: 'D_gf1', setup: sT.id, type: 'tgfinish', name: 'Stechdrehen Schlichten', tool: 'L2', zStart: 44 + ZT, zEnd: 36 + ZT },
+    { ...o, id: 'D_pj1', setup: sT.id, type: 'tproject', name: 'Kontur drehen', tool: 'L1', sketch: 'D_skp', entities: 'all' },
+    { ...o, id: 'D_ch1', setup: sT.id, type: 'tchamfer', name: 'Fase drehen', tool: 'L1', width: 0.5 },
     { ...o, id: 'D_mf1', setup: sT.id, type: 'tflat', name: 'Zweiflach SW16', tool: 'L9', width: 16, length: 8, count: 2, startAngle: 0 },
     { ...o, id: 'D_c1', setup: sT.id, type: 'tcontour', name: 'Kontur Planfläche', tool: 'L10', sketch: 'D_skF1', entities: 'all', depth: 1, side: 'on', stepdown: null, wrapDia: null },
     { ...o, id: 'D_c2', setup: sT.id, type: 'tpocket', name: 'Tasche Planfläche', tool: 'L10', sketch: 'D_skF2', entities: 'all', depth: 1, side: 'on', stepdown: null, stepover: 0.4, wrapDia: null },

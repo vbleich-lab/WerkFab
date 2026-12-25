@@ -1,0 +1,19 @@
+{
+ "Zierrille": "Canal decorativo",
+ "Kontur drehen": "Tornear contorno",
+ "Reduzierter Vorschub zur Mitte": "Avanço reduzido em direção ao centro",
+ "Ab Durchmesser": "Abaixo do diâmetro",
+ "Von vorne nach hinten": "Da frente para trás",
+ "Von hinten nach vorne": "De trás para a frente",
+ "Anzahl der Querzustellungen": "Número de passos laterais",
+ "Querzustellung": "Passo lateral",
+ "Federschnitt": "Passagem em vazio",
+ "Rückzug auf Kurve": "Recuo sobre a curva",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "A ponta da ferramenta segue as curvas de um esboço situado num plano que passa pelo eixo de rotação – a distância ao eixo é o raio. Para formas que não estão no modelo: um alívio, um canal decorativo. A geometria da aresta de corte não é compensada; a curva é o percurso da ponta.",
+ "Fasenwinkel": "Ângulo do chanfro",
+ "Fasendurchgang umkehren": "Inverter passagem de chanfro",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "A ponta da ferramenta segue as curvas de um esboço através do eixo de rotação",
+ "Kontur drehen (Skizze)": "Tornear contorno (esboço)",
+ "Kontur drehen braucht ein Außenwerkzeug": "Tornear um contorno requer uma ferramenta de exteriores",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "O esboço tem de estar num plano que passe pelo eixo de rotação"
+}

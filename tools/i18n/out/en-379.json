@@ -1,0 +1,19 @@
+{
+ "Zierrille": "Decorative groove",
+ "Kontur drehen": "Turn contour",
+ "Reduzierter Vorschub zur Mitte": "Reduced feed towards the centre",
+ "Ab Durchmesser": "From diameter",
+ "Von vorne nach hinten": "From front to back",
+ "Von hinten nach vorne": "From back to front",
+ "Anzahl der Querzustellungen": "Number of stepovers",
+ "Querzustellung": "Stepover",
+ "Federschnitt": "Spring pass",
+ "Rückzug auf Kurve": "Retract along curve",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "The tool tip follows the curves of a sketch that lies in a plane through the turning axis – the distance from the axis is the radius. For shapes that are not in the model: a relief groove, a decorative groove. The cutting edge geometry is not compensated; the curve is the path of the tip.",
+ "Fasenwinkel": "Chamfer angle",
+ "Fasendurchgang umkehren": "Reverse chamfer pass",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "The tool tip follows the curves of a sketch through the turning axis",
+ "Kontur drehen (Skizze)": "Turn contour (sketch)",
+ "Kontur drehen braucht ein Außenwerkzeug": "Turning a contour needs an external tool",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "The sketch must lie in a plane through the turning axis"
+}

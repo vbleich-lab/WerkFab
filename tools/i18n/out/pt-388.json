@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Inspeção manual",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Inspeção manual: criar características com medida nominal e tolerâncias que são medidas à mão",
+ "Manuelles Prüfen aufzeichnen": "Registar inspeção manual",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Introduzir os valores medidos, avaliá-los e guardá-los como relatório de inspeção",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Desbasta apenas onde as operações de torneamento anteriores deixaram material – por exemplo, com uma ferramenta mais fina em saídas de ferramenta.",
+ "Nutunterdrückung": "Supressão de ranhuras",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "As ranhuras e saídas de ferramenta são ignoradas: a trajetória nunca vai mais fundo do que o contorno que as precede.",
+ "außer Toleranz": "fora da tolerância",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Características medidas à mão – com paquímetro, micrómetro ou calibre. Introduza a medida nominal e as tolerâncias e, após a medição, o valor medido.",
+ "Merkmal hinzufügen": "Adicionar característica",
+ "Merkmal {0}": "Característica {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Medidas: {0} de {1}, fora da tolerância: {2}",
+ "Prüfbericht speichern": "Guardar relatório de inspeção",
+ "Abweichung": "Desvio",
+ "Teil": "Peça",
+ "{0} - Prüfbericht.csv": "{0} - relatório de inspeção.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Inspeção manual: {0} característica(s) guardada(s)."
+}

@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Zgrubne wcinanie",
+ "Stechdrehen Schlichten": "Wykańczające wcinanie",
+ "Fase drehen": "Toczenie fazy",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Między dwiema zamkniętymi krzywymi prowadzącymi przejścia tworzą jedną ciągłą spiralę. Przy otwartych krzywych prowadzących oraz z przejściami wejściowymi lub wyjściowymi pozostają osobne przejścia.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Obrabia zgrubnie kontur nożem do rowków: wcięcie obok wcięcia aż do konturu z naddatkiem. Do podcięć i rowków, do których nóż tokarski nie może wejść.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Obrabia wykańczająco kontur nożem do rowków: od obu końców w dół do najgłębszego punktu, aby ostrze nigdy nie ciągnęło w górę po ściance.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Fazuje pod kątem 45° przednią krawędź części i każde odsadzenie zwrócone w stronę narzędzia – między Start Z a Koniec Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Wstępnie wciąć kontur nożem do rowków – wcięcie obok wcięcia",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Wykończyć kontur nożem do rowków, w dół z obu stron",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Sfazować przednią krawędź i odsadzenia części toczonej",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "Toczenie przez wcinanie wymaga zewnętrznego noża do rowków",
+ "Start Z muss über Ende Z liegen": "Start Z musi leżeć powyżej Koniec Z",
+ "Kein Material zwischen Start Z und Ende Z": "Brak materiału między Start Z a Koniec Z",
+ "Keine Kontur zwischen Start Z und Ende Z": "Brak konturu między Start Z a Koniec Z",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Toczenie fazy wymaga zewnętrznego noża tokarskiego",
+ "Keine Kante für eine Fase gefunden": "Nie znaleziono krawędzi do fazy"
+}

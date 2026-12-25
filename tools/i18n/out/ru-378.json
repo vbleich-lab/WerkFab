@@ -1,0 +1,7 @@
+{
+ "Antastgeometrie": "Измерить элемент",
+ "Ein Maß am Werkstück mit dem Taster prüfen: Bohrung, Zapfen, Rechteck oder Höhe gegen eine Toleranz": "Проверить щупом размер детали: отверстие, цапфу, прямоугольник или высоту по допуску",
+ "ÜBERPRÜFUNG": "КОНТРОЛЬ",
+ "MANUELL": "ВРУЧНУЮ",
+ "Eine Meldung an der Steuerung anzeigen, etwa vor einer Messung von Hand": "Показать сообщение на системе ЧПУ, например перед ручным измерением"
+}

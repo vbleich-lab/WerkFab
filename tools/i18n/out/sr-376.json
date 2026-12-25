@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Груба обрада зарезивањем",
+ "Stechdrehen Schlichten": "Завршна обрада зарезивањем",
+ "Fase drehen": "Токарење скошења",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Између две затворене водеће криве пролази постају једна непрекидна спирала. Код отворених водећих кривих и са улазним или излазним пролазима остају појединачни пролази.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Грубо обрађује контуру ножем за зарезивање: зарез до зареза до контуре плус додатак. За подрезе и жлебове у које стругарски нож не може да уђе.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Завршно обрађује контуру ножем за зарезивање: са оба краја надоле до најниже тачке, тако да оштрица никада не иде уз зид.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Обара предњу ивицу дела и свако раме окренуто ка алату под 45° – између Почетак Z и Крај Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Предобрада контуре ножем за зарезивање – зарез до зареза",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Завршна обрада контуре ножем за зарезивање, са обе стране надоле",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Оборити предњу ивицу и рамена токареног дела",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "Токарење зарезивањем захтева спољашњи нож за зарезивање",
+ "Start Z muss über Ende Z liegen": "Почетак Z мора бити изнад Крај Z",
+ "Kein Material zwischen Start Z und Ende Z": "Нема материјала између Почетак Z и Крај Z",
+ "Keine Kontur zwischen Start Z und Ende Z": "Нема контуре између Почетак Z и Крај Z",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Токарење скошења захтева спољашњи стругарски нож",
+ "Keine Kante für eine Fase gefunden": "Није пронађена ивица за скошење"
+}

@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "수동 검사",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "수동 검사: 손으로 측정하는 특성을 공칭 치수와 공차와 함께 만듭니다",
+ "Manuelles Prüfen aufzeichnen": "수동 검사 기록",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "측정값을 입력하고 평가한 뒤 검사 보고서로 저장합니다",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "이전 선삭 작업에서 소재가 남은 곳만 황삭합니다. 예를 들어 릴리프 홈에 더 가는 공구를 사용합니다.",
+ "Nutunterdrückung": "홈 억제",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "홈과 릴리프 홈은 건너뜁니다. 경로는 앞쪽 윤곽보다 깊이 들어가지 않습니다.",
+ "außer Toleranz": "공차 초과",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "손으로 측정하는 특성입니다 (캘리퍼스, 마이크로미터 또는 게이지 사용). 공칭 치수와 공차를 입력하고, 측정 후 측정값을 입력하세요.",
+ "Merkmal hinzufügen": "특성 추가",
+ "Merkmal {0}": "특성 {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "측정됨: {0} / {1}, 공차 초과: {2}",
+ "Prüfbericht speichern": "검사 보고서 저장",
+ "Abweichung": "편차",
+ "Teil": "부품",
+ "{0} - Prüfbericht.csv": "{0} - 검사 보고서.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "수동 검사: 특성 {0}개가 저장되었습니다."
+}

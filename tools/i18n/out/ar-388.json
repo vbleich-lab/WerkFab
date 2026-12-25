@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "الفحص اليدوي",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "الفحص اليدوي: أنشئ سمات بمقاس اسمي وتفاوتات تُقاس يدويًا",
+ "Manuelles Prüfen aufzeichnen": "تسجيل الفحص اليدوي",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "أدخل القيم المقاسة وقيّمها واحفظها كتقرير فحص",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "يقوم بالتخشين فقط حيث تركت عمليات الخراطة السابقة مادة – مثلًا بأداة أنحف في تجاويف التخليص.",
+ "Nutunterdrückung": "تجاهل الحزوز",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "يتم تجاوز الحزوز وتجاويف التخليص: لا ينزل المسار أبدًا أعمق من المحيط الذي قبله.",
+ "außer Toleranz": "خارج التفاوت",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "السمات التي تُقاس يدويًا – بالقدمة ذات الورنية أو الميكرومتر أو محدد القياس. أدخل المقاس الاسمي والتفاوتات، ثم القيمة المقاسة بعد القياس.",
+ "Merkmal hinzufügen": "إضافة سمة",
+ "Merkmal {0}": "السمة {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "تم قياس: {0} من {1}، خارج التفاوت: {2}",
+ "Prüfbericht speichern": "حفظ تقرير الفحص",
+ "Abweichung": "الانحراف",
+ "Teil": "القطعة",
+ "{0} - Prüfbericht.csv": "{0} - تقرير الفحص.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "الفحص اليدوي: تم حفظ {0} من السمات."
+}

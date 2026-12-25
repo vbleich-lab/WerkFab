@@ -1,0 +1,19 @@
+{
+ "Zierrille": "飾り溝",
+ "Kontur drehen": "輪郭を旋削",
+ "Reduzierter Vorschub zur Mitte": "中心に向かって送りを低減",
+ "Ab Durchmesser": "直径しきい値（以下）",
+ "Von vorne nach hinten": "前から後ろへ",
+ "Von hinten nach vorne": "後ろから前へ",
+ "Anzahl der Querzustellungen": "ステップオーバー数",
+ "Querzustellung": "ステップオーバー",
+ "Federschnitt": "スプリングパス",
+ "Rückzug auf Kurve": "曲線上へ退避",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "工具先端は、回転軸を通る平面上にあるスケッチの曲線に沿って移動します。軸からの距離が半径です。逃げ溝や飾り溝など、モデルにない形状に使用します。切れ刃の形状は補正されません。曲線は先端の経路です。",
+ "Fasenwinkel": "面取り角度",
+ "Fasendurchgang umkehren": "面取りパスを反転",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "工具先端は回転軸を通るスケッチの曲線に沿って移動します",
+ "Kontur drehen (Skizze)": "輪郭旋削（スケッチ）",
+ "Kontur drehen braucht ein Außenwerkzeug": "輪郭旋削には外径用工具が必要です",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "スケッチは回転軸を通る平面上にある必要があります"
+}

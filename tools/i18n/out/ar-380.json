@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "فحص السطح (عدة نقاط في Z)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "فحص السطح: لا توجد نقطة قياس على الوجه – قلّل المسافة من الحافة",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "فحص السطح يقيس مقابل تفاوت – اختر الاستخدام «فحص القياس»",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "يحتوي كود NC على عنصر نائب بلا قيمة: ",
+ "Fläche prüfen": "فحص السطح",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "قياس وجه مستوٍ في عدة نقاط في Z مقابل تفاوت",
+ "Anzahl der Messpunkte": "عدد نقاط القياس",
+ "Messpunkte": "نقاط القياس",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "يوزّع نقاط القياس بالتساوي على الوجه المستوي المختار ويقيس كلًّا منها في Z مقابل التفاوت – فيتبيّن ما إذا كان الوجه مستويًا وعلى الارتفاع الصحيح.",
+ "Greifposition Z": "موضع المسك Z",
+ "Rückzugsposition Z": "موضع الرجوع Z",
+ "Zugabstand": "مسافة السحب",
+ "Vorschublänge": "طول التغذية",
+ "Spindeln anhalten": "إيقاف أعمدة الدوران"
+}

@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Użyj otwierania rowkiem",
+ "Nutbreite": "Szerokość rowka",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Po wcięciu narzędzie najpierw wybiera rowek o tej szerokości wzdłuż obszaru, a następnie postępuje od rowka ku ściankom.",
+ "Maximaler Flächenkontaktabstand": "Maksymalna odległość bez wycofania",
+ "Minimaler Flächenkontaktabstand": "Minimalny odstęp bez wycofania",
+ "Nie": "Nigdy",
+ "Immer": "Zawsze",
+ "Verbindungsvorschub": "Posuw ruchów łączących",
+ "{0} (Übergangsvorschub)": "{0} (posuw przejścia)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Między dwoma przejściami narzędzie pozostaje na dole i porusza się łukiem przez oczyszczony obszar, uniesione o wysokość odsunięcia i z posuwem ruchów łączących. Drogi dłuższe niż maksymalna odległość bez wycofania prowadzą przez wysokość wycofania. „Trzymaj narzędzie na dole” nadaje wagę tej odległości: 50 % = jak wprowadzono, „Zawsze” = bez ograniczenia, „Nigdy” = każda droga przez wysokość wycofania. Minimalny odstęp bez wycofania utrzymuje narzędzie po drodze z dala od ścianek.",
+ "Rampenverjüngungswinkel": "Kąt zbieżności rampy",
+ "Minimaler Rampendurchmesser": "Minimalna średnica rampy"
+}

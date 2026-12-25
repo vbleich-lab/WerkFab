@@ -1,0 +1,17 @@
+{
+ "Mindestradius-Analyse: wo ein Fräser mit diesem Radius nicht hinkommt": "تحليل نصف القطر الأدنى: أين لا تصل أداة قطع بنصف القطر هذا",
+ "Formschräge-Analyse: steile und flache Flächen": "تحليل زاوية السحب: الأوجه الشديدة الانحدار والمستوية",
+ "Berechnen": "حساب",
+ "Alle Werkzeugwege neu berechnet.": "أُعيد حساب كل مسارات الأدوات.",
+ "Berechnen: alle Werkzeugwege des Dokuments neu erzeugen": "حساب: إعادة إنشاء كل مسارات أدوات المستند",
+ "Neuer Ordner": "مجلد جديد",
+ "Erst eine Operation wählen, die in einen Ordner soll.": "حدد أولاً العملية المراد وضعها في مجلد.",
+ "Neuer Ordner: die gewählte Operation in einen Ordner legen – Ordner fassen Operationen im Browser zusammen": "مجلد جديد: وضع العملية المحددة في مجلد – المجلدات تجمع العمليات في المتصفح",
+ "Neues Muster": "نمط جديد",
+ "Erst eine Operation wählen, deren Bahn als Muster wiederholt werden soll.": "حدد أولاً العملية التي يُراد تكرار مسارها كنمط.",
+ "Diese Operation lässt sich nicht als Muster wiederholen.": "لا يمكن تكرار هذه العملية كنمط.",
+ "Neues Muster: die Bahn der gewählten Operation als Raster, Kreis oder gespiegelt wiederholen": "نمط جديد: تكرار مسار العملية المحددة كشبكة أو دائرة أو انعكاس",
+ "Erst eine Operation wählen, aus deren Bahn Durchgänge entfallen sollen.": "حدد أولاً العملية التي يُراد حذف تمريرات من مسارها.",
+ "Durchgänge, die entfallen (z. B. 1-3, 7; leer = keine):": "التمريرات المراد حذفها (مثل 1-3, 7؛ فارغ = لا شيء):",
+ "Durchgänge löschen: einzelne Durchgänge aus der Bahn der gewählten Operation weglassen": "حذف التمريرات: استبعاد تمريرات منفردة من مسار العملية المحددة"
+}

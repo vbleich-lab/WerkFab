@@ -1,0 +1,6 @@
+{
+ "Gleichmäßige Schnitttiefen": "균일한 절삭 깊이",
+ "Ohne Hinterschnitt": "언더컷 없음",
+ "Das Werkzeug geht nie tiefer als die Kontur davor: Einstiche und Freistiche bleiben für ein Stechwerkzeug stehen.": "공구는 앞쪽 윤곽보다 깊이 들어가지 않습니다. 홈과 릴리프 홈은 홈 가공 공구용으로 남습니다.",
+ "Start Z liegt hinter Ende Z": "시작 Z가 끝 Z 뒤에 있습니다"
+}

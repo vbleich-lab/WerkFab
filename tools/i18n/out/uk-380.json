@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "Перевірити поверхню (кілька точок по Z)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "Перевірити поверхню: на грані немає точок вимірювання – зменште відстань від краю",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "Перевірка поверхні вимірює відносно допуску – виберіть призначення «Перевірити розмір»",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "У коді NC є заповнювач без значення: ",
+ "Fläche prüfen": "Перевірити поверхню",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "Виміряти плоску грань у кількох точках по Z відносно допуску",
+ "Anzahl der Messpunkte": "Кількість точок вимірювання",
+ "Messpunkte": "Точки вимірювання",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "Рівномірно розподіляє точки вимірювання по вибраній плоскій грані та вимірює кожну по Z відносно допуску – так видно, чи грань рівна й на потрібній висоті.",
+ "Greifposition Z": "Позиція захвату Z",
+ "Rückzugsposition Z": "Позиція відведення Z",
+ "Zugabstand": "Довжина витягування",
+ "Vorschublänge": "Довжина подачі",
+ "Spindeln anhalten": "Зупинити шпинделі"
+}

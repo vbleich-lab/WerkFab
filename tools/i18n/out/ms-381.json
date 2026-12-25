@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "Bilangan mula ulir",
+ "Zustellwinkel": "Sudut suapan masuk",
+ "0 = gerade": "0 = lurus",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "Ulir berbilang mula: julat setiap pusingan ialah bilangan mula × pic, setiap mula bermula satu pic lebih jauh. Laluan spring mengulangi kedalaman terakhir. Dengan sudut suapan masuk (contohnya 29°), hanya satu rusuk memotong. Dengan tetapan ini, ulir dikeluarkan sebagai blok berasingan, bukan sebagai kitaran kawalan."
+}

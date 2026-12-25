@@ -1,0 +1,19 @@
+{
+ "Zierrille": "装饰槽",
+ "Kontur drehen": "车削轮廓",
+ "Reduzierter Vorschub zur Mitte": "向中心降低进给",
+ "Ab Durchmesser": "低于此直径",
+ "Von vorne nach hinten": "从前向后",
+ "Von hinten nach vorne": "从后向前",
+ "Anzahl der Querzustellungen": "步距次数",
+ "Querzustellung": "步距",
+ "Federschnitt": "光刀",
+ "Rückzug auf Kurve": "退刀到曲线",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "刀尖沿草图曲线移动，该草图位于通过旋转轴的平面内，到轴线的距离即为半径。适用于模型中没有的形状：退刀槽、装饰槽。不补偿切削刃几何形状；曲线即刀尖的路径。",
+ "Fasenwinkel": "倒角角度",
+ "Fasendurchgang umkehren": "反转倒角走刀",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "刀尖沿通过旋转轴的草图曲线移动",
+ "Kontur drehen (Skizze)": "车削轮廓（草图）",
+ "Kontur drehen braucht ein Außenwerkzeug": "车削轮廓需要外圆车刀",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "草图必须位于通过旋转轴的平面内"
+}

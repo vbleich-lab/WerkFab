@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Spindle and feed",
+ "Spindelrotation": "Spindle rotation",
+ "Im Uhrzeigersinn (M3)": "Clockwise (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Counterclockwise (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Use constant surface speed",
+ "Maximale Spindeldrehzahl": "Maximum spindle speed",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "The control keeps the surface speed: the smaller the diameter, the faster the spindle turns – up to the maximum speed. Left empty, the surface speed that results from the spindle speed at the stock diameter applies.",
+ "Vorschub pro Umdrehung verwenden": "Use feed per revolution",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "The NC program writes the feed in mm per revolution: cutting feed {0} mm/rev (cutting feed ÷ spindle speed).",
+ "Aufmaß Z": "Stock to leave Z",
+ "Außenradius": "Outer radius",
+ "Weitere Positionen Z": "Further positions Z",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Turning: spindle with constant surface speed ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Turning: feed per revolution on",
+ "Drehen: Vorschub pro Minute ein": "Turning: feed per minute on"
+}

@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Ручна контрола",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Ручна контрола: креирајте карактеристике са називном мером и толеранцијама које се мере ручно",
+ "Manuelles Prüfen aufzeichnen": "Забележи ручну контролу",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Унесите измерене вредности, оцените их и сачувајте као извештај о контроли",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Грубо обрађује само тамо где су претходне операције стругања оставиле материјал – на пример тањим алатом у прорезима за излаз алата.",
+ "Nutunterdrückung": "Потискивање жлебова",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Жлебови и прорези за излаз алата се прескачу: путања никада не иде дубље од контуре испред њих.",
+ "außer Toleranz": "ван толеранције",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Карактеристике које се мере ручно – помичним мерилом, микрометром или контролником. Унесите називну меру и толеранције, а после мерења измерену вредност.",
+ "Merkmal hinzufügen": "Додај карактеристику",
+ "Merkmal {0}": "Карактеристика {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Измерено: {0} од {1}, ван толеранције: {2}",
+ "Prüfbericht speichern": "Сачувај извештај о контроли",
+ "Abweichung": "Одступање",
+ "Teil": "Део",
+ "{0} - Prüfbericht.csv": "{0} - извештај о контроли.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Ручна контрола: сачувано карактеристика: {0}."
+}

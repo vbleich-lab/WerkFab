@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "Entradas de rosca",
+ "Zustellwinkel": "Ángulo de penetración",
+ "0 = gerade": "0 = recto",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "Roscas de varias entradas: el avance por revolución es entradas × paso, y cada entrada comienza un paso más adelante. Las pasadas en vacío repiten la última profundidad. Con un ángulo de penetración (por ejemplo 29°) solo corta un flanco. Con estos ajustes, la rosca se emite en bloques individuales, no como ciclo del control."
+}

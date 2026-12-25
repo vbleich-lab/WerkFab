@@ -1,0 +1,7 @@
+{
+ "Für die Fase einen Fasenfräser (V) wählen": "Escolha uma fresa de chanfro (V) para o chanfro",
+ "Fase: Seitliche Kompensation „Links“ oder „Rechts“ wählen": "Chanfro: escolha a compensação lateral “Esquerda” ou “Direita”",
+ "Fasenspitzenversatz": "Deslocamento da ponta de chanfro",
+ "Ein Fasenfräser neben der Kurve bricht die Kante, auf der die Kurve liegt – in einem Durchgang. Die Tiefe ergibt sich aus der Fasenbreite; die Spitze läuft um den Fasenspitzenversatz tiefer, als die Fase reicht.": "Uma fresa de chanfro ao lado da curva quebra a aresta sobre a qual a curva se encontra – numa única passagem. A profundidade resulta da largura do chanfro; a ponta desce mais fundo do que o chanfro alcança, no valor do deslocamento da ponta.",
+ "Gegenlauf: gefräst wird von oben nach unten. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.": "Fresamento discordante: a rosca é fresada de cima para baixo. M6 = Ø nominal 6, passo 1; M8 = 8 / 1,25; M10 = 10 / 1,5."
+}

@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "ზედაპირის შემოწმება (რამდენიმე წერტილი Z-ში)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "ზედაპირის შემოწმება: წახნაგზე საზომი წერტილი არ არის – შეამცირეთ მანძილი კიდიდან",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "ზედაპირის შემოწმება ზომავს დაშვების მიმართ – აირჩიეთ გამოყენება „ზომის შემოწმება“",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "NC კოდში არის ჩამნაცვლებელი მნიშვნელობის გარეშე: ",
+ "Fläche prüfen": "ზედაპირის შემოწმება",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "ბრტყელი წახნაგის გაზომვა რამდენიმე წერტილში Z-ში დაშვების მიმართ",
+ "Anzahl der Messpunkte": "საზომი წერტილების რაოდენობა",
+ "Messpunkte": "საზომი წერტილები",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "ანაწილებს საზომ წერტილებს თანაბრად არჩეულ ბრტყელ წახნაგზე და თითოეულს ზომავს Z-ში დაშვების მიმართ – ასე ჩანს, არის თუ არა წახნაგი ბრტყელი და სწორ სიმაღლეზე.",
+ "Greifposition Z": "ჩაჭიდების პოზიცია Z",
+ "Rückzugsposition Z": "უკან დახევის პოზიცია Z",
+ "Zugabstand": "გამოწევის მანძილი",
+ "Vorschublänge": "მიწოდების სიგრძე",
+ "Spindeln anhalten": "შპინდელების გაჩერება"
+}

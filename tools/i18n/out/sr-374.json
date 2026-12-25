@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Користи рашчишћавање жлебом",
+ "Nutbreite": "Ширина жлеба",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Након урањања алат прво израђује жлеб ове ширине уздуж кроз подручје, а затим од жлеба напредује ка зидовима.",
+ "Maximaler Flächenkontaktabstand": "Максимално растојање без подизања",
+ "Minimaler Flächenkontaktabstand": "Минимални зазор без подизања",
+ "Nie": "Никад",
+ "Immer": "Увек",
+ "Verbindungsvorschub": "Посмак спојних кретања",
+ "{0} (Übergangsvorschub)": "{0} (посмак прелаза)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Између два реза алат остаје доле и креће се по луку кроз рашчишћено подручје, подигнут за висину подизања и посмаком спојних кретања. Путање дуже од максималног растојања без подизања прелази преко висине повлачења. „Држи алат доле“ пондерише ово растојање: 50 % = како је унето, „Увек“ = без ограничења, „Никад“ = свака путања преко висине повлачења. Минимални зазор без подизања држи алат успут даље од зидова.",
+ "Rampenverjüngungswinkel": "Угао сужења рампе",
+ "Minimaler Rampendurchmesser": "Минимални пречник рампе"
+}

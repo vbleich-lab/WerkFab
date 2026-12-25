@@ -1,0 +1,17 @@
+{
+ "Mindestradius-Analyse: wo ein Fräser mit diesem Radius nicht hinkommt": "Analiza najmanjeg polumjera: kamo glodalo ovog polumjera ne može doći",
+ "Formschräge-Analyse: steile und flache Flächen": "Analiza kosina: strme i ravne plohe",
+ "Berechnen": "Izračunaj",
+ "Alle Werkzeugwege neu berechnet.": "Sve putanje alata ponovno su izračunate.",
+ "Berechnen: alle Werkzeugwege des Dokuments neu erzeugen": "Izračunaj: ponovno izradi sve putanje alata u dokumentu",
+ "Neuer Ordner": "Nova mapa",
+ "Erst eine Operation wählen, die in einen Ordner soll.": "Najprije odaberite operaciju koja treba ići u mapu.",
+ "Neuer Ordner: die gewählte Operation in einen Ordner legen – Ordner fassen Operationen im Browser zusammen": "Nova mapa: stavi odabranu operaciju u mapu – mape grupiraju operacije u pregledniku",
+ "Neues Muster": "Novi uzorak",
+ "Erst eine Operation wählen, deren Bahn als Muster wiederholt werden soll.": "Najprije odaberite operaciju čija se putanja treba ponoviti kao uzorak.",
+ "Diese Operation lässt sich nicht als Muster wiederholen.": "Ova se operacija ne može ponoviti kao uzorak.",
+ "Neues Muster: die Bahn der gewählten Operation als Raster, Kreis oder gespiegelt wiederholen": "Novi uzorak: ponovi putanju odabrane operacije kao mrežu, kružno ili zrcalno",
+ "Erst eine Operation wählen, aus deren Bahn Durchgänge entfallen sollen.": "Najprije odaberite operaciju iz čije putanje trebaju otpasti prolazi.",
+ "Durchgänge, die entfallen (z. B. 1-3, 7; leer = keine):": "Prolazi koji otpadaju (npr. 1-3, 7; prazno = nijedan):",
+ "Durchgänge löschen: einzelne Durchgänge aus der Bahn der gewählten Operation weglassen": "Obriši prolaze: izostavi pojedine prolaze iz putanje odabrane operacije"
+}

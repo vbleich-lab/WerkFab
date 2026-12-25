@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Spil en voeding",
+ "Spindelrotation": "Spilrotatie",
+ "Im Uhrzeigersinn (M3)": "Rechtsom (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Linksom (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Constante snijsnelheid gebruiken",
+ "Maximale Spindeldrehzahl": "Maximaal spiltoerental",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "De besturing houdt de snijsnelheid aan: hoe kleiner de diameter, hoe sneller de spil draait – tot het maximale toerental. Zonder invoer geldt de snijsnelheid die volgt uit het spiltoerental bij de diameter van het ruwe materiaal.",
+ "Vorschub pro Umdrehung verwenden": "Voeding per omwenteling gebruiken",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "Het NC-programma geeft de voeding in mm per omwenteling: snijvoeding {0} mm/omw (snijvoeding ÷ spiltoerental).",
+ "Aufmaß Z": "Overmaat Z",
+ "Außenradius": "Buitenradius",
+ "Weitere Positionen Z": "Meer posities Z",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Draaien: spil met constante snijsnelheid ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Draaien: voeding per omwenteling aan",
+ "Drehen: Vorschub pro Minute ein": "Draaien: voeding per minuut aan"
+}

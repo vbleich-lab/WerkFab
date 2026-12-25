@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "התחלות הברגה",
+ "Zustellwinkel": "זווית חדירה",
+ "0 = gerade": "0 = ישר",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "הברגות רב-התחלתיות: ההתקדמות בכל סיבוב היא מספר ההתחלות × הפסיעה, וכל התחלה מתחילה פסיעה אחת הלאה. מעברי קפיץ חוזרים על העומק האחרון. עם זווית חדירה (למשל 29°) רק צד אחד חותך. בהגדרות אלה ההברגה מופקת בבלוקים בודדים, ולא כמחזור בקר."
+}

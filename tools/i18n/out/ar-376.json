@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "تخشين بأداة الحز",
+ "Stechdrehen Schlichten": "تشطيب بأداة الحز",
+ "Fase drehen": "خراطة الشطف",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "بين منحنيين موجهين مغلقين تتحول المسارات إلى لولب متصل واحد. أما مع المنحنيات الموجهة المفتوحة ومع تمريرات الدخول أو الخروج فتبقى مسارات منفصلة.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "يخشّن الكفاف بأداة الحز: حز بجانب حز حتى الكفاف مع سماحية التشغيل. للتجاويف السفلية والأخاديد التي لا تستطيع أداة الخراطة الوصول إليها.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "يشطّب الكفاف بأداة الحز: من كلا الطرفين نزولًا حتى أعمق نقطة، كي لا يُسحب حد القطع صعودًا على أي جدار أبدًا.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "يشطف الحافة الأمامية للقطعة وكل كتف يواجه الأداة بزاوية 45° – بين بداية Z ونهاية Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "تخشين أولي للكفاف بأداة الحز – حز بجانب حز",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "تشطيب الكفاف بأداة الحز، نزولًا من كلا الجانبين",
+ "Vordere Kante und Schultern des Drehteils anfasen": "شطف الحافة الأمامية وأكتاف القطعة المخروطة",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "الخراطة بأداة الحز تتطلب أداة حز خارجية",
+ "Start Z muss über Ende Z liegen": "يجب أن تكون بداية Z أعلى من نهاية Z",
+ "Kein Material zwischen Start Z und Ende Z": "لا توجد مادة بين بداية Z ونهاية Z",
+ "Keine Kontur zwischen Start Z und Ende Z": "لا يوجد كفاف بين بداية Z ونهاية Z",
+ "Fase drehen braucht einen Außen-Drehmeißel": "خراطة الشطف تتطلب أداة خراطة خارجية",
+ "Keine Kante für eine Fase gefunden": "لم يُعثر على حافة للشطف"
+}

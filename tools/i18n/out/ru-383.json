@@ -1,0 +1,6 @@
+{
+ "Gleichmäßige Schnitttiefen": "Равномерная глубина резания",
+ "Ohne Hinterschnitt": "Без поднутрений",
+ "Das Werkzeug geht nie tiefer als die Kontur davor: Einstiche und Freistiche bleiben für ein Stechwerkzeug stehen.": "Инструмент никогда не заходит глубже контура перед ним: канавки и проточки остаются для канавочного инструмента.",
+ "Start Z liegt hinter Ende Z": "Старт Z находится за Концом Z"
+}

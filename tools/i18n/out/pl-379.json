@@ -1,0 +1,19 @@
+{
+ "Zierrille": "Rowek ozdobny",
+ "Kontur drehen": "Toczenie konturu",
+ "Reduzierter Vorschub zur Mitte": "Zmniejszony posuw ku środkowi",
+ "Ab Durchmesser": "Poniżej średnicy",
+ "Von vorne nach hinten": "Od przodu do tyłu",
+ "Von hinten nach vorne": "Od tyłu do przodu",
+ "Anzahl der Querzustellungen": "Liczba wcięć bocznych",
+ "Querzustellung": "Wcięcie boczne",
+ "Federschnitt": "Przejście wyiskrzające",
+ "Rückzug auf Kurve": "Wycofanie na krzywą",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "Wierzchołek narzędzia podąża za krzywymi szkicu leżącego w płaszczyźnie przechodzącej przez oś obrotu – odległość od osi to promień. Do kształtów, których nie ma w modelu: podcięcie, rowek ozdobny. Geometria ostrza nie jest uwzględniana; krzywa jest torem wierzchołka.",
+ "Fasenwinkel": "Kąt fazy",
+ "Fasendurchgang umkehren": "Odwróć przejście fazy",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "Wierzchołek narzędzia podąża za krzywymi szkicu przez oś obrotu",
+ "Kontur drehen (Skizze)": "Toczenie konturu (szkic)",
+ "Kontur drehen braucht ein Außenwerkzeug": "Toczenie konturu wymaga narzędzia do toczenia zewnętrznego",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "Szkic musi leżeć w płaszczyźnie przechodzącej przez oś obrotu"
+}

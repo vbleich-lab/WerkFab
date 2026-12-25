@@ -1,0 +1,19 @@
+{
+ "Zierrille": "Pyntenot",
+ "Kontur drehen": "Drej kontur",
+ "Reduzierter Vorschub zur Mitte": "Reduceret tilspænding mod centrum",
+ "Ab Durchmesser": "Under diameter",
+ "Von vorne nach hinten": "Forfra og bagud",
+ "Von hinten nach vorne": "Bagfra og fremad",
+ "Anzahl der Querzustellungen": "Antal sidetilspændinger",
+ "Querzustellung": "Sidetilspænding",
+ "Federschnitt": "Fjedersnit",
+ "Rückzug auf Kurve": "Tilbagetræk til kurve",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "Værktøjsspidsen følger kurverne i en skitse, der ligger i et plan gennem drejeaksen – afstanden til aksen er radius. Til former, der ikke findes i modellen: en frigang, en pyntenot. Skærgeometrien medregnes ikke; kurven er spidsens bane.",
+ "Fasenwinkel": "Affasningsvinkel",
+ "Fasendurchgang umkehren": "Vend fasepasset",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "Værktøjsspidsen følger kurverne i en skitse gennem drejeaksen",
+ "Kontur drehen (Skizze)": "Drej kontur (skitse)",
+ "Kontur drehen braucht ein Außenwerkzeug": "Konturdrejning kræver et udvendigt værktøj",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "Skitsen skal ligge i et plan gennem drejeaksen"
+}

@@ -7,6 +7,7 @@ export const TURN_OPS = {
   tface: 'Plandrehen', trough: 'Längsschruppen', tfinish: 'Konturschlichten',
   tgroove: 'Einstechen', tthread: 'Gewindedrehen', tpart: 'Abstechen', tdrill: 'Bohren (Drehachse)', tbore: 'Innendrehen',
   tlive: 'Bohren angetrieben (C-Achse)', tslot: 'Nut angetrieben (C-Achse)', tflat: 'Schlüsselflächen (C-Achse)',
+  tproject: 'Kontur drehen (Skizze)', tgrough: 'Stechdrehen Schruppen', tgfinish: 'Stechdrehen Schlichten', tchamfer: 'Fase drehen',
   tcontour: 'Kontur Planfläche (C-Achse)', twrap: 'Kontur Mantelfläche (C-Achse)', tpocket: 'Tasche Planfläche (C-Achse)', twpocket: 'Tasche Mantelfläche (C-Achse)',
 };
 export const TURN_TOOL_TYPES = { turn: 'Drehmeißel (außen)', groove: 'Stechmeißel', tthread: 'Gewindedrehmeißel', drill: 'Bohrer', turnbore: 'Bohrstange (Drehen - Bohren)' };
@@ -152,6 +153,7 @@ class LPath {
   constructor() { this.m = []; this.p = null; }
   rapid(x, z) { this.m.push({ t: 'r', x, y: 0, z }); this.p = { x, z }; }
   feed(x, z, f) { this.m.push({ t: 'f', x, y: 0, z, f }); this.p = { x, z }; }
+  dwell(sec) { if (this.p && sec > 0) this.m.push({ t: 'f', x: this.p.x, y: 0, z: this.p.z, f: 1, dwell: sec }); }
   thread(x, z, f, pitch) { this.m.push({ t: 't', x, y: 0, z, f, pitch }); this.p = { x, z }; }
   // driven tool with the spindle as C axis: the tool stays in the XZ plane of the machine at radius xr, the part
   // is turned to c (degrees). x/y are the position on the part (for display and simulation).
@@ -194,15 +196,21 @@ function simplify(pts, tol = 0.005) {
 
 function genTurnOp(op, t, st, prof, ctx = {}) {
   const P = new LPath();
-  const clearX = st.r + 2, clearZ = st.top + 2;
+  // "Rohteilabstand": how far outside the stock the tool travels between the cuts
+  const cd = +op.clearDist > 0 ? Math.max(0.2, +op.clearDist) : 2;
+  const clearX = st.r + cd, clearZ = st.top + cd;
   const zEnd = op.zEnd != null && op.zEnd !== '' ? +op.zEnd : st.modelBottom;
   const stl = +op.stockToLeave || 0;
   // smallest radius the programmed point may take at z without the cutting edge going below the contour
   // (+ stock to leave) anywhere along its width: nose radius compensation of the path
   const sh = turnCutShape(t), stepD = Math.max(0.002, Math.min(0.005, (sh.hi - sh.lo) / 8)); // fine: at the tip the nose rounding is almost vertical
+  // "Aufmaß Z": allowance along the axis – the contour is widened by it in Z (shoulders keep it), the radial
+  // allowance comes on top
+  const stz = op.stockZ != null && op.stockZ !== '' && +op.stockZ > 0 ? +op.stockZ : 0;
+  const profZ = stz > 0 ? zz => { let v = -Infinity; const n = Math.max(1, Math.ceil(stz / 0.02)); for (let i = -n; i <= n; i++) v = Math.max(v, prof.at(zz + (stz * i) / n)); return v; } : zz => prof.at(zz);
   const xmin = (z, s = stl) => {
     let m = -Infinity;
-    for (let d = sh.lo; d <= sh.hi + 1e-9; d += stepD) m = Math.max(m, prof.at(z + d) + s - (sh.at(0, d)));
+    for (let d = sh.lo; d <= sh.hi + 1e-9; d += stepD) m = Math.max(m, profZ(z + d) + s - (sh.at(0, d)));
     return m;
   };
   // the finished path (nose compensated) from z0 to z1: samples every dz, refined where a straight move would
@@ -237,22 +245,49 @@ function genTurnOp(op, t, st, prof, ctx = {}) {
       const ap = +op.stepdown || 0.5;
       for (let z = st.top - ap; ; z -= ap) {
         const zz = Math.max(z, st.modelTop + stl);
-        P.rapid(clearX, zz + 1); P.rapid(clearX, zz);
-        P.feed(-0.5, zz, t.feed);
-        P.rapid(-0.5, zz + 1); P.rapid(clearX, zz + 1);
+        // "Reduzierter Vorschub": below this radius the cutting speed falls away, so the feed is taken back
+        const rs = op.slowFeed ? Math.min(clearX, Math.max(0.5, (+op.slowDia > 0 ? +op.slowDia : 6) / 2)) : 0, fs = t.feed * Math.min(1, Math.max(0.05, (+op.slowPct > 0 ? +op.slowPct : 50) / 100));
+        if (op.faceDir === 'out') {
+          // "Von innen nach außen": down at the centre, then outwards
+          P.rapid(clearX, zz + 1); P.rapid(-0.5, zz + 1); P.feed(-0.5, zz, t.plunge);
+          if (rs > 0) P.feed(rs, zz, fs);
+          P.feed(clearX, zz, t.feed); P.rapid(clearX, zz + 1);
+        } else {
+          P.rapid(clearX, zz + 1); P.rapid(clearX, zz);
+          if (rs > 0) { P.feed(rs, zz, t.feed); P.feed(-0.5, zz, fs); } else P.feed(-0.5, zz, t.feed);
+          P.rapid(-0.5, zz + 1); P.rapid(clearX, zz + 1);
+        }
         if (zz <= st.modelTop + stl + 1e-6) break;
       }
       break;
     }
     case 'trough': {
-      const ap = +op.stepdown || 1.5;
-      const need = xmin;
-      const zTop = Math.min(st.top, st.modelTop + 0.5);
-      const minR = Math.min(...Array.from({ length: 200 }, (_, i) => need(zEnd + ((zTop - zEnd) * i) / 199)));
+      const stR = +op.outerLimit > 0 ? Math.min(st.r, +op.outerLimit) : st.r;
+      let ap = +op.stepdown || 1.5;
+      // "Start Z": begin further back than the front face
+      const zTop = Math.min(st.top, st.modelTop + 0.5, op.zStart != null && op.zStart !== '' && Number.isFinite(+op.zStart) ? +op.zStart : Infinity);
+      if (!(zTop > zEnd + 1e-6)) throw new Error('Start Z liegt hinter Ende Z');
       const dz = prof.dz;
+      // "Innenradius": nothing is cut below this radius; "Ohne Hinterschnitt": the tool never goes below what
+      // lies in front of it (towards the tailstock) – grooves and reliefs stay for a grooving tool
+      const inLim = +op.innerLimit > 0 ? +op.innerLimit : 0;
+      const hull = new Map();
+      if (op.noUndercut) { let run = 0; for (let j = 0, nj = Math.floor((zTop - zEnd) / dz + 1e-9) + 1; j <= nj; j++) { const zz = zTop - j * dz; run = Math.max(run, xmin(zz)); hull.set(j, run); } }
+      const need = z => {
+        let x = xmin(z);
+        if (op.noUndercut) x = Math.max(x, hull.get(Math.max(0, Math.round((zTop - z) / dz))) ?? x);
+        return Math.max(x, inLim);
+      };
+      const minR = Math.min(...Array.from({ length: 200 }, (_, i) => need(zEnd + ((zTop - zEnd) * i) / 199)));
+      // "Gleichmäßige Schnitttiefen": the same depth in every pass instead of a thin last one
+      if (op.evenStep && stR - minR > 1e-6) ap = (stR - minR) / Math.ceil((stR - minR) / ap - 1e-9);
       // remaining stock radius per z sample (tip only), and how steeply the insert may go down (2° below its
       // trailing edge angle): an undercut is entered on a ramp from the stock surface, not straight in
-      const nz = Math.floor((zTop - zEnd) / dz + 1e-9) + 1, left = new Float64Array(nz).fill(st.r);
+      const nz = Math.floor((zTop - zEnd) / dz + 1e-9) + 1, left = new Float64Array(nz).fill(stR);
+      // "Restmaterialbearbeitung": only where the operations before have left material
+      const restAt = op.restMach && ctx.rest ? ctx.rest : null;
+      if (restAt) for (let j = 0; j < nz; j++) left[j] = Math.min(stR, Math.max(restAt(zTop - j * dz), 0));
+      const isRest = (z, rl) => !restAt || Math.min(restAt(z - dz), restAt(z), restAt(z + dz)) > rl + 0.05; // not the sliver a shoulder leaves between two samples
       const ramp = Math.tan((Math.max(1, (sh.beta ?? 90) - 2) * Math.PI) / 180);
       // "Adaptives Schruppen": every pass rolls into the cut on an arc and rolls out of it again, the passes run
       // alternately towards the chuck and away from it ("Beide Richtungen", for round inserts) – the load on the
@@ -260,10 +295,10 @@ function genTurnOp(op, t, st, prof, ctx = {}) {
       const adaptive = op.roughStyle === 'adaptive';
       const phi = Math.min(Math.PI / 2, Math.atan(ramp)), both = adaptive && op.adaptiveBoth !== false;
       let pass = 0;
-      for (let r = st.r - ap; adaptive && r > minR - 1e-6; r -= ap) {
+      for (let r = stR - ap; adaptive && r > minR - 1e-6; r -= ap) {
         const rl = Math.max(r, minR), iv = [];
         for (let j = 0, a = -1; j <= nz; j++) {
-          const free = j < nz && need(zTop - j * dz) < rl - 1e-6;
+          const free = j < nz && need(zTop - j * dz) < rl - 1e-6 && isRest(zTop - j * dz, rl);
           if (free && a < 0) a = j;
           if (!free && a >= 0) { if (j - 1 > a) iv.push([a, j - 1]); a = -1; }
         }
@@ -303,7 +338,7 @@ function genTurnOp(op, t, st, prof, ctx = {}) {
         }
         if (rl <= minR + 1e-6) break;
       }
-      for (let r = st.r - ap; !adaptive && r > minR - 1e-6; r -= ap) {
+      for (let r = stR - ap; !adaptive && r > minR - 1e-6; r -= ap) {
         const rl = Math.max(r, minR);
         // cut every z interval (top -> chuck) where the finished contour lies below this radius
         let inCut = false, rp = null;
@@ -314,7 +349,7 @@ function genTurnOp(op, t, st, prof, ctx = {}) {
         };
         for (let j = 0; j < nz; j++) {
           const zz = zTop - j * dz;
-          const free = need(zz) < rl - 1e-6;
+          const free = need(zz) < rl - 1e-6 && isRest(zz, rl);
           if (free && !inCut) {
             // along Z outside the stock first, then in: a diagonal rapid could cross a collar in between
             if (j === 0) {
@@ -343,37 +378,59 @@ function genTurnOp(op, t, st, prof, ctx = {}) {
         // front of it there is nothing for the cycle to cut. A finishing cycle (G70 / G87) follows it as it is.
         let z0 = zTop;
         while (z0 > st.modelTop + 1e-9) z0 -= dz;
-        const cp = z0 >= zEnd - 1e-9 ? contour(z => Math.max(0, xmin(z, 0)), z0, zEnd) : [];
+        const cp = z0 >= zEnd - 1e-9 ? contour(z => Math.max(inLim, xmin(z, 0)), z0, zEnd) : [];
         // undercuts (grooves): the cycle (type I) only follows the hull that rises steadily towards the chuck;
         // what lies below it stays for grooving / finishing
-        if (!cp.length) cp.push([st.r, zEnd]);
+        if (!cp.length) cp.push([stR, zEnd]);
         let run = 0, under = 0;
         const env = cp.map(([x, z]) => { run = Math.max(run, x); under = Math.max(under, run - x); return [run, z]; });
         const sp = simplify(env);
-        if (!(sp[0][0] < st.r - 1e-3)) ctx.cycleWhy = 'Nichts zu schruppen';
+        if (!(sp[0][0] < stR - 1e-3)) ctx.cycleWhy = 'Nichts zu schruppen';
         else {
-          if (sp[sp.length - 1][0] < st.r) sp.push([st.r, sp[sp.length - 1][1]]);
-          ctx.cycle = { kind: 'rough', pts: sp, ap, u: stl, sx: st.r + 1, sz: zTop + 1, feed: t.feed, under: under > 0.01 ? under : 0 };
+          if (sp[sp.length - 1][0] < stR) sp.push([stR, sp[sp.length - 1][1]]);
+          ctx.cycle = { kind: 'rough', pts: sp, ap, u: stl, sx: stR + 1, sz: zTop + 1, feed: t.feed, under: under > 0.01 ? under : 0 };
         }
       }
       break;
     }
     case 'tfinish': {
-      const zTop = st.modelTop + 0.5;
-      const sp = simplify(contour(z => Math.max(0, xmin(z)), zTop, zEnd));
-      P.rapid(clearX, zTop + 1); P.rapid(sp[0][0] + 0.5, zTop + 1);
-      P.feed(sp[0][0], sp[0][1], t.plunge);
-      for (const [x, z] of sp.slice(1)) P.feed(x, z, t.feed);
-      // "Federschnitte": the same contour again without infeed (takes off what the part sprang away)
-      for (let k = Math.min(10, Math.max(0, Math.round(+op.springPasses || 0))); k > 0; k--) {
-        P.feed(P.p.x + 1, P.p.z, t.feed); P.rapid(clearX, P.p.z); P.rapid(clearX, zTop + 1); P.rapid(sp[0][0] + 0.5, zTop + 1);
-        P.feed(sp[0][0], sp[0][1], t.plunge);
-        for (const [x, z] of sp.slice(1)) P.feed(x, z, t.feed);
+      const zTop = Math.min(st.modelTop + 0.5, op.zStart != null && op.zStart !== '' && Number.isFinite(+op.zStart) ? +op.zStart : Infinity);
+      if (!(zTop > zEnd + 1e-6)) throw new Error('Start Z liegt hinter Ende Z');
+      // "Nutunterdrückung": the path never goes below what lies in front of it – grooves and reliefs are passed over
+      let hull = null;
+      if (op.noUndercut) {
+        const g = prof.dz / 8, n = Math.ceil((zTop - zEnd) / g) + 1, run = new Float64Array(n + 1);
+        for (let i = 0, m = -Infinity; i <= n; i++) { m = Math.max(m, xmin(zTop - i * g)); run[i] = m; }
+        hull = z => run[Math.max(0, Math.min(n, Math.floor((zTop - z) / g + 1e-9)))];
       }
-      P.feed(P.p.x + 1, P.p.z, t.feed); P.rapid(clearX, P.p.z); P.rapid(clearX, clearZ);
+      const X = s => z => Math.max(0, xmin(z, s), hull ? hull(z) + (s - stl) : 0);
+      // "Richtung": from the chuck side towards the front instead
+      const back = op.finDir === 'back';
+      const pass = s => {
+        const pts = simplify(contour(X(s), zTop, zEnd));
+        if (back) pts.reverse();
+        const z0 = pts[0][1] + (back ? 0 : 1);
+        P.rapid(clearX, z0); P.rapid(pts[0][0] + 0.5, z0);
+        P.feed(pts[0][0], pts[0][1], t.plunge);
+        for (const [x, z] of pts.slice(1)) P.feed(x, z, t.feed);
+        P.feed(P.p.x + 1, P.p.z, t.feed); P.rapid(clearX, P.p.z);
+      };
+      // "Anzahl der Querzustellungen": passes before the last one, each one "Querzustellung" further out
+      const nf = Math.min(20, Math.max(1, Math.round(+op.finishPasses || 1))), fso = +op.finishStepover > 0 ? +op.finishStepover : 0.2;
+      for (let k = nf - 1; k >= 0; k--) pass(stl + k * fso);
+      // "Federschnitte": the same contour again without infeed (takes off what the part sprang away)
+      for (let k = Math.min(10, Math.max(0, Math.round(+op.springPasses || 0))); k > 0; k--) pass(stl);
+      P.rapid(clearX, clearZ);
       break;
     }
     case 'tgroove': {
+      // "Weitere Positionen": the same groove at several places along the axis
+      const more = String(op.zList ?? '').split(/[;\s]+/).map(v => v.replace(',', '.')).filter(v => v !== '').map(Number).filter(Number.isFinite);
+      if (more.length) {
+        const all = [];
+        for (const z of [op.z, ...more]) { const part = genTurnOp({ ...op, z, zList: '' }, t, st, prof, ctx); all.push(...(all.length ? part.slice(1) : part)); }
+        return all;
+      }
       const tw = +t.width || 3;
       const w = Math.max(tw, +op.width || tw);
       const zc = +op.z;
@@ -386,7 +443,7 @@ function genTurnOp(op, t, st, prof, ctx = {}) {
         P.rapid(xs, clearZ);
         for (let k = 0; k < n; k++) {
           const z = n === 1 ? zc : zc - (w - tw) / 2 + ((w - tw) * k) / (n - 1);
-          P.rapid(xs, z); P.feed(target, z, t.plunge); P.rapid(xs, z);
+          P.rapid(xs, z); P.feed(target, z, t.plunge); P.dwell(+op.grooveDwell || 0); P.rapid(xs, z);
         }
         P.rapid(xs, clearZ);
         break;
@@ -397,43 +454,59 @@ function genTurnOp(op, t, st, prof, ctx = {}) {
       if (!op.dia && !(target < Math.min(prof.at(zc - w / 2 - 0.5), prof.at(zc + w / 2 + 0.5)) - 0.01)) throw new Error('Kein Einstich im Modell an dieser Stelle – Grund-Ø angeben');
       for (let k = 0; k < n; k++) {
         const z = n === 1 ? zc : zc - (w - tw) / 2 + ((w - tw) * k) / (n - 1);
-        P.rapid(st.r + 1, z); P.feed(target, z, t.plunge); P.rapid(st.r + 1, z);
+        P.rapid(st.r + 1, z);
+        // "Einstechen verwenden": in steps, a short lift after each to break the chip
+        if (+op.peck > 0) for (let x = Math.min(st.r, Math.max(prof.at(zc - w / 2 - 0.5), prof.at(zc + w / 2 + 0.5))) - +op.peck; x > target + 1e-9; x -= +op.peck) { P.feed(x, z, t.plunge); P.rapid(x + 0.3, z); }
+        // "Verweilen vor Rückzug": the bottom of the groove is cut clean over a full turn
+        P.feed(target, z, t.plunge); P.dwell(+op.grooveDwell || 0); P.rapid(st.r + 1, z);
       }
       P.rapid(clearX, P.p.z);
       break;
     }
     case 'tthread': {
       const p = +op.pitch || 1.5;
+      // multi-start threads: the lead is starts × pitch and every start begins one pitch further along Z;
+      // spring passes repeat the last depth; an infeed angle moves the start along the flank instead of straight in
+      const starts = Math.max(1, Math.min(12, Math.round(+op.threadStarts || 1))), lead = p * starts;
+      const spring = Math.max(0, Math.min(10, Math.round(+op.threadSpring || 0)));
+      const flank = Math.tan((Math.max(0, Math.min(45, +op.threadInfeed || 0)) * Math.PI) / 180);
+      // "Gewindeende ausblenden": over the last lead the tool leaves the thread while it still feeds along Z
+      const fade = !!op.threadFade;
+      const plainThread = starts === 1 && !spring && !flank && !fade;
+      const cut = (x, ze, xOut) => {
+        if (fade && Math.abs(P.p.z - ze) > lead + 1e-6) { P.thread(x, ze + Math.sign(P.p.z - ze) * lead, t.rpm * lead, lead); P.thread(xOut, ze, t.rpm * lead, lead); }
+        else P.thread(x, ze, t.rpm * lead, lead);
+      };
       if (op.zStart == null || op.zStart === '' || op.zEnd == null || op.zEnd === '' || !Number.isFinite(+op.zStart) || !Number.isFinite(+op.zEnd)) throw new Error('Gewinde: Start Z und Ende Z angeben');
       if (inside) {
         // ISO metric internal thread: from the minor diameter D − 1.0825 P outwards to the nominal diameter
         const D = +op.majorDia || 2 * prof.atIn(+op.zStart - 0.5) + 1.0825 * p;
         const h = 0.5413 * p, n = Math.max(1, Math.round(+op.passes || 6));
-        const zs = +op.zStart + 2 * p, ze = +op.zEnd;
+        const zs = +op.zStart + 2 * lead, ze = +op.zEnd;
         const xs = Math.min(boreClear(ze), D / 2 - h - 0.3);
         P.rapid(xs, clearZ);
-        for (let k = 1; k <= n; k++) {
-          const x = D / 2 - h + h * Math.sqrt(k / n);
-          P.rapid(xs, zs); P.rapid(x, zs);
-          P.thread(x, ze, t.rpm * p, p);
-          P.rapid(xs, ze); P.rapid(xs, zs);
+        for (let s = 0; s < starts; s++) for (let k = 1; k <= n + spring; k++) {
+          const dd = h * Math.sqrt(Math.min(k, n) / n), x = D / 2 - h + dd, z0 = zs + s * p - (h - dd) * flank;
+          P.rapid(xs, z0); P.rapid(x, z0);
+          cut(x, ze, D / 2 - h);
+          P.rapid(xs, ze); P.rapid(xs, z0);
         }
         P.rapid(xs, clearZ);
-        ctx.cycle = { kind: 'thread', inside: true, sx: xs, sz: zs, xEnd: D / 2, ze, h, d1: h * Math.sqrt(1 / n), n, pitch: p };
+        if (plainThread) ctx.cycle = { kind: 'thread', inside: true, sx: xs, sz: zs, xEnd: D / 2, ze, h, d1: h * Math.sqrt(1 / n), n, pitch: p };
         break;
       }
       const D = +op.majorDia || 2 * prof.at(+op.zStart - 0.5);
       const h = 0.6134 * p; // ISO metric external thread depth
       const n = Math.max(1, Math.round(+op.passes || 6));
-      const zs = +op.zStart + 2 * p, ze = +op.zEnd;
-      for (let k = 1; k <= n; k++) {
-        const x = D / 2 - h * Math.sqrt(k / n); // equal chip area per pass
-        P.rapid(D / 2 + 1, zs); P.rapid(x, zs);
-        P.thread(x, ze, t.rpm * p, p);
-        P.rapid(D / 2 + 1, ze); P.rapid(D / 2 + 1, zs);
+      const zs = +op.zStart + 2 * lead, ze = +op.zEnd;
+      for (let s = 0; s < starts; s++) for (let k = 1; k <= n + spring; k++) {
+        const dd = h * Math.sqrt(Math.min(k, n) / n), x = D / 2 - dd, z0 = zs + s * p - (h - dd) * flank; // equal chip area per pass
+        P.rapid(D / 2 + 1, z0); P.rapid(x, z0);
+        cut(x, ze, D / 2);
+        P.rapid(D / 2 + 1, ze); P.rapid(D / 2 + 1, z0);
       }
       P.rapid(clearX, P.p.z);
-      ctx.cycle = { kind: 'thread', inside: false, sx: D / 2 + 1, sz: zs, xEnd: D / 2 - h, ze, h, d1: h * Math.sqrt(1 / n), n, pitch: p };
+      if (plainThread) ctx.cycle = { kind: 'thread', inside: false, sx: D / 2 + 1, sz: zs, xEnd: D / 2 - h, ze, h, d1: h * Math.sqrt(1 / n), n, pitch: p };
       break;
     }
     case 'tdrill': {
@@ -513,11 +586,150 @@ function genTurnOp(op, t, st, prof, ctx = {}) {
       P.rapid(P.p.x, clearZ);
       break;
     }
+    case 'tproject': {
+      // the tool point follows curves of a sketch that lies along the axis (its plane holds the axis): the distance
+      // from the axis is the radius. For shapes that are not in the model – a relief groove, a decorative line.
+      if (inside) throw new Error('Kontur drehen braucht ein Außenwerkzeug');
+      const G = ctx.curves?.({ ...op, side: 'on' }, 0);
+      if (!G) throw new Error('Keine Skizze als Geometrie gewählt');
+      if (G.kind !== 'wrap' || Math.abs(G.dist || 0) > 1e-3) throw new Error('Die Skizze muss in einer Ebene durch die Drehachse liegen');
+      const nP = Math.max(1, Math.min(50, Math.round(+op.finishPasses || 1))), so = +op.finishStepover > 0 ? +op.finishStepover : 0.5;
+      let n = 0;
+      for (const c of G.curves) {
+        let pts = (c.closed ? [...c.pts, c.pts[0]] : c.pts).map(([hh, z]) => [Math.abs(hh), z]);
+        if (pts.length < 2) continue;
+        // from the front (higher Z) to the back; "Richtung umkehren" the other way
+        if ((pts[0][1] < pts[pts.length - 1][1]) !== !!op.projReverse) pts = pts.slice().reverse();
+        if (pts.some(q => q[0] > st.r + 20 || q[1] > st.top + 20 || q[1] < st.modelBottom - 20)) throw new Error('Die Kontur liegt weit außerhalb des Rohteils');
+        for (let k = nP - 1; k >= (op.springPass ? -1 : 0); k--) {
+          const off = Math.max(0, k) * so + stl, q = pts.map(([x, z]) => [x + off, z]);
+          P.rapid(clearX, q[0][1]); P.rapid(Math.max(q[0][0], st.r) + 1, q[0][1]);
+          P.feed(q[0][0], q[0][1], t.plunge);
+          for (const [x, z] of q.slice(1)) P.feed(x, z, t.feed);
+          // "Rückzug auf Kurve": leave in the direction of the last piece of the curve instead of straight out
+          const a = q[q.length - 2], b = q[q.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+          if (op.projTangent && b[0] >= a[0]) P.feed(b[0] + ((b[0] - a[0]) / L) * 0.5 + 0.2, b[1] + ((b[1] - a[1]) / L) * 0.5, t.feed);
+          else P.feed(b[0] + 0.3, b[1], t.feed);
+          P.rapid(clearX, P.p.z);
+          n++;
+        }
+      }
+      if (!n) throw new Error('Keine Kurven in der Skizze');
+      P.rapid(clearX, clearZ);
+      break;
+    }
+    case 'tgrough': {
+      // roughing with the grooving tool: plunges side by side down to the contour (plus stock to leave), each
+      // overlapping the one before by a fifth of the insert width
+      if (inside) throw new Error('Stechdrehen braucht einen Außen-Stechmeißel');
+      const w = sh.hi - sh.lo, zA = op.zStart != null && op.zStart !== '' ? +op.zStart : st.modelTop, pk = +op.peck > 0 ? +op.peck : 0;
+      if (!(zA > zEnd)) throw new Error('Start Z muss über Ende Z liegen');
+      const zs = [];
+      // "Durchgangsüberlappung": how far each plunge overlaps the one before, in percent of the insert width
+      const ovl = Math.max(0, Math.min(90, op.grOverlap != null && op.grOverlap !== '' ? +op.grOverlap : 20)) / 100;
+      // "Rückzugsabstand" of the chip-breaking pecks; "Eilgangrückzug zulassen" off: out of the groove at the feed rate
+      const back = +op.grRetract > 0 ? +op.grRetract : 0.3, out = (x, z) => (op.grRapid === false ? P.feed(x, z, t.feed) : P.rapid(x, z));
+      for (let z = zA - sh.hi; z > zEnd - sh.lo + 1e-9; z -= w * (1 - ovl)) zs.push(z);
+      zs.push(zEnd - sh.lo);
+      if (op.grDir === 'back') zs.reverse(); // "Von hinten nach vorne"
+      let n = 0;
+      for (const z of zs) {
+        const target = Math.max(0, xmin(z));
+        if (!(target < st.r - 0.01)) continue;
+        P.rapid(st.r + 1, z);
+        if (pk > 0) for (let x = st.r - pk; x > target + 1e-9; x -= pk) { P.feed(x, z, t.plunge); P.rapid(x + back, z); }
+        P.feed(target, z, t.plunge); out(st.r + 1, z);
+        n++;
+      }
+      if (!n) throw new Error('Kein Material zwischen Start Z und Ende Z');
+      P.rapid(clearX, P.p.z); P.rapid(clearX, clearZ);
+      break;
+    }
+    case 'tgfinish': {
+      // finishing with the grooving tool: along the contour from both ends down to its lowest point, so the insert
+      // always cuts downhill and never drags up a wall
+      if (inside) throw new Error('Stechdrehen braucht einen Außen-Stechmeißel');
+      const zA = op.zStart != null && op.zStart !== '' ? +op.zStart : st.modelTop;
+      if (!(zA > zEnd)) throw new Error('Start Z muss über Ende Z liegen');
+      const sp = simplify(contour(z => Math.max(0, xmin(z)), zA - sh.hi, zEnd - sh.lo));
+      if (sp.length < 2) throw new Error('Keine Kontur zwischen Start Z und Ende Z');
+      let m = 0;
+      sp.forEach((q, i) => { if (q[0] < sp[m][0] - 1e-9) m = i; });
+      const pass = pts => {
+        if (pts.length < 2) return;
+        P.rapid(clearX, pts[0][1]); P.rapid(Math.max(pts[0][0], st.r) + 1, pts[0][1]);
+        P.feed(pts[0][0], pts[0][1], t.plunge);
+        for (const [x, z] of pts.slice(1)) P.feed(x, z, t.feed);
+        P.feed(P.p.x + 0.3, P.p.z, t.feed); P.rapid(clearX, P.p.z);
+      };
+      // the lowest stretch (the groove bottom) belongs to the first pass; the second stops where it begins
+      let m2 = m;
+      while (m2 < sp.length - 1 && sp[m2 + 1][0] < sp[m][0] + 0.002) m2++;
+      // "Anzahl der Querzustellungen": the passes before the last one stand off by the stepover; "Federschnitt": the last one twice
+      const nP = Math.max(1, Math.min(20, Math.round(+op.finishPasses || 1))), so = +op.finishStepover > 0 ? +op.finishStepover : 0.2;
+      for (let k = nP - 1; k >= (op.springPass ? -1 : 0); k--) {
+        const off = Math.max(0, k) * so, q = sp.map(([x, z]) => [x + off, z]);
+        pass(q.slice(0, m2 + 1));
+        pass(q.slice(m2).reverse());
+      }
+      P.rapid(clearX, clearZ);
+      break;
+    }
+    case 'tchamfer': {
+      // a chamfer on every outer edge that faces the tool: the front edge of the part and every shoulder towards +Z
+      if (inside) throw new Error('Fase drehen braucht einen Außen-Drehmeißel');
+      const cw = +op.width > 0 ? +op.width : 0.5;
+      // "Fasenwinkel": measured from the axis; the chamfer is cw wide in the radius and cl long along the axis
+      const ta = Math.tan((Math.min(80, Math.max(10, +op.chamferAngle || 45)) * Math.PI) / 180), cl = cw / ta;
+      const zA = op.zStart != null && op.zStart !== '' ? +op.zStart : st.modelTop, zB = zEnd;
+      const R = z => Math.max(0, prof.at(z));
+      const corners = [];
+      for (let z = Math.min(zA, st.modelTop) + prof.dz; z > zB + 1e-9; z -= prof.dz) {
+        const rUp = R(z), rDn = R(z - prof.dz);
+        if (!(rDn - rUp > Math.max(0.2, cw * 0.8))) continue;
+        // the edge lies between z - dz and z: pin it down
+        let hi = z, lo = z - prof.dz;
+        for (let k = 0; k < 24; k++) { const mid = (hi + lo) / 2; if (R(mid) > (rUp + rDn) / 2) lo = mid; else hi = mid; }
+        const zc = (hi + lo) / 2, rc = R(zc - 2 * prof.dz) > rDn + cw ? rDn : R(zc - Math.max(prof.dz, 0.02));
+        if (rc - Math.max(rUp, 0) < cw * 0.8 || corners.some(c => Math.abs(c.z - zc) < cw)) continue;
+        corners.push({ z: zc, r: rc });
+        z = zc - cw - prof.dz;
+      }
+      if (!corners.length) throw new Error('Keine Kante für eine Fase gefunden');
+      for (const c of corners) {
+        // the contour with the chamfer on it; the tool nose is compensated against that
+        const pc = z => (z > c.z + 1e-6 ? c.r - cw - 50 * (z - c.z) : z >= c.z - cl ? Math.min(R(z) || c.r, c.r - cw + (c.z - z) * ta) : R(z));
+        const X = z => { let mx = -Infinity; for (let d = sh.lo; d <= sh.hi + 1e-9; d += stepD) mx = Math.max(mx, pc(z + d) - sh.at(0, d)); return Math.max(mx, c.r - cw - 0.6); };
+        let sp = simplify(contour(X, c.z + 0.4, c.z - cl - 0.3));
+        if (op.chamferReverse) sp = sp.slice().reverse(); // "Fasendurchgang umkehren": from the diameter towards the face
+        P.rapid(clearX, sp[0][1]); P.rapid(sp[0][0], sp[0][1] + 0.6);
+        P.feed(sp[0][0], sp[0][1], t.plunge);
+        for (const [x, z] of sp.slice(1)) P.feed(x, z, t.feed);
+        P.feed(P.p.x + 0.5, P.p.z, t.feed); P.rapid(clearX, P.p.z);
+      }
+      P.rapid(clearX, clearZ);
+      break;
+    }
     case 'tpart': {
       if (inside) throw new Error('Abstechen braucht einen Außen-Stechmeißel');
       const tw = +t.width || 3;
       const z = op.z != null && op.z !== '' ? +op.z : st.modelBottom - tw / 2;
-      P.rapid(st.r + 1, z); P.feed(-0.5, z, t.plunge); P.rapid(st.r + 1, z);
+      // "Schlichtdurchgänge": first a cut beside the part (away from it by the allowance) that leaves a core,
+      // then the cut at the position itself faces the part and parts it off
+      const fin = op.partFinish ? Math.max(0.02, +op.partFinishStock > 0 ? +op.partFinishStock : 0.2) : 0;
+      if (fin > 0) {
+        const zr = z - fin, core = Math.min(st.r - 0.1, Math.max(1, tw / 2));
+        P.rapid(st.r + 1, zr);
+        if (+op.peck > 0) for (let x = st.r - +op.peck; x > core + 1e-9; x -= +op.peck) { P.feed(x, zr, t.plunge); P.rapid(x + 0.3, zr); }
+        P.feed(core, zr, t.plunge);
+        P.rapid(st.r + 1, zr);
+      }
+      P.rapid(st.r + 1, z);
+      const rs = op.slowFeed ? Math.min(st.r, Math.max(0.5, (+op.slowDia > 0 ? +op.slowDia : 6) / 2)) : 0, fs = t.plunge * Math.min(1, Math.max(0.05, (+op.slowPct > 0 ? +op.slowPct : 50) / 100));
+      if (+op.peck > 0) for (let x = st.r - +op.peck; x > rs + 1e-9; x -= +op.peck) { P.feed(x, z, t.plunge); P.rapid(x + 0.3, z); }
+      if (rs > 0) { P.feed(rs, z, t.plunge); P.feed(-0.5, z, fs); } else P.feed(-0.5, z, t.plunge);
+      // "Eilgangrückzug zulassen": switched off, the tool leaves the cut at the feed rate
+      if (op.partRapid === false) P.feed(st.r + 1, z, t.feed); else P.rapid(st.r + 1, z);
       break;
     }
     case 'tlive': {
@@ -833,7 +1045,7 @@ export function liveAngles(op) {
   return Array.from({ length: n }, (_, i) => +((((a0 + (360 * i) / n) % 360) + 360) % 360).toFixed(4));
 }
 
-const TOOL_OK = { tface: ['turn'], trough: ['turn'], tfinish: ['turn'], tgroove: ['groove'], tthread: ['tthread'], tpart: ['groove'], tdrill: ['drill', 'center', 'spot'], tbore: ['turnbore'], tlive: ['drill', 'center', 'spot'], tslot: ['flat', 'ball'], tflat: ['flat'], tcontour: ['flat', 'ball', 'chamfer'], twrap: ['flat', 'ball', 'chamfer'], tpocket: ['flat'], twpocket: ['flat'] };
+const TOOL_OK = { tface: ['turn'], trough: ['turn'], tfinish: ['turn'], tgroove: ['groove'], tthread: ['tthread'], tpart: ['groove'], tgrough: ['groove'], tgfinish: ['groove'], tchamfer: ['turn'], tproject: ['turn', 'groove'], tdrill: ['drill', 'center', 'spot'], tbore: ['turnbore'], tlive: ['drill', 'center', 'spot'], tslot: ['flat', 'ball'], tflat: ['flat'], tcontour: ['flat', 'ball', 'chamfer'], twrap: ['flat', 'ball', 'chamfer'], tpocket: ['flat'], twpocket: ['flat'] };
 
 export function generateTurnSetup(project, bodies, setup, machine, rapid, hooks = {}) {
   const results = new Map();
@@ -856,6 +1068,24 @@ export function generateTurnSetup(project, bodies, setup, machine, rapid, hooks 
       const t = { ...t0, ...(cv('rpm') != null ? { rpm: cv('rpm') } : {}), ...(cv('feed') != null ? { feed: cv('feed') } : {}), ...(cv('plunge') != null ? { plunge: cv('plunge') } : {}) };
       if (TOOL_OK[op.type] && !TOOL_OK[op.type].includes(t.kind || t.type)) throw new Error(`Passendes Werkzeug wählen: ${TOOL_OK[op.type].map(k => TURN_TOOL_TYPES[k] || { flat: 'Schaftfräser', ball: 'Kugelfräser', center: 'Zentrierbohrer', spot: 'NC-Anbohrer' }[k]).filter(Boolean).join(' / ')}`);
       const tctx = { pre, turned, curves: hooks.curves };
+      // rest machining: what the turning operations before have left (outside radius per z)
+      if (op.type === 'trough' && op.restMach) {
+        const S = new LatheStock(stock);
+        for (const prev of ops) {
+          if (prev === op) break;
+          const pr = results.get(prev.id);
+          if (!pr || pr.error || pr.live || !pr.tool || !pr.moves?.length) continue;
+          const psh = turnCutShape(pr.tool);
+          if (psh.side !== 'out') continue;
+          for (let i = 1; i < pr.moves.length; i++) {
+            const a = pr.moves[i - 1], b = pr.moves[i];
+            if (b.t === 'r') continue;
+            const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / (S.dz * 0.7)));
+            for (let k = 0; k <= n; k++) S.cutAt(a.x + ((b.x - a.x) * k) / n, a.z + ((b.z - a.z) * k) / n, psh);
+          }
+        }
+        tctx.rest = z => { const i = Math.round((z - S.bottom) / S.dz); return i < 0 || i >= S.n ? 0 : S.ro[i]; };
+      }
       const moves = genTurnOp(op, t, stock, prof, tctx);
       if (op.type === 'tdrill') pre = Math.max(pre, (+t.dia || 0) / 2);
       if (op.type === 'trough' || op.type === 'tfinish') turned = true;

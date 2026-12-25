@@ -1,0 +1,16 @@
+{
+ "Stangenrückzug": "バー引き戻し",
+ "BAUTEILHANDHABUNG": "ワークハンドリング",
+ "Gegenspindel greifen": "サブ把持",
+ "Die Gegenspindel übernimmt das Teil von der Hauptspindel": "サブスピンドルがメインスピンドルからワークを受け取ります",
+ "Die Stange im Futter zurückziehen": "チャック内の棒材を引き戻す",
+ "Gegenspindel zurück": "サブ後退",
+ "Die Gegenspindel fährt in ihre Grundstellung zurück": "サブスピンドルがホーム位置に戻ります",
+ "Die Stange für das nächste Teil vorschieben": "次のワーク用に棒材を送り出す",
+ "Werkzeugaufruf": "工具呼び出し",
+ "Das Werkzeug vor der nächsten Operation neu aufrufen": "次のオペレーションの前に工具を再度呼び出す",
+ "Geschlossene Höhenlinien kommen auf ihrem Weg von der Ebene darüber herunter, statt auf ihre Höhe einzutauchen – ohne Absatz an der Wand.": "閉じた等高線は、その高さへ突っ込まず、移動しながら上のレベルから下りてきます – 壁面に段差ができません。",
+ "Spitzenhöhe (steil)": "カスプ高さ(急斜面)",
+ "Zustellung gilt": "切込み深さを適用",
+ "Versätze glätten": "オフセットを平滑化"
+}

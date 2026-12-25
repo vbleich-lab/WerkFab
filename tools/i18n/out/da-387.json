@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Spindel og tilspænding",
+ "Spindelrotation": "Spindelrotation",
+ "Im Uhrzeigersinn (M3)": "Med uret (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Mod uret (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Brug konstant skærehastighed",
+ "Maximale Spindeldrehzahl": "Maksimal spindelhastighed",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "Styringen holder skærehastigheden: jo mindre diameter, desto hurtigere drejer spindlen – op til maksimal hastighed. Uden angivelse gælder den skærehastighed, der følger af spindelhastigheden ved råemnets diameter.",
+ "Vorschub pro Umdrehung verwenden": "Brug tilspænding pr. omdrejning",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "NC-programmet udskriver tilspændingen i mm pr. omdrejning: skæretilspænding {0} mm/omdr. (skæretilspænding ÷ spindelhastighed).",
+ "Aufmaß Z": "Sletspån Z",
+ "Außenradius": "Udvendig radius",
+ "Weitere Positionen Z": "Yderligere positioner Z",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Drejning: spindel med konstant skærehastighed ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Drejning: tilspænding pr. omdrejning til",
+ "Drehen: Vorschub pro Minute ein": "Drejning: tilspænding pr. minut til"
+}

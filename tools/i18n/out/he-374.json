@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "שימוש בפינוי חריץ",
+ "Nutbreite": "רוחב חריץ",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "לאחר הצלילה הכלי מפנה תחילה חריץ ברוחב זה לאורך האזור, ואז מתקדם מהחריץ אל הדפנות.",
+ "Maximaler Flächenkontaktabstand": "מרחק מרבי להישארות למטה",
+ "Minimaler Flächenkontaktabstand": "מרווח מזערי בהישארות למטה",
+ "Nie": "אף פעם",
+ "Immer": "תמיד",
+ "Verbindungsvorschub": "קצב הזנה ללא חיתוך",
+ "{0} (Übergangsvorschub)": "{0} (קצב הזנת מעבר)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "בין שני חיתוכים הכלי נשאר למטה ונע בקשת דרך האזור שפונה, מורם בגובה ההרמה ובקצב ההזנה ללא חיתוך. מהלכים הארוכים מהמרחק המרבי להישארות למטה עוברים דרך גובה הנסיגה. \"השארת הכלי למטה\" משקלל מרחק זה: 50 % = כפי שהוזן, \"תמיד\" = ללא הגבלה, \"אף פעם\" = כל מהלך דרך גובה הנסיגה. המרווח המזערי בהישארות למטה מרחיק את הכלי מהדפנות בדרך.",
+ "Rampenverjüngungswinkel": "זווית חרוטיות הרמפה",
+ "Minimaler Rampendurchmesser": "קוטר רמפה מזערי"
+}

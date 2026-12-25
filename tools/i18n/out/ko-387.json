@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "스핀들 및 이송",
+ "Spindelrotation": "스핀들 회전",
+ "Im Uhrzeigersinn (M3)": "시계 방향 (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "반시계 방향 (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "주속 일정 제어 사용",
+ "Maximale Spindeldrehzahl": "최대 스핀들 속도",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "제어기가 절삭 속도를 유지합니다. 직경이 작을수록 스핀들이 더 빠르게 회전하며 최대 속도까지 올라갑니다. 비워 두면 소재 직경에서의 스핀들 속도로 계산되는 절삭 속도가 적용됩니다.",
+ "Vorschub pro Umdrehung verwenden": "회전당 이송 사용",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "NC 프로그램은 이송을 회전당 mm로 출력합니다: 절삭 이송 {0} mm/rev (절삭 이송 ÷ 스핀들 속도).",
+ "Aufmaß Z": "가공 여유 Z",
+ "Außenradius": "외측 반경",
+ "Weitere Positionen Z": "추가 Z 위치",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "선삭: 주속 일정 스핀들 ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "선삭: 회전당 이송 켜기",
+ "Drehen: Vorschub pro Minute ein": "선삭: 분당 이송 켜기"
+}

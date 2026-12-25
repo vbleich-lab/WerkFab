@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Kara ja syöttö",
+ "Spindelrotation": "Karan pyörimissuunta",
+ "Im Uhrzeigersinn (M3)": "Myötäpäivään (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Vastapäivään (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Käytä vakiolastuamisnopeutta",
+ "Maximale Spindeldrehzahl": "Karan enimmäisnopeus",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "Ohjaus pitää lastuamisnopeuden: mitä pienempi halkaisija, sitä nopeammin kara pyörii – enimmäisnopeuteen asti. Tyhjänä käytetään lastuamisnopeutta, joka saadaan karanopeudesta aihion halkaisijalla.",
+ "Vorschub pro Umdrehung verwenden": "Käytä syöttöä kierrosta kohti",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "NC-ohjelma antaa syötön millimetreinä kierrosta kohti: lastuamissyöttö {0} mm/r (lastuamissyöttö ÷ karanopeus).",
+ "Aufmaß Z": "Työvara Z",
+ "Außenradius": "Ulkosäde",
+ "Weitere Positionen Z": "Muut Z-asemat",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Sorvaus: kara vakiolastuamisnopeudella ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Sorvaus: syöttö kierrosta kohti päällä",
+ "Drehen: Vorschub pro Minute ein": "Sorvaus: syöttö minuutissa päällä"
+}

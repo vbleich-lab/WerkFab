@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Gleuf vrijmaken gebruiken",
+ "Nutbreite": "Gleufbreedte",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Na het insteken maakt het gereedschap eerst een gleuf van deze breedte in de lengte door het gebied vrij en werkt zich dan vanuit de gleuf naar de wanden.",
+ "Maximaler Flächenkontaktabstand": "Maximale afstand beneden blijven",
+ "Minimaler Flächenkontaktabstand": "Minimale speling bij beneden blijven",
+ "Nie": "Nooit",
+ "Immer": "Altijd",
+ "Verbindungsvorschub": "Voeding verbindingsbewegingen",
+ "{0} (Übergangsvorschub)": "{0} (overgangsvoeding)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Tussen twee sneden blijft het gereedschap beneden en beweegt het in een boog door het vrijgemaakte gebied, opgetild met de ophefhoogte en met de voeding voor verbindingsbewegingen. Wegen die langer zijn dan de maximale afstand beneden blijven, gaan via de terugtrekhoogte. ‘Gereedschap beneden houden’ weegt deze afstand: 50 % = zoals ingevoerd, ‘Altijd’ = geen grens, ‘Nooit’ = elke weg via de terugtrekhoogte. De minimale speling houdt het gereedschap onderweg van de wanden weg.",
+ "Rampenverjüngungswinkel": "Conushoek helling",
+ "Minimaler Rampendurchmesser": "Minimale hellingdiameter"
+}

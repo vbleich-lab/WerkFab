@@ -1,0 +1,19 @@
+{
+ "Zierrille": "Декоративна канавка",
+ "Kontur drehen": "Точіння контуру",
+ "Reduzierter Vorschub zur Mitte": "Знижена подача до центра",
+ "Ab Durchmesser": "Нижче діаметра",
+ "Von vorne nach hinten": "Спереду назад",
+ "Von hinten nach vorne": "Ззаду наперед",
+ "Anzahl der Querzustellungen": "Кількість бічних кроків",
+ "Querzustellung": "Бічний крок",
+ "Federschnitt": "Вигладжувальний прохід",
+ "Rückzug auf Kurve": "Відведення на криву",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "Вершина інструмента рухається по кривих ескізу, що лежить у площині, яка проходить через вісь обертання, – відстань до осі є радіусом. Для форм, яких немає в моделі: проточка, декоративна канавка. Геометрія різальної кромки не враховується; крива – це шлях вершини.",
+ "Fasenwinkel": "Кут фаски",
+ "Fasendurchgang umkehren": "Змінити напрямок проходу фаски",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "Вершина інструмента рухається по кривих ескізу, що проходить через вісь обертання",
+ "Kontur drehen (Skizze)": "Точіння контуру (ескіз)",
+ "Kontur drehen braucht ein Außenwerkzeug": "Для точіння контуру потрібен інструмент для зовнішньої обробки",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "Ескіз має лежати в площині, що проходить через вісь обертання"
+}

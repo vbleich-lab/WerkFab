@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "Krotność gwintu",
+ "Zustellwinkel": "Kąt dosuwu",
+ "0 = gerade": "0 = prosto",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "Gwinty wielokrotne: skok na obrót to krotność × podziałka, a każdy zwój zaczyna się o jedną podziałkę dalej. Przejścia wyiskrzające powtarzają ostatnią głębokość. Przy kącie dosuwu (na przykład 29°) skrawa tylko jeden bok. Przy tych ustawieniach gwint jest wyprowadzany w pojedynczych blokach, a nie jako cykl sterowania."
+}

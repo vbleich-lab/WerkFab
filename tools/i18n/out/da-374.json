@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Brug notrydning",
+ "Nutbreite": "Notbredde",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Efter nedstikket rydder værktøjet først en not i denne bredde på langs gennem området og arbejder sig derefter fra noten ud mod væggene.",
+ "Maximaler Flächenkontaktabstand": "Maksimal afstand uden løft",
+ "Minimaler Flächenkontaktabstand": "Minimal frigang uden løft",
+ "Nie": "Aldrig",
+ "Immer": "Altid",
+ "Verbindungsvorschub": "Tilspænding for forbindelsesbevægelser",
+ "{0} (Übergangsvorschub)": "{0} (overgangstilspænding)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Mellem to snit bliver værktøjet nede og kører i en bue gennem det ryddede område, løftet med løftehøjden og med tilspændingen for forbindelsesbevægelser. Veje, der er længere end den maksimale afstand uden løft, køres via tilbagetrækshøjden. „Hold værktøjet nede“ vægter denne afstand: 50 % = som indtastet, „Altid“ = ingen grænse, „Aldrig“ = alle veje via tilbagetrækshøjden. Den minimale frigang uden løft holder værktøjet væk fra væggene undervejs.",
+ "Rampenverjüngungswinkel": "Rampens konusvinkel",
+ "Minimaler Rampendurchmesser": "Minimal rampediameter"
+}

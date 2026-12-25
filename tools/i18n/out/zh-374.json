@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "使用开槽清除",
+ "Nutbreite": "槽宽",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "下刀后，刀具先沿区域纵向铣出一条该宽度的槽，然后从槽向侧壁逐步加工。",
+ "Maximaler Flächenkontaktabstand": "最大保持下刀距离",
+ "Minimaler Flächenkontaktabstand": "最小保持下刀间隙",
+ "Nie": "从不",
+ "Immer": "始终",
+ "Verbindungsvorschub": "非切削进给速度",
+ "{0} (Übergangsvorschub)": "{0}（过渡进给速度）",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "两次切削之间，刀具保持在下方，抬起一个抬刀高度，以非切削进给速度沿圆弧穿过已清除区域。长于最大保持下刀距离的路径经退刀高度移动。“保持刀具在下方”对该距离进行加权：50 % = 按输入值，“始终” = 无限制，“从不” = 所有路径均经退刀高度。最小保持下刀间隙使刀具在移动途中远离侧壁。",
+ "Rampenverjüngungswinkel": "斜坡锥角",
+ "Minimaler Rampendurchmesser": "最小斜坡直径"
+}

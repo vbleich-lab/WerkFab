@@ -1,0 +1,16 @@
+{
+ "Stangenrückzug": "棒料回拉",
+ "BAUTEILHANDHABUNG": "工件搬运",
+ "Gegenspindel greifen": "副主轴夹取",
+ "Die Gegenspindel übernimmt das Teil von der Hauptspindel": "副主轴从主轴接取工件",
+ "Die Stange im Futter zurückziehen": "将卡盘中的棒料向后拉",
+ "Gegenspindel zurück": "副主轴退回",
+ "Die Gegenspindel fährt in ihre Grundstellung zurück": "副主轴返回其原始位置",
+ "Die Stange für das nächste Teil vorschieben": "将棒料向前送出以加工下一个零件",
+ "Werkzeugaufruf": "刀具调用",
+ "Das Werkzeug vor der nächsten Operation neu aufrufen": "在下一个操作前重新调用刀具",
+ "Geschlossene Höhenlinien kommen auf ihrem Weg von der Ebene darüber herunter, statt auf ihre Höhe einzutauchen – ohne Absatz an der Wand.": "封闭的等高线在行进中从上一层逐渐下降，而不是直接下刀到其高度——侧壁上不会留下台阶。",
+ "Spitzenhöhe (steil)": "残留高度(陡峭)",
+ "Zustellung gilt": "按每层切深加工",
+ "Versätze glätten": "平滑偏移"
+}

@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Чорнове канавкове точіння",
+ "Stechdrehen Schlichten": "Чистове канавкове точіння",
+ "Fase drehen": "Точіння фаски",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Між двома замкненими напрямними кривими проходи перетворюються на одну безперервну спіраль. За відкритих напрямних кривих і з проходами заходу чи виходу залишаються окремі проходи.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Чорнова обробка контуру відрізним різцем: врізання поруч із врізанням до контуру плюс припуск. Для піднутрень і канавок, куди токарний різець не заходить.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Чистова обробка контуру відрізним різцем: з обох кінців униз до найглибшої точки, щоб різальна кромка ніколи не тяглася вгору по стінці.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Знімає фаску 45° на передній кромці деталі та на кожному уступі, зверненому до інструмента, – між Старт Z і Кінець Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Попереднє прорізання контуру відрізним різцем – врізання поруч із врізанням",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Чистова обробка контуру відрізним різцем, з обох боків униз",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Зняти фаски на передній кромці та уступах токарної деталі",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "Канавкове точіння потребує зовнішнього відрізного різця",
+ "Start Z muss über Ende Z liegen": "Старт Z має бути вище, ніж Кінець Z",
+ "Kein Material zwischen Start Z und Ende Z": "Немає матеріалу між Старт Z і Кінець Z",
+ "Keine Kontur zwischen Start Z und Ende Z": "Немає контуру між Старт Z і Кінець Z",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Точіння фаски потребує зовнішнього токарного різця",
+ "Keine Kante für eine Fase gefunden": "Не знайдено кромки для фаски"
+}

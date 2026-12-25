@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "Thread starts",
+ "Zustellwinkel": "Infeed angle",
+ "0 = gerade": "0 = straight",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "Multi-start threads: the lead per revolution is starts × pitch, and each start begins one pitch further along. Spring passes repeat the last depth. With an infeed angle (for example 29°) only one flank cuts. With these settings the thread is output as individual blocks, not as a control cycle."
+}

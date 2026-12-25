@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Ručna kontrola",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Ručna kontrola: izradite značajke s nazivnom mjerom i tolerancijama koje se mjere ručno",
+ "Manuelles Prüfen aufzeichnen": "Zabilježi ručnu kontrolu",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Unesite izmjerene vrijednosti, ocijenite ih i spremite kao izvještaj o kontroli",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Grubo obrađuje samo ondje gdje su prethodne operacije tokarenja ostavile materijal – na primjer tanjim alatom u utorima za izlaz alata.",
+ "Nutunterdrückung": "Potiskivanje utora",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Utori i utori za izlaz alata se preskaču: putanja nikada ne ide dublje od konture ispred njih.",
+ "außer Toleranz": "izvan tolerancije",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Značajke koje se mjere ručno – pomičnim mjerilom, mikrometrom ili kontrolnikom. Unesite nazivnu mjeru i tolerancije, a nakon mjerenja izmjerenu vrijednost.",
+ "Merkmal hinzufügen": "Dodaj značajku",
+ "Merkmal {0}": "Značajka {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Izmjereno: {0} od {1}, izvan tolerancije: {2}",
+ "Prüfbericht speichern": "Spremi izvještaj o kontroli",
+ "Abweichung": "Odstupanje",
+ "Teil": "Dio",
+ "{0} - Prüfbericht.csv": "{0} - izvještaj o kontroli.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Ručna kontrola: spremljeno značajki: {0}."
+}

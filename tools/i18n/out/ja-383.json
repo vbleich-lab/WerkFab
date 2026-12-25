@@ -1,0 +1,6 @@
+{
+ "Gleichmäßige Schnitttiefen": "均等な切込み深さ",
+ "Ohne Hinterschnitt": "アンダーカットなし",
+ "Das Werkzeug geht nie tiefer als die Kontur davor: Einstiche und Freistiche bleiben für ein Stechwerkzeug stehen.": "工具は手前の輪郭より深く入りません。溝や逃げ溝は溝入れ工具用に残ります。",
+ "Start Z liegt hinter Ende Z": "開始Zが終点Zより後ろにあります"
+}

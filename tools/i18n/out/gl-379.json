@@ -1,0 +1,19 @@
+{
+ "Zierrille": "Ranura decorativa",
+ "Kontur drehen": "Tornear contorno",
+ "Reduzierter Vorschub zur Mitte": "Avance reducido cara ao centro",
+ "Ab Durchmesser": "Por debaixo do diámetro",
+ "Von vorne nach hinten": "De diante cara a atrás",
+ "Von hinten nach vorne": "De atrás cara a diante",
+ "Anzahl der Querzustellungen": "Número de pasos laterais",
+ "Querzustellung": "Paso lateral",
+ "Federschnitt": "Pasada en baleiro",
+ "Rückzug auf Kurve": "Retirada á curva",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "A punta da ferramenta segue as curvas dun esbozo situado nun plano que pasa polo eixe de xiro: a distancia ao eixe é o raio. Para formas que non están no modelo: unha entalla de saída, unha ranura decorativa. A xeometría do fío non se compensa; a curva é a traxectoria da punta.",
+ "Fasenwinkel": "Ángulo do chafrán",
+ "Fasendurchgang umkehren": "Inverter pasada de chafrán",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "A punta da ferramenta segue as curvas dun esbozo a través do eixe de xiro",
+ "Kontur drehen (Skizze)": "Tornear contorno (esbozo)",
+ "Kontur drehen braucht ein Außenwerkzeug": "Tornear un contorno require unha ferramenta de exteriores",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "O esbozo debe estar nun plano que pase polo eixe de xiro"
+}

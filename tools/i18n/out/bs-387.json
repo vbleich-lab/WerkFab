@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Vreteno i posmak",
+ "Spindelrotation": "Smjer vrtnje vretena",
+ "Im Uhrzeigersinn (M3)": "U smjeru kazaljke na satu (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Suprotno od kazaljke na satu (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Koristi konstantnu brzinu rezanja",
+ "Maximale Spindeldrehzahl": "Maksimalni broj obrtaja vretena",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "Upravljanje održava brzinu rezanja: što je prečnik manji, to se vreteno brže okreće – do maksimalnog broja obrtaja. Ako se ostavi prazno, vrijedi brzina rezanja koja proizlazi iz broja obrtaja vretena na prečniku sirovca.",
+ "Vorschub pro Umdrehung verwenden": "Koristi posmak po obrtaju",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "NC program ispisuje posmak u mm po obrtaju: posmak rezanja {0} mm/obr (posmak rezanja ÷ broj obrtaja vretena).",
+ "Aufmaß Z": "Dodatak Z",
+ "Außenradius": "Vanjski radijus",
+ "Weitere Positionen Z": "Dodatne pozicije Z",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Tokarenje: vreteno s konstantnom brzinom rezanja ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Tokarenje: posmak po obrtaju uključen",
+ "Drehen: Vorschub pro Minute ein": "Tokarenje: posmak po minuti uključen"
+}

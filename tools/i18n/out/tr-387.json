@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Fener mili ve ilerleme",
+ "Spindelrotation": "Mil dönüş yönü",
+ "Im Uhrzeigersinn (M3)": "Saat yönünde (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Saat yönünün tersine (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Sabit kesme hızı kullan",
+ "Maximale Spindeldrehzahl": "Maksimum mil devri",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "Kontrol ünitesi kesme hızını korur: çap küçüldükçe mil daha hızlı döner – maksimum devre kadar. Boş bırakılırsa, ham parça çapındaki mil devrinden elde edilen kesme hızı geçerli olur.",
+ "Vorschub pro Umdrehung verwenden": "Devir başına ilerleme kullan",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "NC programı ilerlemeyi devir başına mm olarak yazar: kesme ilerlemesi {0} mm/dev (kesme ilerlemesi ÷ mil devri).",
+ "Aufmaß Z": "İşleme payı Z",
+ "Außenradius": "Dış yarıçap",
+ "Weitere Positionen Z": "Diğer Z konumları",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Tornalama: sabit kesme hızlı mil ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Tornalama: devir başına ilerleme açık",
+ "Drehen: Vorschub pro Minute ein": "Tornalama: dakikada ilerleme açık"
+}

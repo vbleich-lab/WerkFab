@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "ねじの条数",
+ "Zustellwinkel": "切込み角",
+ "0 = gerade": "0 = 直進",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "多条ねじ：1回転あたりのリードは条数×ピッチで、各条は1ピッチずつずれた位置から始まります。スプリングパスは最後の深さを繰り返します。切込み角（例：29°）を指定すると、片側のフランクだけで切削します。この設定では、ねじは制御装置サイクルではなく個別のブロックとして出力されます。"
+}

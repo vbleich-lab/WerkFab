@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Manuel kontrol",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Manuel kontrol: elle ölçülen, nominal ölçülü ve toleranslı özellikler oluşturun",
+ "Manuelles Prüfen aufzeichnen": "Manuel kontrolü kaydet",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Ölçülen değerleri girin, değerlendirin ve kontrol raporu olarak kaydedin",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Yalnızca önceki tornalama operasyonlarının malzeme bıraktığı yerlerde kaba işleme yapar – örneğin boşaltma kanallarında daha ince bir takımla.",
+ "Nutunterdrückung": "Kanal bastırma",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Kanallar ve boşaltma kanalları üzerinden geçilir: takım yolu asla önlerindeki konturdan daha derine inmez.",
+ "außer Toleranz": "tolerans dışı",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Elle ölçülen özellikler – kumpas, mikrometre veya mastarla. Nominal ölçüyü ve toleransları, ölçümden sonra da ölçülen değeri girin.",
+ "Merkmal hinzufügen": "Özellik ekle",
+ "Merkmal {0}": "Özellik {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Ölçülen: {0} / {1}, tolerans dışı: {2}",
+ "Prüfbericht speichern": "Kontrol raporunu kaydet",
+ "Abweichung": "Sapma",
+ "Teil": "Parça",
+ "{0} - Prüfbericht.csv": "{0} - kontrol raporu.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Manuel kontrol: {0} özellik kaydedildi."
+}

@@ -30,7 +30,7 @@ export const SECTIONS = [
   ['header', 'Programmanfang'], ['footer', 'Programmende'],
   ['toolListHead', 'Werkzeugliste: Überschrift'], ['toolListLine', 'Werkzeugliste: Zeile je Werkzeug ({zmin} = tiefstes Z)'],
   ['opStart', 'Operationsbeginn'], ['toolChangeFirst', 'Erster Werkzeugaufruf'], ['toolChange', 'Werkzeugwechsel'],
-  ['spindleOn', 'Spindel ein / Drehzahl'], ['coolantOn', 'Kühlmittel ein'], ['coolantOff', 'Kühlmittel aus'],
+  ['spindleOn', 'Spindel ein / Drehzahl'], ['spindleCss', 'Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})'], ['feedPerRev', 'Drehen: Vorschub pro Umdrehung ein'], ['feedPerMin', 'Drehen: Vorschub pro Minute ein'], ['coolantOn', 'Kühlmittel ein'], ['coolantOff', 'Kühlmittel aus'],
   ['rapid', 'Eilgang'], ['linear', 'Linear'], ['arcCW', 'Kreisbogen im Uhrzeigersinn'], ['arcCCW', 'Kreisbogen gegen Uhrzeigersinn'],
   ['helixCW', 'Schraubenlinie im Uhrzeigersinn (leer = Kreisbogen mit Z)'], ['helixCCW', 'Schraubenlinie gegen Uhrzeigersinn (leer = Kreisbogen mit Z)'],
   ['cyclePocketRect', 'Zyklus Rechtecktasche'], ['cyclePocketCirc', 'Zyklus Kreistasche'], ['cyclePocketSlot', 'Zyklus Nut / Langloch (leer = Rechtecktasche)'],
@@ -225,6 +225,8 @@ const LATHE_BASE = {
   lineNumbers: { enabled: false, start: 10, step: 10, prefix: 'N', comments: false },
   toolListHead: '# Werkzeuge:', toolListLine: '# T{t} {toolname}',
   opStart: '\n# {opname} - {optype}', spindleOn: 'G97 S{rpm} M3', coolantOn: 'M8', coolantOff: 'M9', dwell: 'G4 X{dwell}',
+  // constant surface speed with a speed limit, feed per revolution / per minute
+  spindleCss: 'G50 S{cssmax}\nG96 S{vc} M3', feedPerRev: 'G95', feedPerMin: 'G94',
   rapid: 'G0{X}{Z}', linear: 'G1{X}{Z}{F}', arcCW: '', arcCCW: '',
 };
 BUILTIN_POSTS.push(
@@ -233,7 +235,7 @@ BUILTIN_POSTS.push(
     // the turret indexes at the reference point (G28 U0 W0), never next to the part
     header: '%\nO2000\n# WerkFab - {project}\n# {setup}: Z0 = Planfläche, X = Durchmesser\nG18 G21 G40 G98',
     toolChangeFirst: 'G28 U0 W0\n# T{t} {toolname}\nT{tt}', toolChange: 'G0 X{safex} Z{safez}\nM5\nG28 U0 W0\n# T{t} {toolname}\nT{tt}',
-    threadMove: 'G32{Z} F{pitch}',
+    threadMove: 'G32{Z} F{pitch}', feedPerRev: 'G99', feedPerMin: 'G98',
     // G71 type I (contour N{ns}…N{nf}, rising steadily), G76 two-block threading (1 finishing pass, 60°)
     // G70 finishes along the contour N{ns}…N{nf} of the G71 before it (feed: F of the first contour block)
     cycleTurnRough: 'G0 X{sx} Z{sz}\nG71 U{ap} R0.5\nG71 P{ns} Q{nf} U{u} W0 F{f}\n{contour}', contourFirst: 'N{ns} ', contourLast: 'N{nf} ',
@@ -254,7 +256,7 @@ BUILTIN_POSTS.push(
     // the turret indexes at the tool change position {tcx}/{tcz} (post properties), away from the part
     header: '# WerkFab - {project}\n# {setup}: Z0 = Planfläche, X = Durchmesser\nG7 G18 G21 G90 G94',
     toolChangeFirst: '# T{t} {toolname}\nT{t} M6 G43', toolChange: 'G0 X{safex} Z{safez}\nM5\nG0 X{tcx} Z{tcz}\n# T{t} {toolname}\nT{t} M6 G43',
-    threadMove: 'G33{Z} K{pitch}',
+    threadMove: 'G33{Z} K{pitch}', spindleCss: 'G96 D{cssmax} S{vc} M3',
     // driven tools: second spindle ($1), the main spindle is positioned as C axis
     liveOn: 'M5 $0\nS{rpm} M3 $1', liveOff: 'M5 $1',
     // Y axis (post property): passes across the axis in the X/Y plane with C standing still
@@ -673,6 +675,13 @@ class Writer {
         if (motion && key === 'F') {
           if (motion.fInv != null) { this.st.F = null; return `${sep}F${motion.fInv}`; }
           if (motion.f == null) return '';
+          if (this.frev > 0) {
+            // feed per revolution (turning)
+            const fr = +(motion.f / this.frev).toFixed(4);
+            if (this.st.F === fr && !(d.feedAfterRapid && this.rapidBefore)) return '';
+            this.st.F = fr;
+            return `${sep}F${fr}`;
+          }
           const f = Math.round(motion.f);
           if (this.st.F === f && !(d.feedAfterRapid && this.rapidBefore)) return '';
           this.st.F = f;
@@ -929,7 +938,7 @@ export function runPost(def, project, gen, opts = {}) {
   const coolCodes = { flood: [P.coolFlood], mist: [P.coolMist], air: [P.coolAir], airThrough: [P.coolAirThrough], through: [P.coolThrough], floodAir: [P.coolFlood, P.coolAir] };
   const offCodes = mode => (mode === 'air' || mode === 'airThrough' ? [P.coolAirOff] : mode === 'floodAir' ? [...new Set([P.coolOff, P.coolAirOff])] : [P.coolOff]);
   const defaultCool = opts.coolant ? 'flood' : 'off';
-  let cool = 'off', turnLabel = 9000, lastRough = null, liveMode = false, liveWarned = false;
+  let cool = 'off', turnLabel = 9000, lastRough = null, liveMode = false, liveWarned = false, lastSpin = null, feedMode = 'min';
   // cutting edge geometry: a finishing cycle may follow the roughing contour only with the same nose
   const edgeSig = t => JSON.stringify([t.kind, +t.noseRadius || 0, +t.insertAngle || 0, +t.leadAngle || 0, +t.angle || 0, +t.edgeLen || 0, +t.width || 0, !!t.internal]);
   const setCoolant = mode => {
@@ -1211,7 +1220,9 @@ export function runPost(def, project, gen, opts = {}) {
         tool = null;
       } else if (MANUAL_MACHINE.includes(mn.kind)) {
         W.expand('# ' + ascii(MANUAL_KINDS[mn.kind]));
-        for (const line of String(mn.text).split('\n')) if (line.trim()) rawLine(line.trim());
+        // part handling: {z} {f} {s} {dwell} in the entered code stand for the values of the operation
+        const fmtV = v => String(+(+v).toFixed(3));
+        for (const line of String(mn.text).split('\n')) if (line.trim()) rawLine(line.trim().replace(/\{(z|f|s|dwell)\}/g, (all, k2) => (mn.vals && mn.vals[k2] != null ? fmtV(mn.vals[k2]) : all)));
         W.resetModal();
         if (!codeWarned) warnings.push('Durchgereichter NC-Code wird unverändert ausgegeben und nicht geprüft – er muss zur Steuerung passen und darf das Werkzeug nicht in eine unbekannte Lage bringen');
         codeWarned = true;
@@ -1230,6 +1241,17 @@ export function runPost(def, project, gen, opts = {}) {
     if (machine?.maxRpm && rpm > machine.maxRpm) { warnings.push(`${op.name}: Drehzahl ${rpm} > Maschinenmaximum ${machine.maxRpm} – begrenzt`); rpm = machine.maxRpm; }
     const tv = { ...base, coolanton: '', coolantoff: '', tt: String(t.number).padStart(2, '0').repeat(2), tt6: String(t.number).padStart(2, '0').repeat(3),t: String(t.number), tcall: tcallOf(t), toolname: t.name, tooldia: String(+(+t.dia).toFixed(3)), rpm: String(probe ? 0 : rpm), opname: op.name, optype: OP_TYPES[op.type] };
     const toolChanged = tool !== t.id;
+    // turning: constant surface speed (not for threads and work on the axis), spindle direction, feed per revolution
+    const turnOp = lathe && !r.live && !probe && op.type !== 'manual';
+    const cssOn = turnOp && !!op.css && !['tthread', 'tdrill'].includes(op.type);
+    const frOn = turnOp && !!op.feedRev && op.type !== 'tthread' && rpm > 0;
+    let spinTpl = def.spindleOn, spun = false;
+    if (cssOn) {
+      spinTpl = def.spindleCss || 'G50 S{cssmax}\nG96 S{vc} M3';
+      tv.vc = String(Math.round(+op.cssVc > 0 ? +op.cssVc : (Math.PI * 2 * (gen.stock?.r || 0) * rpm) / 1000) || 1);
+      tv.cssmax = String(Math.round(Math.min(+op.cssMax > 0 ? +op.cssMax : Infinity, +machine?.maxRpm || 3000)));
+    }
+    if (turnOp && op.spinDir === 'ccw') spinTpl = String(spinTpl || '').replace(/\bM(0?)3\b/g, 'M$14');
     // driven tool on the lathe (spindle as C axis): switched off before a tool change and before turning again
     const live = lathe && !!r.live, wasLive = liveMode;
     if (liveMode && (!live || toolChanged)) { if (def.liveOff) W.expand(W.tag(def.liveOff, 'liveOff'), tv); liveMode = false; W.resetModal(); }
@@ -1273,16 +1295,28 @@ export function runPost(def, project, gen, opts = {}) {
         W.expand(tpl, tv);
         W.resetModal();
       }
-      if (!probe && !live) W.expand(def.spindleOn, tv);
+      if (!probe && !live) { W.expand(spinTpl, tv); spun = true; }
       tool = t.id;
       if (P.preloadTool) {
         const next = ops.slice(oi + 1).map(x => results.get(x.id).tool).find(x => x && x.id !== t.id);
         if (next) W.expand(hh ? `TOOL DEF ${tcallOf(next)}` : `T${next.number}`);
       }
     } else if (def.resetModalPerOp) W.resetModal();
-    if (lathe && !live && wasLive && !toolChanged) W.expand(def.spindleOn, tv);
-    else if (respin && !toolChanged && !probe && !live) { if (def.spindleOn) W.expand(def.spindleOn, tv); else if (hh) W.out.push({ text: 'M3', src: null }); }
+    if (lathe && !live && wasLive && !toolChanged) { W.expand(spinTpl, tv); spun = true; }
+    else if (respin && !toolChanged && !probe && !live) { if (spinTpl) W.expand(spinTpl, tv); else if (hh) W.out.push({ text: 'M3', src: null }); spun = true; }
     respin = false;
+    if (turnOp) {
+      // the same tool with another spindle mode, speed or direction: the spindle block again
+      const key = [spinTpl, cssOn ? tv.vc + '/' + tv.cssmax : rpm].join('|');
+      if (!spun && lastSpin != null && key !== lastSpin) W.expand(spinTpl, tv);
+      lastSpin = key;
+    }
+    if (lathe && !probe) {
+      const want = frOn ? 'rev' : 'min';
+      if (want !== feedMode) { W.expand(frOn ? def.feedPerRev || 'G95' : def.feedPerMin || 'G94'); W.st.F = null; }
+      feedMode = want;
+      W.frev = frOn ? rpm : 0;
+    }
     if (live && !liveMode) {
       if (def.liveOn) W.expand(W.tag(def.liveOn, 'liveOn'), tv);
       else warnings.push(`${op.name}: Postprozessor ohne Vorlage „C-Achse und angetriebenes Werkzeug ein“ – C-Achse und Werkzeugspindel von Hand einschalten`);
@@ -1297,7 +1331,8 @@ export function runPost(def, project, gen, opts = {}) {
     if (probe) {
       const pr = r.probe;
       const ck = pr.check;
-      const tpl = def[(ck ? 'check' : 'probe') + pr.mode[0].toUpperCase() + pr.mode.slice(1)];
+      const pmode = pr.mode === 'surface' ? 'z' : pr.mode;
+      const tpl = def[(ck ? 'check' : 'probe') + pmode[0].toUpperCase() + pmode.slice(1)];
       if (!P.probeCycles) return;
       if (!tpl) { warnings.push(`${op.name}: Dieser Postprozessor hat keinen Tastzyklus für „${pr.mode}“ – übersprungen`); return; }
       const lim = (v, pre) => (ck ? { [pre + 'max']: v + ck.up, [pre + 'min']: v + ck.low, [pre + 'mid']: v + (ck.up + ck.low) / 2 } : {});
@@ -1308,7 +1343,9 @@ export function runPost(def, project, gen, opts = {}) {
         sdist: pr.clearance, zclear: clear - o.z, zsafe: safe - o.z, zabove: pr.z + pr.clearance - o.z,
         preset: '+' + Math.round(+(op.probePreset ?? setup.wcsOffset ?? 1) || 0), transfer: (+(op.probeTransfer ?? 1) < 0 ? '' : '+') + Math.round(+(op.probeTransfer ?? 1)), wcsn: String(Math.round(+setup.wcsOffset || 1)), pfeed: String(Math.round(+P.probeFeed || 300)),
       };
-      W.expand(tpl, pv);
+      // "Fläche prüfen": the Z check once at every point
+      if (pr.points) for (const q of pr.points) W.expand(tpl, { ...pv, cx: q.x - o.x, cy: q.y - o.y });
+      else W.expand(tpl, pv);
       W.resetModal();
       return;
     }
@@ -1513,7 +1550,7 @@ export function runPost(def, project, gen, opts = {}) {
         if (tc.kind === 'rough') {
           if (tc.under) warnings.push(`${op.name}: Zyklus schruppt nur bis zur Hüllkontur – Hinterschnitt/Einstich bis ${String(+tc.under.toFixed(2)).replace('.', ',')} mm (Radius) bleibt stehen; vor dem Schlichten einstechen`);
           turnLabel += 10;
-          const v = { ...tv, sx: 2 * tc.sx, sz: zz(tc.sz), ap: tc.ap, u: String(+(2 * (tc.u || 0)).toFixed(3)), f: String(Math.round(feedOf(tc.feed))), lap: String(turnLabel), ns: String(turnLabel), nf: String(turnLabel + 1) };
+          const v = { ...tv, sx: 2 * tc.sx, sz: zz(tc.sz), ap: tc.ap, u: String(+(2 * (tc.u || 0)).toFixed(3)), f: W.frev > 0 ? String(+(feedOf(tc.feed) / W.frev).toFixed(4)) : String(Math.round(feedOf(tc.feed))), lap: String(turnLabel), ns: String(turnLabel), nf: String(turnLabel + 1) };
           // a finishing cycle later in the program takes its feed from the first contour block (the roughing
           // cycle ignores F there)
           let fin = null;
@@ -1531,7 +1568,7 @@ export function runPost(def, project, gen, opts = {}) {
           const fill = tpl => String(tpl || '').replace(/\{(\w+)\}/g, (_, n) => v[n] ?? '');
           if (W.out.length > n0) {
             W.out[n0].text = fill(def.contourFirst) + W.out[n0].text;
-            if (fin && def.cycleTurnFinish) W.out[n0].text += ` F${Math.round(feedOf(results.get(fin.id).tool.feed))}`;
+            if (fin && def.cycleTurnFinish) W.out[n0].text += ` F${(fin.feedRev && rpm > 0) ? +(feedOf(results.get(fin.id).tool.feed) / Math.round(results.get(fin.id).tool.rpm || rpm)).toFixed(4) : Math.round(feedOf(results.get(fin.id).tool.feed))}`;
             if (W.out.length - 1 > n0) W.out[W.out.length - 1].text = fill(def.contourLast) + W.out[W.out.length - 1].text;
           }
           if (post) W.expand(W.tag(post, key), v);
@@ -1731,7 +1768,11 @@ export function runPost(def, project, gen, opts = {}) {
           if (mv.c != null && !/\{C!?\}/.test(s)) s = s.replace('{Z}', '{Z}{C}');
           return s === String(tpl || '') ? tpl : W.tag(s, tpl === def.rapid ? 'rapid' : 'linear');
         };
-        if (m.t === 't') { W.expand(def.threadMove, { ...tv, pitch: m.pitch }, { ...mv, f: null }); W.rapidBefore = false; px = m.x; py = m.y; pz = m.z; continue; }
+        if (m.t === 't') {
+          // a thread that fades out changes X during the cut: the X word goes into the block
+          let tt = def.threadMove;
+          if (Math.abs(m.x - px) > 1e-9 && !/\{X!?\}/.test(String(tt || ''))) tt = W.tag(String(tt || '').replace('{Z}', '{X}{Z}'), 'linear');
+          W.expand(tt, { ...tv, pitch: m.pitch }, { ...mv, f: null }); W.rapidBefore = false; px = m.x; py = m.y; pz = m.z; continue; }
         if (m.t === 'a' && m.pl) {
           // plane arc: the start is the previous end point (px/py/pz), centre words relative to it
           Object.assign(mv, { arc: true, i: m.cx - px, j: m.cy - py, k: m.cz - pz });

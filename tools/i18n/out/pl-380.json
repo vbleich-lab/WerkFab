@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "Sprawdź powierzchnię (kilka punktów w Z)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "Sprawdź powierzchnię: brak punktu pomiarowego na ścianie – zmniejsz odstęp od krawędzi",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "Sprawdzanie powierzchni mierzy względem tolerancji – wybierz zastosowanie „Sprawdź wymiar”",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "W kodzie NC jest symbol zastępczy bez wartości: ",
+ "Fläche prüfen": "Sprawdź powierzchnię",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "Pomiar płaskiej ściany w kilku punktach w Z względem tolerancji",
+ "Anzahl der Messpunkte": "Liczba punktów pomiarowych",
+ "Messpunkte": "Punkty pomiarowe",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "Rozkłada punkty pomiarowe równomiernie na wybranej płaskiej ścianie i mierzy każdy w Z względem tolerancji – widać wtedy, czy ściana jest płaska i na właściwej wysokości.",
+ "Greifposition Z": "Pozycja chwytu Z",
+ "Rückzugsposition Z": "Pozycja wycofania Z",
+ "Zugabstand": "Droga wyciągania",
+ "Vorschublänge": "Długość posuwu",
+ "Spindeln anhalten": "Zatrzymaj wrzeciona"
+}

@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Vřeteno a posuv",
+ "Spindelrotation": "Otáčení vřetene",
+ "Im Uhrzeigersinn (M3)": "Po směru hodinových ručiček (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Proti směru hodinových ručiček (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Použít konstantní řeznou rychlost",
+ "Maximale Spindeldrehzahl": "Maximální otáčky vřetene",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "Řízení udržuje řeznou rychlost: čím menší průměr, tím rychleji se vřeteno otáčí – až do maximálních otáček. Bez zadání platí řezná rychlost, která vyplývá z otáček vřetene na průměru polotovaru.",
+ "Vorschub pro Umdrehung verwenden": "Použít posuv na otáčku",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "NC program zapisuje posuv v mm na otáčku: řezný posuv {0} mm/ot (řezný posuv ÷ otáčky vřetene).",
+ "Aufmaß Z": "Přídavek Z",
+ "Außenradius": "Vnější poloměr",
+ "Weitere Positionen Z": "Další polohy Z",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Soustružení: vřeteno s konstantní řeznou rychlostí ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Soustružení: posuv na otáčku zapnut",
+ "Drehen: Vorschub pro Minute ein": "Soustružení: posuv za minutu zapnut"
+}

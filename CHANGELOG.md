@@ -1,5 +1,68 @@
 # Änderungen
 
+## v1.0.0-rc.70 – 2026-12-25
+
+### Fertigung
+- **2D-Adaptiv und Adaptives Schruppen, geschwungene Rückwege**: Der Weg vom Ende eines Schnitts zum Anfang des nächsten war eine gerade Linie – in engen Taschen ergab das ein Sägezahnmuster. Jetzt verlässt das Werkzeug den Schnitt in einem Bogen zur freigeräumten Seite und trifft den nächsten Schnitt in dessen Richtung. Mit „Abhebhöhe“ (Reiter „Verknüpfung“) hebt es auf dem Rückweg um dieses Maß ab und ist wieder unten, bevor es das Material erreicht. Wo für den Bogen kein Platz ist, bleibt es beim geraden Weg.
+- **2D-Adaptiv und Adaptives 3D-Schruppen, „Beide Richtungen“**: Die Schnitte laufen abwechselnd im Gleich- und Gegenlauf; der nächste Schnitt beginnt dort, wo der letzte endete. Das spart die Rückwege (im Test 486 mm statt 557 mm Weg in einer Tasche 25 × 30 mm).
+- **2D-Adaptiv, „Minimaler Schneidradius“**: Innenecken einer Bahn werden mit diesem Radius gerundet statt mit dem bisher festen Wert.
+- **Adaptiv, „Helix-Rampendurchmesser“**: Der Durchmesser der Eintauchhelix lässt sich vorgeben (Reiter „Verknüpfung“, Materialeinfahrt). Ohne Angabe gilt wie bisher der Wert, der zum Werkzeug und zum Platz passt.
+- **Adaptiv, „Nut-Freiräumen verwenden“** (2D-Adaptiv, Reiter „Durchgänge“): Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut der eingestellten Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden – in einer rechteckigen Tasche werden die Schnitte danach gerade und parallel.
+- **Adaptiv, Verknüpfung**: „Maximaler Flächenkontaktabstand“ (längere Wege fährt das Werkzeug über die Rückzugshöhe), „Minimaler Flächenkontaktabstand“ (Abstand zu den Wänden auf dem Rückweg), „Werkzeug unten halten“ als Stufe von „Nie“ bis „Immer“ und „Verbindungsvorschub“ als eigener Vorschub für die Rückwege (ohne Angabe der Übergangsvorschub des Werkzeugs).
+- **Adaptiv, Materialeinfahrt**: „Rampenverjüngungswinkel“ (die Helix wird nach unten enger) und „Minimaler Rampendurchmesser“ (kleinster Durchmesser der Helix; wo sie nicht hineinpasst, wird dort nicht eingetaucht).
+- **2D-Tasche, neue Optionen im Reiter „Durchgänge“**: „Morph-Spiralen-Bearbeitung verwenden“ (eine durchgehende Spirale von innen bis zur Wand statt einzelner Ringe; bei Taschen mit Inseln bleibt es bei den Ringen), „Beide Richtungen“ (jeder zweite Ring läuft andersherum), „Reihenfolge beibehalten“ (jede Tasche wird in der Reihenfolge der Auswahl ganz fertig geräumt), „Glättungsabweichung“ (rundet die Ecken der Räumringe, der Ring an der Wand bleibt genau) und „Querzustellungsspitzen zulassen“ (ausgeschaltet wird die seitliche Zustellung so begrenzt, dass in den Ecken kein Grat zwischen zwei Ringen stehen bleibt).
+- **2D-Tasche, Helix-Einfahrt**: „Minimaler Rampendurchmesser“ (wo die volle Helix keinen Platz hat, wird eine kleinere bis zu diesem Durchmesser genommen), „Maximale Rampentiefenzustellung“ (höchstens so tief je Umlauf, auch beim Adaptiv) und „Radialer Helix-Sicherheitsabstand“ (Abstand der Helix zur Wand, auch beim Adaptiv). Liegt der Anfang des innersten Rings dort, wo die Helix Platz hat, taucht das Werkzeug jetzt direkt um diesen Punkt ein – bisher saß die Helix am Rand dieses Bereichs, und der Weg zum Ring ging durchs volle Material.
+- **2D-Kontur**: „Kompensationsradius-Zugabe“ (bei Korrektur an der Steuerung werden Innenecken um dieses Maß gerundet, damit auch ein größerer Fräser passt) und „Endabstand Ein-/Ausfahrt“ (das letzte Stück vor der Ausfahrt läuft schon im Ausfahrvorschub).
+- **Adaptives 3D-Schruppen, neue Optionen**: „Fräsrichtung“, „Minimaler Schneidradius“, „Nut-Freiräumen verwenden“, „Feinzustellung“ (bisher nur beim 3D-Räumen), „Flachbereichserkennung“ (jede ebene Fläche des Teils bekommt eine eigene Ebene, damit das Aufmaß dort stimmt), „Minimale Tiefenzustellung“, „Minimaler axialer Eingriff“ (Ebenen, die weniger abnehmen würden, entfallen), „Ordnen nach Tiefe / Bereich“ (nach Bereich wird jede Tasche bis zum Boden geräumt, bevor die nächste beginnt), „Kavitäten bearbeiten“ (ausgeschaltet wird nirgends von oben eingetaucht – geschlossene Taschen bleiben stehen) und „Vorbohrpositionen“.
+- **3D-Parallel mit freiem Bahnwinkel**: „Bearbeitungsrichtung“ ist jetzt ein Winkel (0° = entlang X, 90° = entlang Y, jeder Wert dazwischen); die zusätzlich um 90° gedrehten Bahnen, Auf-/Abwärtsfräsen und Rundungen gelten auch dort.
+- **3D-Spirale, „Spiralmodus“**: Spirale, Spirale mit Kreisen (ein voller Kreis an der inneren und der äußeren Begrenzung) oder konzentrische Kreise. **Morph-Spirale** mit „Im Uhrzeigersinn“.
+- **3D-Tasche und 3D-Räumen (Versatz)**: „Beide Richtungen“, „Morph-Spiralen-Bearbeitung verwenden“, „Glättungsabweichung“, „Feinzustellung“, „Flachbereichserkennung“, „Minimale Tiefenzustellung“, „Minimaler axialer Eingriff“ und „Ordnen nach Tiefe / Bereich“ – wie beim adaptiven 3D-Schruppen.
+- **3D-Kontur und Materialeinfahrt mit „Flachbereichserkennung“**: Auf der Höhe jeder ebenen Fläche des Teils liegt eine zusätzliche Ebene – die Wand wird bis genau auf den Absatz geschlichtet.
+- **Leitkurven-Blend mit „Spirale“**: Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale.
+- **Bohren, Reihenfolge „Von innen nach außen“**: die Bohrung in der Mitte des Bohrbilds zuerst, dann nach außen.
+- **Drehen, drei neue Operationen**: „Stechdrehen Schruppen“ (die Kontur mit dem Stechmeißel vorstechen, Einstich neben Einstich, mit Aufmaß und Entspantiefe), „Stechdrehen Schlichten“ (die Kontur mit dem Stechmeißel von beiden Seiten abwärts bis zum tiefsten Punkt) und „Fase drehen“ (vordere Kante und Schultern unter 45° anfasen, Bereich in Z wählbar).
+- **Drehen, Gruppe „Bauteilhandhabung“** im Menüband: Gegenspindel greifen, Stangenrückzug (neu), Gegenspindel zurück, Stangenvorschub und Werkzeugaufruf. Der NC-Code dieser Funktionen ist von Maschine zu Maschine verschieden und wird in der Operation eingetragen.
+- **3D-Steil & Flach**: „Spirale“ (geschlossene Höhenlinien kommen von der Ebene darüber herunter, ohne Absatz an der Wand), „Spitzenhöhe (steil)“ statt fester Zustellung und „Versätze glätten“ für die flachen Bahnen in HSC-Kontur.
+- **3D-Flach**, Art „Versatz“: „Glättungsabweichung“ rundet die Ecken der inneren Bahnen.
+- **Entgraten**: „Tangentiale Verlängerung“ (offene Kanten über beide Enden hinaus, soweit das Werkzeug frei bleibt) und „Richtung umkehren“.
+- **Reiter „Überprüfung“** in der Fertigung: WKS antasten, Antastgeometrie (ein Maß mit dem Taster gegen eine Toleranz prüfen – legt die Antast-Operation gleich als Prüfung an), Manuelle NC und Meldung für den Bediener.
+- **Drehen, mehr Einstellungen**: Plandrehen mit Richtung (von außen nach innen oder umgekehrt) und reduziertem Vorschub zur Mitte; Einstechen und Abstechen mit Entspantiefe, Abstechen mit reduziertem Vorschub zur Mitte; Stechdrehen Schruppen mit Richtung; Stechdrehen Schlichten mit mehreren Querzustellungen und Federschnitt; Fase drehen mit Fasenwinkel und umgekehrtem Durchgang.
+- **Drehen, „Kontur drehen“**: die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – mit Querzustellungen, Aufmaß, Federschnitt, umkehrbarer Richtung und Rückzug auf der Kurve.
+- **Antasten, „Fläche prüfen“**: eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen (Anzahl der Messpunkte, Randabstand, Reihenfolge umkehren); ausgegeben wird der Prüfzyklus der Steuerung an jedem Punkt.
+- **Bauteilhandhabung mit Werten**: Gegenspindel greifen und zurück, Stangenrückzug und Stangenvorschub haben Felder für Position, Vorschub, Spindeldrehzahl (oder Spindeln anhalten) und Verweilzeit; im eingetragenen NC-Code stehen {z}, {f}, {s} und {dwell} für diese Werte.
+- **Gewindedrehen**: Federschnitte, mehrgängige Gewinde und Zustellwinkel (Flankenzustellung).
+- **Einstechen (Drehen)**: Verweilen am Nutgrund vor dem Rückzug.
+- **Schruppen (Drehen)**: gleichmäßige Schnitttiefen, Start Z, Innenradius als Grenze und „Ohne Hinterschnitt“ (Einstiche bleiben für das Stechwerkzeug stehen).
+- **Drehen**: Rohteilabstand je Operation einstellbar (Reiter „Verknüpfung“).
+- **Menüs der Fertigung**: „Berechnen“ (alle Werkzeugwege neu erzeugen), „Neuer Ordner“, „Neues Muster“ und „Durchgänge löschen“ im Menüband; Gruppe „Prüfen“ mit Messen, Schnitt, Zugänglichkeit, Mindestradius, Entformung, Zebra, Krümmungskamm und Isokurven auch in der Fertigung.
+- **Additive Fertigung (neuer Reiter „Additiv“)**: Körper und Netze in Schichten zerlegen und als G-Code für FFF-Drucker ausgeben – mit Wänden, Deck- und Bodenschichten, Füllung nach Füllgrad, Stützen unter Überhängen, Schürze oder Rand, Temperaturen, Geschwindigkeiten und Rückzug. Die Vorschau zeigt jede Schicht mit farbigen Bahnarten, lässt den Druck ablaufen und nennt Filamentlänge, Gewicht und Druckzeit. „Neues Setup aus G-Code“ lädt eine fertige Datei zur Ansicht.
+- **Mit Maschine simulieren**: Die Simulation zeigt auf Wunsch Tisch, Spindelkopf und den Verfahrbereich der Maschine des Setups (Drehen: Futter mit Backen) und meldet, wenn das Programm die Verfahrwege überschreitet.
+- **Rohteil im Prozess**: zeigt das Rohteil so, wie es nach der gewählten Operation aussieht.
+- **Ein-/Ausfahrten und Verbindungen**: Einfahrt, Ausfahrt, Rückzugsrichtlinie, Sicherheitsabstand und Abhebhöhe für eine Operation, ein Setup oder das ganze Dokument auf einmal ändern.
+- **Anfahrpositionen verschieben**: am Modell anklicken, wo die Bahn der gewählten Operation beginnen soll.
+- **Fertigungsdaten einfügen**: Setups mit Operationen und Werkzeugen aus einer anderen WerkFab-Datei in das Dokument holen – bei gleichem Modell samt Geometrieauswahl.
+- **Drehen, konstante Schnittgeschwindigkeit**: Im Reiter „Werkzeug“ jeder Drehoperation gibt es „Konstante Schnittgeschwindigkeit verwenden“ mit Schnittgeschwindigkeit und maximaler Spindeldrehzahl. Das NC-Programm schaltet dafür auf G96 mit Drehzahlgrenze (Fanuc und Okuma: G50 S…, LinuxCNC: G96 D…). Gewinde und Bohren auf der Drehachse laufen immer mit fester Drehzahl. Die Vorlage steht im Postprozessor-Editor.
+- **Drehen, Vorschub pro Umdrehung**: „Vorschub pro Umdrehung verwenden“ gibt den Vorschub in mm je Umdrehung aus (Fanuc G99, sonst G95); die nächste Operation ohne den Schalter stellt wieder auf Vorschub pro Minute.
+- **Drehen, Spindelrotation**: Im Uhrzeigersinn (M3) oder gegen den Uhrzeigersinn (M4) je Operation.
+- **Drehen, „Aufmaß Z“** (Schruppen, Schlichten): eigenes Aufmaß entlang der Achse – Schultern und Planflächen behalten es, die Durchmesser nicht.
+- **Drehen, „Außenradius“** (Schruppen): Die Schnitte beginnen an diesem Radius statt am Rohteil.
+- **Konturschlichten**: „Start Z“ und „Anzahl der Querzustellungen“ mit „Querzustellung“ – mehrere Schlichtdurchgänge, der letzte auf Maß.
+- **Einstechen**: „Weitere Positionen Z“ sticht dieselbe Nut an mehreren Stellen.
+- **Schruppen (Drehen), „Restmaterialbearbeitung“**: schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben.
+- **Konturschlichten**: „Richtung“ (von vorne nach hinten oder von hinten nach vorne) und „Nutunterdrückung“ – Einstiche und Freistiche werden überfahren.
+- **Manuelle Prüfung** (Reiter „Überprüfung“): Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden; „Manuelles Prüfen aufzeichnen“ nimmt die Istwerte auf, bewertet sie und speichert den Prüfbericht als CSV-Datei.
+- **Gravieren / Kurve**: „Reihenfolge beibehalten“ (Kurven in der Reihenfolge der Skizze), „Beide Richtungen“ (abgeschaltet läuft jede Tiefe in Kurvenrichtung) und „Fase“ mit Fasenbreite und Fasenspitzenversatz – ein Fasenfräser neben der Kurve bricht die Kante in einem Durchgang.
+- **Gewindefräsen, „Richtung“**: Gleichlauf (von unten nach oben) oder Gegenlauf (von oben nach unten).
+- **Bohrungen erkennen, „Aktion“ je Bohrungsgruppe**: Einfaches Bohren, Anbohren und Bohren, Bohren und Fase oder alles zusammen – unabhängig von den Schaltern für das ganze Fenster.
+- **Abstechen, „Eilgangrückzug zulassen“**: abgeschaltet verlässt das Werkzeug den Schnitt im Vorschub.
+- **Abstechen, „Schlichtdurchgänge“**: erst ein Schnitt neben dem Teil, der einen Kern stehen lässt, dann der Schnitt am Maß, der die Fläche schlichtet und das Teil abtrennt.
+- **Gewindedrehen, „Gewindeende ausblenden“**: über die letzte Steigung läuft das Werkzeug aus dem Gewinde heraus; der Auslaufsatz im NC-Programm trägt X und Z.
+- **Stechdrehen schruppen**: „Durchgangsüberlappung“ in Prozent der Plattenbreite, „Rückzugsabstand“ beim Entspanen und „Eilgangrückzug zulassen“.
+- **Parallel, „Steile Bereiche bearbeiten“**: zusätzlich zu den Bahnen fährt der Fräser quer dazu nur die Stücke, die steiler als der eingestellte Winkel ansteigen – dort, wo die Hauptbahnen grobe Stufen lassen.
+- **Übersetzung Chinesisch**: „Links“ und „Rechts“ bei der seitlichen Kompensation hießen wie der Drehsinn eines Gewindes; Gewinde und Spirale haben jetzt eigene Bezeichnungen („Rechtsgewinde“, „Rechtsgängig“).
+- **Rust-Kern**: Fasen und Verrundungen prüfen jeden Schnitt am abgetragenen Volumen und wiederholen ihn, wenn der Körper unverändert zurückkam.
+- **Planfräsen**: Ein- und Ausfahrt mit vertikalem Radius – das Werkzeug kommt auf einem Viertelkreis auf die Bahn herunter und verlässt sie ebenso.
+
 ## v1.0.0-rc.69 – 2026-12-19
 
 ### Fertigung

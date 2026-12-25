@@ -1,0 +1,16 @@
+{
+ "Stangenrückzug": "Çubuk çekme",
+ "BAUTEILHANDHABUNG": "PARÇA ELLEÇLEME",
+ "Gegenspindel greifen": "Karşı mil kavrama",
+ "Die Gegenspindel übernimmt das Teil von der Hauptspindel": "Karşı iş mili parçayı ana iş milinden devralır",
+ "Die Stange im Futter zurückziehen": "Çubuğu aynada geri çek",
+ "Gegenspindel zurück": "Karşı mil dönüşü",
+ "Die Gegenspindel fährt in ihre Grundstellung zurück": "Karşı iş mili başlangıç konumuna döner",
+ "Die Stange für das nächste Teil vorschieben": "Sonraki parça için çubuğu ileri sür",
+ "Werkzeugaufruf": "Takım çağırma",
+ "Das Werkzeug vor der nächsten Operation neu aufrufen": "Sonraki operasyondan önce takımı yeniden çağır",
+ "Geschlossene Höhenlinien kommen auf ihrem Weg von der Ebene darüber herunter, statt auf ihre Höhe einzutauchen – ohne Absatz an der Wand.": "Kapalı eş yükseklik çizgileri, kendi yüksekliklerine dalmak yerine yol boyunca üst seviyeden aşağı iner – duvarda basamak kalmaz.",
+ "Spitzenhöhe (steil)": "Tepe yüksekliği (dik)",
+ "Zustellung gilt": "Paso derinliği geçerli",
+ "Versätze glätten": "Ofsetleri yumuşat"
+}

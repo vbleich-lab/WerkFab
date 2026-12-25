@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Wrzeciono i posuw",
+ "Spindelrotation": "Obroty wrzeciona",
+ "Im Uhrzeigersinn (M3)": "Zgodnie z ruchem wskazówek zegara (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Przeciwnie do ruchu wskazówek zegara (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Użyj stałej prędkości skrawania",
+ "Maximale Spindeldrehzahl": "Maksymalne obroty wrzeciona",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "Sterowanie utrzymuje prędkość skrawania: im mniejsza średnica, tym szybciej obraca się wrzeciono – do maksymalnych obrotów. Bez podania obowiązuje prędkość skrawania wynikająca z obrotów wrzeciona na średnicy półfabrykatu.",
+ "Vorschub pro Umdrehung verwenden": "Użyj posuwu na obrót",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "Program NC zapisuje posuw w mm na obrót: posuw skrawania {0} mm/obr (posuw skrawania ÷ obroty wrzeciona).",
+ "Aufmaß Z": "Naddatek Z",
+ "Außenradius": "Promień zewnętrzny",
+ "Weitere Positionen Z": "Dalsze pozycje Z",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Toczenie: wrzeciono ze stałą prędkością skrawania ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Toczenie: posuw na obrót włączony",
+ "Drehen: Vorschub pro Minute ein": "Toczenie: posuw na minutę włączony"
+}

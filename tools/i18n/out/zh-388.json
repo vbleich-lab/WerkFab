@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "手动检验",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "手动检验：创建带公称尺寸和公差、由人工测量的检验项",
+ "Manuelles Prüfen aufzeichnen": "记录手动检验",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "输入实测值、进行评定并保存为检验报告",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "仅在之前的车削工序留有余料处进行粗加工——例如用更细的刀具加工退刀槽。",
+ "Nutunterdrückung": "抑制凹槽",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "切槽和退刀槽会被越过：刀路绝不会深于其前面的轮廓。",
+ "außer Toleranz": "超差",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "由人工测量的检验项——使用卡尺、千分尺或量规。输入公称尺寸和公差，测量后输入实测值。",
+ "Merkmal hinzufügen": "添加检验项",
+ "Merkmal {0}": "检验项 {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "已测量：{0}/{1}，超差：{2}",
+ "Prüfbericht speichern": "保存检验报告",
+ "Abweichung": "偏差",
+ "Teil": "零件",
+ "{0} - Prüfbericht.csv": "{0} - 检验报告.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "手动检验：已保存 {0} 个检验项。"
+}

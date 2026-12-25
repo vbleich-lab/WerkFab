@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "溝入れ旋削荒加工",
+ "Stechdrehen Schlichten": "溝入れ旋削仕上げ",
+ "Fase drehen": "面取り旋削",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "2本の閉じたガイド曲線の間では、パスが1本の連続したスパイラルになります。ガイド曲線が開いている場合や、進入・退出パスがある場合は、個別のパスのままになります。",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "溝入れバイトで輪郭を荒加工します。取り代を残した輪郭まで、溝入れを隣り合わせに繰り返します。旋削工具が入れない逃げ溝や溝に使います。",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "溝入れバイトで輪郭を仕上げます。両端から最も深い点に向かって下り方向に加工するため、切れ刃が壁面を引き上がることはありません。",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "開始Zと終点Zの間で、部品の前端エッジと工具側を向くすべての肩部を45°で面取りします。",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "溝入れバイトで輪郭を荒取り – 溝入れを隣り合わせに",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "溝入れバイトで輪郭を仕上げ、両側から下り方向に",
+ "Vordere Kante und Schultern des Drehteils anfasen": "旋削部品の前端エッジと肩部を面取り",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "溝入れ旋削には外径用の溝入れ工具が必要です",
+ "Start Z muss über Ende Z liegen": "開始Zは終点Zより上にする必要があります",
+ "Kein Material zwischen Start Z und Ende Z": "開始Zと終点Zの間に材料がありません",
+ "Keine Kontur zwischen Start Z und Ende Z": "開始Zと終点Zの間に輪郭がありません",
+ "Fase drehen braucht einen Außen-Drehmeißel": "面取り旋削には外径用の旋削工具が必要です",
+ "Keine Kante für eine Fase gefunden": "面取りするエッジが見つかりません"
+}

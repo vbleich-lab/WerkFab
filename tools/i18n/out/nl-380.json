@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "Vlak controleren (meerdere punten in Z)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "Vlak controleren: geen meetpunt op het vlak – verklein de randafstand",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "Vlak controleren meet tegen een tolerantie – kies het gebruik “Maat controleren”",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "De NC-code bevat een plaatsaanduiding zonder waarde: ",
+ "Fläche prüfen": "Vlak controleren",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "Een plat vlak op meerdere punten in Z tegen een tolerantie meten",
+ "Anzahl der Messpunkte": "Aantal meetpunten",
+ "Messpunkte": "Meetpunten",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "Verdeelt de meetpunten gelijkmatig over het gekozen platte vlak en meet elk punt in Z tegen de tolerantie – zo blijkt of het vlak vlak is en op de juiste hoogte ligt.",
+ "Greifposition Z": "Grijppositie Z",
+ "Rückzugsposition Z": "Terugtrekpositie Z",
+ "Zugabstand": "Trekafstand",
+ "Vorschublänge": "Aanvoerlengte",
+ "Spindeln anhalten": "Spillen stoppen"
+}

@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "შპინდელი და მიწოდება",
+ "Spindelrotation": "შპინდელის ბრუნვა",
+ "Im Uhrzeigersinn (M3)": "საათის ისრის მიმართულებით (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "საათის ისრის საწინააღმდეგოდ (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "ჭრის მუდმივი სიჩქარის გამოყენება",
+ "Maximale Spindeldrehzahl": "შპინდელის მაქსიმალური ბრუნთა რიცხვი",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "მართვის სისტემა ინარჩუნებს ჭრის სიჩქარეს: რაც უფრო მცირეა დიამეტრი, მით უფრო სწრაფად ბრუნავს შპინდელი – მაქსიმალურ ბრუნთა რიცხვამდე. თუ ცარიელია, მოქმედებს ჭრის სიჩქარე, რომელიც მიიღება შპინდელის ბრუნთა რიცხვიდან ნამზადის დიამეტრზე.",
+ "Vorschub pro Umdrehung verwenden": "ერთ ბრუნზე მიწოდების გამოყენება",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "NC პროგრამა მიწოდებას წერს მმ-ში ერთ ბრუნზე: ჭრის მიწოდება {0} მმ/ბრ (ჭრის მიწოდება ÷ შპინდელის ბრუნთა რიცხვი).",
+ "Aufmaß Z": "ნამატი Z",
+ "Außenradius": "გარე რადიუსი",
+ "Weitere Positionen Z": "დამატებითი Z პოზიციები",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "ტოკარული დამუშავება: შპინდელი ჭრის მუდმივი სიჩქარით ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "ტოკარული დამუშავება: ბრუნზე მიწოდება ჩართულია",
+ "Drehen: Vorschub pro Minute ein": "ტოკარული დამუშავება: წუთში მიწოდება ჩართულია"
+}

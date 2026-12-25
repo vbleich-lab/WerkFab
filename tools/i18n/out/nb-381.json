@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "Antall gjengestarter",
+ "Zustellwinkel": "Matevinkel",
+ "0 = gerade": "0 = rett",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "Flerløpede gjenger: stigningen per omdreining er starter × deling, og hver start begynner én deling lenger frem. Fjærkutt gjentar siste dybde. Med matevinkel (for eksempel 29°) skjærer bare én flanke. Med disse innstillingene utgis gjengen i enkeltblokker, ikke som styringssyklus."
+}

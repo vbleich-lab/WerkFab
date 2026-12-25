@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Usa sgrossatura con cava",
+ "Nutbreite": "Larghezza cava",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Dopo il tuffo, l'utensile apre prima una cava di questa larghezza per il lungo attraverso la zona, poi procede dalla cava verso le pareti.",
+ "Maximaler Flächenkontaktabstand": "Distanza massima senza sollevamento",
+ "Minimaler Flächenkontaktabstand": "Gioco minimo senza sollevamento",
+ "Nie": "Mai",
+ "Immer": "Sempre",
+ "Verbindungsvorschub": "Avanzamento a vuoto",
+ "{0} (Übergangsvorschub)": "{0} (avanzamento di transizione)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Tra due passate l'utensile resta in basso e si sposta ad arco nella zona già liberata, sollevato dell'altezza di sollevamento e con l'avanzamento a vuoto. I percorsi più lunghi della distanza massima senza sollevamento passano per la quota di ritiro. «Mantieni l'utensile in basso» pondera questa distanza: 50 % = come inserita, «Sempre» = senza limite, «Mai» = ogni percorso per la quota di ritiro. Il gioco minimo senza sollevamento tiene l'utensile lontano dalle pareti lungo il tragitto.",
+ "Rampenverjüngungswinkel": "Angolo di conicità della rampa",
+ "Minimaler Rampendurchmesser": "Diametro minimo rampa"
+}

@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Pemeriksaan manual",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Pemeriksaan manual: cipta ciri dengan saiz nominal dan toleransi yang diukur dengan tangan",
+ "Manuelles Prüfen aufzeichnen": "Rekod pemeriksaan manual",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Masukkan nilai yang diukur, nilaikannya dan simpan sebagai laporan pemeriksaan",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Mengasarkan hanya di tempat operasi larik sebelumnya meninggalkan bahan – contohnya dengan alat yang lebih langsing pada alur pelega.",
+ "Nutunterdrückung": "Penindasan alur",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Alur dan alur pelega dilangkau: laluan tidak pernah masuk lebih dalam daripada kontur di hadapannya.",
+ "außer Toleranz": "di luar toleransi",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Ciri yang diukur dengan tangan – dengan angkup, mikrometer atau tolok. Masukkan saiz nominal dan toleransi, dan nilai yang diukur selepas mengukur.",
+ "Merkmal hinzufügen": "Tambah ciri",
+ "Merkmal {0}": "Ciri {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Diukur: {0} daripada {1}, di luar toleransi: {2}",
+ "Prüfbericht speichern": "Simpan laporan pemeriksaan",
+ "Abweichung": "Sisihan",
+ "Teil": "Bahagian",
+ "{0} - Prüfbericht.csv": "{0} - laporan pemeriksaan.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Pemeriksaan manual: {0} ciri disimpan."
+}

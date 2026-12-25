@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Ручний контроль",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Ручний контроль: створити елементи контролю з номінальним розміром і допусками, які вимірюють вручну",
+ "Manuelles Prüfen aufzeichnen": "Записати ручний контроль",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Введіть виміряні значення, оцініть їх і збережіть як протокол контролю",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Виконує чорнову обробку лише там, де попередні токарні операції залишили матеріал, – наприклад, вужчим інструментом у проточках.",
+ "Nutunterdrückung": "Пропуск канавок",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Канавки та проточки проходяться поверх: траєкторія ніколи не заходить глибше за контур перед ними.",
+ "außer Toleranz": "поза допуском",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Елементи, які вимірюють вручну, – штангенциркулем, мікрометром або калібром. Введіть номінальний розмір і допуски, а після вимірювання – виміряне значення.",
+ "Merkmal hinzufügen": "Додати елемент",
+ "Merkmal {0}": "Елемент {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Виміряно: {0} з {1}, поза допуском: {2}",
+ "Prüfbericht speichern": "Зберегти протокол контролю",
+ "Abweichung": "Відхилення",
+ "Teil": "Деталь",
+ "{0} - Prüfbericht.csv": "{0} - протокол контролю.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Ручний контроль: збережено елементів: {0}."
+}

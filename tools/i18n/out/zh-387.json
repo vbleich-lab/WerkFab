@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "主轴和进给",
+ "Spindelrotation": "主轴旋转方向",
+ "Im Uhrzeigersinn (M3)": "顺时针 (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "逆时针 (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "使用恒线速度",
+ "Maximale Spindeldrehzahl": "主轴最高转速",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "控制系统保持切削速度恒定：直径越小，主轴转得越快，直至最高转速。留空时，采用毛坯直径处由主轴转速得出的切削速度。",
+ "Vorschub pro Umdrehung verwenden": "使用每转进给",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "NC 程序以每转毫米数输出进给：切削进给 {0} mm/r（切削进给 ÷ 主轴转速）。",
+ "Aufmaß Z": "Z 向余量",
+ "Außenradius": "外半径",
+ "Weitere Positionen Z": "其他 Z 位置",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "车削：恒线速度主轴（{vc}, {cssmax}）",
+ "Drehen: Vorschub pro Umdrehung ein": "车削：每转进给开启",
+ "Drehen: Vorschub pro Minute ein": "车削：每分钟进给开启"
+}

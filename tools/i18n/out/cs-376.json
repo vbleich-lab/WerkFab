@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Zapichovací hrubování",
+ "Stechdrehen Schlichten": "Zapichovací dokončování",
+ "Fase drehen": "Soustružení zkosení",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Mezi dvěma uzavřenými vodicími křivkami se z drah stane jedna souvislá spirála. U otevřených vodicích křivek a s nájezdovými nebo výjezdovými průchody zůstávají jednotlivé dráhy.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Hrubuje konturu zapichovacím nožem: zápich vedle zápichu až na konturu plus přídavek. Pro odlehčovací zápichy a drážky, kam se soustružnický nůž nedostane.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Dokončuje konturu zapichovacím nožem: od obou konců dolů k nejhlubšímu bodu, aby břit nikdy netáhl po stěně nahoru.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Srazí přední hranu dílu a každé osazení směřující k nástroji pod 45° – mezi Start Z a Konec Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Předhrubovat konturu zapichovacím nožem – zápich vedle zápichu",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Dokončit konturu zapichovacím nožem, z obou stran směrem dolů",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Srazit přední hranu a osazení soustruženého dílu",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "Zapichovací soustružení vyžaduje vnější zapichovací nůž",
+ "Start Z muss über Ende Z liegen": "Start Z musí ležet nad Konec Z",
+ "Kein Material zwischen Start Z und Ende Z": "Mezi Start Z a Konec Z není žádný materiál",
+ "Keine Kontur zwischen Start Z und Ende Z": "Mezi Start Z a Konec Z není žádná kontura",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Soustružení zkosení vyžaduje vnější soustružnický nůž",
+ "Keine Kante für eine Fase gefunden": "Nenalezena žádná hrana pro zkosení"
+}

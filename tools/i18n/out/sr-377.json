@@ -1,0 +1,16 @@
+{
+ "Stangenrückzug": "Повлачење шипке",
+ "BAUTEILHANDHABUNG": "РУКОВАЊЕ ДЕЛОВИМА",
+ "Gegenspindel greifen": "Хват противвретена",
+ "Die Gegenspindel übernimmt das Teil von der Hauptspindel": "Противвретено преузима део од главног вретена",
+ "Die Stange im Futter zurückziehen": "Повуци шипку назад у стезној глави",
+ "Gegenspindel zurück": "Повратак противвретена",
+ "Die Gegenspindel fährt in ihre Grundstellung zurück": "Противвретено се враћа у основни положај",
+ "Die Stange für das nächste Teil vorschieben": "Помери шипку напред за следећи део",
+ "Werkzeugaufruf": "Позив алата",
+ "Das Werkzeug vor der nächsten Operation neu aufrufen": "Поново позови алат пре следеће операције",
+ "Geschlossene Höhenlinien kommen auf ihrem Weg von der Ebene darüber herunter, statt auf ihre Höhe einzutauchen – ohne Absatz an der Wand.": "Затворене изохипсе спуштају се дуж своје путање са нивоа изнад уместо да урањају на своју висину – без степеника на зиду.",
+ "Spitzenhöhe (steil)": "Висина гребена (стрмо)",
+ "Zustellung gilt": "Важи дубина резања",
+ "Versätze glätten": "Заглади офсете"
+}

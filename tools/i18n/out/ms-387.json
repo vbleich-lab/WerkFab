@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Spindel dan suapan",
+ "Spindelrotation": "Putaran spindel",
+ "Im Uhrzeigersinn (M3)": "Ikut arah jam (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Lawan arah jam (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Guna kelajuan permukaan malar",
+ "Maximale Spindeldrehzahl": "Kelajuan spindel maksimum",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "Kawalan mengekalkan kelajuan pemotongan: semakin kecil diameter, semakin laju spindel berputar – sehingga kelajuan maksimum. Jika dibiarkan kosong, kelajuan pemotongan yang terhasil daripada kelajuan spindel pada diameter stok digunakan.",
+ "Vorschub pro Umdrehung verwenden": "Guna suapan setiap pusingan",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "Program NC menulis suapan dalam mm setiap pusingan: suapan pemotongan {0} mm/pusingan (suapan pemotongan ÷ kelajuan spindel).",
+ "Aufmaß Z": "Baki bahan Z",
+ "Außenradius": "Jejari luar",
+ "Weitere Positionen Z": "Kedudukan Z tambahan",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Melarik: spindel dengan kelajuan permukaan malar ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Melarik: suapan setiap pusingan dihidupkan",
+ "Drehen: Vorschub pro Minute ein": "Melarik: suapan setiap minit dihidupkan"
+}

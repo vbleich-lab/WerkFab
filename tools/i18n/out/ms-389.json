@@ -1,0 +1,7 @@
+{
+ "Für die Fase einen Fasenfräser (V) wählen": "Pilih pengisar chamfer (V) untuk chamfer",
+ "Fase: Seitliche Kompensation „Links“ oder „Rechts“ wählen": "Chamfer: pilih pampasan sisi “Kiri” atau “Kanan”",
+ "Fasenspitzenversatz": "Ofset hujung chamfer",
+ "Ein Fasenfräser neben der Kurve bricht die Kante, auf der die Kurve liegt – in einem Durchgang. Die Tiefe ergibt sich aus der Fasenbreite; die Spitze läuft um den Fasenspitzenversatz tiefer, als die Fase reicht.": "Pengisar chamfer di sisi lengkung memecahkan tepi tempat lengkung itu berada – dalam satu laluan. Kedalaman ditentukan oleh lebar chamfer; hujung alat bergerak lebih dalam daripada jangkauan chamfer sebanyak ofset hujung chamfer.",
+ "Gegenlauf: gefräst wird von oben nach unten. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.": "Pengisaran konvensional: ulir dikisar dari atas ke bawah. M6 = Ø nominal 6, pic 1; M8 = 8 / 1.25; M10 = 10 / 1.5."
+}

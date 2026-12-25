@@ -1,0 +1,17 @@
+{
+ "Mindestradius-Analyse: wo ein Fräser mit diesem Radius nicht hinkommt": "Análise de raio mínimo: onde non chega unha fresa con este raio",
+ "Formschräge-Analyse: steile und flache Flächen": "Análise do ángulo de saída: caras empinadas e planas",
+ "Berechnen": "Xerar",
+ "Alle Werkzeugwege neu berechnet.": "Recalculáronse todas as traxectorias.",
+ "Berechnen: alle Werkzeugwege des Dokuments neu erzeugen": "Xerar: volver xerar todas as traxectorias do documento",
+ "Neuer Ordner": "Novo cartafol",
+ "Erst eine Operation wählen, die in einen Ordner soll.": "Seleccione primeiro unha operación que deba ir a un cartafol.",
+ "Neuer Ordner: die gewählte Operation in einen Ordner legen – Ordner fassen Operationen im Browser zusammen": "Novo cartafol: meter a operación seleccionada nun cartafol; os cartafoles agrupan operacións no navegador",
+ "Neues Muster": "Novo patrón",
+ "Erst eine Operation wählen, deren Bahn als Muster wiederholt werden soll.": "Seleccione primeiro unha operación cuxa traxectoria deba repetirse como patrón.",
+ "Diese Operation lässt sich nicht als Muster wiederholen.": "Esta operación non se pode repetir como patrón.",
+ "Neues Muster: die Bahn der gewählten Operation als Raster, Kreis oder gespiegelt wiederholen": "Novo patrón: repetir a traxectoria da operación seleccionada en grella, en círculo ou en espello",
+ "Erst eine Operation wählen, aus deren Bahn Durchgänge entfallen sollen.": "Seleccione primeiro unha operación de cuxa traxectoria deban quitarse pasadas.",
+ "Durchgänge, die entfallen (z. B. 1-3, 7; leer = keine):": "Pasadas que se omiten (p. ex. 1-3, 7; baleiro = ningunha):",
+ "Durchgänge löschen: einzelne Durchgänge aus der Bahn der gewählten Operation weglassen": "Eliminar pasadas: omitir pasadas soltas da traxectoria da operación seleccionada"
+}

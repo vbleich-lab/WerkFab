@@ -1,0 +1,6 @@
+{
+ "Gleichmäßige Schnitttiefen": "均匀切削深度",
+ "Ohne Hinterschnitt": "无底切",
+ "Das Werkzeug geht nie tiefer als die Kontur davor: Einstiche und Freistiche bleiben für ein Stechwerkzeug stehen.": "刀具绝不会深于其前方的轮廓：沟槽和退刀槽留给切槽刀加工。",
+ "Start Z liegt hinter Ende Z": "起点 Z 位于终点Z之后"
+}

@@ -1,0 +1,16 @@
+{
+ "Stangenrückzug": "Витягування прутка",
+ "BAUTEILHANDHABUNG": "МАНІПУЛЯЦІЇ З ДЕТАЛЛЮ",
+ "Gegenspindel greifen": "Захват протишп.",
+ "Die Gegenspindel übernimmt das Teil von der Hauptspindel": "Протишпиндель приймає деталь від головного шпинделя",
+ "Die Stange im Futter zurückziehen": "Відтягнути пруток назад у патроні",
+ "Gegenspindel zurück": "Повернення протишп.",
+ "Die Gegenspindel fährt in ihre Grundstellung zurück": "Протишпиндель повертається у вихідне положення",
+ "Die Stange für das nächste Teil vorschieben": "Подати пруток уперед для наступної деталі",
+ "Werkzeugaufruf": "Виклик інструмента",
+ "Das Werkzeug vor der nächsten Operation neu aufrufen": "Повторно викликати інструмент перед наступною операцією",
+ "Geschlossene Höhenlinien kommen auf ihrem Weg von der Ebene darüber herunter, statt auf ihre Höhe einzutauchen – ohne Absatz an der Wand.": "Замкнені лінії рівня спускаються по ходу руху з рівня вище замість врізання на свою висоту – без уступу на стінці.",
+ "Spitzenhöhe (steil)": "Висота гребінця (круті)",
+ "Zustellung gilt": "Діє глибина різання",
+ "Versätze glätten": "Згладити зміщення"
+}

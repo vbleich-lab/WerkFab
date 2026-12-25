@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "螺纹线数",
+ "Zustellwinkel": "进刀角",
+ "0 = gerade": "0 = 直进",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "多线螺纹：每转导程为线数 × 螺距，每条螺纹线的起点依次前移一个螺距。光刀重复最后一次切深。使用进刀角（例如 29°）时只有一侧牙侧参与切削。使用这些设置时，螺纹以单独的程序段输出，而不是系统固定循环。"
+}

@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "Principi della filettatura",
+ "Zustellwinkel": "Angolo di penetrazione",
+ "0 = gerade": "0 = diritto",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "Filettature a più principi: l'avanzamento per giro è principi × passo, e ogni principio inizia un passo più avanti. Le passate a vuoto ripetono l'ultima profondità. Con un angolo di penetrazione (per esempio 29°) taglia un solo fianco. Con queste impostazioni la filettatura viene emessa in singoli blocchi, non come ciclo del controllo."
+}

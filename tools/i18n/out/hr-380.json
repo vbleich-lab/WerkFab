@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "Provjeri površinu (više točaka u Z)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "Provjeri površinu: nijedna mjerna točka nije na plohi – smanjite udaljenost od ruba",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "Provjera površine mjeri prema toleranciji – odaberite namjenu „Provjeri mjeru“",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "U NC kodu postoji rezervirano mjesto bez vrijednosti: ",
+ "Fläche prüfen": "Provjeri površinu",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "Izmjeriti ravnu plohu u više točaka u Z prema toleranciji",
+ "Anzahl der Messpunkte": "Broj mjernih točaka",
+ "Messpunkte": "Mjerne točke",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "Ravnomjerno raspoređuje mjerne točke po odabranoj ravnoj plohi i svaku mjeri u Z prema toleranciji – tako se vidi je li ploha ravna i na pravoj visini.",
+ "Greifposition Z": "Položaj zahvata Z",
+ "Rückzugsposition Z": "Položaj povlačenja Z",
+ "Zugabstand": "Duljina izvlačenja",
+ "Vorschublänge": "Duljina dodavanja",
+ "Spindeln anhalten": "Zaustavi vretena"
+}

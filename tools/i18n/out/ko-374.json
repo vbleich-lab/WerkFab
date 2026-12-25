@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "홈 선가공 사용",
+ "Nutbreite": "홈 너비",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "플런지 후 공구는 먼저 이 너비의 홈을 영역의 길이 방향으로 가공한 다음, 홈에서 벽 쪽으로 가공해 나갑니다.",
+ "Maximaler Flächenkontaktabstand": "최대 하강 유지 거리",
+ "Minimaler Flächenkontaktabstand": "최소 하강 유지 간극",
+ "Nie": "안 함",
+ "Immer": "항상",
+ "Verbindungsvorschub": "비절삭 이송 속도",
+ "{0} (Übergangsvorschub)": "{0} (전환 이송 속도)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "두 절삭 사이에 공구는 아래에 머문 채, 들어올림 높이만큼 올라간 상태에서 비절삭 이송 속도로 가공이 끝난 영역을 원호를 그리며 이동합니다. 최대 하강 유지 거리보다 긴 이동은 후퇴 높이를 거칩니다. “공구를 아래에 유지”는 이 거리에 가중치를 줍니다: 50 % = 입력한 값 그대로, “항상” = 제한 없음, “안 함” = 모든 이동이 후퇴 높이를 거침. 최소 하강 유지 간극은 이동 중에 공구를 벽에서 떨어뜨립니다.",
+ "Rampenverjüngungswinkel": "램프 테이퍼 각도",
+ "Minimaler Rampendurchmesser": "최소 램프 지름"
+}

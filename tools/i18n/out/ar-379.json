@@ -1,0 +1,19 @@
+{
+ "Zierrille": "أخدود زخرفي",
+ "Kontur drehen": "خراطة الكفاف",
+ "Reduzierter Vorschub zur Mitte": "تغذية مخفضة نحو المركز",
+ "Ab Durchmesser": "دون القطر",
+ "Von vorne nach hinten": "من الأمام إلى الخلف",
+ "Von hinten nach vorne": "من الخلف إلى الأمام",
+ "Anzahl der Querzustellungen": "عدد الخطوات الجانبية",
+ "Querzustellung": "الخطوة الجانبية",
+ "Federschnitt": "تمريرة نابضية",
+ "Rückzug auf Kurve": "التراجع على المنحنى",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "يتبع رأس الأداة منحنيات رسم تخطيطي يقع في مستوى يمر بمحور الدوران – والبعد عن المحور هو نصف القطر. للأشكال غير الموجودة في النموذج: تخليص، أخدود زخرفي. لا تُحتسب هندسة حد القطع؛ المنحنى هو مسار الرأس.",
+ "Fasenwinkel": "زاوية الشطف",
+ "Fasendurchgang umkehren": "عكس تمريرة الشطف",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "يتبع رأس الأداة منحنيات رسم تخطيطي يمر بمحور الدوران",
+ "Kontur drehen (Skizze)": "خراطة الكفاف (رسم تخطيطي)",
+ "Kontur drehen braucht ein Außenwerkzeug": "تتطلب خراطة الكفاف أداة خراطة خارجية",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "يجب أن يقع الرسم التخطيطي في مستوى يمر بمحور الدوران"
+}

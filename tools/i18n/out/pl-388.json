@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Kontrola ręczna",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Kontrola ręczna: utwórz cechy z wymiarem nominalnym i tolerancjami mierzone ręcznie",
+ "Manuelles Prüfen aufzeichnen": "Zapisz kontrolę ręczną",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Wprowadź zmierzone wartości, oceń je i zapisz jako protokół kontroli",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Obrabia zgrubnie tylko tam, gdzie poprzednie operacje toczenia pozostawiły materiał – na przykład smuklejszym narzędziem w podcięciach obróbkowych.",
+ "Nutunterdrückung": "Pomijanie rowków",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Rowki i podcięcia obróbkowe są pomijane: ścieżka nigdy nie schodzi głębiej niż kontur przed nimi.",
+ "außer Toleranz": "poza tolerancją",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Cechy mierzone ręcznie – suwmiarką, mikrometrem lub sprawdzianem. Wprowadź wymiar nominalny i tolerancje, a po pomiarze zmierzoną wartość.",
+ "Merkmal hinzufügen": "Dodaj cechę",
+ "Merkmal {0}": "Cecha {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Zmierzono: {0} z {1}, poza tolerancją: {2}",
+ "Prüfbericht speichern": "Zapisz protokół kontroli",
+ "Abweichung": "Odchyłka",
+ "Teil": "Część",
+ "{0} - Prüfbericht.csv": "{0} - protokół kontroli.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Kontrola ręczna: zapisano cechy: {0}."
+}

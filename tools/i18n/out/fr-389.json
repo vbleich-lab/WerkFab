@@ -1,0 +1,7 @@
+{
+ "Für die Fase einen Fasenfräser (V) wählen": "Choisir une fraise à chanfreiner (V) pour le chanfrein",
+ "Fase: Seitliche Kompensation „Links“ oder „Rechts“ wählen": "Chanfrein : choisir la compensation latérale « À gauche » ou « À droite »",
+ "Fasenspitzenversatz": "Décalage de la pointe de chanfreinage",
+ "Ein Fasenfräser neben der Kurve bricht die Kante, auf der die Kurve liegt – in einem Durchgang. Die Tiefe ergibt sich aus der Fasenbreite; die Spitze läuft um den Fasenspitzenversatz tiefer, als die Fase reicht.": "Une fraise à chanfreiner placée à côté de la courbe casse l’arête sur laquelle se trouve la courbe – en une seule passe. La profondeur découle de la largeur du chanfrein ; la pointe descend plus bas que le chanfrein, de la valeur du décalage de la pointe.",
+ "Gegenlauf: gefräst wird von oben nach unten. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.": "Fraisage en opposition : le filetage est fraisé de haut en bas. M6 = Ø nominal 6, pas 1 ; M8 = 8 / 1,25 ; M10 = 10 / 1,5."
+}

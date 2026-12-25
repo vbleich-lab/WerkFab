@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Broche et avance",
+ "Spindelrotation": "Rotation de la broche",
+ "Im Uhrzeigersinn (M3)": "Sens horaire (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Sens antihoraire (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Utiliser la vitesse de coupe constante",
+ "Maximale Spindeldrehzahl": "Vitesse de broche maximale",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "La commande maintient la vitesse de coupe : plus le diamètre est petit, plus la broche tourne vite, jusqu’à la vitesse maximale. Sans saisie, la vitesse de coupe résultant de la vitesse de broche au diamètre du brut s’applique.",
+ "Vorschub pro Umdrehung verwenden": "Utiliser l’avance par tour",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "Le programme NC indique l’avance en mm par tour : avance de coupe {0} mm/tr (avance de coupe ÷ vitesse de broche).",
+ "Aufmaß Z": "Surépaisseur Z",
+ "Außenradius": "Rayon extérieur",
+ "Weitere Positionen Z": "Autres positions Z",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Tournage : broche à vitesse de coupe constante ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Tournage : avance par tour activée",
+ "Drehen: Vorschub pro Minute ein": "Tournage : avance par minute activée"
+}

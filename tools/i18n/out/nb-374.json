@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Bruk sporrydding",
+ "Nutbreite": "Sporbredde",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Etter nedstikket rydder verktøyet først et spor med denne bredden på langs gjennom området og arbeider seg deretter fra sporet ut mot veggene.",
+ "Maximaler Flächenkontaktabstand": "Maksimal avstand uten løft",
+ "Minimaler Flächenkontaktabstand": "Minste klaring uten løft",
+ "Nie": "Aldri",
+ "Immer": "Alltid",
+ "Verbindungsvorschub": "Mating for forbindelsesbevegelser",
+ "{0} (Übergangsvorschub)": "{0} (overgangsmating)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Mellom to kutt blir verktøyet nede og kjører i en bue gjennom det ryddede området, løftet med løftehøyden og med mating for forbindelsesbevegelser. Veier som er lengre enn maksimal avstand uten løft, går via tilbaketrekkingshøyden. «Hold verktøyet nede» vekter denne avstanden: 50 % = som angitt, «Alltid» = ingen grense, «Aldri» = alle veier via tilbaketrekkingshøyden. Minste klaring uten løft holder verktøyet unna veggene underveis.",
+ "Rampenverjüngungswinkel": "Rampens konisitetsvinkel",
+ "Minimaler Rampendurchmesser": "Minste rampediameter"
+}

@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "חספוס בחריצה",
+ "Stechdrehen Schlichten": "גימור בחריצה",
+ "Fase drehen": "חריטת פאזה",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "בין שתי עקומות מנחות סגורות המעברים הופכים לספירלה רציפה אחת. בעקומות מנחות פתוחות ועם מעברי כניסה או יציאה נשארים מעברים נפרדים.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "מחספס את הקונטור בכלי החריצה: חריצה לצד חריצה עד לקונטור בתוספת השארית לעיבוד. לשקעים אחוריים ולחריצים שכלי חריטה אינו יכול להיכנס אליהם.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "מגמר את הקונטור בכלי החריצה: משני הקצוות כלפי מטה עד לנקודה העמוקה ביותר, כך שלהב החיתוך לעולם לא נגרר במעלה דופן.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "יוצר פאזה של 45° בקצה הקדמי של החלק ובכל כתף הפונה אל הכלי – בין התחלה Z לבין סוף Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "חספוס מקדים של הקונטור בכלי החריצה – חריצה לצד חריצה",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "גימור הקונטור בכלי החריצה, משני הצדדים כלפי מטה",
+ "Vordere Kante und Schultern des Drehteils anfasen": "יצירת פאזה בקצה הקדמי ובכתפיים של החלק החרוט",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "חריטה בחריצה דורשת כלי חריצה חיצוני",
+ "Start Z muss über Ende Z liegen": "התחלה Z חייבת להיות מעל סוף Z",
+ "Kein Material zwischen Start Z und Ende Z": "אין חומר בין התחלה Z לבין סוף Z",
+ "Keine Kontur zwischen Start Z und Ende Z": "אין קונטור בין התחלה Z לבין סוף Z",
+ "Fase drehen braucht einen Außen-Drehmeißel": "חריטת פאזה דורשת כלי חריטה חיצוני",
+ "Keine Kante für eine Fase gefunden": "לא נמצא קצה לפאזה"
+}

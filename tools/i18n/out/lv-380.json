@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "Pārbaudīt virsmu (vairāki punkti Z)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "Pārbaudīt virsmu: uz skaldnes nav neviena mērpunkta – samaziniet attālumu no malas",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "Virsmas pārbaude mēra attiecībā pret pielaidi – izvēlieties lietojumu „Pārbaudīt izmēru“",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "NC kodā ir vietturis bez vērtības: ",
+ "Fläche prüfen": "Pārbaudīt virsmu",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "Izmērīt plakanu skaldni vairākos punktos Z pret pielaidi",
+ "Anzahl der Messpunkte": "Mērpunktu skaits",
+ "Messpunkte": "Mērpunkti",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "Vienmērīgi izvieto mērpunktus uz izvēlētās plakanās skaldnes un katru izmēra Z pret pielaidi – tā redzams, vai skaldne ir līdzena un pareizā augstumā.",
+ "Greifposition Z": "Satveršanas pozīcija Z",
+ "Rückzugsposition Z": "Atvirzes pozīcija Z",
+ "Zugabstand": "Izvilkšanas attālums",
+ "Vorschublänge": "Padeves garums",
+ "Spindeln anhalten": "Apturēt vārpstas"
+}

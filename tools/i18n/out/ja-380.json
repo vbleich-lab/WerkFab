@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "面を検査（Zの複数点）",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "面を検査：面上に測定点がありません – 縁からの距離を小さくしてください",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "面の検査は公差に対して測定します – 用途「寸法を検査」を選択してください",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "NC コードに値のないプレースホルダがあります：",
+ "Fläche prüfen": "面を検査",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "平面を Z の複数点で公差に対して測定",
+ "Anzahl der Messpunkte": "測定点の数",
+ "Messpunkte": "測定点",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "選択した平面上に測定点を均等に配置し、各点を Z で公差に対して測定します。面が平らで正しい高さにあるかが分かります。",
+ "Greifposition Z": "把持位置 Z",
+ "Rückzugsposition Z": "退避位置 Z",
+ "Zugabstand": "引き出し距離",
+ "Vorschublänge": "送り長さ",
+ "Spindeln anhalten": "主軸停止"
+}

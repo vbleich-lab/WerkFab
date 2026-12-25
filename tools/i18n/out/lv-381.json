@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "Vītnes gājienu skaits",
+ "Zustellwinkel": "Pieliktnes leņķis",
+ "0 = gerade": "0 = taisni",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "Daudzgājienu vītnes: gājiens vienā apgriezienā ir gājienu skaits × solis, katrs gājiens sākas vienu soli tālāk. Atsperes gājieni atkārto pēdējo dziļumu. Ar pieliktnes leņķi (piemēram, 29°) griež tikai viens sāns. Ar šiem iestatījumiem vītne tiek izvadīta atsevišķos kadros, nevis kā vadības cikls."
+}

@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "Počet chodů závitu",
+ "Zustellwinkel": "Úhel přísuvu",
+ "0 = gerade": "0 = přímo",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "Vícechodé závity: stoupání na otáčku je počet chodů × rozteč, každý chod začíná o jednu rozteč dále. Vyjiskřovací průchody opakují poslední hloubku. S úhlem přísuvu (například 29°) řeže jen jeden bok. S těmito nastaveními se závit vydá v jednotlivých blocích, ne jako cyklus řídicího systému."
+}

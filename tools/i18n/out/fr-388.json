@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Contrôle manuel",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Contrôle manuel : créer des caractéristiques avec cote nominale et tolérances, mesurées à la main",
+ "Manuelles Prüfen aufzeichnen": "Enregistrer le contrôle manuel",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Saisir les valeurs mesurées, les évaluer et les enregistrer sous forme de rapport de contrôle",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "N’ébauche que là où les opérations de tournage précédentes ont laissé de la matière – par exemple avec un outil plus fin dans les dégagements.",
+ "Nutunterdrückung": "Suppression des gorges",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Les gorges et dégagements sont franchis : la trajectoire ne descend jamais plus bas que le contour qui les précède.",
+ "außer Toleranz": "hors tolérance",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Caractéristiques mesurées à la main – au pied à coulisse, au micromètre ou au calibre. Saisissez la cote nominale et les tolérances, puis la valeur mesurée après la mesure.",
+ "Merkmal hinzufügen": "Ajouter une caractéristique",
+ "Merkmal {0}": "Caractéristique {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Mesurées : {0} sur {1}, hors tolérance : {2}",
+ "Prüfbericht speichern": "Enregistrer le rapport de contrôle",
+ "Abweichung": "Écart",
+ "Teil": "Pièce",
+ "{0} - Prüfbericht.csv": "{0} - rapport de contrôle.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Contrôle manuel : {0} caractéristique(s) enregistrée(s)."
+}

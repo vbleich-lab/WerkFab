@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "溝加工で先に切り開く",
+ "Nutbreite": "溝幅",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "切込み後、工具はまずこの幅の溝を領域の長手方向に加工し、その後、溝から壁に向かって加工を進めます。",
+ "Maximaler Flächenkontaktabstand": "工具を下げたまま移動する最大距離",
+ "Minimaler Flächenkontaktabstand": "下げたまま移動時の最小クリアランス",
+ "Nie": "しない",
+ "Immer": "常に",
+ "Verbindungsvorschub": "非切削送り速度",
+ "{0} (Übergangsvorschub)": "{0}（移行送り速度）",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "切削と切削の間は、工具を下げたまま、持ち上げ高さだけ浮かせて非切削送り速度で、加工済みの領域内を円弧移動します。下げたまま移動する最大距離より長い移動は、退避高さを経由します。「工具を下げたまま移動」はこの距離に重みを付けます：50 % = 入力値どおり、「常に」= 制限なし、「しない」= すべての移動が退避高さを経由。最小クリアランスは、移動中に工具を壁から離します。",
+ "Rampenverjüngungswinkel": "ランプのテーパ角度",
+ "Minimaler Rampendurchmesser": "最小ランプ直径"
+}

@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Ébauche à l'outil à gorge",
+ "Stechdrehen Schlichten": "Finition à l'outil à gorge",
+ "Fase drehen": "Tourner chanfrein",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Entre deux courbes guides fermées, les passes deviennent une spirale continue. Avec des courbes guides ouvertes et avec des passes d'entrée ou de sortie, les passes restent séparées.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Ébauche le contour avec l'outil à gorge : plongée à côté de plongée jusqu'au contour plus la surépaisseur. Pour les dégagements et les gorges où un outil de tournage ne peut pas entrer.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Finit le contour avec l'outil à gorge : des deux extrémités vers le bas jusqu'au point le plus profond, pour que l'arête ne remonte jamais le long d'une paroi.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Chanfreine à 45° l'arête avant de la pièce et chaque épaulement tourné vers l'outil – entre Départ Z et Fin Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Pré-ébaucher le contour avec l'outil à gorge – plongée à côté de plongée",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Finir le contour avec l'outil à gorge, des deux côtés vers le bas",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Chanfreiner l'arête avant et les épaulements de la pièce tournée",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "Le tournage par gorges nécessite un outil à gorge extérieur",
+ "Start Z muss über Ende Z liegen": "Départ Z doit être au-dessus de Fin Z",
+ "Kein Material zwischen Start Z und Ende Z": "Aucune matière entre Départ Z et Fin Z",
+ "Keine Kontur zwischen Start Z und Ende Z": "Aucun contour entre Départ Z et Fin Z",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Tourner un chanfrein nécessite un outil de tournage extérieur",
+ "Keine Kante für eine Fase gefunden": "Aucune arête trouvée pour un chanfrein"
+}

@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "عمود الدوران والتغذية",
+ "Spindelrotation": "دوران عمود الدوران",
+ "Im Uhrzeigersinn (M3)": "مع عقارب الساعة (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "عكس عقارب الساعة (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "استخدام سرعة سطحية ثابتة",
+ "Maximale Spindeldrehzahl": "أقصى سرعة لعمود الدوران",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "تحافظ وحدة التحكم على سرعة القطع: كلما صغر القطر زادت سرعة دوران عمود الدوران، حتى السرعة القصوى. إذا تُرك فارغًا تُطبق سرعة القطع الناتجة من سرعة عمود الدوران عند قطر الخامة.",
+ "Vorschub pro Umdrehung verwenden": "استخدام التغذية لكل دورة",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "يكتب برنامج NC التغذية بالمليمتر لكل دورة: تغذية القطع {0} mm/دورة (تغذية القطع ÷ سرعة عمود الدوران).",
+ "Aufmaß Z": "سماحية Z",
+ "Außenradius": "نصف القطر الخارجي",
+ "Weitere Positionen Z": "مواضع Z إضافية",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "الخراطة: عمود دوران بسرعة سطحية ثابتة ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "الخراطة: تفعيل التغذية لكل دورة",
+ "Drehen: Vorschub pro Minute ein": "الخراطة: تفعيل التغذية لكل دقيقة"
+}

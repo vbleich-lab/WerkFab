@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Inspección manual",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Inspección manual: crear características con medida nominal y tolerancias que se miden a mano",
+ "Manuelles Prüfen aufzeichnen": "Registrar inspección manual",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Introducir los valores medidos, evaluarlos y guardarlos como informe de inspección",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Desbasta solo donde las operaciones de torneado anteriores han dejado material, por ejemplo con una herramienta más esbelta en las salidas de herramienta.",
+ "Nutunterdrückung": "Supresión de ranuras",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Las ranuras y salidas de herramienta se pasan por encima: la trayectoria nunca baja más que el contorno que las precede.",
+ "außer Toleranz": "fuera de tolerancia",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Características que se miden a mano: con calibre, micrómetro o galga. Introduzca la medida nominal y las tolerancias y, después de medir, el valor medido.",
+ "Merkmal hinzufügen": "Añadir característica",
+ "Merkmal {0}": "Característica {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Medidas: {0} de {1}, fuera de tolerancia: {2}",
+ "Prüfbericht speichern": "Guardar informe de inspección",
+ "Abweichung": "Desviación",
+ "Teil": "Pieza",
+ "{0} - Prüfbericht.csv": "{0} - informe de inspección.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Inspección manual: {0} característica(s) guardada(s)."
+}

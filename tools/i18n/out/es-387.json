@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Husillo y avance",
+ "Spindelrotation": "Rotación del husillo",
+ "Im Uhrzeigersinn (M3)": "Sentido horario (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Sentido antihorario (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Usar velocidad de corte constante",
+ "Maximale Spindeldrehzahl": "Velocidad máxima del husillo",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "El control mantiene la velocidad de corte: cuanto menor es el diámetro, más rápido gira el husillo, hasta la velocidad máxima. Si se deja vacío, se aplica la velocidad de corte que resulta de la velocidad del husillo en el diámetro del material en bruto.",
+ "Vorschub pro Umdrehung verwenden": "Usar avance por revolución",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "El programa NC indica el avance en mm por revolución: avance de corte {0} mm/rev (avance de corte ÷ velocidad del husillo).",
+ "Aufmaß Z": "Sobremedida Z",
+ "Außenradius": "Radio exterior",
+ "Weitere Positionen Z": "Posiciones Z adicionales",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Torneado: husillo con velocidad de corte constante ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Torneado: avance por revolución activado",
+ "Drehen: Vorschub pro Minute ein": "Torneado: avance por minuto activado"
+}

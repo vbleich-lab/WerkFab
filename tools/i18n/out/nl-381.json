@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "Aantal gangen",
+ "Zustellwinkel": "Aanzethoek",
+ "0 = gerade": "0 = recht",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "Meergangige schroefdraad: de spoed per omwenteling is gangen × steek, en elke gang begint één steek verder. Naloopsneden herhalen de laatste diepte. Met een aanzethoek (bijvoorbeeld 29°) snijdt slechts één flank. Met deze instellingen wordt de schroefdraad in afzonderlijke regels uitgevoerd, niet als besturingscyclus."
+}

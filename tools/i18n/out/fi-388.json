@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Manuaalinen tarkastus",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Manuaalinen tarkastus: luo käsin mitattavat ominaisuudet nimellismittoineen ja toleransseineen",
+ "Manuelles Prüfen aufzeichnen": "Kirjaa manuaalinen tarkastus",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Syötä mitatut arvot, arvioi ne ja tallenna tarkastusraporttina",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Rouhii vain siellä, missä aiemmat sorvausoperaatiot ovat jättäneet materiaalia – esimerkiksi hoikemmalla työkalulla päästöurissa.",
+ "Nutunterdrückung": "Urien ohitus",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Pistourat ja päästöurat ylitetään: rata ei koskaan mene syvemmälle kuin niitä edeltävä muoto.",
+ "außer Toleranz": "toleranssin ulkopuolella",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Käsin mitattavat ominaisuudet – työntömitalla, mikrometrillä tai tulkilla. Syötä nimellismitta ja toleranssit ja mittauksen jälkeen mitattu arvo.",
+ "Merkmal hinzufügen": "Lisää ominaisuus",
+ "Merkmal {0}": "Ominaisuus {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Mitattu: {0}/{1}, toleranssin ulkopuolella: {2}",
+ "Prüfbericht speichern": "Tallenna tarkastusraportti",
+ "Abweichung": "Poikkeama",
+ "Teil": "Kappale",
+ "{0} - Prüfbericht.csv": "{0} - tarkastusraportti.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Manuaalinen tarkastus: {0} ominaisuutta tallennettu."
+}

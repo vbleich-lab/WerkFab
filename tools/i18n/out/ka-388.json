@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "ხელით შემოწმება",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "ხელით შემოწმება: შექმენით ნომინალური ზომისა და დაშვებების მქონე მახასიათებლები, რომლებიც ხელით იზომება",
+ "Manuelles Prüfen aufzeichnen": "ხელით შემოწმების ჩაწერა",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "შეიყვანეთ გაზომილი მნიშვნელობები, შეაფასეთ და შეინახეთ შემოწმების ანგარიშად",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "შავად ამუშავებს მხოლოდ იქ, სადაც წინა სახარატო ოპერაციებმა მასალა დატოვა – მაგალითად, უფრო წვრილი ხელსაწყოთი განტვირთვის ღარებში.",
+ "Nutunterdrückung": "ღარების გამოტოვება",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "ღარებსა და განტვირთვის ღარებს გადაუვლის: ტრაექტორია არასდროს ჩადის მათ წინ მდებარე კონტურზე ღრმად.",
+ "außer Toleranz": "დაშვების გარეთ",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "ხელით გასაზომი მახასიათებლები – შტანგენფარგლით, მიკრომეტრით ან კალიბრით. შეიყვანეთ ნომინალური ზომა და დაშვებები, გაზომვის შემდეგ კი გაზომილი მნიშვნელობა.",
+ "Merkmal hinzufügen": "მახასიათებლის დამატება",
+ "Merkmal {0}": "მახასიათებელი {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "გაზომილია: {0} / {1}, დაშვების გარეთ: {2}",
+ "Prüfbericht speichern": "შემოწმების ანგარიშის შენახვა",
+ "Abweichung": "გადახრა",
+ "Teil": "დეტალი",
+ "{0} - Prüfbericht.csv": "{0} - შემოწმების ანგარიში.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "ხელით შემოწმება: შენახულია {0} მახასიათებელი."
+}

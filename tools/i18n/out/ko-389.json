@@ -1,0 +1,7 @@
+{
+ "Für die Fase einen Fasenfräser (V) wählen": "모따기에는 모따기 커터(V)를 선택하세요",
+ "Fase: Seitliche Kompensation „Links“ oder „Rechts“ wählen": "모따기: 측면 보정 “왼쪽” 또는 “오른쪽”을 선택하세요",
+ "Fasenspitzenversatz": "모따기 팁 오프셋",
+ "Ein Fasenfräser neben der Kurve bricht die Kante, auf der die Kurve liegt – in einem Durchgang. Die Tiefe ergibt sich aus der Fasenbreite; die Spitze läuft um den Fasenspitzenversatz tiefer, als die Fase reicht.": "곡선 옆을 지나는 모따기 커터가 곡선이 놓인 모서리를 한 번의 패스로 모따기합니다. 깊이는 모따기 폭에서 정해지며, 공구 팁은 모따기 팁 오프셋만큼 모따기보다 더 깊이 지나갑니다.",
+ "Gegenlauf: gefräst wird von oben nach unten. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.": "상향 절삭: 나사는 위에서 아래로 가공합니다. M6 = 호칭 Ø 6, 피치 1; M8 = 8 / 1.25; M10 = 10 / 1.5."
+}

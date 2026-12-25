@@ -1,0 +1,16 @@
+{
+ "Stangenrückzug": "바 당기기",
+ "BAUTEILHANDHABUNG": "공작물 핸들링",
+ "Gegenspindel greifen": "서브 척 잡기",
+ "Die Gegenspindel übernimmt das Teil von der Hauptspindel": "서브 스핀들이 메인 스핀들에서 공작물을 인수합니다",
+ "Die Stange im Futter zurückziehen": "척 안의 바를 뒤로 당기기",
+ "Gegenspindel zurück": "서브 스핀들 복귀",
+ "Die Gegenspindel fährt in ihre Grundstellung zurück": "서브 스핀들이 원위치로 돌아갑니다",
+ "Die Stange für das nächste Teil vorschieben": "다음 부품을 위해 바를 앞으로 공급",
+ "Werkzeugaufruf": "공구 호출",
+ "Das Werkzeug vor der nächsten Operation neu aufrufen": "다음 작업 전에 공구를 다시 호출",
+ "Geschlossene Höhenlinien kommen auf ihrem Weg von der Ebene darüber herunter, statt auf ihre Höhe einzutauchen – ohne Absatz an der Wand.": "닫힌 등고선은 해당 높이로 플런지하지 않고 위 레벨에서 이동하면서 내려옵니다 – 벽에 단차가 생기지 않습니다.",
+ "Spitzenhöhe (steil)": "커습 높이(급경사)",
+ "Zustellung gilt": "절입 깊이 적용",
+ "Versätze glätten": "오프셋 스무딩"
+}

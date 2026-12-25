@@ -1,0 +1,17 @@
+{
+ "Mindestradius-Analyse: wo ein Fräser mit diesem Radius nicht hinkommt": "Analyse du rayon minimal : zones inaccessibles à une fraise de ce rayon",
+ "Formschräge-Analyse: steile und flache Flächen": "Analyse de dépouille : faces raides et faces planes",
+ "Berechnen": "Générer",
+ "Alle Werkzeugwege neu berechnet.": "Tous les parcours d’outil ont été recalculés.",
+ "Berechnen: alle Werkzeugwege des Dokuments neu erzeugen": "Générer : régénérer tous les parcours d’outil du document",
+ "Neuer Ordner": "Nouveau dossier",
+ "Erst eine Operation wählen, die in einen Ordner soll.": "Sélectionnez d’abord une opération à placer dans un dossier.",
+ "Neuer Ordner: die gewählte Operation in einen Ordner legen – Ordner fassen Operationen im Browser zusammen": "Nouveau dossier : placer l’opération sélectionnée dans un dossier – les dossiers regroupent les opérations dans le navigateur",
+ "Neues Muster": "Nouveau motif",
+ "Erst eine Operation wählen, deren Bahn als Muster wiederholt werden soll.": "Sélectionnez d’abord une opération dont le parcours doit être répété en motif.",
+ "Diese Operation lässt sich nicht als Muster wiederholen.": "Cette opération ne peut pas être répétée en motif.",
+ "Neues Muster: die Bahn der gewählten Operation als Raster, Kreis oder gespiegelt wiederholen": "Nouveau motif : répéter le parcours de l’opération sélectionnée en grille, en cercle ou en miroir",
+ "Erst eine Operation wählen, aus deren Bahn Durchgänge entfallen sollen.": "Sélectionnez d’abord une opération dont le parcours doit perdre des passes.",
+ "Durchgänge, die entfallen (z. B. 1-3, 7; leer = keine):": "Passes à supprimer (p. ex. 1-3, 7 ; vide = aucune) :",
+ "Durchgänge löschen: einzelne Durchgänge aus der Bahn der gewählten Operation weglassen": "Supprimer des passes : retirer des passes isolées du parcours de l’opération sélectionnée"
+}

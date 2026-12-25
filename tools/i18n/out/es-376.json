@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Desbaste por ranurado",
+ "Stechdrehen Schlichten": "Acabado por ranurado",
+ "Fase drehen": "Tornear chaflán",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Entre dos curvas guía cerradas, las pasadas se convierten en una espiral continua. Con curvas guía abiertas y con pasadas de entrada o de salida se mantienen las pasadas individuales.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Desbasta el contorno con la herramienta de ranurar: ranura junto a ranura hasta el contorno más el sobremetal. Para destalonados y ranuras en los que no puede entrar una herramienta de torneado.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Acaba el contorno con la herramienta de ranurar: desde ambos extremos hacia abajo hasta el punto más profundo, para que el filo nunca suba arrastrando por una pared.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Achaflana a 45° la arista delantera de la pieza y cada hombro orientado hacia la herramienta, entre Inicio Z y Final Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Predesbastar el contorno con la herramienta de ranurar: ranura junto a ranura",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Acabar el contorno con la herramienta de ranurar, hacia abajo desde ambos lados",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Achaflanar la arista delantera y los hombros de la pieza torneada",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "El torneado por ranurado requiere una herramienta de ranurar exterior",
+ "Start Z muss über Ende Z liegen": "Inicio Z debe estar por encima de Final Z",
+ "Kein Material zwischen Start Z und Ende Z": "No hay material entre Inicio Z y Final Z",
+ "Keine Kontur zwischen Start Z und Ende Z": "No hay contorno entre Inicio Z y Final Z",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Tornear un chaflán requiere una herramienta de torneado exterior",
+ "Keine Kante für eine Fase gefunden": "No se encontró ninguna arista para un chaflán"
+}

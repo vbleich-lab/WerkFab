@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Izmantot atbrīvošanu ar rievu",
+ "Nutbreite": "Rievas platums",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Pēc iegremdēšanās instruments vispirms izfrēzē šāda platuma rievu gareniski cauri apgabalam un tad virzās no rievas uz sienām.",
+ "Maximaler Flächenkontaktabstand": "Maksimālais attālums bez pacelšanas",
+ "Minimaler Flächenkontaktabstand": "Minimālā atstarpe bez pacelšanas",
+ "Nie": "Nekad",
+ "Immer": "Vienmēr",
+ "Verbindungsvorschub": "Savienojošo kustību padeve",
+ "{0} (Übergangsvorschub)": "{0} (pārejas padeve)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Starp diviem griezieniem instruments paliek apakšā un pa loku pārvietojas cauri atbrīvotajam apgabalam, pacelts par pacelšanas augstumu un ar savienojošo kustību padevi. Ceļus, kas garāki par maksimālo attālumu bez pacelšanas, tas veic caur atvilkšanas augstumu. „Turēt instrumentu apakšā“ nosaka šī attāluma svaru: 50 % = kā ievadīts, „Vienmēr“ = bez ierobežojuma, „Nekad“ = katrs ceļš caur atvilkšanas augstumu. Minimālā atstarpe bez pacelšanas ceļā notur instrumentu tālāk no sienām.",
+ "Rampenverjüngungswinkel": "Rampas konusa leņķis",
+ "Minimaler Rampendurchmesser": "Minimālais rampas diametrs"
+}

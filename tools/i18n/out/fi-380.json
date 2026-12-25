@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "Tarkista pinta (useita pisteitä Z:ssa)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "Tarkista pinta: pinnalla ei ole mittauspistettä – pienennä reunaetäisyyttä",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "Pinnan tarkistus mittaa toleranssia vasten – valitse käyttötapa ”Tarkista mitta”",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "NC-koodissa on paikkamerkki ilman arvoa: ",
+ "Fläche prüfen": "Tarkista pinta",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "Mittaa tasopinta useasta pisteestä Z-suunnassa toleranssia vasten",
+ "Anzahl der Messpunkte": "Mittauspisteiden määrä",
+ "Messpunkte": "Mittauspisteet",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "Jakaa mittauspisteet tasaisesti valitulle tasopinnalle ja mittaa jokaisen Z-suunnassa toleranssia vasten – näin nähdään, onko pinta tasainen ja oikealla korkeudella.",
+ "Greifposition Z": "Tartunta-asema Z",
+ "Rückzugsposition Z": "Vetäytymisasema Z",
+ "Zugabstand": "Vetomatka",
+ "Vorschublänge": "Syöttöpituus",
+ "Spindeln anhalten": "Pysäytä karat"
+}

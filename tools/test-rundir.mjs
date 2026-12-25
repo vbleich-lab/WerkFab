@@ -196,3 +196,30 @@ ok('Beide Richtungen: wie ohne Angabe', Math.abs(again.cut - both.cut) < 1e-6 &&
   const f0 = gen({ type: 'flat3d', tool: 'T1', flatType: 'scallop' }), f1 = gen({ type: 'flat3d', tool: 'T1', flatType: 'scallop', flatFinish: true, flatFinishStock: 0.4 });
   ok('Flach (Versatz), Schlichtdurchgang: Ringe mit Zugabe, am Ende der Umriss', !f0.r?.error && !f1.r?.error && Math.abs(f1.cut - f0.cut) > 5 && f1.cut > f0.cut * 0.7, f0.r?.error || f1.r?.error || `Schnitt ${f0.cut.toFixed(0)} → ${f1.cut.toFixed(0)} mm`);
 }
+{
+  // "Projektion" (trace) on open curves: order, one direction, chamfer beside the curve
+  const mk = (extra, lines = [[[-10, 0], [10, 0]]]) => {
+    const p = testProject();
+    const sk = p.features.find(f => f.id === 'skPocket');
+    lines.forEach((pts, i) => sk.entities.push({ id: 'ln' + i, type: 'poly', closed: false, pts }));
+    p.cam.ops = [{ id: 'o1', name: 'Kurve', setup: 'S1', enabled: true, type: 'trace', tool: 'T1', sketch: 'skPocket', entities: lines.map((_, i) => 'ln' + i), depth: 1, stepdown: 0.5, ...extra }];
+    return cam.generateSetup(p, bodies, p.cam.setups[0], null, null).results.get('o1');
+  };
+  const fd = r => (r?.moves || []).filter(m => m.t !== 'r' && Number.isFinite(m.x));
+  const cutsX = r => { const m = r?.moves || [], out = []; for (let i = 1; i < m.length; i++) if (m[i].t !== 'r' && Math.abs(m[i].z - m[i - 1].z) < 1e-9 && Math.abs(m[i].x - m[i - 1].x) > 5) out.push(Math.sign(m[i].x - m[i - 1].x)); return out; };
+  const both = mk({}), one = mk({ traceBoth: false });
+  ok('Projektion, Beide Richtungen: die Tiefen laufen hin und her', !both?.error && cutsX(both).join() === '1,-1', both?.error || cutsX(both).join());
+  ok('Projektion ohne „Beide Richtungen“: jede Tiefe in Kurvenrichtung', !one?.error && cutsX(one).join() === '1,1' && one.moves.filter(m => m.t === 'r').length > both.moves.filter(m => m.t === 'r').length, one?.error || cutsX(one).join());
+  // three lines; the sketch order is far – near – middle
+  const L = [[[40, 30], [50, 30]], [[-40, -30], [-30, -30]], [[0, 0], [10, 0]]];
+  const firstX = r => { const f = fd(r), out = []; for (const m of f) { const k = Math.round(m.y); if (!out.includes(k)) out.push(k); } return out.join(); };
+  const near = mk({}, L), keep = mk({ traceKeepOrder: true }, L);
+  ok('Projektion, Reihenfolge beibehalten: wie in der Skizze', !keep?.error && firstX(keep) === '30,-30,0' && firstX(near) !== '30,-30,0', keep?.error || `${firstX(near)} → ${firstX(keep)}`);
+  const noTool = mk({ traceChamfer: true, traceSide: 'left' });
+  ok('Projektion, Fase: verlangt einen Fasenfräser', /Fasenfräser/.test(noTool?.error || ''), noTool?.error || 'kein Fehler');
+  const ch = mk({ tool: 'T5', traceChamfer: true, traceSide: 'left', traceChamferWidth: 1, traceChamferTip: 0.5 });
+  const zc = ch?.error ? [] : [...new Set(fd(ch).filter((m, i, l) => i && Math.abs(m.x - l[i - 1].x) > 5).map(m => +m.z.toFixed(4)))];
+  const yc = ch?.error ? [] : [...new Set(fd(ch).filter((m, i, l) => i && Math.abs(m.x - l[i - 1].x) > 5).map(m => +m.y.toFixed(4)))];
+  const zt = Math.max(...fd(both).map(m => m.z)) + 0.5; // sketch height (first depth is 0.5 below it)
+  ok('Projektion, Fase: ein Durchgang, Tiefe aus Fasenbreite und Spitzenversatz, neben der Kurve', !ch?.error && zc.length === 1 && Math.abs(zt - zc[0] - 1.5) < 0.02 && yc.length === 1 && Math.abs(Math.abs(yc[0]) - 0.5) < 0.3, ch?.error || `Z ${zc.join()} (Skizze ${zt.toFixed(2)}), Y ${yc.join()}`);
+}

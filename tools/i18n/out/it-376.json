@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Sgrossatura di gole",
+ "Stechdrehen Schlichten": "Finitura di gole",
+ "Fase drehen": "Tornitura smusso",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Tra due curve guida chiuse le passate diventano un'unica spirale continua. Con curve guida aperte e con passate di entrata o di uscita restano passate singole.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Sgrossa il profilo con l'utensile per gole: affondamento accanto ad affondamento fino al profilo più il sovrametallo. Per scarichi e gole in cui un utensile da tornitura non può entrare.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Finisce il profilo con l'utensile per gole: da entrambe le estremità verso il basso fino al punto più profondo, così il tagliente non risale mai lungo una parete.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Smussa a 45° lo spigolo anteriore del pezzo e ogni spallamento rivolto verso l'utensile – tra Inizio Z e Fine Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Presgrossa il profilo con l'utensile per gole – affondamento accanto ad affondamento",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Finisci il profilo con l'utensile per gole, verso il basso da entrambi i lati",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Smussa lo spigolo anteriore e gli spallamenti del pezzo tornito",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "La tornitura con utensile per gole richiede un utensile da gola esterno",
+ "Start Z muss über Ende Z liegen": "Inizio Z deve essere sopra Fine Z",
+ "Kein Material zwischen Start Z und Ende Z": "Nessun materiale tra Inizio Z e Fine Z",
+ "Keine Kontur zwischen Start Z und Ende Z": "Nessun profilo tra Inizio Z e Fine Z",
+ "Fase drehen braucht einen Außen-Drehmeißel": "La tornitura di uno smusso richiede un utensile da tornitura esterno",
+ "Keine Kante für eine Fase gefunden": "Nessuno spigolo trovato per uno smusso"
+}

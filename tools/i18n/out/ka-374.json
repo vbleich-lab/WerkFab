@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "ღარით გათავისუფლების გამოყენება",
+ "Nutbreite": "ღარის სიგანე",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "ჩაძირვის შემდეგ ხელსაწყო ჯერ ამ სიგანის ღარს ჭრის არის გასწვრივ, შემდეგ კი ღარიდან კედლებისკენ მიიწევს.",
+ "Maximaler Flächenkontaktabstand": "ქვემოთ დარჩენის მაქსიმალური მანძილი",
+ "Minimaler Flächenkontaktabstand": "ქვემოთ დარჩენის მინიმალური ღრეჩო",
+ "Nie": "არასდროს",
+ "Immer": "ყოველთვის",
+ "Verbindungsvorschub": "დამაკავშირებელი სვლების მიწოდება",
+ "{0} (Übergangsvorschub)": "{0} (გადასვლის მიწოდება)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "ორ ჭრას შორის ხელსაწყო ქვემოთ რჩება და რკალით გადაადგილდება გათავისუფლებულ არეში, აწევის სიმაღლით აწეული და დამაკავშირებელი სვლების მიწოდებით. ქვემოთ დარჩენის მაქსიმალურ მანძილზე გრძელი სვლები გაწევის სიმაღლის გავლით სრულდება. „ხელსაწყოს ქვემოთ დატოვება“ ამ მანძილს წონას ანიჭებს: 50 % = როგორც შეყვანილია, „ყოველთვის“ = შეზღუდვის გარეშე, „არასდროს“ = ყველა სვლა გაწევის სიმაღლის გავლით. ქვემოთ დარჩენის მინიმალური ღრეჩო გზაში ხელსაწყოს კედლებისგან აშორებს.",
+ "Rampenverjüngungswinkel": "რამპის კონუსურობის კუთხე",
+ "Minimaler Rampendurchmesser": "რამპის მინიმალური დიამეტრი"
+}

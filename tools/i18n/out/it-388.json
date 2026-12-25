@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Ispezione manuale",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Ispezione manuale: crea caratteristiche con misura nominale e tolleranze da misurare a mano",
+ "Manuelles Prüfen aufzeichnen": "Registra ispezione manuale",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Inserire i valori misurati, valutarli e salvarli come rapporto di ispezione",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Sgrossa solo dove le operazioni di tornitura precedenti hanno lasciato materiale, ad esempio con un utensile più sottile negli scarichi.",
+ "Nutunterdrückung": "Soppressione delle gole",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Gole e scarichi vengono superati: il percorso non scende mai più in profondità del profilo che li precede.",
+ "außer Toleranz": "fuori tolleranza",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Caratteristiche misurate a mano: con calibro a corsoio, micrometro o calibro fisso. Inserire la misura nominale e le tolleranze e, dopo la misurazione, il valore misurato.",
+ "Merkmal hinzufügen": "Aggiungi caratteristica",
+ "Merkmal {0}": "Caratteristica {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Misurate: {0} di {1}, fuori tolleranza: {2}",
+ "Prüfbericht speichern": "Salva rapporto di ispezione",
+ "Abweichung": "Scostamento",
+ "Teil": "Pezzo",
+ "{0} - Prüfbericht.csv": "{0} - rapporto di ispezione.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Ispezione manuale: {0} caratteristica/e salvata/e."
+}

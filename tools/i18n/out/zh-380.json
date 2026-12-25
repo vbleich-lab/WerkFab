@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "检查曲面（Z 向多点）",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "检查曲面：面上没有测量点 – 请减小边距",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "检查曲面按公差进行测量 – 请选择用途“检查尺寸”",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "NC 代码中有一个没有值的占位符：",
+ "Fläche prüfen": "检查曲面",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "按公差在 Z 向多个点测量平面",
+ "Anzahl der Messpunkte": "测量点数量",
+ "Messpunkte": "测量点",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "将测量点均匀分布在所选平面上，并按公差在 Z 向逐一测量 – 从而判断该面是否平整且高度正确。",
+ "Greifposition Z": "夹取位置 Z",
+ "Rückzugsposition Z": "退回位置 Z",
+ "Zugabstand": "拉料距离",
+ "Vorschublänge": "进给长度",
+ "Spindeln anhalten": "停止主轴"
+}

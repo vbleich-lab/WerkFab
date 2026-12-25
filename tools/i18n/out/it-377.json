@@ -1,0 +1,16 @@
+{
+ "Stangenrückzug": "Tiro barra",
+ "BAUTEILHANDHABUNG": "MANIPOLAZIONE PEZZI",
+ "Gegenspindel greifen": "Presa contromandrino",
+ "Die Gegenspindel übernimmt das Teil von der Hauptspindel": "Il contromandrino prende il pezzo dal mandrino principale",
+ "Die Stange im Futter zurückziehen": "Tira indietro la barra nell'autocentrante",
+ "Gegenspindel zurück": "Ritorno contromandrino",
+ "Die Gegenspindel fährt in ihre Grundstellung zurück": "Il contromandrino torna nella posizione di base",
+ "Die Stange für das nächste Teil vorschieben": "Fai avanzare la barra per il pezzo successivo",
+ "Werkzeugaufruf": "Chiamata utensile",
+ "Das Werkzeug vor der nächsten Operation neu aufrufen": "Richiama l'utensile prima dell'operazione successiva",
+ "Geschlossene Höhenlinien kommen auf ihrem Weg von der Ebene darüber herunter, statt auf ihre Höhe einzutauchen – ohne Absatz an der Wand.": "Le curve di livello chiuse scendono lungo il loro percorso dal livello superiore invece di affondare alla loro quota – senza gradino sulla parete.",
+ "Spitzenhöhe (steil)": "Altezza della cresta (ripido)",
+ "Zustellung gilt": "Vale il passo in profondità",
+ "Versätze glätten": "Leviga gli offset"
+}

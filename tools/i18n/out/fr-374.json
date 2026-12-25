@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Utiliser le dégagement par rainure",
+ "Nutbreite": "Largeur de rainure",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Après la plongée, l'outil dégage d'abord une rainure de cette largeur dans la longueur de la zone, puis progresse de la rainure vers les parois.",
+ "Maximaler Flächenkontaktabstand": "Distance maximale sans dégagement",
+ "Minimaler Flächenkontaktabstand": "Jeu minimal sans dégagement",
+ "Nie": "Jamais",
+ "Immer": "Toujours",
+ "Verbindungsvorschub": "Avance hors matière",
+ "{0} (Übergangsvorschub)": "{0} (avance de transition)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Entre deux passes, l'outil reste en bas et se déplace en arc dans la zone dégagée, relevé de la hauteur de levée et à l'avance hors matière. Les trajets plus longs que la distance maximale sans dégagement passent par la hauteur de dégagement. « Maintenir l'outil en bas » pondère cette distance : 50 % = telle que saisie, « Toujours » = sans limite, « Jamais » = chaque trajet par la hauteur de dégagement. Le jeu minimal sans dégagement tient l'outil à l'écart des parois pendant le trajet.",
+ "Rampenverjüngungswinkel": "Angle de conicité de la rampe",
+ "Minimaler Rampendurchmesser": "Diamètre minimal de rampe"
+}

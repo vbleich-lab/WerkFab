@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "Check surface (several points in Z)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "Check surface: no measuring point on the face – reduce the edge distance",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "Check surface measures against a tolerance – choose the use “Check dimension”",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "The NC code contains a placeholder without a value: ",
+ "Fläche prüfen": "Check surface",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "Measure a flat face at several points in Z against a tolerance",
+ "Anzahl der Messpunkte": "Number of measuring points",
+ "Messpunkte": "Measuring points",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "Spreads the measuring points evenly over the chosen flat face and measures each one in Z against the tolerance – this shows whether the face is flat and at the right height.",
+ "Greifposition Z": "Grip position Z",
+ "Rückzugsposition Z": "Retract position Z",
+ "Zugabstand": "Pull distance",
+ "Vorschublänge": "Feed length",
+ "Spindeln anhalten": "Stop spindles"
+}

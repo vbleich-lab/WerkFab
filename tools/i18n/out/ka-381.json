@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "ხრახნის სვლების რაოდენობა",
+ "Zustellwinkel": "მიწოდების კუთხე",
+ "0 = gerade": "0 = პირდაპირ",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "მრავალსვლიანი ხრახნები: წინსვლა ერთ ბრუნზე არის სვლების რაოდენობა × ბიჯი, თითოეული სვლა ერთი ბიჯით შორს იწყება. ზამბარული გავლები იმეორებს ბოლო სიღრმეს. მიწოდების კუთხით (მაგალითად 29°) ჭრის მხოლოდ ერთი გვერდი. ამ პარამეტრებით ხრახნი გამოდის ცალკეულ კადრებად და არა მართვის ციკლად."
+}

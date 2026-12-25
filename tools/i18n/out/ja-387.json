@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "主軸と送り",
+ "Spindelrotation": "主軸の回転方向",
+ "Im Uhrzeigersinn (M3)": "時計回り (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "反時計回り (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "周速一定制御を使用",
+ "Maximale Spindeldrehzahl": "主軸最高回転数",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "制御装置が切削速度を一定に保ちます。直径が小さいほど主軸は速く回転し、最高回転数まで上がります。未入力の場合は、素材径での主軸回転数から求まる切削速度が適用されます。",
+ "Vorschub pro Umdrehung verwenden": "毎回転送りを使用",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "NC プログラムは送りを 1 回転あたりの mm で出力します: 切削送り {0} mm/rev（切削送り ÷ 主軸回転数）。",
+ "Aufmaß Z": "仕上げ代 Z",
+ "Außenradius": "外半径",
+ "Weitere Positionen Z": "追加の Z 位置",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "旋削: 周速一定の主軸 ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "旋削: 毎回転送りオン",
+ "Drehen: Vorschub pro Minute ein": "旋削: 毎分送りオン"
+}

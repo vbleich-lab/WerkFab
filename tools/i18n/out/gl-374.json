@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Usar baleirado previo de ranura",
+ "Nutbreite": "Largura da ranura",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Tras o mergullo, a ferramenta primeiro abre unha ranura desta largura ao longo da zona e despois avanza desde a ranura cara ás paredes.",
+ "Maximaler Flächenkontaktabstand": "Distancia máxima sen retirada",
+ "Minimaler Flächenkontaktabstand": "Folgura mínima sen retirada",
+ "Nie": "Nunca",
+ "Immer": "Sempre",
+ "Verbindungsvorschub": "Avance sen corte",
+ "{0} (Übergangsvorschub)": "{0} (avance de transición)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Entre dous cortes, a ferramenta permanece abaixo e desprázase en arco pola zona xa baleirada, levantada a altura de elevación e co avance sen corte. Os percorridos máis longos ca a distancia máxima sen retirada pasan pola altura de retirada. «Manter a ferramenta abaixo» pondera esta distancia: 50 % = tal como se introduciu, «Sempre» = sen límite, «Nunca» = todo percorrido pola altura de retirada. A folgura mínima sen retirada mantén a ferramenta afastada das paredes polo camiño.",
+ "Rampenverjüngungswinkel": "Ángulo de conicidade da rampla",
+ "Minimaler Rampendurchmesser": "Diámetro mínimo da rampla"
+}

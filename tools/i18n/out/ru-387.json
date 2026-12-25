@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Шпиндель и подача",
+ "Spindelrotation": "Вращение шпинделя",
+ "Im Uhrzeigersinn (M3)": "По часовой стрелке (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Против часовой стрелки (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Использовать постоянную скорость резания",
+ "Maximale Spindeldrehzahl": "Максимальная частота вращения шпинделя",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "Система ЧПУ поддерживает скорость резания: чем меньше диаметр, тем быстрее вращается шпиндель — до максимальной частоты. Если не задано, действует скорость резания, получаемая из частоты вращения шпинделя на диаметре заготовки.",
+ "Vorschub pro Umdrehung verwenden": "Использовать подачу на оборот",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "Программа NC выводит подачу в мм на оборот: рабочая подача {0} мм/об (рабочая подача ÷ частота вращения шпинделя).",
+ "Aufmaß Z": "Припуск Z",
+ "Außenradius": "Наружный радиус",
+ "Weitere Positionen Z": "Дополнительные позиции Z",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Токарная обработка: шпиндель с постоянной скоростью резания ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Токарная обработка: подача на оборот включена",
+ "Drehen: Vorschub pro Minute ein": "Токарная обработка: минутная подача включена"
+}

@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Usar desbaste previo de ranura",
+ "Nutbreite": "Ancho de ranura",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Tras la penetración, la herramienta primero abre una ranura de este ancho a lo largo de la zona y después avanza desde la ranura hacia las paredes.",
+ "Maximaler Flächenkontaktabstand": "Distancia máxima sin retirada",
+ "Minimaler Flächenkontaktabstand": "Holgura mínima sin retirada",
+ "Nie": "Nunca",
+ "Immer": "Siempre",
+ "Verbindungsvorschub": "Avance sin corte",
+ "{0} (Übergangsvorschub)": "{0} (avance de transición)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Entre dos cortes, la herramienta permanece abajo y se desplaza en arco por la zona ya despejada, levantada la altura de elevación y con el avance sin corte. Los recorridos más largos que la distancia máxima sin retirada pasan por la altura de retirada. «Mantener la herramienta abajo» pondera esta distancia: 50 % = tal como se introdujo, «Siempre» = sin límite, «Nunca» = todo recorrido por la altura de retirada. La holgura mínima sin retirada mantiene la herramienta alejada de las paredes durante el trayecto.",
+ "Rampenverjüngungswinkel": "Ángulo de conicidad de la rampa",
+ "Minimaler Rampendurchmesser": "Diámetro mínimo de rampa"
+}

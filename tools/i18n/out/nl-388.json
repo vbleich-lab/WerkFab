@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Handmatige inspectie",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Handmatige inspectie: kenmerken met nominale maat en toleranties aanmaken die met de hand worden gemeten",
+ "Manuelles Prüfen aufzeichnen": "Handmatige inspectie vastleggen",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Gemeten waarden invoeren, beoordelen en als inspectierapport opslaan",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Voorbewerkt alleen waar de voorgaande draaibewerkingen materiaal hebben laten staan – bijvoorbeeld met een slanker gereedschap in uitlopen.",
+ "Nutunterdrückung": "Groeven onderdrukken",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Insteken en uitlopen worden overgeslagen: de baan gaat nooit dieper dan de contour ervoor.",
+ "außer Toleranz": "buiten tolerantie",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Kenmerken die met de hand worden gemeten – met schuifmaat, micrometer of kaliber. Voer de nominale maat en toleranties in, en na het meten de gemeten waarde.",
+ "Merkmal hinzufügen": "Kenmerk toevoegen",
+ "Merkmal {0}": "Kenmerk {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Gemeten: {0} van {1}, buiten tolerantie: {2}",
+ "Prüfbericht speichern": "Inspectierapport opslaan",
+ "Abweichung": "Afwijking",
+ "Teil": "Onderdeel",
+ "{0} - Prüfbericht.csv": "{0} - inspectierapport.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Handmatige inspectie: {0} kenmerk(en) opgeslagen."
+}

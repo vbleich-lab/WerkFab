@@ -1,0 +1,7 @@
+{
+ "Antastgeometrie": "Probe geometry",
+ "Ein Maß am Werkstück mit dem Taster prüfen: Bohrung, Zapfen, Rechteck oder Höhe gegen eine Toleranz": "Check a dimension on the workpiece with the probe: hole, boss, rectangle or height against a tolerance",
+ "ÜBERPRÜFUNG": "INSPECTION",
+ "MANUELL": "MANUAL",
+ "Eine Meldung an der Steuerung anzeigen, etwa vor einer Messung von Hand": "Show a message on the control, for example before measuring by hand"
+}

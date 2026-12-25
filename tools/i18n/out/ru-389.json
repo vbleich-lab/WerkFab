@@ -1,0 +1,7 @@
+{
+ "Für die Fase einen Fasenfräser (V) wählen": "Для фаски выберите фасочную фрезу (V)",
+ "Fase: Seitliche Kompensation „Links“ oder „Rechts“ wählen": "Фаска: выберите боковую коррекцию «Левое» или «Правое»",
+ "Fasenspitzenversatz": "Смещение вершины фасочной фрезы",
+ "Ein Fasenfräser neben der Kurve bricht die Kante, auf der die Kurve liegt – in einem Durchgang. Die Tiefe ergibt sich aus der Fasenbreite; die Spitze läuft um den Fasenspitzenversatz tiefer, als die Fase reicht.": "Фасочная фреза, идущая рядом с кривой, снимает фаску на кромке, на которой лежит кривая, – за один проход. Глубина определяется шириной фаски; вершина идёт глубже, чем достаёт фаска, на величину смещения вершины.",
+ "Gegenlauf: gefräst wird von oben nach unten. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.": "Встречное фрезерование: резьба фрезеруется сверху вниз. M6 = номинальный Ø 6, шаг 1; M8 = 8 / 1,25; M10 = 10 / 1,5."
+}

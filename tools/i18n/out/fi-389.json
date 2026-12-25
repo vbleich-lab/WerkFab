@@ -1,0 +1,7 @@
+{
+ "Für die Fase einen Fasenfräser (V) wählen": "Valitse viisteelle viistejyrsin (V)",
+ "Fase: Seitliche Kompensation „Links“ oder „Rechts“ wählen": "Viiste: valitse sivusuuntaiseksi kompensoinniksi ”Vasen” tai ”Oikea”",
+ "Fasenspitzenversatz": "Viistekärjen siirtymä",
+ "Ein Fasenfräser neben der Kurve bricht die Kante, auf der die Kurve liegt – in einem Durchgang. Die Tiefe ergibt sich aus der Fasenbreite; die Spitze läuft um den Fasenspitzenversatz tiefer, als die Fase reicht.": "Käyrän vieressä kulkeva viistejyrsin viistää reunan, jolla käyrä on – yhdellä lastulla. Syvyys määräytyy viisteen leveydestä; kärki kulkee viistekärjen siirtymän verran syvemmällä kuin viiste ulottuu.",
+ "Gegenlauf: gefräst wird von oben nach unten. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.": "Vastajyrsintä: kierre jyrsitään ylhäältä alas. M6 = nimellis-Ø 6, nousu 1; M8 = 8 / 1,25; M10 = 10 / 1,5."
+}

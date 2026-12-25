@@ -77,7 +77,7 @@ function edt2(src, nx, ny) {
  * allowed:  Clipper paths of where the tool CENTRE may go (region shrunk by radius + stock to leave)
  * material: Clipper paths of where material exists at this level
  */
-export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDeg = 2, climb = true, finishPass = true, predrill = null, leadR = 0, leadV = 0 }) {
+export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDeg = 2, climb = true, finishPass = true, predrill = null, leadR = 0, leadV = 0, lift = 0, both = false, minCutRadius = 0, helixDia = 0, slotWidth = 0, maxStay = 0, stayClear = 0, stayLevel = 100, linkFeed = 0, taperDeg = 0, minRampDia = 0, rampMaxStep = 0, helixClear = 0, noHelix = false }) {
   if (!allowed.length) return;
   const r = tool.dia / 2;
   const res = Math.min(0.4, Math.max(0.08, tool.dia / 20));
@@ -176,9 +176,31 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
     return true;
   };
 
-  const helix = (cx, cy, rh) => {
+  const helix = (cx, cy, rh0) => {
+    // "Rampenverjüngungswinkel": the helix narrows on the way down, at most to the "Minimaler Rampendurchmesser"
+    const rMin = Math.min(rh0, minRampDia > 0 ? minRampDia / 2 : 0.15 * tool.dia);
+    const rAt = zz => (taperDeg > 0 ? Math.max(rMin, rh0 - (zFrom - zz) * Math.tan(taperDeg * (Math.PI / 180))) : rh0);
+    const rh = rAt(z);
+    if (taperDeg > 0) {
+      const circ0 = 2 * Math.PI * rh0, drop0 = Math.min(rampMaxStep > 0 ? rampMaxStep : Infinity, circ0 * Math.tan(Math.max(0.5, rampDeg) * (Math.PI / 180)));
+      let zz = zFrom, a = 0;
+      P.moveAbove(cx + rh0, cy);
+      P.rapid(cx + rh0, cy, zFrom);
+      const dir = climb ? 1 : -1;
+      while (zz > z + 1e-6) for (let k = 1; k <= 36 && zz > z + 1e-6; k++) {
+        a += (dir * 2 * Math.PI) / 36;
+        zz = Math.max(z, zz - (drop0 * rAt(zz)) / rh0 / 36);
+        P.feed(cx + rAt(zz) * Math.cos(a), cy + rAt(zz) * Math.sin(a), zz, tool.plunge);
+      }
+      for (let k = 1; k <= 36; k++) { a += (dir * 2 * Math.PI) / 36; P.feed(cx + rh * Math.cos(a), cy + rh * Math.sin(a), z, tool.feed); }
+      P.feed(cx, cy, z, tool.feed);
+      clearDisc(cx, cy, r + rh);
+      swept([[cx, cy]], r + rh);
+      return;
+    }
     const circ = 2 * Math.PI * rh;
-    const drop = circ * Math.tan(Math.max(0.5, rampDeg) * (Math.PI / 180));
+    // "Maximale Rampentiefenzustellung": at most this far down in one turn
+    const drop = Math.min(rampMaxStep > 0 ? rampMaxStep : Infinity, circ * Math.tan(Math.max(0.5, rampDeg) * (Math.PI / 180)));
     let zz = zFrom, a = 0;
     P.moveAbove(cx + rh, cy);
     P.rapid(cx + rh, cy, zFrom);
@@ -293,8 +315,10 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
   };
   const minLen = Math.max(3 * res, 0.25 * r);
   // inside corners of a pass are rounded with this radius (the tool does not stop and turn in the material)
-  const rr = Math.min(ae, 0.25 * r);
+  const rr = minCutRadius > 0 ? Math.min(minCutRadius, r) : Math.min(ae, 0.25 * r);
   let ref = null;
+  // undefined: no slot yet; polygons: the passes stay inside them; null: the slot is done
+  let focus;
   const candidates = lv => {
     settle();
     if (!matP.length) return [];
@@ -302,7 +326,7 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
     if (!loops.length) return [];
     const c = new L.Clipper(), tree = new L.PolyTree();
     for (const lp of loops) c.AddPath(lp.concat([lp[0]]), L.PolyType.ptSubject, false);
-    c.AddPaths(allowS, L.PolyType.ptClip, true);
+    c.AddPaths(focus || allowS, L.PolyType.ptClip, true);
     c.Execute(L.ClipType.ctIntersection, tree, L.PolyFillType.pftNonZero, L.PolyFillType.pftEvenOdd);
     const parts = L.Clipper.OpenPathsFromPolyTree(tree).filter(p => p.length > 1);
     // a loop cut by the outline comes back in pieces; the two at its first point belong together
@@ -332,7 +356,8 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
   // the next pass: the one that starts nearest to where the last one started (so one area is finished before the
   // tool moves on); a closed pass starts at its nearest point
   const pickNear = list => {
-    const from = ref || pos;
+    // "Beide Richtungen": the next pass starts where the last one ended, cut the other way round
+    const from = both ? pos : ref || pos;
     let best = null, bd = Infinity;
     for (const c of list) {
       if (c.closed) {
@@ -344,6 +369,7 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
       } else {
         const d = (c.pts[0][0] - from[0]) ** 2 + (c.pts[0][1] - from[1]) ** 2;
         if (d < bd) { bd = d; best = c; }
+        if (both) { const e = c.pts[c.pts.length - 1], d2 = (e[0] - from[0]) ** 2 + (e[1] - from[1]) ** 2; if (d2 < bd) { bd = d2; best = { ...c, pts: c.pts.slice().reverse(), rev: true }; } }
       }
     }
     return best;
@@ -384,7 +410,7 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
     const n = Math.max(1, Math.ceil(L / res)), eT = engagement(c[0], c[1]);
     for (let k = 1; k < n; k++) {
       const x = a[0] + ((c[0] - a[0]) * k) / n, y = a[1] + ((c[1] - a[1]) * k) / n;
-      if (!allowedAt(x, y)) return false;
+      if (!allowedAt(x, y) || ((L * k) / n > r + stayClear && L * (1 - k / n) > r + stayClear && !wallOk(x, y))) return false;
       const e = engagement(x, y);
       if (e > eT || (e > 0 && L * (1 - k / n) > r)) return false;
     }
@@ -392,18 +418,66 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
   };
   // no material within the radius and a cell more: the tool can come down here
   const freeAt = (x, y) => { let n = 0; visitDisc(x, y, r + res, k => { n += mat[k]; }); return n === 0; };
-  const goTo = (q, zq = z) => {
+  // a return move as a curve: it leaves the end of a pass towards the cleared side, swings round and meets the next
+  // pass in its direction ("Abhebhöhe": lifted by that much on the way, down again before it reaches the material).
+  // Null where such a curve would touch material or leave the allowed region: then the straight ways below are used.
+  let lastDir = null, lastRev = false;
+  // how far the tool may travel at depth: the entered distance, scaled by the level (50 % = as entered, 100 % = no limit)
+  const stayLimit = stayLevel >= 100 ? (maxStay > 0 ? maxStay : Infinity) : stayLevel <= 0 ? 0 : (maxStay > 0 ? maxStay : 20 * tool.dia) * (stayLevel / 50);
+  // "Minimaler Flächenkontaktabstand": at depth the tool keeps this far from the walls (not at the ends of the way)
+  const wallOk = (x, y) => { if (!(stayClear > 0)) return true; const [i, j] = cell(x, y); return i >= 0 && j >= 0 && i < g.nx && j < g.ny && Math.sqrt(dA2[j * g.nx + i]) * res >= stayClear; };
+  const sideOf = (d, rev) => (climb !== !!rev ? [-d[1], d[0]] : [d[1], -d[0]]);
+  const curveTo = (a, d0, c, d1, rev1) => {
+    const L = Math.hypot(c[0] - a[0], c[1] - a[1]);
+    if (L < 4 * res || (!d0 && !d1)) return null;
+    const eT = engagement(c[0], c[1]), n0 = d0 && sideOf(d0, lastRev), n1 = d1 && sideOf(d1, rev1), q = Math.SQRT1_2;
+    const outs = d0 ? [[(n0[0] + d0[0]) * q, (n0[1] + d0[1]) * q], n0] : [[0, 0]];
+    const ins = d1 ? [[(n1[0] - d1[0]) * q, (n1[1] - d1[1]) * q], n1] : [[0, 0]];
+    for (const k of [Math.min(0.5 * L, 1.5 * r), Math.min(0.3 * L, 0.7 * r)]) for (let v = 0; v < 2; v++) {
+      const o = outs[Math.min(v, outs.length - 1)], i = ins[Math.min(v, ins.length - 1)];
+      const p1 = [a[0] + o[0] * k, a[1] + o[1] * k], p2 = [c[0] + i[0] * k, c[1] + i[1] * k];
+      const n = Math.max(8, Math.ceil((L + 2 * k) / (2 * res))), pts = [], cum = [0];
+      for (let s = 0; s <= n; s++) {
+        const t = s / n, u = 1 - t;
+        pts.push([u * u * u * a[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * c[0], u * u * u * a[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * c[1]]);
+        if (s) cum.push(cum[s - 1] + Math.hypot(pts[s][0] - pts[s - 1][0], pts[s][1] - pts[s - 1][1]));
+      }
+      const tot = cum[n];
+      let ok = true;
+      for (let s = 1; s < n && ok; s++) {
+        const [x, y] = pts[s];
+        if (!allowedAt(x, y) || (cum[s] > r + stayClear && tot - cum[s] > r + stayClear && !wallOk(x, y))) { ok = false; break; }
+        const e = engagement(x, y);
+        if (e > eT || (e > 0 && tot - cum[s] > r)) ok = false;
+      }
+      if (ok) return { pts, cum, tot };
+    }
+    return null;
+  };
+  const goTo = (q, zq = z, d1 = null, rev1 = false) => {
     // the free part of a return move runs at the transition feed (cut data of the operation), the last bit into
     // the material at the cutting feed
-    const fl = tool.transitionFeed ?? tool.feed;
+    const fl = linkFeed > 0 ? linkFeed : tool.transitionFeed ?? tool.feed;
     const freeTo = (a, c) => {
       const L = Math.hypot(c[0] - a[0], c[1] - a[1]), keep = r + 2 * res;
       if (fl !== tool.feed && L > 2 * keep) { const t = 1 - keep / L; feedTo(a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t, zq, fl); }
       feedTo(c[0], c[1], zq, tool.feed);
     };
-    if (atDepth && linkClear(pos, q)) { freeTo(pos, q); return; }
+    // "Maximaler Flächenkontaktabstand" and "Werkzeug unten halten": a way longer than that goes over the top
+    const far = Math.hypot(q[0] - pos[0], q[1] - pos[1]) > stayLimit;
+    const cv = atDepth && !far ? curveTo(pos, lastDir, q, d1, rev1) : null;
+    if (cv) {
+      const keep = r + 2 * res, up = Math.min(r, cv.tot / 4), zl = cv.tot > 2 * keep + 2 * up ? zq + lift : zq;
+      for (let s = 1; s < cv.pts.length; s++) {
+        const d = cv.cum[s], rem = cv.tot - d;
+        const zz = zl === zq ? zq : d < up ? zq + (lift * d) / up : rem > keep + up ? zl : rem > keep ? zq + (lift * (rem - keep)) / up : zq;
+        feedTo(cv.pts[s][0], cv.pts[s][1], zz, rem >= keep - 1e-9 ? fl : tool.feed);
+      }
+      return;
+    }
+    if (atDepth && !far && linkClear(pos, q)) { freeTo(pos, q); return; }
     // back to where the last pass started (free: just cut), then the short step to the new start
-    if (atDepth && ref && pathClear(pos, ref) && engagement(ref[0], ref[1]) === 0 && linkClear(ref, q)) { feedTo(ref[0], ref[1], zq, fl); feedTo(q[0], q[1], zq, tool.feed); return; }
+    if (atDepth && !far && ref && pathClear(pos, ref) && engagement(ref[0], ref[1]) === 0 && linkClear(ref, q)) { feedTo(ref[0], ref[1], zq, fl); feedTo(q[0], q[1], zq, tool.feed); return; }
     // come down in free space next to the start, if there is some
     let fp = null, fd = Infinity;
     const [qi, qj] = cell(q[0], q[1]), w = Math.ceil((2.5 * r) / res);
@@ -453,6 +527,8 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
       pos = [pre[0], pre[1]]; atDepth = true;
       return true;
     }
+    // without "Kavitäten bearbeiten" nothing is entered from above: only what can be reached from the side is cut
+    if (noHelix) return false;
     let best = -1, bd = 0;
     for (let k = 0; k < N; k++) if (mat[k] && allow[k] && !fin[k] && dA2[k] > bd) { bd = dA2[k]; best = k; }
     if (best < 0) return false;
@@ -464,12 +540,20 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
     let md = Infinity;
     for (let k = 0; k < N; k++) if (mat[k] && allow[k] && !fin[k] && dA2[k] >= lim) { const d = (k % g.nx - sx) ** 2 + (Math.floor(k / g.nx) - sy) ** 2; if (d < md) { md = d; best = k; } }
     bd = dA2[best];
-    const room = Math.sqrt(bd) * res - res;
-    const rh = Math.min(0.45 * tool.dia, 0.3 * tool.dia + 0.5, room);
-    if (rh < 0.15 * tool.dia) return false;
+    const room = Math.sqrt(bd) * res - res - Math.max(0, helixClear);
+    // "Helix-Rampendurchmesser": the diameter of the circle the tool centre runs on
+    const rh = helixDia > 0 ? Math.min(helixDia / 2, room) : Math.min(0.45 * tool.dia, 0.3 * tool.dia + 0.5, room);
+    if (rh < (minRampDia > 0 ? minRampDia / 2 - 1e-9 : 0.15 * tool.dia)) return false;
     const x = cx(best % g.nx), y = cy(Math.floor(best / g.nx));
     helix(x, y, rh);
     pos = [x, y]; atDepth = true;
+    // "Nut-Freiräumen": first a slot through the entry along the longer side of the area, then outwards from it
+    if (slotWidth > 0 && focus === undefined) {
+      const hw = Math.max(slotWidth / 2 - r, 2 * res), big = (b.x1 - b.x0) + (b.y1 - b.y0) + 4 * r, hor = b.x1 - b.x0 >= b.y1 - b.y0;
+      const rect = hor ? [[x - big, y - hw], [x + big, y - hw], [x + big, y + hw], [x - big, y + hw]] : [[x - hw, y - big], [x + hw, y - big], [x + hw, y + big], [x - hw, y + big]];
+      focus = boolP(allowS, [rect.map(q => ({ X: Math.round(q[0] * S), Y: Math.round(q[1] * S) }))], L.ClipType.ctIntersection);
+      if (!focus.length) focus = null;
+    }
     return true;
   };
   const matLeft = () => { let n = 0; for (let k = 0; k < N; k++) n += mat[k]; return n; };
@@ -480,7 +564,7 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
     if (pass) {
       passes++;
       const li = pass.pts.length > 1 ? leadArc(pass.pts[0], dirOf(pass.pts[0], pass.pts[1]), true) : null;
-      goTo(li ? li[0] : pass.pts[0], li && leadV > 0 ? z + leadV : z);
+      goTo(li ? li[0] : pass.pts[0], li && leadV > 0 ? z + leadV : z, li ? dirOf(li[0], li[1]) : pass.pts.length > 1 ? dirOf(pass.pts[0], pass.pts[1]) : null, pass.rev);
       if (li) {
         const zs = P.p.z;
         li.slice(1).forEach(([x, y], i) => { feedTo(x, y, i === NL - 1 ? z : z + (zs - z) * (1 - Math.sin(((i + 1) / NL) * (Math.PI / 2))), tool.leadInFeed ?? tool.feed); clearDisc(x, y); });
@@ -497,14 +581,17 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
         lo.slice(1).forEach(([x, y], i) => feedTo(x, y, z + leadV * (1 - Math.cos(((i + 1) / NL) * (Math.PI / 2))), tool.leadOutFeed ?? tool.feed));
         pos = lo[NL];
       }
+      lastRev = !!pass.rev;
+      lastDir = lo ? dirOf(lo[NL - 1], lo[NL]) : pass.pts.length > 1 ? dirOf(pass.pts[pass.pts.length - 2], pos) : null;
       afterHelix = false;
       const now = matLeft();
       stalled = now < left ? 0 : stalled + 1;
       left = now;
       if (stalled < 2) continue;
     } else {
+      if (focus) { focus = null; continue; }
       if (finishPass) { markFin(); if (!coreLeft()) break; }
-      if (!afterHelix && centreEntry()) { afterHelix = true; ref = null; left = matLeft(); continue; }
+      if (!afterHelix && centreEntry()) { afterHelix = true; ref = null; lastDir = null; left = matLeft(); continue; }
     }
     // no pass fits here: advance in small steps
     afterHelix = false; stalled = 0;
@@ -513,12 +600,14 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
     if (!en) break;
     const [ex, ey] = en.p;
     if (atDepth && pathClear(pos, en.p)) feedTo(ex, ey, z, tool.feed);
+    else if (noHelix && en.frac > 1e-6) break;
     else if (en.frac < 0.04) {
       // mostly air or already cleared: straight down
       P.moveAbove(ex, ey);
       if (zFrom < P.clear) P.rapid(ex, ey, zFrom);
       P.feed(ex, ey, z, tool.plunge);
-    } else {
+    } else if (noHelix) break;
+    else {
       let rh = Math.min(0.45 * tool.dia, 0.3 * tool.dia + 0.5);
       const fits = R => Array.from({ length: 12 }, (_, k) => [ex + R * Math.cos((k * Math.PI) / 6), ey + R * Math.sin((k * Math.PI) / 6)]).every(([x, y]) => allowedAt(x, y));
       while (rh > 0.1 * tool.dia && !fits(rh)) rh *= 0.7;
@@ -562,7 +651,7 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
       heading = pick.ang;
     }
     swept(trail);
-    ref = null;
+    ref = null; lastDir = null;
     left = matLeft();
   }
 
@@ -586,7 +675,7 @@ export function adaptiveLevel(P, { allowed, material, z, zFrom, tool, ae, rampDe
       const pts = [], need = [];
       for (let k = 0; k < seq.length; k++) {
         const a = seq[k], c = seq[(k + 1) % seq.length], n = Math.max(1, Math.ceil(Math.hypot(c[0] - a[0], c[1] - a[1]) / (2 * res)));
-        for (let q = 0; q < n; q++) { const p = [a[0] + ((c[0] - a[0]) * q) / n, a[1] + ((c[1] - a[1]) * q) / n]; pts.push(p); need.push(engagement0(p[0], p[1]) >= some); }
+        for (let q = 0; q < n; q++) { const p = [a[0] + ((c[0] - a[0]) * q) / n, a[1] + ((c[1] - a[1]) * q) / n]; pts.push(p); need.push(engagement0(p[0], p[1]) >= some && (!noHelix || engagement(p[0], p[1]) < 0.5 * engagement0(p[0], p[1]))); }
       }
       const nN = need.reduce((a, v) => a + (v ? 1 : 0), 0);
       if (!nN) continue;

@@ -27,13 +27,14 @@ import { silhouette } from './projection.js';
 import { dropMissingFileSnaps, sheetBase, regenerate, regenerateAsync, estimateRegen, featureKey, sketchVisual, edgeMidpoint, edgeRefMatches, exportSTEP, bodyProps, interference, interferenceAsync, boxPairs, contactAsync, FEATURE_TYPES, OPS, SOLID_SOURCES, cylinderInfo, cylinderFaces, projectGeometry, clearTimelineCache, dropWaitingSnaps, profileItems, fineBody } from './model.js';
 import { Sketcher } from './sketcher.js';
 import { buildHeightmap, cornerOf } from './heightmap.js';
-import { generateSetup, stockTopAt, stockBotAt, opHeights, originOf, originLabel, orientationLabel, OP_TYPES, DRILL_CYCLES, ORIGINS, MULTI_OPS, RUN_OPS, CUSP_OPS, cuspStepover, cuspRadius, AXIS_MODES, SWARF_OPS, multiAxisOn, pivotOf, TOOL_TYPES, ORIENTATIONS, RAPID_FEED, setupMatrix, sketchHorizontalIn, OPS_3D, PROBE_MODES, MANUAL_KINDS, MANUAL_MACHINE, PATTERN_KINDS, copyPattern, probeReport, orderByTool, opCells, toolBase, STOCK_MODES, STOCK_MATERIALS, BOUNDARY_MODES, setupBodies, heightSpec, HEIGHT_KEYS, HEIGHT_FROM, applyCutData, serialNumbers, serialText, FIT_OPS, fitOffset } from './cam.js';
+import { generateSetup, stockTopAt, stockBotAt, opHeights, originOf, originLabel, orientationLabel, OP_TYPES, DRILL_CYCLES, ORIGINS, MULTI_OPS, RUN_OPS, CUSP_OPS, cuspStepover, cuspRadius, AXIS_MODES, SWARF_OPS, multiAxisOn, pivotOf, TOOL_TYPES, ORIENTATIONS, RAPID_FEED, setupMatrix, sketchHorizontalIn, OPS_3D, PROBE_MODES, MANUAL_KINDS, MANUAL_MACHINE, MANUAL_HANDLING, PATTERN_KINDS, copyPattern, probeReport, orderByTool, opCells, toolBase, STOCK_MODES, STOCK_MATERIALS, BOUNDARY_MODES, setupBodies, heightSpec, HEIGHT_KEYS, HEIGHT_FROM, applyCutData, serialNumbers, serialText, FIT_OPS, fitOffset } from './cam.js';
 import { postProcess, runPost, allPosts, findPost, postForKind, copyPost, setPostLibrary, SECTIONS, VARIABLES, POST_PROPS, POST_PROP_GROUPS, postProps, propApplies, propType, COOLANT_MODES, mCodeLabel, postMCodes, postFamily } from './post.js';
 import { allMachines, findMachine, copyMachine, newMachine, machineChecks, KIN_TYPES, kinAngles } from './machines.js';
 import { StockSim, tiltedEdgeZ, defaultFluteLen, defaultHolderDia, defaultStickout } from './sim.js';
 import { exampleProject, exampleTurning, exampleMilling, exampleDesign, exampleAll, exampleAllAssets } from './example.js';
 import { describeEntity, entityPolys, translateEntity, rotateEntity, scaleEntity, mirrorEntity as mirrorAbout, loopsAt, sameCell, cellShapes, allCells } from './profiles.js';
 import { meshInertia, rotateInertia, zipStore, findCylinders } from './mesh.js';
+import { PRINT_DEFAULTS, PRINT_KINDS, planPrint, printGcode, parseGcode } from './additive.js';
 import { TEXTURES, texTile, texFor } from './textures.js';
 import { FEM_MATERIALS, analyse as femAnalyse, solveStatic as femSolve, vonMises as femStress, optimise as femOptimise, skin as femSkin, nodeId as femNode } from './fem.js';
 import { applyCorners, cornerPlan, curveCorner, filletCurves, chamferCurves, unbridge, bridgeRadius, meetLines } from './sketchcorner.js';
@@ -3780,9 +3781,20 @@ function toolbarTabs() {
     tbtn('exportdef', 'Vorgaben exportieren', exportDefaults, '', 'Einstellungen, Symbolleiste, Tastenkürzel, Materialien, Vorlagen und Bibliotheken als Datei sichern'),
     tbtn('importdef', 'Vorgaben importieren', importDefaults, '', 'Gesicherte Vorgaben laden'), tbtn('resetdef', 'Auf Vorgaben zurücksetzen', resetDefaults, '', 'Einstellungen auf den Auslieferungszustand'),
     tbtn('gear', 'Einstellungen', openSettings));
-  const AKTIONEN = () => tgroup('AKTIONEN', tbtn('sim', 'Simulieren', openSim, sim.open ? 'active' : ''), tbtn('post', 'NC-Programm', () => select('post')), tbtn('sheet', 'Einrichteblatt', openSetupSheet));
+  const selOp = () => (state.sel?.kind === 'op' ? camOp(state.sel.id) : null);
+  const CAMPRUEFEN = () => tgroup('PRÜFEN', tbtn('measure', 'Messen', toggleMeasure, state.pick?.mode === 'measure' ? 'active' : '', 'Messen (I)'), tbtn('section', 'Schnitt', toggleSection, state.section ? 'active' : ''),
+    tbtn('access', 'Zugänglichkeit', () => setAnalysis('access'), analysis.mode === 'access' ? 'active' : '', 'Zugänglichkeitsanalyse: welche Flächen ein gerades Werkzeug aus einer Richtung erreicht'),
+    tbtn('curv', 'Mindestradius', () => setAnalysis('minrad'), analysis.mode === 'minrad' ? 'active' : '', 'Mindestradius-Analyse: wo ein Fräser mit diesem Radius nicht hinkommt'),
+    tbtn('draftAn', 'Entformung', () => setAnalysis('draft'), analysis.mode === 'draft' ? 'active' : '', 'Formschräge-Analyse: steile und flache Flächen'),
+    tbtn('zebra', 'Zebra', () => setAnalysis('zebra'), analysis.mode === 'zebra' ? 'active' : '', 'Zebra-Analyse: Stetigkeit der Flächenübergänge'),
+    tbtn('comb', 'Krümmungskamm', toggleCurvatureComb, inspectLines?.userData.kind === 'comb' ? 'active' : '', 'Krümmungskamm an den gekrümmten Kanten'),
+    tbtn('iso', 'Isokurven', toggleIsocurves, inspectLines?.userData.kind === 'iso' ? 'active' : '', 'Isokurven auf den gekrümmten Flächen'));
+  const AKTIONEN = () => tgroup('AKTIONEN', tbtn('viewUpdate', 'Berechnen', () => { camGen.key = null; renderAll(); status('Alle Werkzeugwege neu berechnet.'); }, '', 'Berechnen: alle Werkzeugwege des Dokuments neu erzeugen'), tbtn('sim', 'Simulieren', openSim, sim.open ? 'active' : ''), tbtn('machsim', 'Mit Maschine simulieren', simWithMachine, '', 'Mit Maschine simulieren: Tisch, Spindelkopf und Verfahrwege der Maschine des Setups in der Simulation zeigen und die Verfahrwege prüfen'), tbtn('ipw', 'Rohteil im Prozess', () => showStockAfter(selOp()), '', 'Rohteil im Prozess: das Rohteil so zeigen, wie es nach der gewählten Operation aussieht'), tbtn('post', 'NC-Programm', () => select('post')), tbtn('sheet', 'Einrichteblatt', openSetupSheet));
   const SETUP = () => tgroup('SETUP', tbtn('setup', 'Setup', () => select('setup', activeSetupId())), tbtn('setup', 'Neues Setup', addSetup),
+    tbtn('template', 'Neuer Ordner', () => { const o = selOp(); if (!o) return status('Erst eine Operation wählen, die in einen Ordner soll.'); opToFolder(o); }, '', 'Neuer Ordner: die gewählte Operation in einen Ordner legen – Ordner fassen Operationen im Browser zusammen'),
+    tbtn('patternRect', 'Neues Muster', () => { const o = selOp(); if (!o) return status('Erst eine Operation wählen, deren Bahn als Muster wiederholt werden soll.'); if (o.type === 'manual' || o.type in TURN_OPS) return status('Diese Operation lässt sich nicht als Muster wiederholen.'); if (!o.patKind || o.patKind === 'none') editOp(o.id, x => { x.patKind = 'linear'; x.patN1 ||= 2; x.patDx1 ??= 50; }); tabState.op = 'passes'; select('op', o.id); }, '', 'Neues Muster: die Bahn der gewählten Operation als Raster, Kreis oder gespiegelt wiederholen'),
     tbtn('post', 'Manuelle NC', () => addOp('manual'), '', 'Manuelle NC: Kommentar, Programmhalt, Verweilzeit oder eigener NC-Code zwischen den Operationen'),
+    tbtn('camdata', 'Fertigungsdaten einfügen', insertCamData, '', 'Fertigungsdaten einfügen: Setups mit Operationen und Werkzeugen aus einer anderen WerkFab-Datei in dieses Dokument holen'),
     tbtn('tasks', 'Werkzeugwechsel sparen', optimizeOpOrder, '', 'Reihenfolge der Operationen so ändern, dass seltener das Werkzeug gewechselt wird – ohne Operationen zu überholen, die an derselben Stelle arbeiten'));
   if (state.workspace === 'drawing') {
     const d = drawingDoc();
@@ -4137,16 +4149,35 @@ function toolbarTabs() {
       tbtn('pocket', 'Mehrachs-Schruppen', () => addOp('rough3d', { five: true, opName: 'Mehrachs-Schruppen' }), '', 'Mehrachs-Schruppen: Schruppen in Ebenen mit geneigtem Werkzeug – die Achse folgt der Fläche, einem Punkt oder einer Linie')),
     tgroup('BOHREN', A('drill', 'Bohren', 'drill'), A('bore', 'Helix-Bohren', 'bore'), A('thread', 'Gewindefräsen', 'thread'),
       tbtn('measure', 'Bohrungen erkennen', recognizeHoles, '', 'Bohrungen erkennen: alle Bohrungen des Modells nach Durchmesser gruppieren und Anbohren, Bohren, Gewinde und Senkungen in einem Zug anlegen')),
-    tgroup('ANTASTEN', A('measure', 'WKS antasten', 'probe')),
-    tgroup('ÄNDERN', tbtn('trim', 'Bahn stutzen', () => trimOpPath(), '', 'Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten'), tbtn('tools', 'Werkzeug ersetzen', () => openReplaceTool(), '', 'Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen')),
-    AKTIONEN(), VERWALTEN(),
+    tgroup('ANTASTEN', A('measure', 'WKS antasten', 'probe'), tbtn('measure', 'Antastgeometrie', () => addOp('probe', { probeUse: 'check', opName: 'Antastgeometrie' }), '', 'Ein Maß am Werkstück mit dem Taster prüfen: Bohrung, Zapfen, Rechteck oder Höhe gegen eine Toleranz'), tbtn('measure', 'Fläche prüfen', () => addOp('probe', { probeUse: 'check', probeMode: 'surface', opName: 'Fläche prüfen' }), '', 'Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen')),
+    tgroup('ÄNDERN', tbtn('trim', 'Bahn stutzen', () => trimOpPath(), '', 'Bahn stutzen: von der Bahn der gewählten Operation nur den Teil zwischen zwei Höhen behalten'), tbtn('removebody', 'Durchgänge löschen', async () => { const o = selOp(); if (!o) return status('Erst eine Operation wählen, aus deren Bahn Durchgänge entfallen sollen.'); const v = await askValue('Durchgänge, die entfallen (z. B. 1-3, 7; leer = keine):', o.trimSkip || ''); if (v == null) return; editOp(o.id, x => { x.trimSkip = v.trim(); if (v.trim()) x.trimOn = true; }); }, '', 'Durchgänge löschen: einzelne Durchgänge aus der Bahn der gewählten Operation weglassen'), tbtn('leadedit', 'Ein-/Ausfahrten und Verbindungen', () => openLinkEdit(selOp()), '', 'Ein-/Ausfahrten und Verbindungen: Einfahrt, Ausfahrt, Rückzug und Abstände für eine oder mehrere Operationen auf einmal ändern'),
+      tbtn('tools', 'Werkzeug ersetzen', () => openReplaceTool(), '', 'Werkzeug ersetzen: in allen Operationen eines Setups oder des ganzen Dokuments ein Werkzeug gegen ein anderes tauschen'),
+      tbtn('entrymove', 'Anfahrpositionen verschieben', () => { const o = selOp(); if (!o) return status('Erst eine Operation wählen, deren Bahn an anderer Stelle beginnen soll.'); if (!['contour', 'chamfer', 'pocket', 'trace'].includes(o.type)) return status('Anfahrpositionen gibt es bei 2D-Kontur, 2D-Fase, 2D-Tasche und Gravieren.'); if ((o.entryPts || []).length) editOp(o.id, x => delete x.entryPts); toggleOpPick('oppoints', o.id); }, '', 'Anfahrpositionen verschieben: am Modell anklicken, wo die Bahn der gewählten Operation beginnen soll – die bisherigen Punkte entfallen')),
+    AKTIONEN(), VERWALTEN(), CAMPRUEFEN(),
   ];
   tabs['DREHEN'] = [
     SETUP(),
-    tgroup('DREHEN', A('face', 'Plandrehen', 'tface'), A('rough3d', 'Schruppen', 'trough'), A('contour', 'Schlichten', 'tfinish'), A('pocket', 'Einstechen', 'tgroove'), A('thread', 'Gewinde', 'tthread'), A('split', 'Abstechen', 'tpart'), A('drill', 'Bohren', 'tdrill'), A('bore', 'Innendrehen', 'tbore'), A('drill', 'Bohren angetrieben', 'tlive'), A('slot', 'Nut angetrieben', 'tslot'), A('face', 'Schlüsselflächen', 'tflat'), A('contour', 'Kontur Planfläche', 'tcontour'), A('contour', 'Kontur Mantel', 'twrap'), A('pocket', 'Tasche Planfläche', 'tpocket'), A('pocket', 'Tasche Mantel', 'twpocket')),
-    AKTIONEN(), VERWALTEN(),
+    tgroup('DREHEN', A('face', 'Plandrehen', 'tface'), A('rough3d', 'Schruppen', 'trough'), A('contour', 'Schlichten', 'tfinish'), A('pocket', 'Einstechen', 'tgroove'), A('thread', 'Gewinde', 'tthread'), A('split', 'Abstechen', 'tpart'), A('pocket', 'Stechdrehen Schruppen', 'tgrough'), A('contour', 'Stechdrehen Schlichten', 'tgfinish'), A('chamfer2d', 'Fase drehen', 'tchamfer'), A('project', 'Kontur drehen', 'tproject'), A('drill', 'Bohren', 'tdrill'), A('bore', 'Innendrehen', 'tbore'), A('drill', 'Bohren angetrieben', 'tlive'), A('slot', 'Nut angetrieben', 'tslot'), A('face', 'Schlüsselflächen', 'tflat'), A('contour', 'Kontur Planfläche', 'tcontour'), A('contour', 'Kontur Mantel', 'twrap'), A('pocket', 'Tasche Planfläche', 'tpocket'), A('pocket', 'Tasche Mantel', 'twpocket')),
+    tgroup('BAUTEILHANDHABUNG', ...[['capturePos', 'Gegenspindel greifen', 'subGrab', 'Die Gegenspindel übernimmt das Teil von der Hauptspindel'], ['move', 'Stangenrückzug', 'barPull', 'Die Stange im Futter zurückziehen'], ['resetPos', 'Gegenspindel zurück', 'subReturn', 'Die Gegenspindel fährt in ihre Grundstellung zurück'], ['split', 'Stangenvorschub', 'barFeed', 'Die Stange für das nächste Teil vorschieben'], ['tools', 'Werkzeugaufruf', 'forceTool', 'Das Werkzeug vor der nächsten Operation neu aufrufen']].map(([ic, lb, kind, tip]) => tbtn(ic, lb, () => addOp('manual', { kind }), '', tip))),
+    AKTIONEN(), VERWALTEN(), CAMPRUEFEN(),
   ];
-  tabs['DIENSTPROGRAMME'] = [AKTIONEN(), VERWALTEN(), tgroup('3D-MAUS', tbtn('spacemouse', 'SpaceMouse kalibrieren', () => openSmCalibration(), '', 'Nullpunkt, Totzone, Empfindlichkeit und Richtung der 3D-Maus'))];
+  tabs['ADDITIV'] = [
+    tgroup('SETUP', tbtn('print3d', 'Neues Setup', () => openAdditive(), '', 'Additives Setup: Drucker, Schichten, Wände, Füllung und Stützen einstellen und die Schichten berechnen'),
+      tbtn('layers', 'Neues Setup aus G-Code', () => openAdditive({ gcode: true }), '', 'Eine fertige G-Code-Datei laden und Schicht für Schicht ansehen')),
+    tgroup('POSITIONIEREN', tbtn('mesh_arrange', 'Anordnen', () => arrangeDialog(), '', 'Die Teile auf der Bauplatte anordnen'), tbtn('mesh_overhang', 'Überhänge', toggleOverhang, '', 'Überhänge zeigen, die Stützen brauchen')),
+    tgroup('AKTIONEN', tbtn('viewUpdate', 'Berechnen', () => openAdditive(), '', 'Berechnen: die Schichten mit allen Bahnen erzeugen'), tbtn('sim', 'Simulieren', () => openAdditive({ play: true }), '', 'Simulieren: den Druck Schicht für Schicht ablaufen lassen'),
+      tbtn('post', 'G-Code', () => printSave(), '', 'G-Code für den Drucker speichern'), tbtn('mesh_slicer', 'An Slicer senden', () => sendToSlicer(), '', 'Sichtbare Netze und Körper als 3MF an den Slicer geben (Einstellungen → 3D-Druck)')),
+    VERWALTEN(),
+  ];
+  tabs['ÜBERPRÜFUNG'] = [
+    SETUP(),
+    tgroup('ANTASTEN', A('measure', 'WKS antasten', 'probe'), tbtn('measure', 'Antastgeometrie', () => addOp('probe', { probeUse: 'check', opName: 'Antastgeometrie' }), '', 'Ein Maß am Werkstück mit dem Taster prüfen: Bohrung, Zapfen, Rechteck oder Höhe gegen eine Toleranz'), tbtn('measure', 'Fläche prüfen', () => addOp('probe', { probeUse: 'check', probeMode: 'surface', opName: 'Fläche prüfen' }), '', 'Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen')),
+    tgroup('MANUELL', tbtn('post', 'Manuelle NC', () => addOp('manual'), '', 'Manuelle NC: Kommentar, Programmhalt, Verweilzeit oder eigener NC-Code zwischen den Operationen'), tbtn('post', 'Meldung für den Bediener', () => addOp('manual', { kind: 'message' }), '', 'Eine Meldung an der Steuerung anzeigen, etwa vor einer Messung von Hand'),
+      tbtn('inspect', 'Manuelle Prüfung', () => openManualInspect(false), '', 'Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden'),
+      tbtn('inspectrec', 'Manuelles Prüfen aufzeichnen', () => openManualInspect(true), '', 'Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern')),
+    AKTIONEN(), VERWALTEN(), CAMPRUEFEN(),
+  ];
+  tabs['DIENSTPROGRAMME'] = [AKTIONEN(), tgroup('ROHTEIL IM PROZESS', tbtn('ipw', 'Rohteil im Prozess', () => showStockAfter(selOp()), '', 'Rohteil im Prozess: das Rohteil so zeigen, wie es nach der gewählten Operation aussieht'), tbtn('resetdef', 'Cache für Rohteil im Prozess löschen', () => { camGen.key = null; sim.segs = null; renderAll(); status('Rohteil im Prozess und alle Werkzeugwege werden neu berechnet.'); }, '', 'Das berechnete Rohteil verwerfen und mit den Werkzeugwegen neu aufbauen')), VERWALTEN(), CAMPRUEFEN(), tgroup('3D-MAUS', tbtn('spacemouse', 'SpaceMouse kalibrieren', () => openSmCalibration(), '', 'Nullpunkt, Totzone, Empfindlichkeit und Richtung der 3D-Maus'))];
   return tabs;
 }
 
@@ -6036,7 +6067,7 @@ function propsCoil(b, f, ed) {
     row('Achse', sel([['z', 'Z'], ['y', 'Y'], ['x', 'X']], f.axis || 'z', v => ed(x => (x.axis = v)))),
     sec('FEDER'), N('Durchmesser', 'dia', { min: 0.01 }), N('Windungen', 'turns', { unit: null, min: 0.1 }), N('Höhe', 'height', { min: 0.01 }),
     h('div', { class: 'stats' }, h('span', null, 'Steigung'), h('b', null, `${f2(pitch)} mm`)),
-    row('Drehrichtung', sel([['right', 'Rechts'], ['left', 'Links']], f.hand || 'right', v => ed(x => (x.hand = v)))),
+    row('Drehrichtung', sel([['right', 'Rechtsgängig'], ['left', 'Linksgängig']], f.hand || 'right', v => ed(x => (x.hand = v)))),
     sec('QUERSCHNITT'),
     row('Form', sel([['circle', 'Kreis'], ['square', 'Quadrat'], ['triangle', 'Dreieck (außen)']], f.shape || 'circle', v => ed(x => (x.shape = v)))),
     N('Größe', 'section', { min: 0.01 }),
@@ -6067,7 +6098,7 @@ function propsThread(b, f, ed) {
     sec('GEWINDE'),
     row('Größe', sel([['auto', 'Automatisch (aus Ø)'], ...THREAD_SIZES.map(t => [t[0], `${t[0]} × ${t[2]}`])], f.size || 'auto', v => ed(x => { x.size = v; x.pitch = null; }))),
     row('Steigung', num(f.pitch ?? null, v => ed(x => (x.pitch = v)), { unit: 'mm', allowEmpty: true, ph: 'Regelgewinde' })),
-    row('Drehrichtung', sel([['right', 'Rechts'], ['left', 'Links']], f.hand || 'right', v => ed(x => (x.hand = v)))),
+    row('Drehrichtung', sel([['right', 'Rechtsgewinde'], ['left', 'Linksgewinde']], f.hand || 'right', v => ed(x => (x.hand = v)))),
     row('Volle Länge', chk(f.full !== false, v => ed(x => (x.full = v)))),
     f.full === false ? row('Länge', num(f.length, v => ed(x => (x.length = v)), { unit: 'mm', min: 0.1 })) : null,
     row('Vom anderen Ende', chk(f.flip, v => ed(x => (x.flip = v)))),
@@ -7180,6 +7211,8 @@ const testApi = {
   camEdit: (id, patch) => { opRememberOff = true; try { return editOp(id, o => Object.assign(o, patch)); } finally { opRememberOff = false; } },
   opPreset: op => opPreset(op), opRememberOff: v => (opRememberOff = !!v),
   camPatch: fn => commit(fn),
+  printPlan: s => { const p = planPrint(printSoups(), { ...printSettings(), ...(s || {}) }); return { stats: p.stats, warnings: p.warnings, error: p.error || null, gcode: p.layers.length ? printGcode(p, state.project.name).length : 0 }; },
+  camInsert: (ids, keep) => { const src = JSON.parse(JSON.stringify(state.project)); let r; commit(p => { r = mergeCamData(p, src, ids || src.cam.setups.map(s => s.id), keep); }); return r; },
   camNc: postId => agentApi.nc(null, postId),
   camResult(id) {
     const r = [...getCam().setups.values()].map(g => g.results.get(id)).find(Boolean);
@@ -9135,7 +9168,7 @@ const TOOLS_FOR = {
   trace: t => t.type !== 'drill' && t.type !== 'thread',
   tface: t => t.type === 'turn' && t.kind !== 'turnbore', trough: t => t.type === 'turn' && t.kind !== 'turnbore', tfinish: t => t.type === 'turn' && t.kind !== 'turnbore',
   tdrill: t => t.type === 'drill', tbore: t => t.kind === 'turnbore', tlive: t => t.type === 'drill', tslot: t => t.type === 'flat' || t.type === 'ball', tflat: t => t.type === 'flat', tpocket: t => t.type === 'flat', twpocket: t => t.type === 'flat', tcontour: t => ['flat', 'ball', 'chamfer'].includes(t.type), twrap: t => ['flat', 'ball', 'chamfer'].includes(t.type),
-  tgroove: t => t.type === 'groove', tpart: t => t.type === 'groove', tthread: t => t.type === 'tthread',
+  tgroove: t => t.type === 'groove', tpart: t => t.type === 'groove', tgrough: t => t.type === 'groove', tgfinish: t => t.type === 'groove', tchamfer: t => t.type === 'turn' && t.kind !== 'turnbore', tproject: t => (t.type === 'turn' && t.kind !== 'turnbore') || t.type === 'groove', tthread: t => t.type === 'tthread',
   probe: t => t.type === 'probe',
   rotary: t => t.type === 'ball' || t.type === 'flat', rotaryRough: t => t.type === 'ball' || t.type === 'flat', rotaryWrap: t => t.type === 'ball' || t.type === 'flat',
   deburr3d: t => t.type === 'ball' || t.type === 'chamfer',
@@ -9567,6 +9600,17 @@ function propsOpBody(b, op) {
       ...cutCalcRows(op, t, ed, setup, g.machine));
   } else if (!t) put('tool', h('p', { class: 'hint' }, 'Werkzeug wählen – „Auswählen …“ zeigt die ganze Werkzeugtabelle: Dokument und Bibliotheken.'));
   if (!probe) put('tool', row('Kühlmittel', sel([['', `Vom Werkzeug (${COOLANT_MODES[(t?.presets || []).find(x => x.id === op.preset)?.coolant || t?.coolant || (p.post.coolant ? 'flood' : 'off')]})`], ...Object.entries(COOLANT_MODES)], op.coolant || '', v => ed(x => (x.coolant = v || undefined)))));
+  if (isTurn && t && !['tlive', 'tslot', 'tflat', 'tcontour', 'twrap', 'tpocket', 'twpocket'].includes(op.type)) {
+    const noCss = ['tthread', 'tdrill'].includes(op.type), n0 = Math.round(eff?.rpm || t.rpm || 0), sr = g.stock?.r || 0;
+    put('tool', sec('Spindel und Vorschub'),
+      row('Spindelrotation', sel([['cw', 'Im Uhrzeigersinn (M3)'], ['ccw', 'Gegen den Uhrzeigersinn (M4)']], op.spinDir === 'ccw' ? 'ccw' : 'cw', v => ed(x => (x.spinDir = v === 'ccw' ? 'ccw' : undefined)))),
+      noCss ? null : C('Konstante Schnittgeschwindigkeit verwenden', 'css'),
+      !noCss && op.css ? row('Schnittgeschwindigkeit', num(op.cssVc, v => ed(x => (x.cssVc = v)), { unit: 'm/min', min: 1, allowEmpty: true, ph: String(Math.round((Math.PI * 2 * sr * n0) / 1000) || '') })) : null,
+      !noCss && op.css ? row('Maximale Spindeldrehzahl', num(op.cssMax, v => ed(x => (x.cssMax = v)), { unit: 'U/min', min: 1, allowEmpty: true, ph: String(Math.round(+g.machine?.maxRpm || 3000)) })) : null,
+      !noCss && op.css ? h('p', { class: 'hint' }, 'Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.') : null,
+      op.type === 'tthread' ? null : C('Vorschub pro Umdrehung verwenden', 'feedRev'),
+      op.type !== 'tthread' && op.feedRev && n0 > 0 && eff ? h('p', { class: 'hint' }, `Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub ${String(+(eff.feed / n0).toFixed(3)).replace('.', ',')} mm/U (Schnittvorschub ÷ Spindeldrehzahl).`) : null);
+  }
   put('tool', sec('Allgemein'),
     row('Name', txt(op.name, v => ed(x => (x.name = v)))),
     row('Aktiv', chk(op.enabled !== false, v => ed(x => (x.enabled = v)))),
@@ -9695,6 +9739,7 @@ function propsOpBody(b, op) {
     if (on) put('geo', N('Vorheriger Werkzeug-Ø', 'restDia', { min: 0.1 }), h('p', { class: 'hint' }, op.type === 'contour' ? 'Nur die Stellen der Kontur nachfahren, die ein größerer Fräser nicht erreicht hat (Innenecken, enge Stellen). Ohne An-/Abfahrbögen, Haltestege und Schlichtdurchgänge; Korrektur im Rechner.' : 'Nur das bearbeiten, was ein größerer Fräser in Ecken stehen gelassen hat.'));
   }
   if (isTurn) put('geo', sec('Geometrie'), h('p', { class: 'hint' }, 'Drehbearbeitung: Kontur aus dem Modell (Drehachse = Setup-Z).'));
+  if (isTurn) put('link', sec('Sicherheitsabstände'), N('Rohteilabstand', 'clearDist', { min: 0.2, allowEmpty: true, ph: '2' }), h('p', { class: 'hint' }, 'So weit außerhalb des Rohteils fährt das Werkzeug zwischen den Schnitten – radial und vor der Planfläche.'));
   if (OPS_3D.includes(op.type)) faceManager(put, op, ed, N);
 
   // ===== Höhen =====
@@ -9724,12 +9769,22 @@ function propsOpBody(b, op) {
     return [row(label, num(op.stepover ? f2(op.stepover * 100) : null, v => ed(x => (x.stepover = v == null ? null : v / 100)), { unit: '% Ø', allowEmpty: true, ph })),
       t && +t.dia > 0 ? row(mmLabel, num(op.stepover ? f2(op.stepover * t.dia) : null, v => ed(x => (x.stepover = v == null ? null : v / t.dia)), { unit: 'mm', allowEmpty: true, min: 0.001, ph: Number.isFinite(phN) ? String(f2((phN / 100) * t.dia)) : '' })) : null];
   };
+  // levels of the 3D roughing operations
+  const levelRows = (fine = true) => [fine ? N('Feinzustellung', 'fineStep', { min: 0.01, allowEmpty: true, ph: 'aus' }) : null,
+    C('Flachbereichserkennung', 'flatDetect'),
+    N('Minimale Tiefenzustellung', 'minStepdown', { min: 0, allowEmpty: true, ph: '0' }),
+    N('Minimaler axialer Eingriff', 'minAxial', { min: 0, allowEmpty: true, ph: '0' }),
+    row('Ordnen nach', sel([['depth', 'Tiefe'], ['area', 'Bereich']], op.orderByArea ? 'area' : 'depth', v => ed(x => (x.orderByArea = v === 'area')))),
+    h('p', { class: 'hint' }, 'Feinzustellung: Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen. Flachbereichserkennung: Jede ebene Fläche des Teils bekommt eine eigene Ebene, damit das Aufmaß dort stimmt. Minimale Tiefenzustellung: Zusätzliche Ebenen liegen mindestens so weit auseinander. Minimaler axialer Eingriff: Ebenen, die weniger abnehmen würden, entfallen. Ordnen nach Bereich: Jede Tasche wird bis zum Boden geräumt, bevor die nächste beginnt.')];
+  const offsetRows = () => [C('Beide Richtungen', 'bothWays'), C('Morph-Spiralen-Bearbeitung verwenden', 'morphSpiral'), N('Glättungsabweichung', 'smoothDev', { min: 0, allowEmpty: true, ph: '0' })];
+  // "Reduzierter Vorschub" towards the centre of a turned face (facing, parting off)
+  const slowRows = () => [C('Reduzierter Vorschub zur Mitte', 'slowFeed'), op.slowFeed ? N('Ab Durchmesser', 'slowDia', { min: 0.5, allowEmpty: true, ph: '6' }) : null, op.slowFeed ? N('Vorschub', 'slowPct', { unit: '%', min: 5, allowEmpty: true, ph: '50' }) : null];
   const smallRow = () => N('Kleine Bereiche ausschließen', 'minRegion', { min: 0, allowEmpty: true, ph: 'aus' });
   const tol = () => milling && op.type !== 'drill' ? row('Toleranz', num(op.tolerance ?? 0.01, v => ed(x => (x.tolerance = v)), { unit: 'mm', min: 0.001 })) : null;
   // order of the holes (drilling, boring, thread / circular milling): shortest rapid path by default
   const holeOrderRow = () => {
     const ho = r?.holeOrder, mm = v => (v >= 1000 ? `${f2(v / 1000)} m` : `${Math.round(v)} mm`);
-    put('passes', row('Reihenfolge', sel([['shortest', 'Kürzester Weg (optimiert)'], ['keep', 'Wie ausgewählt'], ['x', 'Zeilenweise in X (Zickzack)'], ['y', 'Spaltenweise in Y (Zickzack)']], op.holeOrder || 'shortest', v => ed(x => (x.holeOrder = v)))),
+    put('passes', row('Reihenfolge', sel([['shortest', 'Kürzester Weg (optimiert)'], ['keep', 'Wie ausgewählt'], ['inout', 'Von innen nach außen'], ['x', 'Zeilenweise in X (Zickzack)'], ['y', 'Spaltenweise in Y (Zickzack)']], op.holeOrder || 'shortest', v => ed(x => (x.holeOrder = v)))),
       C('Reihenfolge umkehren', 'holeReverse'),
       ho && ho.n > 2 ? h('p', { class: 'hint' }, `${ho.n} Positionen, Leerweg in XY ${mm(ho.len)}${ho.before > ho.len + 1 ? ` (in Auswahlreihenfolge ${mm(ho.before)}, −${Math.round((100 * (ho.before - ho.len)) / ho.before)} %)` : ''}.`) : null);
   };
@@ -9773,7 +9828,10 @@ function propsOpBody(b, op) {
       break;
     case 'probe':
       put('passes', row('Verwendung', sel([['wcs', 'Nullpunkt setzen'], ['check', 'Maß prüfen (Toleranz)']], op.probeUse === 'check' ? 'check' : 'wcs', v => ed(x => (x.probeUse = v)))),
-        N('Messtiefe', 'probeDepth', { min: 0 }), N('Sicherheitsabstand', 'probeClear', { min: 0.5 }),
+        op.probeMode === 'surface' ? null : N('Messtiefe', 'probeDepth', { min: 0 }), N('Sicherheitsabstand', 'probeClear', { min: 0.5 }),
+        ...(op.probeMode === 'surface' ? [row('Anzahl der Messpunkte', num(op.probePoints ?? 4, v => ed(x => (x.probePoints = Math.max(1, Math.round(v ?? 4)))), { unit: null, min: 1, max: 100, int: true })), N('Randabstand', 'probeEdge', { min: 0, allowEmpty: true, ph: '3' }), C('Reihenfolge umkehren', 'probeReverse'),
+          r?.probe?.points ? h('div', { class: 'stats' }, h('span', null, 'Messpunkte'), h('b', null, String(r.probe.points.length))) : null,
+          h('p', { class: 'hint' }, 'Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.')] : []),
         ...(op.probeUse === 'check' ? [
           row('Obere Toleranz', num(op.probeTolUp ?? 0.05, v => ed(x => (x.probeTolUp = v)), { unit: 'mm' })),
           row('Untere Toleranz', num(op.probeTolLow ?? -0.05, v => ed(x => (x.probeTolLow = v)), { unit: 'mm' })),
@@ -9798,6 +9856,7 @@ function propsOpBody(b, op) {
         C('Als Steuerungszyklus ausgeben (Zapfen)', 'ctrlCycle'),
         op.ctrlCycle ? h('p', { class: 'hint' }, r?.studCycle ? `Rechteck-/Kreiszapfen erkannt (${r.studCycle.pockets.length}) – Heidenhain: CYCL DEF 256/257. Rohteilmaß = Fertigmaß + Abtrag dieser Operation.` : r?.contourCycle ? `Konturzug (${r.contourCycle.loops.length} Kontur${r.contourCycle.loops.length === 1 ? '' : 'en'}) – Heidenhain: CYCL DEF 14 + 25, die Kontur als Unterprogramm (LBL) mit R${r.contourCycle.comp}. Der Radius wird an der Steuerung korrigiert.` : r?.studCycleWhy ? `⚠ ${r.studCycleWhy}${r.contourCycleWhy ? ` / ${r.contourCycleWhy}` : ''} – wird als Bahn ausgegeben.` : 'Außenkonturen um Rechtecke und Kreise gehen als Zapfenzyklus (Heidenhain 256/257), andere Konturen als Konturzug (Heidenhain 25).') : null,
         ct !== 'computer' && ct !== 'off' ? h('p', { class: 'hint' }, ct === 'control' ? 'Bahn liegt auf der Kontur, die Steuerung korrigiert mit dem Werkzeugradius (G41/G42 bzw. RL/RR). Einfahrt einschalten, damit die Korrektur auf der Anfahrt aufgebaut wird.' : 'Bahn mit Werkzeugradius plus Korrektur an der Steuerung (nur Verschleißwerte in der Werkzeugtabelle).') : null,
+        ct !== 'computer' && ct !== 'off' ? N('Kompensationsradius-Zugabe', 'compAllowance', { min: 0, allowEmpty: true, ph: '0' }) : null,
         C('Scharfe Ecken erzeugen', 'sharpCorners'),
         N('Minimaler Schneidradius', 'minCutRadius', { min: 0 }),
         C('Mehrere Schlichtdurchgänge', 'multiFinish', mf, (x, v) => { if (v && !(+x.finishPasses > 0)) x.finishPasses = 1; }));
@@ -9806,6 +9865,7 @@ function propsOpBody(b, op) {
         row('Schlichtvorschub', num(op.finishFeed ?? (eff ? f2(eff.feed) : null), v => ed(x => (x.finishFeed = v)), { unit: 'mm/min', allowEmpty: true, min: 1 })),
         C('Schlichtdurchgang wiederholen', 'repeatFinish'),
         N('Überlappung bei Schlichtbearbeitung', 'overlap', { min: 0 }),
+        N('Endabstand Ein-/Ausfahrt', 'leadEndDist', { min: 0, allowEmpty: true, ph: '0' }),
         C('Reihenfolge beibehalten', 'keepOrder'));
       put('passes', csec('Schruppdurchgänge', op.roughPasses, v => ed(x => (x.roughPasses = v))));
       if (op.roughPasses) put('passes', N('Anzahl der Schruppdurchgänge', 'roughCount', { unit: null, min: 1, int: true, ph: '1' }), N('Max. Schrupp-Zustellung', 'roughStepover', { min: 0.05, allowEmpty: true, ph: t ? f2(t.dia * 0.4) : '' }));
@@ -9823,7 +9883,18 @@ function propsOpBody(b, op) {
       put('passes', dirRow(), stepoverPct(), C('Als Steuerungszyklus ausgeben', 'ctrlCycle'),
         op.ctrlCycle ? h('p', { class: 'hint' }, r?.pocketCycle ? `Rechteck-/Kreistasche erkannt (${r.pocketCycle.pockets.length}) – Heidenhain: CYCL DEF 251/252 an der Taschenmitte. Die Steuerung fräst mit ihrer eigenen Strategie; Simulation und Bahn hier sind die WerkFab-Bahn.` : r?.slCycle ? `Freie Tasche (${r.slCycle.regions.length}, ${r.slCycle.regions.reduce((n, g) => n + g.islands.length, 0)} Inseln) – Heidenhain: SL-Zyklen 14/20/22, Taschen- und Inselkonturen als Unterprogramme (LBL). Andere Steuerungen bekommen die Bahn.` : r?.pocketCycleWhy ? `⚠ ${r.pocketCycleWhy} – wird als Bahn ausgegeben.` : 'Rechteck- und Kreistaschen gehen als Taschenzyklus (Heidenhain 251/252), freie Taschen und Taschen mit Inseln als SL-Zyklus (Heidenhain 14/20/22).') : null);
       if (!(+op.restDia > 0)) {
-        put('passes', N('Minimaler Schneidradius', 'minCutRadius', { min: 0 }));
+        put('passes', N('Minimaler Schneidradius', 'minCutRadius', { min: 0 }),
+          C('Reihenfolge beibehalten', 'keepOrder'), C('Beide Richtungen', 'bothWays'),
+          C('Morph-Spiralen-Bearbeitung verwenden', 'morphSpiral'),
+          C('Querzustellungsspitzen zulassen', 'allowCusps', true),
+          N('Glättungsabweichung', 'smoothDev', { min: 0, allowEmpty: true, ph: '0' }),
+          op.keepOrder || op.bothWays || op.morphSpiral || op.allowCusps === false || +op.smoothDev > 0 ? h('p', { class: 'hint' }, [
+            op.keepOrder ? 'Reihenfolge beibehalten: Jede Tasche wird in der Reihenfolge der Auswahl ganz fertig geräumt, bevor die nächste beginnt.' : '',
+            op.bothWays ? 'Beide Richtungen: Jeder zweite Ring läuft andersherum (abwechselnd Gleich- und Gegenlauf).' : '',
+            op.morphSpiral ? 'Morph-Spirale: Statt einzelner Ringe fährt das Werkzeug eine durchgehende Spirale von innen bis zur Wand; bei Taschen mit Inseln bleibt es bei den Ringen.' : '',
+            op.allowCusps === false ? 'Ohne Querzustellungsspitzen: Die seitliche Zustellung wird so begrenzt, dass in den Ecken zwischen zwei Ringen kein Grat stehen bleibt.' : '',
+            +op.smoothDev > 0 ? 'Glättungsabweichung: Die Ecken der Räumringe werden gerundet, höchstens um dieses Maß neben der genauen Bahn; der Ring an der Wand bleibt genau.' : '',
+          ].filter(Boolean).join(' ')) : null);
         put('passes', csec('Schlichtdurchgänge', op.wallFinish, v => ed(x => (x.wallFinish = v))));
         if (op.wallFinish) put('passes',
           row('Anzahl der Schlichtdurchgänge', num(op.wallFinishCount ?? 1, v => ed(x => (x.wallFinishCount = Math.max(1, Math.round(v ?? 1)))), { unit: null, min: 1, int: true })),
@@ -9893,7 +9964,8 @@ function propsOpBody(b, op) {
         row('Startwinkel', num(op.startAngle ?? 0, v => ed(x => (x.startAngle = v ?? 0)), { unit: '°' })),
         row('Anzahl der Gänge', num(op.threadStarts ?? 1, v => ed(x => (x.threadStarts = Math.max(1, Math.round(v ?? 1)))), { unit: null, min: 1, int: true })),
         row('Kompensationstyp', sel(COMP_TYPES.filter(q => q[0] !== 'off'), op.compType || 'computer', v => ed(x => (x.compType = v)))),
-        h('p', { class: 'hint' }, 'Gefräst wird von unten nach oben im Gleichlauf. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.'));
+        row('Richtung', sel([['climb', 'Gleichlauf'], ['conventional', 'Gegenlauf']], op.threadDir === 'conventional' ? 'conventional' : 'climb', v => ed(x => (x.threadDir = v === 'conventional' ? 'conventional' : undefined)))),
+        h('p', { class: 'hint' }, op.threadDir === 'conventional' ? 'Gegenlauf: gefräst wird von oben nach unten. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.' : 'Gefräst wird von unten nach oben im Gleichlauf. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.'));
       holeOrderRow();
       put('passes', row('Zustellungen (radial)', num(op.threadPasses ?? 1, v => ed(x => (x.threadPasses = Math.max(1, Math.round(v ?? 1)))), { min: 1 })), C('Leerdurchgang am Ende', 'threadSpring'),
         h('p', { class: 'hint' }, 'Mit mehreren Zustellungen wird die Gewindetiefe in Schritten gefräst, die jeweils etwa gleich viel abnehmen – schont kleine Gewindefräser und harte Werkstoffe. Der Leerdurchgang fährt die letzte Bahn noch einmal ohne Zustellung.'));
@@ -9904,12 +9976,15 @@ function propsOpBody(b, op) {
       put('passes', N('Tiefe', 'depth', { min: 0.01 }),
         row('Seitliche Kompensation', sel([['center', 'Mitte'], ['left', 'Links'], ['right', 'Rechts']], op.traceSide || 'center', v => ed(x => (x.traceSide = v)))),
         row('Verlängerung offener Kurven', num(op.traceExt ?? 0, v => ed(x => (x.traceExt = v ?? 0)), { unit: 'mm', min: 0 })),
-        C('Durchgänge wiederholen', 'traceRepeat'),
+        C('Durchgänge wiederholen', 'traceRepeat'), C('Reihenfolge beibehalten', 'traceKeepOrder'), C('Beide Richtungen', 'traceBoth', true),
         row('Axialer Versatz', num(op.traceAxial ?? 0, v => ed(x => (x.traceAxial = v ?? 0)), { unit: 'mm' })),
         op.traceSide === 'left' || op.traceSide === 'right' ? h('p', { class: 'hint' }, 'Das Werkzeug läuft um seinen Radius (plus radiales Aufmaß) neben der Kurve – links oder rechts, in ihrer Richtung gesehen.') : null,
         op.traceSide === 'left' || op.traceSide === 'right' ? C('Mehrere Durchgänge', 'traceMulti') : null,
         (op.traceSide === 'left' || op.traceSide === 'right') && op.traceMulti ? row('Anzahl der Durchgänge', num(op.tracePasses ?? 2, v => ed(x => (x.tracePasses = Math.max(1, Math.round(v ?? 2)))), { unit: null, min: 1, int: true })) : null,
         (op.traceSide === 'left' || op.traceSide === 'right') && op.traceMulti ? N('Zustellung je Durchgang', 'traceStepover', { allowEmpty: true, ph: t ? `${f2(t.dia * 0.4)} (40 % Ø)` : '', min: 0.01 }) : null);
+      put('passes', csec('Fase', !!op.traceChamfer, v => ed(x => { x.traceChamfer = v; if (v && x.traceSide !== 'left' && x.traceSide !== 'right') x.traceSide = 'left'; })));
+      if (op.traceChamfer) put('passes', N('Fasenbreite', 'traceChamferWidth', { min: 0.01, allowEmpty: true, ph: '0.5' }), N('Fasenspitzenversatz', 'traceChamferTip', { min: 0.01, allowEmpty: true, ph: '0.2' }),
+        h('p', { class: 'hint' }, 'Ein Fasenfräser neben der Kurve bricht die Kante, auf der die Kurve liegt – in einem Durchgang. Die Tiefe ergibt sich aus der Fasenbreite; die Spitze läuft um den Fasenspitzenversatz tiefer, als die Fase reicht.'));
       depthSec('Max. Tiefenzustellung', 'Tiefe in einem Zug');
       stockSec();
       put('passes', sec('Seriennummer'), C('Nummer gravieren (# im Text)', 'serialOn'));
@@ -9926,13 +10001,18 @@ function propsOpBody(b, op) {
       put('passes', row('Strategie', sel([['adaptive', 'Adaptiv (konstante Umschlingung)'], ['offset', 'Versatz (Taschenbahnen)']], op.strategy || 'offset', v => ed(x => (x.strategy = v)))), stepoverPct(op.strategy === 'adaptive' ? 'Optimale Belastung' : 'Max. seitliche Zustellung', op.strategy === 'adaptive' ? '10' : toPh), smallRow(),
         +op.minRegion > 0 ? h('p', { class: 'hint' }, 'Stellen, die mit dem Werkzeug zusammen schmaler sind als dieses Maß (kleine Taschen, Bohrungen), werden nicht geräumt.') : null);
       depthSec();
-      put('passes', N('Feinzustellung', 'fineStep', { min: 0.01, allowEmpty: true, ph: 'aus' }),
-        +op.fineStep > 0 ? h('p', { class: 'hint' }, 'Nach jeder Ebene werden die Stufen an schrägen Wänden abgenommen: ein Durchgang entlang der Wand auf jeder Feinebene dazwischen, von unten nach oben.') : null);
+      if (op.strategy !== 'adaptive') put('passes', ...offsetRows());
+      put('passes', ...levelRows());
       stockSec();
       break;
     case 'adaptive':
       put('passes', dirRow(), stepoverPct('Optimale Belastung', '10'),
         h('p', { class: 'hint' }, 'Konstante seitliche Umschlingung statt Vollschnitt in Ecken. Typisch 8–15 % Ø seitlich bei 1–2 × Ø Zustellung in Z.'),
+        C('Beide Richtungen', 'bothWays'),
+        N('Minimaler Schneidradius', 'minCutRadius', { min: 0, allowEmpty: true, ph: t ? f2(Math.min(t.dia * (+op.stepover || 0.1), t.dia / 8)) : '' }),
+        C('Nut-Freiräumen verwenden', 'slotClear'),
+        op.slotClear ? N('Nutbreite', 'slotWidth', { allowEmpty: true, ph: t ? f2(t.dia * 1.5) : '', min: 0.1 }) : null,
+        op.slotClear ? h('p', { class: 'hint' }, 'Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.') : null,
         // (a selection in the model knows itself which outlines are bosses: the switch is for sketch profiles)
         op.geomSource === 'model' ? null : C('Rohteilkontur: Umriss des Rohteils', 'stockContour'),
         op.stockContour && op.geomSource !== 'model' ? h('p', { class: 'hint' }, 'Die gewählten Profile sind das Teil, das stehen bleibt. Geräumt wird alles zwischen ihnen und dem Umriss des Rohteils; das Werkzeug kommt von außen.') : null);
@@ -9942,13 +10022,21 @@ function propsOpBody(b, op) {
       stockSec();
       break;
     case 'adaptive3d':
-      put('passes', stepoverPct('Optimale Belastung', '12'), smallRow());
+      put('passes', dirRow(), stepoverPct('Optimale Belastung', '12'), C('Beide Richtungen', 'bothWays'),
+        N('Minimaler Schneidradius', 'minCutRadius', { min: 0, allowEmpty: true, ph: t ? f2(Math.min(t.dia * (+op.stepover || 0.1), t.dia / 8)) : '' }),
+        C('Kavitäten bearbeiten', 'machineCavities', true),
+        op.machineCavities === false ? h('p', { class: 'hint' }, 'Es wird nicht von oben eingetaucht: Geräumt wird nur, was das Werkzeug von der Seite erreicht. Geschlossene Taschen bleiben stehen.') : null,
+        C('Nut-Freiräumen verwenden', 'slotClear'),
+        op.slotClear ? N('Nutbreite', 'slotWidth', { allowEmpty: true, ph: t ? f2(t.dia * 1.5) : '', min: 0.1 }) : null,
+        smallRow());
       depthSec();
+      put('passes', ...levelRows());
       stockSec();
       break;
     case 'pocket3d':
-      put('passes', dirRow(), stepoverPct(), smallRow());
+      put('passes', dirRow(), stepoverPct(), ...offsetRows(), smallRow());
       depthSec();
+      put('passes', ...levelRows());
       stockSec();
       break;
     case 'flat3d':
@@ -9956,6 +10044,7 @@ function propsOpBody(b, op) {
         N('Bahnabstand', 'stepoverMm', { min: 0.01 }), row('Grenzwinkel (max. Neigung)', num(op.slope ?? 3, v => ed(x => (x.slope = v)), { unit: '°', min: 0 })),
         op.flatType === 'scallop' ? C('Offene Taschen optimieren', 'flatOpen') : null,
         op.flatType === 'scallop' ? C('Spirale', 'flatSpiral') : null,
+        op.flatType === 'scallop' && !op.flatSpiral ? N('Glättungsabweichung', 'smoothDev', { min: 0, allowEmpty: true, ph: '0 = ohne' }) : null,
         op.flatType === 'scallop' ? null : row('Bahnwinkel', num(op.angle || 0, v => ed(x => (x.angle = v)), { unit: '°' })),
         op.flatType === 'scallop' ? (op.flatOpen ? null : C('Schlichtdurchgang', 'flatFinish')) : C('Schlichtdurchgang am Umriss', 'flatFinish'),
         op.flatType === 'scallop' && !op.flatOpen && op.flatFinish ? N('Schlichtzugabe', 'flatFinishStock', { min: 0.01, allowEmpty: true, ph: 'halber Bahnabstand, höchstens 0,5' }) : null,
@@ -9963,7 +10052,7 @@ function propsOpBody(b, op) {
       stockSec(false);
       break;
     case 'ramp3d':
-      put('passes', dirRow(), h('p', { class: 'hint' }, 'Wie 3D-Kontur, aber das Werkzeug fährt ohne Absätze kontinuierlich nach unten – keine Eintauchmarken an steilen Wänden.'));
+      put('passes', dirRow(), C('Flachbereichserkennung', 'flatDetect'), h('p', { class: 'hint' }, 'Wie 3D-Kontur, aber das Werkzeug fährt ohne Absätze kontinuierlich nach unten – keine Eintauchmarken an steilen Wänden.'));
       depthSec('Max. Tiefenzustellung', '0.5');
       stockSec(false);
       break;
@@ -9978,7 +10067,7 @@ function propsOpBody(b, op) {
       stockSec(false);
       break;
     case 'morphspiral3d':
-      put('passes', N('Bahnabstand', 'stepoverMm', { min: 0.01 }), h('p', { class: 'hint' }, 'Spirale, die nach außen die Form der Begrenzung annimmt (Rohteil oder Silhouette) – für nicht runde Teile ohne Richtungswechsel.'));
+      put('passes', N('Bahnabstand', 'stepoverMm', { min: 0.01 }), C('Im Uhrzeigersinn', 'spiralCw'), h('p', { class: 'hint' }, 'Spirale, die nach außen die Form der Begrenzung annimmt (Rohteil oder Silhouette) – für nicht runde Teile ohne Richtungswechsel.'));
       stockSec(false);
       break;
     case 'blend3d':
@@ -9987,6 +10076,8 @@ function propsOpBody(b, op) {
       put('passes', N('Bahnabstand', 'stepoverMm', { min: 0.01 }),
         op.type === 'geodesic3d' ? C('Querzustellungsrichtung umkehren', 'geoReverse') : null,
         op.type === 'geodesic3d' ? C('Spirale', 'geoSpiral') : null,
+        op.type === 'blend3d' ? C('Spirale', 'blendSpiral') : null,
+        op.type === 'blend3d' && op.blendSpiral ? h('p', { class: 'hint' }, 'Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.') : null,
         op.type === 'geodesic3d' && !op.geoSpiral ? C('Nach Bereich sortieren', 'geoByArea', true) : null,
         op.type === 'geodesic3d' ? C('Schnitte an Begrenzungen', 'geoBoundary') : null,
         op.type === 'geodesic3d' ? C('Spitzen an Schnittpunkten entfernen', 'geoRidges') : null,
@@ -10017,42 +10108,81 @@ function propsOpBody(b, op) {
       stockSec(false);
       break;
     case 'deburr3d':
-      put('passes', row('Kantenform', sel([['depth', 'Konstante Tiefe'], ['width', 'Konstante Breite']], op.deburrShape === 'width' ? 'width' : 'depth', v => ed(x => { x.deburrShape = v; if (v === 'width' && !(+x.deburrWidth > 0)) x.deburrWidth = f2(2 * (+x.depth || 0.2)); }))),
+      put('passes', N('Tangentiale Verlängerung', 'tanExt', { min: 0, allowEmpty: true, ph: '0 = ohne' }), C('Richtung umkehren', 'deburrReverse'), row('Kantenform', sel([['depth', 'Konstante Tiefe'], ['width', 'Konstante Breite']], op.deburrShape === 'width' ? 'width' : 'depth', v => ed(x => { x.deburrShape = v; if (v === 'width' && !(+x.deburrWidth > 0)) x.deburrWidth = f2(2 * (+x.depth || 0.2)); }))),
         op.deburrShape === 'width' ? N('Kantenbreite', 'deburrWidth', { min: 0.01 }) : N('Entgrattiefe', 'depth', { min: 0.01 }),
         op.deburrShape === 'width' ? h('p', { class: 'hint' }, 'Die Fase wird an jeder Kante gleich breit; die Tiefe richtet sich nach dem Winkel der Kante (an einer 90°-Kante die halbe Breite).') : null,
         row('Anzahl der Durchgänge', num(op.deburrPasses ?? 1, v => ed(x => (x.deburrPasses = Math.max(1, Math.round(v ?? 1)))), { unit: null, min: 1, int: true })), row('Min. Kantenwinkel', num(op.edgeAngle ?? 30, v => ed(x => (x.edgeAngle = v)), { unit: '°', min: 5 })),
         h('p', { class: 'hint' }, 'Fährt alle scharfen Außenkanten ab, die von oben erreichbar sind, und bricht sie um die Entgrattiefe – mit dem Fasenfräser als Fase (Werkzeugachse senkrecht, Spitze außerhalb der Kante), mit dem Kugel-/Lollipop-Fräser gerundet.'));
       break;
     case 'tface':
-      put('passes', N('Zustellung Z', 'stepdown', { ph: '0.5' }), N('Aufmaß', 'stockToLeave'));
+      put('passes', row('Richtung', sel([['in', 'Von außen nach innen'], ['out', 'Von innen nach außen']], op.faceDir === 'out' ? 'out' : 'in', v => ed(x => (x.faceDir = v)))), N('Zustellung Z', 'stepdown', { ph: '0.5' }), N('Aufmaß', 'stockToLeave'), ...slowRows());
       break;
     case 'trough':
       put('passes', row('Strategie', sel([['plain', 'Längsschnitte'], ['adaptive', 'Adaptives Schruppen']], op.roughStyle === 'adaptive' ? 'adaptive' : 'plain', v => ed(x => (x.roughStyle = v)))),
         op.roughStyle === 'adaptive' ? N('Radius der Ein- und Ausfahrbögen', 'adaptiveRadius', { min: 0.05, allowEmpty: true, ph: 'Schnitttiefe' }) : null,
         op.roughStyle === 'adaptive' ? C('Beide Richtungen', 'adaptiveBoth', true) : null,
         op.roughStyle === 'adaptive' ? h('p', { class: 'hint' }, 'Jeder Schnitt rollt auf einem Bogen in das Material und wieder heraus; die Belastung der Schneide steigt und fällt sanft. „Beide Richtungen“ schneidet abwechselnd zum Futter hin und vom Futter weg – nur für runde Schneidplatten.') : null,
-        N('Schnitttiefe (radial)', 'stepdown', { ph: '1.5' }), N('Aufmaß', 'stockToLeave'), N('Ende Z (Futterseite)', 'zEnd', { allowEmpty: true, ph: 'Teilunterkante' }),
+        N('Schnitttiefe (radial)', 'stepdown', { ph: '1.5' }), C('Gleichmäßige Schnitttiefen', 'evenStep'), N('Aufmaß', 'stockToLeave'), N('Aufmaß Z', 'stockZ', { min: 0, allowEmpty: true, ph: '0 = ohne' }), N('Start Z', 'zStart', { allowEmpty: true, ph: 'Planfläche' }), N('Ende Z (Futterseite)', 'zEnd', { allowEmpty: true, ph: 'Teilunterkante' }),
+        N('Außenradius', 'outerLimit', { min: 0, allowEmpty: true, ph: 'Rohteil' }), N('Innenradius', 'innerLimit', { min: 0, allowEmpty: true, ph: '0 = ohne' }), C('Ohne Hinterschnitt', 'noUndercut'), C('Restmaterialbearbeitung', 'restMach'),
+        op.restMach ? h('p', { class: 'hint' }, 'Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.') : null,
+        op.noUndercut ? h('p', { class: 'hint' }, 'Das Werkzeug geht nie tiefer als die Kontur davor: Einstiche und Freistiche bleiben für ein Stechwerkzeug stehen.') : null,
         op.roughStyle === 'adaptive' ? null : C('Als Steuerungszyklus ausgeben', 'ctrlCycle'),
         op.ctrlCycle ? h('p', { class: 'hint' }, r?.turnCycle ? `Kontur mit ${r.turnCycle.pts.length} Punkten – Okuma: G85 (LAP) mit Kontur G81…G80, Fanuc: G71 P…Q…. Die Steuerung schruppt mit ihrer eigenen Aufteilung; die Simulation hier ist die WerkFab-Bahn.` : r?.turnCycleWhy ? `⚠ ${r.turnCycleWhy} – wird als Bahn ausgegeben.` : 'Außenkonturen, die zur Futterseite stetig ansteigen, gehen als Schruppzyklus der Steuerung (Okuma G85, Fanuc G71).') : null);
       break;
     case 'tfinish':
-      put('passes', N('Ende Z', 'zEnd', { allowEmpty: true, ph: 'Teilunterkante' }), N('Aufmaß', 'stockToLeave'),
+      put('passes', N('Start Z', 'zStart', { allowEmpty: true, ph: 'Planfläche' }), N('Ende Z', 'zEnd', { allowEmpty: true, ph: 'Teilunterkante' }), N('Aufmaß', 'stockToLeave'), N('Aufmaß Z', 'stockZ', { min: 0, allowEmpty: true, ph: '0 = ohne' }),
+        op.ctrlCycle ? null : row('Anzahl der Querzustellungen', num(op.finishPasses ?? 1, v => ed(x => (x.finishPasses = Math.max(1, Math.round(v ?? 1)))), { unit: null, min: 1, int: true })),
+        !op.ctrlCycle && +op.finishPasses > 1 ? N('Querzustellung', 'finishStepover', { min: 0.01, allowEmpty: true, ph: '0.2' }) : null,
         op.ctrlCycle ? null : row('Federschnitte', num(op.springPasses ?? 0, v => ed(x => (x.springPasses = v)), { unit: null, min: 0, max: 10, int: true })),
         !op.ctrlCycle && +op.springPasses > 0 ? h('p', { class: 'hint' }, 'Dieselbe Kontur noch einmal ohne Zustellung: nimmt ab, was ein dünnes oder langes Teil beim ersten Schnitt weggedrückt hat.') : null,
+        op.ctrlCycle ? null : row('Richtung', sel([['front', 'Von vorne nach hinten'], ['back', 'Von hinten nach vorne']], op.finDir === 'back' ? 'back' : 'front', v => ed(x => (x.finDir = v === 'back' ? 'back' : undefined)))),
+        op.ctrlCycle ? null : C('Nutunterdrückung', 'noUndercut'),
+        !op.ctrlCycle && op.noUndercut ? h('p', { class: 'hint' }, 'Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.') : null,
         C('Als Steuerungszyklus ausgeben', 'ctrlCycle'),
         op.ctrlCycle ? h('p', { class: 'hint' }, 'Schlichtet entlang der Kontur des Schruppzyklus davor – Okuma: G87 (LAP), Fanuc: G70 P…Q…. Voraussetzung: Längsschruppen davor als Steuerungszyklus, gleiche Schneide (Schneidenradius) und gleiches Ende Z; sonst wird die Bahn ausgegeben. Vorschub: F im ersten Konturblock.') : null);
       break;
     case 'tgroove':
-      put('passes', N('Position Z (Mitte)', 'z'), N('Breite', 'width', { min: 0.1 }), N('Grund-Ø', 'dia', { allowEmpty: true, ph: 'aus Kontur' }));
+      put('passes', N('Position Z (Mitte)', 'z'), row('Weitere Positionen Z', txt(op.zList || '', v => ed(x => (x.zList = v)))), N('Breite', 'width', { min: 0.1 }), N('Grund-Ø', 'dia', { allowEmpty: true, ph: 'aus Kontur' }), N('Entspantiefe', 'peck', { allowEmpty: true, ph: '0 = ohne' }), N('Verweilen vor Rückzug', 'grooveDwell', { unit: 's', min: 0, allowEmpty: true, ph: '0 = ohne' }));
       break;
     case 'tthread':
       put('passes', N('Start Z', 'zStart'), N('Ende Z', 'zEnd'), N('Nenn-Ø', 'majorDia', { allowEmpty: true, ph: 'aus Kontur' }), N('Steigung', 'pitch', { min: 0.1 }), N('Durchgänge', 'passes', { unit: null, min: 1, int: true }),
+        N('Federschnitte', 'threadSpring', { unit: null, min: 0, int: true, allowEmpty: true, ph: '0' }), N('Gewindegänge', 'threadStarts', { unit: null, min: 1, int: true, allowEmpty: true, ph: '1' }), N('Zustellwinkel', 'threadInfeed', { unit: '°', min: 0, max: 45, allowEmpty: true, ph: '0 = gerade' }), C('Gewindeende ausblenden', 'threadFade'),
+        +op.threadStarts > 1 || +op.threadSpring > 0 || +op.threadInfeed > 0 ? h('p', { class: 'hint' }, 'Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.') : null,
         h('p', { class: 'hint' }, 'ISO metrisch. Außengewinde (Tiefe 0,6134 × P) oder mit einem Innenwerkzeug Innengewinde (vom Kern-Ø D − 1,0825 × P bis zum Nenn-Ø). Ausgabe G32/G33.'),
         C('Als Steuerungszyklus ausgeben', 'ctrlCycle'),
         op.ctrlCycle ? h('p', { class: 'hint' }, 'Gewinde als ein Zyklus-Satz: Okuma G71 (gerade Zustellung B0, Gewindetiefe H, erste Zustellung D), Fanuc G76 (Flankenzustellung 60°).') : null);
       break;
     case 'tpart':
-      put('passes', N('Position Z', 'z', { allowEmpty: true, ph: 'Teilunterkante' }));
+      put('passes', N('Position Z', 'z', { allowEmpty: true, ph: 'Teilunterkante' }), N('Entspantiefe', 'peck', { allowEmpty: true, ph: '0 = ohne' }), C('Eilgangrückzug zulassen', 'partRapid', true),
+        C('Schlichtdurchgänge', 'partFinish'), op.partFinish ? N('Schlichtaufmaß', 'partFinishStock', { allowEmpty: true, ph: '0,2', min: 0.02 }) : null, ...slowRows());
+      break;
+    case 'tgrough':
+      put('passes', N('Start Z', 'zStart', { allowEmpty: true, ph: 'Planfläche' }), N('Ende Z', 'zEnd', { allowEmpty: true, ph: 'Teilunterkante' }), N('Aufmaß', 'stockToLeave'),
+        N('Entspantiefe', 'peck', { allowEmpty: true, ph: '0 = ohne' }),
+        +op.peck > 0 ? N('Rückzugsabstand', 'grRetract', { allowEmpty: true, ph: '0,3', min: 0.05 }) : null,
+        N('Durchgangsüberlappung', 'grOverlap', { unit: '%', min: 0, max: 90, allowEmpty: true, ph: '20' }),
+        C('Eilgangrückzug zulassen', 'grRapid', true),
+        row('Richtung', sel([['front', 'Von vorne nach hinten'], ['back', 'Von hinten nach vorne']], op.grDir === 'back' ? 'back' : 'front', v => ed(x => (x.grDir = v)))),
+        h('p', { class: 'hint' }, 'Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.'));
+      break;
+    case 'tgfinish':
+      put('passes', N('Start Z', 'zStart', { allowEmpty: true, ph: 'Planfläche' }), N('Ende Z', 'zEnd', { allowEmpty: true, ph: 'Teilunterkante' }),
+        row('Anzahl der Querzustellungen', num(op.finishPasses ?? 1, v => ed(x => (x.finishPasses = Math.max(1, Math.round(v ?? 1)))), { unit: null, min: 1, int: true })),
+        +op.finishPasses > 1 ? N('Querzustellung', 'finishStepover', { min: 0.01, allowEmpty: true, ph: '0.2' }) : null,
+        C('Federschnitt', 'springPass'),
+        h('p', { class: 'hint' }, 'Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.'));
+      break;
+    case 'tproject':
+      put('passes',
+        row('Skizze', sel([['', '– wählen –'], ...sketchOptions()], op.sketch || '', v => ed(x => { x.sketch = v; x.entities = 'all'; }))),
+        row('Anzahl der Querzustellungen', num(op.finishPasses ?? 1, v => ed(x => (x.finishPasses = Math.max(1, Math.round(v ?? 1)))), { unit: null, min: 1, int: true })),
+        +op.finishPasses > 1 ? N('Querzustellung', 'finishStepover', { min: 0.01, allowEmpty: true, ph: '0.5' }) : null,
+        N('Aufmaß', 'stockToLeave'), C('Federschnitt', 'springPass'), C('Richtung umkehren', 'projReverse'), C('Rückzug auf Kurve', 'projTangent'),
+        h('p', { class: 'hint' }, 'Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.'));
+      break;
+    case 'tchamfer':
+      put('passes', N('Fasenbreite', 'width', { min: 0.05, allowEmpty: true, ph: '0.5' }), N('Fasenwinkel', 'chamferAngle', { unit: '°', min: 10, allowEmpty: true, ph: '45' }), C('Fasendurchgang umkehren', 'chamferReverse'), N('Start Z', 'zStart', { allowEmpty: true, ph: 'Planfläche' }), N('Ende Z', 'zEnd', { allowEmpty: true, ph: 'Teilunterkante' }),
+        h('p', { class: 'hint' }, 'Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.'));
       break;
     case 'tdrill':
       put('passes', N('Ende Z (Spitze)', 'zEnd', { allowEmpty: true, ph: 'aus Bohrung' }), N('Entspantiefe', 'peck', { allowEmpty: true, ph: '0 = ohne' }), N('Aufmaß', 'stockToLeave'),
@@ -10144,7 +10274,9 @@ function propsOpBody(b, op) {
         open3 ? null : N('Kleinster Umlauf', 'minDia', { min: 0, allowEmpty: true, ph: '0' }),
         !open3 && +op.minDia > 0 ? h('p', { class: 'hint' }, 'Umläufe, die kleiner sind als dieses Maß (Bahn der Werkzeugmitte), werden weggelassen – zum Beispiel kleine Bohrungen.') : null,
         C('Reihenfolge von unten nach oben', 'bottomUp'),
-        op.bottomUp ? h('p', { class: 'hint' }, 'Die tiefste Ebene zuerst – nur für Wände, die schon geschruppt sind: unten steht sonst das ganze Material an.') : null);
+        op.bottomUp ? h('p', { class: 'hint' }, 'Die tiefste Ebene zuerst – nur für Wände, die schon geschruppt sind: unten steht sonst das ganze Material an.') : null,
+        C('Flachbereichserkennung', 'flatDetect'),
+        op.flatDetect ? h('p', { class: 'hint' }, 'Auf der Höhe jeder ebenen Fläche des Teils liegt eine zusätzliche Ebene – die Wand wird bis genau auf den Absatz geschlichtet.') : null);
       depthSec('Max. Tiefenzustellung', '0.5');
       stockSec(false);
       break;
@@ -10184,7 +10316,10 @@ function propsOpBody(b, op) {
         ar === 'both' ? row('Reihenfolge', sel([['steep', 'Steile Bereiche zuerst'], ['flat', 'Flache Bereiche zuerst'], ['top', 'Oben zuerst']], op.steepOrder || 'steep', v => ed(x => (x.steepOrder = v)))) : null,
         h('p', { class: 'hint' }, 'Flächen, die steiler sind als der Grenzwinkel (von der Waagerechten gemessen), werden in Höhenlinien gefräst, die übrigen in flachen Bahnen. Mit einer Überlappung reichen beide Bereiche so weit in den anderen – an der Grenze bleibt dann kein Absatz stehen.'));
       if (ar !== 'flat') {
-        put('passes', sec('Steile Durchgänge'), dirRow(), C('Reihenfolge von unten nach oben', 'bottomUp'));
+        put('passes', sec('Steile Durchgänge'), dirRow(), C('Reihenfolge von unten nach oben', 'bottomUp'),
+          op.bottomUp ? null : C('Spirale', 'steepSpiral'),
+          op.steepSpiral && !op.bottomUp ? h('p', { class: 'hint' }, 'Geschlossene Höhenlinien kommen auf ihrem Weg von der Ebene darüber herunter, statt auf ihre Höhe einzutauchen – ohne Absatz an der Wand.') : null,
+          N('Spitzenhöhe (steil)', 'steepCusp', { min: 0.0001, allowEmpty: true, ph: 'Zustellung gilt' }));
         depthSec('Zustellung Z (steil)', '0.5');
       }
       if (ar !== 'steep') put('passes', sec('Flache Durchgänge'),
@@ -10193,7 +10328,7 @@ function propsOpBody(b, op) {
         N('Spitzenhöhe (flach)', 'flatCusp', { min: 0.0001, allowEmpty: true, ph: 'Bahnabstand gilt' }),
         +op.flatCusp > 0 ? h('p', { class: 'hint' }, soF > 0 ? `Ergibt mit diesem Werkzeug einen Bahnabstand von ${f2(soF)} mm – er ersetzt den eingetragenen.` : 'Die Spitzenhöhe gilt nur für Kugelfräser und Fräser mit Eckenradius (und muss kleiner sein als dieser Radius) – hier gilt der Bahnabstand.') : null,
         par ? N('Bearbeitungsrichtung', 'flatAngle', { unit: '°', allowEmpty: true, ph: '0' }) : null,
-        par ? C('Beide Richtungen', 'flatBoth', true) : null);
+        par ? C('Beide Richtungen', 'flatBoth', true) : C('Versätze glätten', 'flatSmooth'));
       stockSec(false);
       break;
     }
@@ -10202,6 +10337,7 @@ function propsOpBody(b, op) {
     case 'radial3d':
       put('passes', N('Bahnabstand', 'stepoverMm', { min: 0.01 }),
         op.type === 'spiral3d' ? C('Im Uhrzeigersinn', 'spiralCw') : null,
+        op.type === 'spiral3d' ? row('Spiralmodus', sel([['spiral', 'Spirale'], ['spiralCircles', 'Spirale mit Kreisen'], ['circles', 'Konzentrische Kreise']], op.spiralMode || 'spiral', v => ed(x => (x.spiralMode = v)))) : null,
         op.type === 'scallop3d' ? C('Anzahl der Bahnen begrenzen', 'limitPasses') : null,
         op.type === 'scallop3d' && op.limitPasses ? row('Anzahl der Bahnen', num(op.maxPasses ?? 3, v => ed(x => (x.maxPasses = Math.max(1, Math.round(v ?? 3)))), { unit: null, min: 1, int: true })) : null,
         op.type === 'radial3d' ? N('Winkelschritt', 'angleStep', { unit: '°', min: 0.05, allowEmpty: true, ph: 'aus Bahnabstand' }) : null,
@@ -10260,8 +10396,11 @@ function propsOpBody(b, op) {
       if (op.smoothing) put('passes', N('Glättungstoleranz', 'smoothTol', { min: 0.001 }));
       break;
     case 'parallel3d':
-      put('passes', N('Bahnabstand', 'stepoverMm', { min: 0.01 }), row('Richtung', sel([['0', 'Entlang X'], ['90', 'Entlang Y']], String(op.angle || 0), v => ed(x => (x.angle = +v)))),
+      put('passes', N('Bahnabstand', 'stepoverMm', { min: 0.01 }), row('Bearbeitungsrichtung', num(op.angle || 0, v => ed(x => (x.angle = v || 0)), { unit: '°' })),
+        h('p', { class: 'hint' }, '0° = Bahnen entlang X, 90° = entlang Y; jeder Winkel dazwischen ist möglich.'),
         C('Zusätzlich um 90° gedrehte Bahnen', 'crossPasses'),
+        !op.crossPasses ? C('Steile Bereiche bearbeiten', 'steepPasses') : null,
+        !op.crossPasses && op.steepPasses ? N('Steil ab Winkel', 'steepAngle', { unit: '°', min: 5, max: 85, allowEmpty: true, ph: '45' }) : null,
         row('Aufwärts-/Abwärtsfräsen', sel([['both', 'Beides'], ['up', 'Nur aufwärts'], ['down', 'Nur abwärts']], op.upDown || 'both', v => ed(x => (x.upDown = v)))),
         op.upDown === 'up' || op.upDown === 'down' ? h('p', { class: 'hint' }, 'Jede Bahn wird an ihren Hoch- und Tiefpunkten geteilt; die Stücke werden einzeln in der gewählten Richtung gefräst, dazwischen hebt das Werkzeug ab.') : null,
         C('Rundungen', 'fillets'),
@@ -10370,6 +10509,7 @@ function propsOpBody(b, op) {
   // ===== Verknüpfung =====
   if (milling && op.type !== 'drill') {
     const rm = op.rapidMode || 'preserve';
+    const adOp = op.type === 'adaptive' || op.type === 'adaptive3d' || (op.type === 'rough3d' && op.strategy === 'adaptive');
     put('link', sec('Anfahr-Wegfahrbewegungen'),
       row('Schnellvorschub-Modus', sel(RAPID_MODES, rm, v => ed(x => (x.rapidMode = v)))),
       rm !== 'preserve' || op.rapidRetract === false ? row('Hoher Vorschub', num(op.highFeed ?? 5000, v => ed(x => (x.highFeed = v)), { unit: 'mm/min', min: 1 })) : null,
@@ -10377,10 +10517,14 @@ function propsOpBody(b, op) {
       op.retractPolicy === 'stock' ? h('p', { class: 'hint' }, `Zwischen zwei Schnitten hebt das Werkzeug nur so weit ab, wie das Material auf dem Weg es verlangt (Rohteil abzüglich allem, was dieses Setup bis dahin gefräst hat) plus Sicherheitsabstand – und beginnt den Vorschub erst dort.${r?.shortLinks ? ` Hier: ${r.shortLinks.n} Wege verkürzt.` : ''}${setup.fixtures?.length ? ' In diesem Setup sind Spannmittel gewählt: dann bleibt es beim vollständigen Rückzug.' : ''}`) : null,
       C('Eilgangrückzug zulassen', 'rapidRetract', true),
       row('Sicherheitsabstand', num(op.safeDist ?? 1, v => ed(x => (x.safeDist = v)), { unit: 'mm', min: 0 })),
-      C('Werkzeug unten halten', 'keepDown'),
-      op.keepDown ? N('Maximaler Halteabstand', 'keepDownDist', { allowEmpty: true, ph: t ? `${f2(t.dia)} (Werkzeug-Ø)` : '', min: 0 }) : null,
+      adOp ? N('Maximaler Flächenkontaktabstand', 'maxStayDown', { allowEmpty: true, ph: 'unbegrenzt', min: 0 }) : null,
+      adOp ? N('Minimaler Flächenkontaktabstand', 'minStayClear', { allowEmpty: true, ph: '0', min: 0 }) : null,
+      adOp ? row('Werkzeug unten halten', sel([['0', 'Nie'], ['25', '25 %'], ['50', '50 %'], ['75', '75 %'], ['100', 'Immer']], String(op.stayLevel ?? 100), v => ed(x => (x.stayLevel = +v)))) : C('Werkzeug unten halten', 'keepDown'),
+      !adOp && op.keepDown ? N('Maximaler Halteabstand', 'keepDownDist', { allowEmpty: true, ph: t ? `${f2(t.dia)} (Werkzeug-Ø)` : '', min: 0 }) : null,
       row('Abhebhöhe', num(op.liftHeight ?? 0, v => ed(x => (x.liftHeight = v)), { unit: 'mm', min: 0 })),
-      op.keepDown ? h('p', { class: 'hint' }, 'Kurze Wege (bis zum Halteabstand) fährt das Werkzeug unten im Übergangsvorschub statt über die Rückzugshöhe – ohne Kollisionsprüfung, daher klein halten.') : null);
+      adOp ? row('Verbindungsvorschub', num(op.linkFeedrate, v => ed(x => (x.linkFeedrate = v)), { unit: 'mm/min', allowEmpty: true, min: 1, ph: eff ? `${f2(eff.transitionFeed ?? eff.feed)} (Übergangsvorschub)` : '' })) : null,
+      adOp ? h('p', { class: 'hint' }, 'Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.') : null,
+      !adOp && op.keepDown ? h('p', { class: 'hint' }, 'Kurze Wege (bis zum Halteabstand) fährt das Werkzeug unten im Übergangsvorschub statt über die Rückzugshöhe – ohne Kollisionsprüfung, daher klein halten.') : null);
     if (contourish || (op.type === 'pocket' && op.wallFinish)) {
       const li = op.leadInOn ?? (+op.leadIn > 0);
       const lo = op.leadOutOn ?? true;
@@ -10393,6 +10537,12 @@ function propsOpBody(b, op) {
       if (lo) put('link', C('Wie Einfahrt', 'leadOutSame', true));
       if (lo && !same) put('link', N('Horizontaler Ausfahrradius', 'leadOutR', { min: 0 }), row('Sweeping-Ausfahrwinkel', num(op.leadOutSweep ?? 90, v => ed(x => (x.leadOutSweep = v)), { unit: '°', min: 1 })),
         N('Linearer Ausfahrabstand', 'leadOutLinear', { min: 0 }), C('Lotrecht', 'leadOutPerp'));
+    }
+    if (op.type === 'face') {
+      put('link', sec('Ein-/Ausfahrten und Übergänge'), C('Einfahrt', 'faceLeadIn'),
+        op.faceLeadIn || op.faceLeadOut ? N('Vertikaler Einfahrradius', 'faceLeadV', { min: 0, allowEmpty: true, ph: '0' }) : null,
+        C('Ausfahrt', 'faceLeadOut'), op.faceLeadOut ? C('Wie Einfahrt', 'faceLeadSame', true) : null,
+        op.faceLeadOut && op.faceLeadSame === false ? N('Vertikaler Ausfahrradius', 'faceLeadVOut', { min: 0, allowEmpty: true, ph: '0' }) : null);
     }
     if (op.type === 'adaptive' || op.type === 'adaptive3d' || (op.type === 'rough3d' && op.strategy === 'adaptive')) put('link', sec('Ein-/Ausfahrten und Übergänge'),
       N('Horizontaler Ein-/Ausfahrradius', 'adLeadR', { min: 0, allowEmpty: true, ph: '0' }),
@@ -10410,19 +10560,24 @@ function propsOpBody(b, op) {
       const on = helix || (op.rampType !== 'plunge' && +op.ramp > 0);
       put('link', csec('Materialeinfahrt', on, v => ed(x => { x.rampType = v ? 'profile' : 'plunge'; if (v && !(+x.ramp > 0)) x.ramp = 2; }), helix));
       if (on) put('link', row('Rampentyp', helix ? h('span', { class: 'hint' }, 'Helix') : sel([['profile', 'Profil (entlang der Bahn)'], ...(op.type === 'pocket' ? [['helix', 'Helix']] : []), ['plunge', 'Eintauchen']], op.rampType || 'profile', v => ed(x => (x.rampType = v)))),
-        op.type === 'pocket' && op.rampType === 'helix' ? N('Helix-Rampendurchmesser', 'helixDia', { allowEmpty: true, ph: t ? `${f2(t.dia * 0.9)} (90 % Ø)` : '', min: 0.1 }) : null,
+        (op.type === 'pocket' && op.rampType === 'helix') || helix ? N('Helix-Rampendurchmesser', 'helixDia', { allowEmpty: true, ph: t ? (helix ? f2(Math.min(0.9 * t.dia, 0.6 * t.dia + 1)) : `${f2(t.dia * 0.9)} (90 % Ø)`) : '', min: 0.1 }) : null,
         row(helix ? 'Helix-Rampenwinkel' : 'Rampenwinkel', num(op.ramp || (helix ? 2 : 0), v => ed(x => (x.ramp = v)), { unit: '°', min: helix ? 0.5 : 0 })),
+        helix ? row('Rampenverjüngungswinkel', num(op.rampTaper ?? 0, v => ed(x => (x.rampTaper = v)), { unit: '°', min: 0 })) : null,
+        helix || (op.type === 'pocket' && op.rampType === 'helix') ? N('Minimaler Rampendurchmesser', 'minRampDia', { allowEmpty: true, ph: t ? (helix ? f2(t.dia * 0.3) : f2(t.dia * 0.9)) : '', min: 0.01 }) : null,
+        helix || (op.type === 'pocket' && op.rampType === 'helix') ? N('Maximale Rampentiefenzustellung', 'rampMaxStep', { allowEmpty: true, ph: 'aus dem Winkel', min: 0.01 }) : null,
+        helix || (op.type === 'pocket' && op.rampType === 'helix') ? N('Radialer Helix-Sicherheitsabstand', 'helixClear', { allowEmpty: true, ph: '0', min: 0 }) : null,
         ['contour', 'pocket', 'adaptive', 'slot'].includes(op.type) ? row('Rampensicherheitshöhe', num(op.rampClear ?? 0.5, v => ed(x => (x.rampClear = v ?? 0.5)), { unit: 'mm', min: 0 })) : null);
     }
-    if (contourish || op.type === 'pocket' || op.type === 'trace' || op.type === 'adaptive') {
+    const ad3 = op.type === 'adaptive3d' || (op.type === 'rough3d' && op.strategy === 'adaptive');
+    if (contourish || op.type === 'pocket' || op.type === 'trace' || op.type === 'adaptive' || ad3) {
       const picking = state.pick?.mode === 'oppoints' && state.pick.id === op.id && state.pick.key !== 'tabs' && state.pick.key !== 'predrill';
       const n = (op.entryPts || []).length, pickP = state.pick?.mode === 'oppoints' && state.pick.id === op.id && state.pick.key === 'predrill', nP = (op.predrillPts || []).length;
       put('link', sec('Positionen'),
-        op.type === 'adaptive' ? null : h('div', { class: 'gsel' }, h('span', null, 'Bevorzugte Einfahrpositionen'),
+        op.type === 'adaptive' || ad3 ? null : h('div', { class: 'gsel' }, h('span', null, 'Bevorzugte Einfahrpositionen'),
           h('button', { class: 'pickbtn' + (picking ? ' on' : ''), html: PICK_IC + (n ? ` ${n} Punkt${n > 1 ? 'e' : ''}` : ' Auswählen'), onclick: () => toggleOpPick('oppoints', op.id) }),
           n ? h('button', { class: 'gx', title: 'Punkte entfernen', onclick: () => ed(x => delete x.entryPts) }, '✕') : null),
-        op.type === 'adaptive' && nP ? h('p', { class: 'hint' }, 'Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.') : null,
-        op.type === 'pocket' || op.type === 'adaptive' ? h('div', { class: 'gsel' }, h('span', null, 'Vorbohrpositionen'),
+        (op.type === 'adaptive' || ad3) && nP ? h('p', { class: 'hint' }, 'Im vorgebohrten Loch taucht das Werkzeug gerade ein und räumt von dort aus. Liegt kein Loch im Bereich, gilt der Einstieg auf der Helix.') : null,
+        op.type === 'pocket' || op.type === 'adaptive' || ad3 ? h('div', { class: 'gsel' }, h('span', null, 'Vorbohrpositionen'),
           h('button', { class: 'pickbtn' + (pickP ? ' on' : ''), html: PICK_IC + (nP ? ` ${nP} Punkt${nP > 1 ? 'e' : ''}` : ' Auswählen'), onclick: () => toggleOpPick('oppoints', op.id, 'predrill') }),
           nP ? h('button', { class: 'gx', title: 'Punkte entfernen', onclick: () => ed(x => delete x.predrillPts) }, '✕') : null) : null,
         op.type === 'pocket' && nP ? h('p', { class: 'hint' }, 'In den vorgebohrten Löchern taucht das Werkzeug gerade ein und fährt von dort in die Bahn. Erreicht eine Bahn kein Loch auf geradem Weg, gilt dort die Materialeinfahrt.') : null);
@@ -10543,6 +10698,14 @@ function propsManual(b, op, r, ed) {
     sec('Manuelle NC'),
     row('Art', sel(Object.entries(MANUAL_KINDS), k, v => ed(x => (x.manualKind = v)))),
     k === 'dwell' ? row('Verweilzeit', num(op.manualSec ?? 1, v => ed(x => (x.manualSec = v)), { unit: 's', min: 0 })) : null,
+    ...(MANUAL_HANDLING.includes(k) ? [
+      row(k === 'subGrab' ? 'Greifposition Z' : k === 'subReturn' ? 'Rückzugsposition Z' : k === 'barPull' ? 'Zugabstand' : 'Vorschublänge', num(op.manualZ ?? null, v => ed(x => (x.manualZ = v)), { unit: 'mm', allowEmpty: true })),
+      row('Vorschub', num(op.manualF ?? null, v => ed(x => (x.manualF = v)), { unit: 'mm/min', min: 0, allowEmpty: true })),
+      row('Spindeln anhalten', chk(!!op.manualStop, v => ed(x => (x.manualStop = v)))),
+      op.manualStop ? null : row('Spindeldrehzahl', num(op.manualS ?? null, v => ed(x => (x.manualS = v)), { unit: 'U/min', min: 0, allowEmpty: true })),
+      row('Verweilzeit', num(op.manualDwell ?? null, v => ed(x => (x.manualDwell = v)), { unit: 's', min: 0, allowEmpty: true })),
+      h('p', { class: 'hint' }, 'Im NC-Code stehen {z}, {f}, {s} und {dwell} für diese Werte – so bleibt der Code der Maschine gleich und nur die Zahlen ändern sich. Beispiel: G0 B{z}'),
+    ] : []),
     k === 'dwell' || k === 'optstop' || k === 'forceTool' ? null : h('div', { class: 'hint' }, k === 'code' || machineFn ? 'NC-Code' : k === 'stop' ? 'Hinweis für den Bediener (optional)' : k === 'callProg' ? 'Name oder Nummer des Programms' : 'Text'),
     k === 'dwell' || k === 'optstop' || k === 'forceTool' ? null : area,
     h('p', { class: 'hint' }, HINT[k]),
@@ -10621,6 +10784,11 @@ function recognizeHoles() {
   if (!groups.length) return status(`Keine Bohrungen oder Gewindezapfen entlang der Werkzeugachse gefunden (Setup „${st.name}“).`);
   const machine = findMachine(p, st.machine), mk = st.stockMaterial || 'alu';
   const opt = { spot: true, tap: 'tap', cbore: true, chamfer: false, chamferW: 0.5 }, on = new Set(groups.map(g => g.key));
+  // "Aktion" of one group of holes: as the switches below say, or its own choice
+  const act = new Map();
+  const HOLE_ACTS = [['auto', 'Wie unten eingestellt'], ['drill', 'Einfaches Bohren'], ['spot', 'Anbohren und Bohren'], ['chamfer', 'Bohren und Fase'], ['all', 'Anbohren, Bohren und Fase']];
+  const wantSpot = g => g.kind === 'drill' && ((act.get(g.key) || 'auto') === 'auto' ? opt.spot : ['spot', 'all'].includes(act.get(g.key)));
+  const wantCham = g => g.kind === 'drill' && ((act.get(g.key) || 'auto') === 'auto' ? opt.chamfer : ['chamfer', 'all'].includes(act.get(g.key)));
   // the edge around the mouth of a hole (where the tool enters), as an edge reference for the chamfer operation
   const mouthEdge = o => {
     const stack = groups.flatMap(g => g.holes).filter(x => x.q.distanceTo(o.q) < 1e-3), top = stack.reduce((a, x) => (x.top > a.top ? x : a), o);
@@ -10648,8 +10816,8 @@ function recognizeHoles() {
   };
   const planNow = () => {
     const sel = groups.filter(g => on.has(g.key));
-    const steps = [...(opt.spot && sel.some(g => g.kind === 'drill') ? [{ role: 'spot', type: 'drill', tool: 'spot', dia: 10, tol: 0.61 }] : []), ...sel.flatMap(stepsOf),
-      ...(opt.chamfer && sel.some(g => g.kind === 'drill') ? [{ role: 'chamfer', type: 'chamfer', tool: 'chamfer', dia: 10, tol: 5 }] : [])];
+    const steps = [...(sel.some(wantSpot) ? [{ role: 'spot', type: 'drill', tool: 'spot', dia: 10, tol: 0.61 }] : []), ...sel.flatMap(stepsOf),
+      ...(sel.some(wantCham) ? [{ role: 'chamfer', type: 'chamfer', tool: 'chamfer', dia: 10, tol: 5 }] : [])];
     return { sel, plan: matSetPlan({ steps }, mk, machine) };
   };
   const w = modalWin('Bohrungen erkennen', 760);
@@ -10660,17 +10828,18 @@ function recognizeHoles() {
     w.body.replaceChildren(
       h('p', { class: 'hint' }, `Setup „${st.name}“: ${groups.reduce((a, g) => a + (g.kind === 'drill' ? g.holes.length : 0), 0)} Bohrungen entlang der Werkzeugachse gefunden. Für jede angehakte Zeile entsteht eine Operation; fehlende Werkzeuge werden angelegt.`),
       h('table', { class: 'hole-tbl' },
-        h('tr', null, h('th', null, ''), h('th', null, 'Anzahl'), h('th', null, 'Ø'), h('th', null, 'Tiefe'), h('th', null, 'Art'), h('th', null, 'Werkzeug')),
+        h('tr', null, h('th', null, ''), h('th', null, 'Anzahl'), h('th', null, 'Ø'), h('th', null, 'Tiefe'), h('th', null, 'Art'), h('th', null, 'Aktion'), h('th', null, 'Werkzeug')),
         ...groups.map(g => h('tr', null,
           h('td', null, chk(on.has(g.key), v => { if (v) on.add(g.key); else on.delete(g.key); draw(); })),
           h('td', null, `${g.holes.length}×`), h('td', null, `Ø${String(f2(g.dia)).replace('.', ',')}`), h('td', null, `${String(f2(g.depth)).replace('.', ',')} mm`),
           h('td', null, g.kind === 'stud' ? `Zapfen · Außengewinde ${g.thread.name}` : g.kind === 'cbore' ? 'Senkung (Kreistasche)' : `${g.through ? 'Durchgangsbohrung' : 'Sackloch'}${g.thread ? ` · Gewinde ${g.thread.name}` : ''}`),
+          h('td', null, on.has(g.key) && g.kind === 'drill' ? sel(HOLE_ACTS, act.get(g.key) || 'auto', v => { act.set(g.key, v); draw(); }) : '–'),
           !on.has(g.key) ? h('td', null, '–') : g.kind === 'cbore' ? tl(toolOf(g, 'cbore')) : h('td', { class: [toolOf(g, 'drill'), toolOf(g, 'tap'), toolOf(g, 'tmill'), toolOf(g, 'tout')].some(s => s?.isNew) ? 'new' : '' }, [toolOf(g, 'drill'), toolOf(g, 'tap'), toolOf(g, 'tmill'), toolOf(g, 'tout')].filter(Boolean).flatMap((s, i) => [i ? ' + ' : '', s.isNew ? h('span', null, 'neu:') : '', ` T${s.tool.number} ${s.tool.name}`]))))),
       row('Vorher anbohren (NC-Anbohrer)', chk(opt.spot, v => { opt.spot = v; draw(); })),
       groups.some(g => g.thread) ? row('Gewinde', sel([['tap', 'Gewindebohren'], ['mill', 'Gewindefräsen'], ['none', 'Nicht schneiden']], opt.tap, v => { opt.tap = v; draw(); })) : '',
       groups.some(g => g.kind === 'cbore') ? row('Senkungen fräsen', chk(opt.cbore, v => { opt.cbore = v; draw(); })) : '',
       row('Bohrungen anfasen (Fasenfräser)', chk(opt.chamfer, v => { opt.chamfer = v; draw(); })),
-      opt.chamfer ? row('Fasenbreite', num(opt.chamferW, v => { opt.chamferW = Math.max(0.05, v ?? 0.5); }, { unit: 'mm', min: 0.05 })) : '',
+      opt.chamfer || groups.some(g => on.has(g.key) && wantCham(g)) ? row('Fasenbreite', num(opt.chamferW, v => { opt.chamferW = Math.max(0.05, v ?? 0.5); }, { unit: 'mm', min: 0.05 })) : '',
       h('p', { class: 'hint' }, 'Schnittdaten kommen aus dem Rechner für den Werkstoff des Setups. Tiefe Bohrungen (über 3 × Ø) bekommen Tieflochbohren mit Entspänen, Durchgangsbohrungen einen Überlauf für die Bohrerspitze.'));
   };
   const create = () => {
@@ -10692,7 +10861,7 @@ function recognizeHoles() {
       const g = s.stp.g;
       if (s.stp.role === 'spot') {
         // one operation per height the holes start at; depth for a small chamfer on the hole
-        const drilled = sel.filter(x => x.kind === 'drill').flatMap(x => x.holes);
+        const drilled = sel.filter(wantSpot).flatMap(x => x.holes);
         const tops = [...new Set(drilled.map(o => +o.entry.toFixed(3)))].sort((a, b) => b - a);
         for (const z of tops) {
           const hs = drilled.filter(o => +o.entry.toFixed(3) === z);
@@ -10707,7 +10876,7 @@ function recognizeHoles() {
         mkOp(s, `Gewinde ${g.thread.name}`, g.holes, { pitch: g.thread.P, cycle: 'tap', bottomOffset: g.through ? -f2(2 * g.thread.P) : f2(Math.max(1, 2 * g.thread.P)) });
       } else if (s.stp.role === 'chamfer') {
         // one operation per height the holes open at; the chamfer runs around the mouth of each hole
-        const mouths = sel.filter(x => x.kind === 'drill').flatMap(x => x.holes).map(mouthEdge).filter(Boolean);
+        const mouths = sel.filter(wantCham).flatMap(x => x.holes).map(mouthEdge).filter(Boolean);
         for (const z of [...new Set(mouths.map(q => +q.top.toFixed(3)))].sort((a, b) => b - a)) {
           const op = mkOp(s, 'Bohrungen anfasen', [], { side: 'inside', width: f2(opt.chamferW), extraDepth: 0.2 });
           if (op) { op.faces = []; op.edges = mouths.filter(q => +q.top.toFixed(3) === z).map(q => q.ref); }
@@ -11077,6 +11246,286 @@ function openReplaceTool(fromId) {
       row('Schnittdaten des neuen Werkzeugs', chk(data, v => { data = v; })),
       h('p', { class: 'hint' }, hit.length ? `Betrifft ${hit.length} Operation(en): ${hit.map(o => o.name).join(', ')}` : 'Keine Operation mit diesem Werkzeug.'),
       h('p', { class: 'hint' }, 'Ohne den Haken behalten die Operationen ihre eigenen Drehzahlen und Vorschübe. Die Bahnen werden mit dem neuen Werkzeug neu berechnet.'));
+    w.foot.replaceChildren(h('span', { style: 'flex:1' }), btn('Abbrechen', w.close), go);
+  };
+  draw();
+}
+// ----- Additive manufacturing (js/additive.js): settings, layers and G-code in one window -----
+const PRINT_COL = { skirt: '#8a949e', outer: '#ff922b', inner: '#fcc419', solid: '#4dabf7', infill: '#51cf66', support: '#da77f2' };
+// triangle soups of everything visible that can be printed (model frame)
+function printSoups() {
+  return printables().map(x => {
+    if (x.mesh) { const { pos, idx } = x.mesh, o = new Float32Array(idx.length * 3); for (let i = 0; i < idx.length; i++) o.set(pos.subarray(idx[i] * 3, idx[i] * 3 + 3), i * 3); return o; }
+    const g = printGeometry(x), p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count, o = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { const v = ix ? ix.getX(i) : i; o[i * 3] = p.getX(v); o[i * 3 + 1] = p.getY(v); o[i * 3 + 2] = p.getZ(v); }
+    return o;
+  });
+}
+const printSettings = () => { const a = getSettings(); return { ...PRINT_DEFAULTS, bedX: a.bedX, bedY: a.bedY, supportAngle: a.overhangAngle ?? PRINT_DEFAULTS.supportAngle, ...(state.project.additive?.s || {}) }; };
+const printFileName = () => `${exportName('')}.gcode`;
+function printSave(plan) {
+  if (!plan) { const soups = printSoups(); if (!soups.length) return status('Nichts zum Drucken: kein sichtbarer Körper und kein Netz.'); plan = planPrint(soups, printSettings()); }
+  if (plan.error || !plan.layers.length) return status(plan.error || 'Keine Schichten – das Teil ist flacher als eine Schicht.');
+  download(printFileName(), printGcode(plan, state.project.name), 'text/plain');
+  status(`G-Code gespeichert: ${plan.stats.layers} Schichten, ${(plan.stats.filament / 1000).toFixed(2)} m Filament, etwa ${fmtTime(plan.stats.time / 60)} h${plan.warnings.length ? ` – ${plan.warnings[0]}` : ''}`);
+}
+async function openAdditive(opt = {}) {
+  let ext = null;
+  if (opt.gcode) {
+    const f = await chooseFile('.gcode,.gco,.g,.nc,.txt');
+    if (!f) return;
+    const r = parseGcode(await f.text());
+    if (!r.layers.length) return status(`„${f.name}“ enthält keine Druckbahnen.`);
+    ext = { name: f.name, layers: r.layers, filament: r.filament };
+  }
+  const soups = ext ? [] : printSoups();
+  if (!ext && !soups.length) return status('Nichts zum Drucken: kein sichtbarer Körper und kein Netz.');
+  const w = modalWin(ext ? `G-Code: ${ext.name}` : 'Additive Fertigung', 1180);
+  const s = printSettings(), changed = {};
+  let plan = null, n = 0, timer = 0, playT = 0, below = true;
+  const cv = h('canvas', { style: 'width:100%;height:520px;display:block;background:var(--input);border:1px solid var(--line);border-radius:4px' });
+  const info = h('div', { class: 'hint', style: 'margin-top:6px' }), warn = h('div', { style: 'color:var(--danger);font-weight:600;margin-top:4px' }), legend = h('div', { style: 'display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12px' });
+  const slider = h('input', { type: 'range', min: 1, max: 1, value: 1, style: 'flex:1' }), lab = h('span', { style: 'min-width:190px;text-align:right;font-variant-numeric:tabular-nums' });
+  const layersOf = () => (ext ? ext.layers : plan?.layers || []);
+  const paint = () => {
+    const L = layersOf(), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+    if (!W) return;
+    cv.width = W * dpr; cv.height = H * dpr;
+    const c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+    // the picture shows the bed; a loaded G-code file without one shows its own extent
+    let x0 = 0, y0 = 0, x1 = +s.bedX, y1 = +s.bedY;
+    if (ext) { x0 = y0 = Infinity; x1 = y1 = -Infinity; for (const l of L) for (const p of l.paths) for (const q of p.pts) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); } x0 -= 5; y0 -= 5; x1 += 5; y1 += 5; }
+    const k = Math.min((W - 20) / (x1 - x0), (H - 20) / (y1 - y0)), ox = (W - k * (x1 - x0)) / 2, oy = (H - k * (y1 - y0)) / 2;
+    const X = x => ox + (x - x0) * k, Y = y => H - oy - (y - y0) * k;
+    if (!ext) {
+      c.strokeStyle = 'rgba(128,128,128,.25)'; c.lineWidth = 1; c.beginPath();
+      for (let g = 0; g <= x1 + 1e-6; g += 10) { c.moveTo(X(g), Y(0)); c.lineTo(X(g), Y(y1)); }
+      for (let g = 0; g <= y1 + 1e-6; g += 10) { c.moveTo(X(0), Y(g)); c.lineTo(X(x1), Y(g)); }
+      c.stroke();
+      c.strokeStyle = 'rgba(128,128,128,.8)'; c.strokeRect(X(0), Y(y1), k * x1, k * y1);
+    }
+    const lay = (l, alpha) => {
+      const bw = Math.max(1, (ext ? 0.4 : +s.width) * k * 0.9);
+      c.lineCap = 'round'; c.lineJoin = 'round'; c.globalAlpha = alpha; c.lineWidth = bw;
+      for (const kind of Object.keys(PRINT_COL)) {
+        c.strokeStyle = alpha < 1 ? '#888' : PRINT_COL[kind]; c.beginPath();
+        for (const p of l.paths) { if (p.k !== kind) continue; c.moveTo(X(p.pts[0][0]), Y(p.pts[0][1])); for (let i = 1; i < p.pts.length; i++) c.lineTo(X(p.pts[i][0]), Y(p.pts[i][1])); }
+        c.stroke();
+      }
+      c.globalAlpha = 1;
+    };
+    if (below && n > 0 && L[n - 1]) lay(L[n - 1], 0.25);
+    if (L[n]) lay(L[n], 1);
+    lab.textContent = L.length ? `Schicht ${n + 1} / ${L.length} · Z ${f2(L[n].z)} mm` : '';
+  };
+  const show = () => {
+    const L = layersOf();
+    slider.max = Math.max(1, L.length); n = Math.min(n, Math.max(0, L.length - 1)); slider.value = n + 1;
+    if (ext) { info.textContent = `${L.length} Schichten · ${(ext.filament / 1000).toFixed(2)} m Filament · Höhe ${f2(L[L.length - 1].z)} mm`; warn.textContent = ''; }
+    else if (plan?.error || !L.length) { info.textContent = ''; warn.textContent = plan?.error || 'Keine Schichten – das Teil ist flacher als eine Schicht.'; }
+    else {
+      const st = plan.stats;
+      info.textContent = `${st.layers} Schichten · Höhe ${f2(st.height)} mm · Filament ${(st.filament / 1000).toFixed(2)} m (${st.weight.toFixed(1)} g) · Druckzeit etwa ${fmtTime(st.time / 60)} h · Teil ${f2(plan.size[0])} × ${f2(plan.size[1])} × ${f2(plan.size[2])} mm`;
+      warn.textContent = plan.warnings.join(' · ');
+    }
+    const kinds = new Set(L.flatMap(l => l.paths.map(p => p.k)));
+    legend.replaceChildren(...Object.keys(PRINT_COL).filter(q => kinds.has(q)).map(q => h('span', null, h('span', { style: `display:inline-block;width:10px;height:10px;border-radius:2px;background:${PRINT_COL[q]};margin-right:4px` }), PRINT_KINDS[q])));
+    paint();
+  };
+  const calc = () => { clearTimeout(timer); info.textContent = 'Berechne …'; timer = setTimeout(() => { try { plan = planPrint(soups, s); } catch (e) { plan = { layers: [], error: String(e.message || e) }; } show(); }, 30); };
+  const set = (key, v) => { if (v == null || Number.isNaN(v)) return; s[key] = v; changed[key] = v; calc(); form(); };
+  const N = (label, key, o = {}) => row(label, num(s[key], v => set(key, v), o));
+  const left = h('div', { style: 'width:330px;flex:none;overflow:auto;max-height:640px;padding-right:8px' });
+  const form = () => left.replaceChildren(
+    sec('Drucker'), N('Bauplatte X', 'bedX', { unit: 'mm', min: 20 }), N('Bauplatte Y', 'bedY', { unit: 'mm', min: 20 }), N('Bauraumhöhe', 'bedZ', { unit: 'mm', min: 10 }),
+    N('Düsendurchmesser', 'nozzle', { unit: 'mm', min: 0.1 }), N('Filamentdurchmesser', 'filament', { unit: 'mm', min: 1 }), row('Auf der Bauplatte zentrieren', chk(s.center, v => set('center', v))),
+    sec('Schichten und Wände'), N('Schichthöhe', 'layer', { unit: 'mm', min: 0.05 }), N('Höhe der ersten Schicht', 'firstLayer', { unit: 'mm', min: 0.05 }), N('Bahnbreite', 'width', { unit: 'mm', min: 0.1 }),
+    N('Wände', 'walls', { min: 1 }), N('Deckschichten', 'topLayers', { min: 0 }), N('Bodenschichten', 'bottomLayers', { min: 0 }),
+    sec('Füllung'), N('Füllgrad', 'infill', { unit: '%', min: 0 }), N('Füllwinkel', 'infillAngle', { unit: '°' }),
+    sec('Stützen und Haftung'), row('Stützen', chk(s.supports, v => set('supports', v))),
+    s.supports ? N('Überhangwinkel', 'supportAngle', { unit: '°', min: 0 }) : null, s.supports ? N('Abstand zum Teil', 'supportGap', { unit: 'mm', min: 0 }) : null, s.supports ? N('Linienabstand der Stützen', 'supportSpacing', { unit: 'mm', min: 0.5 }) : null,
+    N('Schürze (Umläufe)', 'skirt', { min: 0 }), +s.skirt > 0 && !(+s.brim > 0) ? N('Abstand der Schürze', 'skirtDist', { unit: 'mm', min: 0 }) : null, N('Rand (Umläufe)', 'brim', { min: 0 }),
+    sec('Temperatur und Geschwindigkeit'), N('Düse', 'tempNozzle', { unit: '°C', min: 0 }), N('Bauplatte', 'tempBed', { unit: '°C', min: 0 }), N('Lüfter', 'fan', { unit: '%', min: 0 }),
+    N('Druckgeschwindigkeit', 'speedPrint', { unit: 'mm/s', min: 1 }), N('Außenwand', 'speedWall', { unit: 'mm/s', min: 1 }), N('Erste Schicht', 'speedFirst', { unit: 'mm/s', min: 1 }), N('Leerfahrt', 'speedTravel', { unit: 'mm/s', min: 1 }),
+    N('Rückzug', 'retract', { unit: 'mm', min: 0 }), N('Rückzugsgeschwindigkeit', 'retractSpeed', { unit: 'mm/s', min: 1 }), N('Anheben bei Leerfahrt', 'zHop', { unit: 'mm', min: 0 }), N('Fluss', 'flow', { unit: '%', min: 1 }),
+    h('p', { class: 'hint' }, 'Gedruckt wird, was sichtbar ist, mit der Modell-Z-Achse nach oben und der tiefsten Stelle auf der Bauplatte. Die Stützen stehen überall dort, wo eine Schicht weiter über die darunter hinausragt, als der Überhangwinkel erlaubt.'));
+  const stop = () => { cancelAnimationFrame(playT); playT = 0; playBtn.textContent = '▶'; };
+  const play = () => {
+    if (playT) return stop();
+    const L = layersOf();
+    if (!L.length) return;
+    if (n >= L.length - 1) n = 0;
+    playBtn.textContent = '⏸';
+    let last = performance.now();
+    const step = t => { if (!cv.isConnected) return; if (t - last > 60) { last = t; if (n >= layersOf().length - 1) return stop(); n++; slider.value = n + 1; paint(); } playT = requestAnimationFrame(step); };
+    playT = requestAnimationFrame(step);
+  };
+  const playBtn = h('button', { title: 'Druck Schicht für Schicht ablaufen lassen', onclick: play }, '▶');
+  slider.oninput = () => { stop(); n = +slider.value - 1; paint(); };
+  const right = h('div', { style: 'flex:1;min-width:0' }, cv,
+    h('div', { style: 'display:flex;align-items:center;gap:8px;margin-top:6px' }, playBtn, slider, lab, h('label', { class: 'chk' }, chk(below, v => { below = v; paint(); }), ' Schicht darunter')),
+    legend, info, warn);
+  w.body.replaceChildren(h('div', { style: 'display:flex;gap:14px' }, ext ? null : left, right));
+  const close = () => { stop(); w.close(); if (!ext && Object.keys(changed).length) commit(p => { p.additive = { ...(p.additive || {}), s: { ...(p.additive?.s || {}), ...changed } }; }); };
+  w.foot.replaceChildren(h('span', { style: 'flex:1' }), ...(ext ? [] : [btn('An Slicer senden', () => sendToSlicer()), btn('G-Code speichern', () => { if (plan) printSave(plan); }, 'primary')]), btn('Schließen', close));
+  w.back.querySelector('.modal-head button').onclick = close;
+  if (!ext) { form(); calc(); } else show();
+  if (opt.play) setTimeout(play, 600);
+}
+// "Fertigungsdaten einfügen": setups with their operations and tools from another file. Geometry picks only make
+// sense when the other file holds the same model (same feature ids); otherwise they are dropped.
+const CAMDATA_GEO = ['faces', 'edges', 'sketch', 'entities', 'entryPts', 'sels', 'stockSels', 'boundaryFaces', 'boundaryEdges', 'boundarySketchSel', 'tabPts', 'predrillPts'];
+function mergeCamData(p, src, setupIds, keepGeo) {
+  const tmap = new Map(), smap = new Map();
+  const tool = id => {
+    if (!id) return id;
+    if (tmap.has(id)) return tmap.get(id);
+    const t = src.cam.tools.find(x => x.id === id);
+    if (!t) return undefined;
+    const have = p.cam.tools.find(x => +x.number === +t.number && x.type === t.type && Math.abs(+x.dia - +t.dia) < 1e-6);
+    const nid = have ? have.id : uid('T');
+    if (!have) { const used = new Set(p.cam.tools.map(x => +x.number)); let n = +t.number || 1; while (used.has(n)) n++; p.cam.tools.push({ ...JSON.parse(JSON.stringify(t)), id: nid, number: n }); }
+    tmap.set(id, nid);
+    return nid;
+  };
+  let nOps = 0;
+  for (const s of src.cam.setups.filter(x => setupIds.includes(x.id))) {
+    const st = { ...JSON.parse(JSON.stringify(s)), id: uid('S') };
+    let name = s.name, k = 2;
+    while (p.cam.setups.some(x => x.name === name)) name = `${s.name} (${k++})`;
+    st.name = name;
+    if (!keepGeo) { delete st.bodies; delete st.fixtures; delete st.stockBody; }
+    p.cam.setups.push(st);
+    smap.set(s.id, st.id);
+    for (const o of src.cam.ops.filter(x => x.setup === s.id)) {
+      const op = { ...JSON.parse(JSON.stringify(o)), id: uid('op'), setup: st.id, tool: tool(o.tool) };
+      if (!keepGeo) for (const key of CAMDATA_GEO) delete op[key];
+      p.cam.ops.push(op);
+      nOps++;
+    }
+  }
+  return { setups: smap.size, ops: nOps, tools: [...tmap.values()].length, first: [...smap.values()][0] };
+}
+// Manual inspection: features measured by hand (calliper, micrometer, gauge) with nominal size and tolerances;
+// the measured values are entered afterwards and judged; the list goes out as a report (CSV).
+function inspectVerdict(it) {
+  const nom = +it.nominal, m = it.measured;
+  if (m == null || m === '' || !Number.isFinite(+m) || !Number.isFinite(nom)) return null;
+  const up = Number.isFinite(+it.upper) ? +it.upper : 0, lo = Number.isFinite(+it.lower) ? +it.lower : 0;
+  return +m <= nom + Math.max(up, lo) + 1e-9 && +m >= nom + Math.min(up, lo) - 1e-9;
+}
+function openManualInspect(record = false) {
+  const w = modalWin(record ? 'Manuelles Prüfen aufzeichnen' : 'Manuelle Prüfung', 860);
+  let items = JSON.parse(JSON.stringify(state.project.inspection || []));
+  const save = () => commit(p => { p.inspection = items.map(x => ({ ...x })); });
+  const fmt = v => (v == null || v === '' ? '' : String(v).replace('.', ','));
+  const draw = () => {
+    const rows = items.map((it, i) => {
+      const v = inspectVerdict(it);
+      return h('tr', null,
+        h('td', null, String(i + 1)),
+        h('td', null, txt(it.name || '', x => { it.name = x; })),
+        h('td', null, num(it.nominal, x => { it.nominal = x; draw(); }, { unit: 'mm', allowEmpty: true })),
+        h('td', null, num(it.upper ?? 0.1, x => { it.upper = x ?? 0; draw(); }, { unit: 'mm' })),
+        h('td', null, num(it.lower ?? -0.1, x => { it.lower = x ?? 0; draw(); }, { unit: 'mm' })),
+        h('td', null, num(it.measured, x => { it.measured = x; draw(); }, { unit: 'mm', allowEmpty: true })),
+        h('td', { style: v == null ? '' : v ? 'color:var(--ok, #40c057);font-weight:600' : 'color:var(--danger);font-weight:600' }, v == null ? '–' : v ? 'in Ordnung' : 'außer Toleranz'),
+        h('td', null, btn('✕', () => { items.splice(i, 1); draw(); })));
+    });
+    const done = items.filter(x => inspectVerdict(x) != null).length, bad = items.filter(x => inspectVerdict(x) === false).length;
+    w.body.replaceChildren(
+      h('p', { class: 'hint' }, 'Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.'),
+      h('table', { class: 'xtab' }, h('thead', null, h('tr', null, ...['Nr.', 'Merkmal', 'Sollmaß', 'Obere Toleranz', 'Untere Toleranz', 'Istwert', 'Ergebnis', ''].map(x => h('th', null, x)))), h('tbody', null, ...rows)),
+      h('div', { class: 'btns' }, btn('Merkmal hinzufügen', () => { items.push({ name: `Merkmal ${items.length + 1}`, nominal: null, upper: 0.1, lower: -0.1, measured: null }); draw(); })),
+      items.length ? h('p', { class: 'hint' }, `Gemessen: ${done} von ${items.length}, außer Toleranz: ${bad}`) : null);
+    w.foot.replaceChildren(
+      btn('Prüfbericht speichern', () => {
+        save();
+        const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+        const lines = [['Nr.', 'Merkmal', 'Sollmaß', 'Obere Toleranz', 'Untere Toleranz', 'Istwert', 'Abweichung', 'Ergebnis'].map(q).join(';'),
+          ...items.map((it, i) => { const v = inspectVerdict(it); return [i + 1, it.name, fmt(it.nominal), fmt(it.upper ?? 0), fmt(it.lower ?? 0), fmt(it.measured), v == null ? '' : fmt(+(+it.measured - +it.nominal).toFixed(4)), v == null ? '' : v ? 'in Ordnung' : 'außer Toleranz'].map(q).join(';'); })];
+        download(`${state.project.name || 'Teil'} - Prüfbericht.csv`, '\ufeff' + lines.join('\r\n'), 'text/csv');
+      }),
+      h('span', { style: 'flex:1' }), btn('Abbrechen', w.close), btn('OK', () => { save(); w.close(); status(`Manuelle Prüfung: ${items.length} Merkmal(e) gespeichert.`); }, 'primary'));
+  };
+  draw();
+}
+
+async function insertCamData() {
+  const f = await chooseFile('.ofab,.json');
+  if (!f) return;
+  let src;
+  try { src = migrate(JSON.parse(await f.text())); if (!Array.isArray(src?.cam?.setups) || !Array.isArray(src.cam.ops)) throw new Error('cam'); } catch { return status('Das ist keine WerkFab-Datei mit Fertigungsdaten.'); }
+  if (!src.cam.ops.length) return status(`„${f.name}“ enthält keine Operationen.`);
+  const mine = new Set(state.project.features.map(x => x.id));
+  const same = src.features.length > 0 && src.features.every(x => mine.has(x.id));
+  const w = modalWin('Fertigungsdaten einfügen', 600);
+  const on = new Set(src.cam.setups.filter(s => src.cam.ops.some(o => o.setup === s.id)).map(s => s.id));
+  let keep = same;
+  const draw = () => {
+    const go = btn('Einfügen', () => {
+      let r;
+      commit(p => { r = mergeCamData(p, src, [...on], keep); });
+      w.close();
+      if (r.first) { state.camSetup = r.first; select('setup', r.first); }
+      status(`${r.setups} Setup(s) mit ${r.ops} Operation(en) eingefügt${keep ? '' : ' – die Geometrie der Operationen ist neu zu wählen'}.`);
+    }, 'primary');
+    go.disabled = !on.size;
+    w.body.replaceChildren(
+      h('p', { class: 'hint' }, `Aus „${f.name}“:`),
+      ...src.cam.setups.map(s => { const n = src.cam.ops.filter(o => o.setup === s.id).length; return row(`${s.name} – Operationen: ${n}`, chk(on.has(s.id), v => { if (v) on.add(s.id); else on.delete(s.id); draw(); })); }),
+      row('Geometrieauswahl übernehmen', chk(keep, v => { keep = v; draw(); })),
+      h('p', { class: 'hint' }, same ? 'Die Datei enthält dasselbe Modell: Flächen, Kanten und Skizzen der Operationen passen und können übernommen werden.' : 'Die Datei enthält ein anderes Modell. Ohne den Haken kommen die Operationen mit allen Einstellungen, aber ohne gewählte Flächen, Kanten und Skizzen – die Geometrie wird danach in jeder Operation neu gewählt.'),
+      h('p', { class: 'hint' }, 'Werkzeuge, die es hier mit gleicher Nummer, Art und gleichem Durchmesser schon gibt, werden verwendet; alle anderen kommen mit in die Werkzeugliste des Dokuments.'));
+    w.foot.replaceChildren(h('span', { style: 'flex:1' }), btn('Abbrechen', w.close), go);
+  };
+  draw();
+}
+// Leads and links of several operations at once: only the fields that are switched on are written
+const LINK_EDIT_TYPES = ['contour', 'chamfer', 'pocket'];
+function openLinkEdit(op0) {
+  const w = modalWin('Ein-/Ausfahrten und Verbindungen', 600);
+  const p0 = state.project, sid = op0?.setup || activeSetupId();
+  let scope = op0 ? 'op' : 'setup';
+  const v = { leadIn: 'keep', leadR: null, leadSweep: null, leadOut: 'keep', retract: 'keep', safe: null, lift: null };
+  const tri = [['keep', 'Unverändert'], ['on', 'Ein'], ['off', 'Aus']];
+  const draw = () => {
+    const ops = state.project.cam.ops.filter(o => !(o.type in TURN_OPS) && o.type !== 'manual' && o.type !== 'probe' && o.type !== 'drill' && (scope === 'all' || (scope === 'op' ? o.id === op0?.id : o.setup === sid)));
+    const lead = ops.filter(o => LINK_EDIT_TYPES.includes(o.type));
+    const changed = v.leadIn !== 'keep' || v.leadOut !== 'keep' || v.retract !== 'keep' || v.leadR != null || v.leadSweep != null || v.safe != null || v.lift != null;
+    const go = btn('Anwenden', () => {
+      const ids = new Set(ops.map(o => o.id)), lids = new Set(lead.map(o => o.id));
+      commit(pp => { for (const o of pp.cam.ops) {
+        if (!ids.has(o.id)) continue;
+        if (v.retract !== 'keep') o.retractPolicy = v.retract;
+        if (v.safe != null) o.safeDist = v.safe;
+        if (v.lift != null) o.liftHeight = v.lift;
+        if (!lids.has(o.id)) continue;
+        if (v.leadIn !== 'keep') o.leadInOn = v.leadIn === 'on';
+        if (v.leadR != null) { o.leadIn = v.leadR; if (v.leadR > 0 && v.leadIn === 'keep') o.leadInOn = true; }
+        if (v.leadSweep != null) o.leadSweep = v.leadSweep;
+        if (o.leadInOn && !(+o.leadIn > 0)) o.leadIn = 1;
+        if (v.leadOut !== 'keep') o.leadOutOn = v.leadOut === 'on';
+      } });
+      status(`Ein-/Ausfahrten und Verbindungen in ${ids.size} Operation(en) geändert.`);
+      w.close(); renderAll();
+    }, 'primary');
+    go.disabled = !ops.length || !changed;
+    w.body.replaceChildren(
+      row('Anwenden auf', sel([...(op0 ? [['op', `Gewählte Operation: ${op0.name}`]] : []), ['setup', 'Alle Operationen dieses Setups'], ['all', 'Alle Operationen des Dokuments']], scope, x => { scope = x; draw(); })),
+      sec('Ein-/Ausfahrten'),
+      row('Einfahrt', sel(tri, v.leadIn, x => { v.leadIn = x; draw(); })),
+      v.leadIn === 'off' ? null : row('Horizontaler Einfahrradius', num(v.leadR, x => { v.leadR = x; draw(); }, { unit: 'mm', min: 0, allowEmpty: true, ph: 'unverändert' })),
+      v.leadIn === 'off' ? null : row('Sweeping-Einfahrwinkel', num(v.leadSweep, x => { v.leadSweep = x; draw(); }, { unit: '°', min: 1, allowEmpty: true, ph: 'unverändert' })),
+      row('Ausfahrt', sel(tri, v.leadOut, x => { v.leadOut = x; draw(); })),
+      sec('Verbindungen'),
+      row('Rückzugsrichtlinie', sel([['keep', 'Unverändert'], ['full', 'Vollständiger Rückzug'], ['minimal', 'Minimaler Rückzug'], ['stock', 'Kürzester sicherer Weg (über dem Restmaterial)']], v.retract, x => { v.retract = x; draw(); })),
+      row('Sicherheitsabstand', num(v.safe, x => { v.safe = x; draw(); }, { unit: 'mm', min: 0, allowEmpty: true, ph: 'unverändert' })),
+      row('Abhebhöhe', num(v.lift, x => { v.lift = x; draw(); }, { unit: 'mm', min: 0, allowEmpty: true, ph: 'unverändert' })),
+      h('p', { class: 'hint' }, ops.length ? `Betrifft ${ops.length} Operation(en); Ein- und Ausfahrt gelten für ${lead.length} davon (2D-Kontur, 2D-Fase, 2D-Tasche mit Wandschlichten).` : 'Keine Fräsoperation in dieser Auswahl.'),
+      h('p', { class: 'hint' }, 'Leere Felder und „Unverändert“ lassen die Operationen, wie sie sind. Die Bahnen werden danach neu berechnet.'));
     w.foot.replaceChildren(h('span', { style: 'flex:1' }), btn('Abbrechen', w.close), go);
   };
   draw();
@@ -13435,7 +13884,7 @@ function addOp(type, opt = {}) {
   if (type === 'manual') {
     // lines in the program without a tool or a path
     const id = uid('op');
-    const op = { id, type, name: nextName(p.cam.ops, OP_TYPES.manual), enabled: true, setup: setupId, manualKind: opt.kind || 'comment', manualText: '', manualSec: 1 };
+    const op = { id, type, name: nextName(p.cam.ops, opt.kind && MANUAL_KINDS[opt.kind] ? MANUAL_KINDS[opt.kind] : OP_TYPES.manual), enabled: true, setup: setupId, manualKind: opt.kind || 'comment', manualText: '', manualSec: 1 };
     if (opt.batch) return op;
     pendingNew = { id, depth: undoDepth() };
     commit(pp => pp.cam.ops.push(op));
@@ -13450,7 +13899,7 @@ function addOp(type, opt = {}) {
     commit(pp => pp.cam.tools.push({ id: uid('T'), number: n, name: '3D-Taster Ø6', type: 'probe', dia: 6, rpm: 0, feed: 300, plunge: 300, stepdown: 1, stepover: 0.5 }));
     status(`3D-Taster als T${n} in der Werkzeugbibliothek angelegt`);
   }
-  const turnTool = { tface: 'turn', trough: 'turn', tfinish: 'turn', tgroove: 'groove', tpart: 'groove', tthread: 'tthread', tdrill: 'drill', tbore: 'turnbore', tlive: 'drill', tslot: 'flat', tflat: 'flat', tcontour: 'flat', twrap: 'flat', tpocket: 'flat', twpocket: 'flat' }[type];
+  const turnTool = { tface: 'turn', trough: 'turn', tfinish: 'turn', tgroove: 'groove', tpart: 'groove', tgrough: 'groove', tgfinish: 'groove', tchamfer: 'turn', tproject: 'turn', tthread: 'tthread', tdrill: 'drill', tbore: 'turnbore', tlive: 'drill', tslot: 'flat', tflat: 'flat', tcontour: 'flat', twrap: 'flat', tpocket: 'flat', twpocket: 'flat' }[type];
   const byKind = k => p.cam.tools.find(t => t.type === k) || (k === 'turnbore' ? null : byType(k));
   // a design that has only been milled so far has no lathe tools: the usual one for this operation is put into the
   // library (as the probe above), so the first turning operation does not end at the tool library
@@ -13506,6 +13955,7 @@ function addOp(type, opt = {}) {
     ...(OPS_3D.includes(type) ? { retractPolicy: 'stock' } : {}),
     ...(type === 'plunge3d' ? { stepoverMm: f2(tool.dia * 0.5), rowStep: f2(tool.dia * 0.7), stockToLeave: 0.5, pullBack: 0.3, retractPolicy: 'full' } : {}),
     ...(type === 'tcontour' || type === 'twrap' || type === 'tpocket' || type === 'twpocket' ? { depth: 1, side: 'on', stepdown: null, wrapDia: null, ...(type === 'tpocket' || type === 'twpocket' ? { stepover: null, ramp: 3 } : {}), sketch: [...rp.features].reverse().find(sk => { if (sk.type !== 'sketch') return false; try { const nz = Math.abs(basis(sk).n.clone().normalize().z); return type !== 'twrap' && type !== 'twpocket' ? nz > 0.999 : nz < 0.001; } catch { return false; } })?.id || '' } : {}),
+    ...(type === 'tproject' ? { finishPasses: 1, sketch: [...rp.features].reverse().find(sk => { if (sk.type !== 'sketch') return false; try { return Math.abs(basis(sk).n.clone().normalize().z) < 0.001; } catch { return false; } })?.id || '', entities: 'all' } : {}),
     ...(type === 'tslot' ? { depth: 2, count: 1, startAngle: 0, angles: '', zStart: null, zEnd: null, stepdown: null } : {}),
     // groove and thread need a place along the axis: a start value from the part (middle / front end), to be set right
     ...(type === 'tgroove' || type === 'tthread' ? (() => {
@@ -13523,7 +13973,7 @@ function addOp(type, opt = {}) {
   };
   if (FACE_OPS.includes(type)) { op.geomSource = 'model'; op.faces = []; }
   if (opt.five) { op.toolAxis = opt.five === true ? 'normal' : opt.five; op.maxTilt = 30; op.name = opt.five === 'swarf' ? '5-Achs-Wälzfräsen' : '5-Achs ' + op.name; if (opt.five === 'swarf') op.stepdown = f2(+tool.fluteLen || 3 * tool.dia); }
-  if (type === 'probe') Object.assign(op, { probeMode: 'z', probeDepth: 3, probeClear: 5 });
+  if (type === 'probe') Object.assign(op, { probeMode: 'z', probeDepth: 3, probeClear: 5 }, opt.probeUse === 'check' ? { probeUse: 'check', probeMode: opt.probeMode || 'bore', name: nextName(p.cam.ops, opt.opName || 'Antastgeometrie') } : {});
   if (opt.pattern) { op.pattern = opt.pattern; if (opt.opName) op.name = nextName(p.cam.ops, opt.opName); }
   else if (opt.opName) op.name = nextName(p.cam.ops, opt.opName);
   if (opt.swarfMulti) { op.swarfMulti = true; op.swarfPasses = 2; }
@@ -13534,7 +13984,7 @@ function addOp(type, opt = {}) {
   commit(pp => { if (opt.libTool) op.tool = toolIntoDoc(pp.cam.tools, opt.libTool).id;
     if (type === 'probe') { const k = pp.cam.ops.findIndex(o => o.setup === setupId); pp.cam.ops.splice(k < 0 ? pp.cam.ops.length : k, 0, op); } else pp.cam.ops.push(op); });
   // groove, thread, parting, drilling and boring on the lathe are set by their Z values: open on that tab
-  if (['tgroove', 'tthread', 'tpart', 'tdrill', 'tbore'].includes(type)) tabState.op = 'passes';
+  if (['tgroove', 'tthread', 'tpart', 'tdrill', 'tbore', 'tgrough', 'tgfinish', 'tchamfer', 'tproject'].includes(type)) tabState.op = 'passes';
   select('op', id);
   if (op.geomSource === 'model') toggleCamPick(id);
 }
@@ -17474,7 +17924,7 @@ function buildSim() {
       if (prev) {
         const len = Math.hypot(m.x - prev.x, m.y - prev.y, m.z - prev.z);
         const dur = (len / (m.t === 'r' ? g.machine?.rapid || RAPID_FEED : m.f)) * 60;
-        sim.segs.push({ a: prev, b: m, dur, tool: r.tool, op: op.name });
+        sim.segs.push({ a: prev, b: m, dur, tool: r.tool, op: op.name, opId: op.id });
         sim.total += dur;
       }
       prev = m;
@@ -17488,8 +17938,110 @@ function buildSim() {
   if (g.stock && sim.rot) cylSim.build({ x0: g.stock.minX, x1: g.stock.maxX, cy: rot.y, cz: rot.z, r: rot.r });
   else if (g.stock) simStock().build(g.stock);
   sim.idx = 0; sim.prog = 0; sim.t = 0;
+  buildSimMachine();
   placeTool();
   if ($('#simCompare').checked) applySimCompare();
+}
+
+// The machine around the simulation: table (or chuck), spindle head following the tool and the travels as a
+// wire box. The travels are checked against the whole program. Everything lives in the setup frame (vp.sim).
+function buildSimMachine() {
+  if (sim.mach) { vp.sim.remove(sim.mach); sim.mach.traverse(o => o.geometry?.dispose()); }
+  sim.mach = null; sim.head = null; sim.machInfo = '';
+  const g = sim.gen, s = g?.stock;
+  if (!sim.open || !$('#simMachine').checked || !s) return;
+  const grp = new THREE.Group();
+  const grey = new THREE.MeshStandardMaterial({ color: 0x8a949e, metalness: 0.3, roughness: 0.7, transparent: true, opacity: 0.5, depthWrite: false });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x4a535c, metalness: 0.4, roughness: 0.6, transparent: true, opacity: 0.65, depthWrite: false });
+  const m = g.machine, tr = m?.travel || { x: 500, y: 300, z: 200 };
+  if (sim.turn) {
+    // lathe: chuck behind the stock with three jaws
+    const zb = s.bottom ?? s.modelBottom ?? 0, R = Math.max(1.8 * s.r, s.r + 25), jl = Math.min(15, Math.max(4, 0.15 * ((s.top ?? 0) - zb)));
+    const chuck = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 50, 48).rotateX(Math.PI / 2), grey);
+    chuck.position.z = zb - 25;
+    grp.add(chuck);
+    for (let i = 0; i < 3; i++) {
+      const a = (i * 2 * Math.PI) / 3 + Math.PI / 2, len = 0.9 * R - s.r, jaw = new THREE.Mesh(new THREE.BoxGeometry(len, Math.max(8, 0.5 * s.r), jl), dark);
+      jaw.position.set((s.r + len / 2) * Math.cos(a), (s.r + len / 2) * Math.sin(a), zb + jl / 2);
+      jaw.rotation.z = a;
+      grp.add(jaw);
+    }
+  } else {
+    const kin = m?.kin && m.kin.type !== 'none' ? m.kin : null, five = kin && kin.type !== 'A';
+    const tg = new THREE.Group();
+    tg.matrixAutoUpdate = false;
+    let tableZ = s.bottom, flat = true;
+    if (five) {
+      // swivel machine: the table lies under the part as it is clamped (model frame) and tilts with it
+      const Ti = g.T.clone().invert(), box = new THREE.Box3();
+      for (const x of [s.minX, s.maxX]) for (const y of [s.minY, s.maxY]) for (const z of [s.bottom, s.top]) box.expandByPoint(new THREE.Vector3(x, y, z).applyMatrix4(Ti));
+      const fx = new Set(g.setup?.fixtures || []);
+      for (const b of getModel().bodies.filter(b => b.geometry && fx.has(b.id))) { b.geometry.computeBoundingBox(); box.union(b.geometry.boundingBox); }
+      tg.matrix.copy(g.T).multiply(new THREE.Matrix4().makeTranslation((box.min.x + box.max.x) / 2, (box.min.y + box.max.y) / 2, box.min.z));
+      flat = new THREE.Vector3(0, 0, 1).transformDirection(g.T).z > 0.999;
+      tableZ = new THREE.Vector3(0, 0, 0).applyMatrix4(tg.matrix).z;
+    } else tg.matrix.makeTranslation((s.minX + s.maxX) / 2, (s.minY + s.maxY) / 2, s.bottom);
+    const R = +kin?.tableR || 0;
+    if (!sim.rot) {
+      const table = five && R > 0 ? new THREE.Mesh(new THREE.CylinderGeometry(R, R, 30, 64).rotateX(Math.PI / 2), grey) : new THREE.Mesh(new THREE.BoxGeometry(tr.x, tr.y, 40), grey);
+      table.position.z = five && R > 0 ? -15 : -20;
+      tg.add(table);
+      if (flat) {
+        const env = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(tr.x, tr.y, tr.z)), new THREE.LineBasicMaterial({ color: 0x2f9e44, transparent: true, opacity: 0.7 }));
+        env.position.z = tr.z / 2;
+        tg.add(env);
+      }
+      grp.add(tg);
+    }
+    // spindle nose and head above the holder, following the tool
+    const D = Math.max(40, +kin?.spindleD || 110), head = new THREE.Group(), inner = new THREE.Group();
+    const nose = new THREE.Mesh(new THREE.CylinderGeometry(D / 2, D / 2, 60, 40).rotateX(Math.PI / 2), dark);
+    nose.position.z = 30;
+    const housing = new THREE.Mesh(new THREE.BoxGeometry(1.6 * D, 1.6 * D, 2 * D), grey);
+    housing.position.z = 60 + D;
+    inner.add(nose, housing);
+    head.add(inner);
+    head.userData.inner = inner;
+    grp.add(head);
+    sim.head = head;
+    // travels: the range of the tool tip in X and Y, and the spindle nose above the table in Z
+    if (flat && !sim.rot && sim.segs?.length) {
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, zTop = -Infinity;
+      for (const q of sim.segs) {
+        const hd = +(q.tool.holderDia ?? defaultHolderDia(q.tool)), len = toolStick(q.tool) + Math.max(20, hd * 1.4);
+        for (const p of [q.a, q.b]) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); zTop = Math.max(zTop, p.z + len); }
+      }
+      const over = [];
+      if (x1 - x0 > tr.x + 0.01) over.push(`X ${f2(x1 - x0)} von ${tr.x} mm`);
+      if (y1 - y0 > tr.y + 0.01) over.push(`Y ${f2(y1 - y0)} von ${tr.y} mm`);
+      if (zTop - tableZ > tr.z + 0.01) over.push(`Z ${f2(zTop - tableZ)} von ${tr.z} mm (Spindelnase über dem Tisch)`);
+      if (over.length) sim.machInfo = `Verfahrweg überschritten: ${over.join(', ')}`;
+    }
+  }
+  vp.sim.add(grp);
+  sim.mach = grp;
+}
+// "Mit Maschine simulieren": the simulation with the machine switched on
+function simWithMachine() {
+  if (!activeGen()?.stock) return status('Kein Rohteil – erst ein Modell erstellen.');
+  $('#simMachine').checked = true;
+  if (!sim.open) openSim(); else { buildSimMachine(); placeTool(); }
+  const m = sim.gen?.machine;
+  if (sim.turn && !m) return;
+  status(sim.machInfo ? `${sim.machInfo} – ${m?.name || 'Maschine'}` : m ? `Simulation mit Maschine: ${m.name}` : 'Im Setup ist keine Maschine gewählt – gezeigt wird eine Maschine mit 500 × 300 × 200 mm Verfahrweg.');
+}
+// "Rohteil im Prozess": the stock as it is after the chosen operation (without one: after the whole setup)
+function showStockAfter(o) {
+  if (!activeGen()?.stock) return status('Kein Rohteil – erst ein Modell erstellen.');
+  if (!sim.open) openSim();
+  if (!sim.segs) buildSim();
+  let t = 0, end = sim.total, found = false;
+  if (o) { for (const q of sim.segs) { t += q.dur; if (q.opId === o.id) { end = t; found = true; } } }
+  if (o && !found) return status('Diese Operation hat in diesem Setup keine Bahn – das Rohteil bleibt, wie es ist.');
+  sim.playing = false;
+  $('#simPlay').textContent = '▶';
+  seek(end + 1e-6);
+  status(o ? `Rohteil im Prozess: Stand nach „${o.name}“.` : 'Rohteil im Prozess: Stand nach allen Operationen des Setups.');
 }
 
 function toolMesh(t) {
@@ -17598,7 +18150,7 @@ function simTurnPart(deg) {
 function placeTool() {
   if (!sim.segs) return;
   const s = sim.segs[Math.min(sim.idx, sim.segs.length - 1)];
-  if (!s) { if (sim.toolMesh) sim.toolMesh.visible = false; return; }
+  if (!s) { if (sim.toolMesh) sim.toolMesh.visible = false; if (sim.head) sim.head.visible = false; return; }
   const key = JSON.stringify([s.tool.type, s.tool.dia, s.tool.angle, s.tool.tip, s.tool.pitch, s.tool.cornerR, s.tool.fluteLen]);
   if (key !== sim.toolKey) {
     if (sim.toolMesh) { vp.sim.remove(sim.toolMesh); sim.toolMesh.traverse(o => o.geometry?.dispose()); }
@@ -17620,18 +18172,19 @@ function placeTool() {
     sim.toolMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ax);
     sim.toolMesh.position.set(x - R * ax.x, y - R * ax.y, z + R * (1 - ax.z));
   }
+  if (sim.head) { sim.head.visible = true; sim.head.position.copy(sim.toolMesh.position); sim.head.quaternion.copy(sim.toolMesh.quaternion); sim.head.userData.inner.position.z = Math.max(20, s.tool.dia * 3) + 25; }
   // lathe with driven tool: radial holes have the tool along the radius at the hole's angle
   const liveC = s.b.live ? (s.b.polar && s.a.polar ? (Math.atan2(y, x) * 180) / Math.PI : s.b.c) : null;
   if (s.b.live === 'rad') sim.toolMesh.rotation.set(0, Math.PI / 2, (liveC * Math.PI) / 180, 'ZYX');
   const o = originOf(sim.gen.setup, sim.gen.stock);
   const nc = sim.collisions?.length || 0;
   const info = $('#simInfo');
-  info.classList.toggle('bad', nc > 0);
+  info.classList.toggle('bad', nc > 0 || !!sim.machInfo);
   info.title = nc ? sim.collisions.map(c => `${({ rapid: 'Eilgang im Material', shank: 'Schaft über der Schneidenlänge berührt Material', holder: 'Werkzeughalter berührt Material' })[c.type]} – ${c.op}`).join('\n') : '';
   // lathe: X as diameter, Z from the finished face (as in the NC program)
   const pos = sim.turn ? `X${(2 * (liveC == null ? x : s.b.polar && s.a.polar ? Math.hypot(x, y) : (s.a.xr ?? s.b.xr) + (s.b.xr - (s.a.xr ?? s.b.xr)) * t)).toFixed(2)} Z${(z - sim.gen.stock.modelTop).toFixed(2)}${liveC != null ? ` C${liveC.toFixed(1)}` : ''}`
     : s.b.a != null ? `X${(x - o.x).toFixed(2)} Z${((s.a.mz ?? s.b.mz) + (s.b.mz - (s.a.mz ?? s.b.mz)) * t - o.z).toFixed(2)} A${aDeg.toFixed(1)}` : `X${(x - o.x).toFixed(2)} Y${(y - o.y).toFixed(2)} Z${(z - o.z).toFixed(2)}`;
-  info.textContent = `${nc ? `⚠ ${nc} ${nc > 1 ? 'Kollisionen' : 'Kollision'}  ` : ''}${fmtTime(sim.t)} / ${fmtTime(sim.total)}  ${pos}  ${s.op}`;
+  info.textContent = `${sim.machInfo ? `⚠ ${sim.machInfo}  ` : ''}${nc ? `⚠ ${nc} ${nc > 1 ? 'Kollisionen' : 'Kollision'}  ` : ''}${fmtTime(sim.t)} / ${fmtTime(sim.total)}  ${pos}  ${s.op}`;
   $('#simProgress').value = sim.total ? Math.round((sim.t / sim.total) * 1000) : 0;
 }
 
@@ -17697,7 +18250,7 @@ function openSim() {
   sim.playing = false;
   $('#simBar').hidden = !sim.open;
   $('#simPlay').textContent = '▶';
-  if (!sim.open) simTurnPart(null);
+  if (!sim.open) { simTurnPart(null); buildSimMachine(); }
   if (sim.open) buildSim();
   renderToolbar();
   rebuildScene();
@@ -17742,6 +18295,7 @@ $('#simPlay').onclick = () => {
 $('#simReset').onclick = () => { sim.playing = false; $('#simPlay').textContent = '▶'; seek(0); };
 $('#simProgress').oninput = e => { if (!sim.segs) buildSim(); sim.playing = false; $('#simPlay').textContent = '▶'; seek((sim.total * e.target.value) / 1000); };
 $('#simModel').onchange = rebuildScene;
+$('#simMachine').onchange = () => { buildSimMachine(); placeTool(); };
 $('#simPaths').onchange = rebuildScene;
 // comparison with the finished part: height of the part on the simulation grid (setup frame)
 function simComparePart() {

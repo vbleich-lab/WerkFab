@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Использовать предварительный паз",
+ "Nutbreite": "Ширина паза",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "После врезания инструмент сначала прорезает паз этой ширины вдоль области, а затем продвигается от паза к стенкам.",
+ "Maximaler Flächenkontaktabstand": "Макс. расстояние без отвода",
+ "Minimaler Flächenkontaktabstand": "Мин. зазор без отвода",
+ "Nie": "Никогда",
+ "Immer": "Всегда",
+ "Verbindungsvorschub": "Подача связующих перемещений",
+ "{0} (Übergangsvorschub)": "{0} (подача перехода)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Между двумя проходами инструмент остаётся внизу и движется по дуге через уже расчищенную область, приподнятый на высоту подъёма, с подачей связующих перемещений. Перемещения длиннее максимального расстояния без отвода выполняются через высоту отвода. «Удерживать инструмент внизу» задаёт вес этого расстояния: 50 % = как введено, «Всегда» = без ограничения, «Никогда» = каждое перемещение через высоту отвода. Минимальный зазор без отвода удерживает инструмент по пути на удалении от стенок.",
+ "Rampenverjüngungswinkel": "Угол конусности рампы",
+ "Minimaler Rampendurchmesser": "Минимальный диаметр рампы"
+}

@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "Hodovi navoja",
+ "Zustellwinkel": "Ugao dostave",
+ "0 = gerade": "0 = ravno",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "Višehodni navoji: uspon po okretaju je broj hodova × korak, svaki hod počinje za jedan korak dalje. Prolazi bez dostave ponavljaju posljednju dubinu. Uz ugao dostave (na primjer 29°) reže samo jedan bok. S ovim postavkama navoj se ispisuje u pojedinačnim blokovima, a ne kao ciklus upravljanja."
+}

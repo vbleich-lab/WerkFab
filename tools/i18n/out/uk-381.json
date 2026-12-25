@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "Кількість заходів різьби",
+ "Zustellwinkel": "Кут врізання",
+ "0 = gerade": "0 = прямо",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "Багатозахідні різьби: хід за оберт дорівнює кількості заходів × крок, кожен захід починається на один крок далі. Вигладжувальні проходи повторюють останню глибину. З кутом врізання (наприклад, 29°) ріже лише одна бічна сторона. З цими налаштуваннями різьба виводиться окремими кадрами, а не циклом системи керування."
+}

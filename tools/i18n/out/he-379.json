@@ -1,0 +1,19 @@
+{
+ "Zierrille": "חריץ דקורטיבי",
+ "Kontur drehen": "חריטת קונטור",
+ "Reduzierter Vorschub zur Mitte": "הזנה מופחתת לכיוון המרכז",
+ "Ab Durchmesser": "מתחת לקוטר",
+ "Von vorne nach hinten": "מלפנים לאחור",
+ "Von hinten nach vorne": "מאחור לפנים",
+ "Anzahl der Querzustellungen": "מספר צעדי הצד",
+ "Querzustellung": "צעד צד",
+ "Federschnitt": "מעבר קפיץ",
+ "Rückzug auf Kurve": "נסיגה אל העקומה",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "חוד הכלי עוקב אחר העקומות של סקיצה הנמצאת במישור העובר דרך ציר הסיבוב – המרחק מהציר הוא הרדיוס. לצורות שאינן במודל: מגרעת שחרור, חריץ דקורטיבי. גאומטריית להב החיתוך אינה מחושבת; העקומה היא מסלול החוד.",
+ "Fasenwinkel": "זווית פאזה",
+ "Fasendurchgang umkehren": "היפוך מעבר הפאזה",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "חוד הכלי עוקב אחר העקומות של סקיצה דרך ציר הסיבוב",
+ "Kontur drehen (Skizze)": "חריטת קונטור (סקיצה)",
+ "Kontur drehen braucht ein Außenwerkzeug": "חריטת קונטור דורשת כלי חיצוני",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "הסקיצה חייבת להיות במישור העובר דרך ציר הסיבוב"
+}

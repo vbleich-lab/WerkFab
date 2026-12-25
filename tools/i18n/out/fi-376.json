@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Pistorouhinta",
+ "Stechdrehen Schlichten": "Pistoviimeistely",
+ "Fase drehen": "Viisteen sorvaus",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Kahden suljetun ohjauskäyrän välissä radoista tulee yksi yhtenäinen spiraali. Avoimilla ohjauskäyrillä sekä sisään- tai ulosajolastujen kanssa radat pysyvät erillisinä.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Rouhii ääriviivan uppoutusterällä: pisto piston viereen ääriviivaan plus työvaraan asti. Päästöille ja urille, joihin sorvausterä ei mahdu.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Viimeistelee ääriviivan uppoutusterällä: molemmista päistä alaspäin syvimpään kohtaan, jotta särmä ei koskaan vedä seinämää ylöspäin.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Viistää kappaleen etureunan ja jokaisen työkalua kohti olevan olakkeen 45° kulmaan – Aloitus Z:n ja Loppu Z:n välillä.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Esipistä ääriviiva uppoutusterällä – pisto piston viereen",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Viimeistele ääriviiva uppoutusterällä, molemmilta puolilta alaspäin",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Viistä sorvattavan kappaleen etureuna ja olakkeet",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "Pistosorvaus vaatii ulkopuolisen uppoutusterän",
+ "Start Z muss über Ende Z liegen": "Aloitus Z:n on oltava Loppu Z:n yläpuolella",
+ "Kein Material zwischen Start Z und Ende Z": "Ei materiaalia välillä Aloitus Z – Loppu Z",
+ "Keine Kontur zwischen Start Z und Ende Z": "Ei ääriviivaa välillä Aloitus Z – Loppu Z",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Viisteen sorvaus vaatii ulkosorvausterän",
+ "Keine Kante für eine Fase gefunden": "Viisteelle sopivaa reunaa ei löytynyt"
+}

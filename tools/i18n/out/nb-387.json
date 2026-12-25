@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Spindel og mating",
+ "Spindelrotation": "Spindelrotasjon",
+ "Im Uhrzeigersinn (M3)": "Med klokken (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Mot klokken (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Bruk konstant skjærehastighet",
+ "Maximale Spindeldrehzahl": "Maksimalt spindelturtall",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "Styringen holder skjærehastigheten: jo mindre diameter, desto raskere går spindelen – opp til maksimalt turtall. Uten angivelse gjelder skjærehastigheten som følger av spindelturtallet ved råemnets diameter.",
+ "Vorschub pro Umdrehung verwenden": "Bruk mating per omdreining",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "NC-programmet skriver matingen i mm per omdreining: skjæremating {0} mm/omdr (skjæremating ÷ spindelturtall).",
+ "Aufmaß Z": "Bearbeidingsmonn Z",
+ "Außenradius": "Ytre radius",
+ "Weitere Positionen Z": "Flere Z-posisjoner",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Dreiing: spindel med konstant skjærehastighet ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Dreiing: mating per omdreining på",
+ "Drehen: Vorschub pro Minute ein": "Dreiing: mating per minutt på"
+}

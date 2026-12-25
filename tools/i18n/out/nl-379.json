@@ -1,0 +1,19 @@
+{
+ "Zierrille": "Siergroef",
+ "Kontur drehen": "Contour draaien",
+ "Reduzierter Vorschub zur Mitte": "Verlaagde voeding naar het midden",
+ "Ab Durchmesser": "Onder diameter",
+ "Von vorne nach hinten": "Van voor naar achter",
+ "Von hinten nach vorne": "Van achter naar voor",
+ "Anzahl der Querzustellungen": "Aantal zijdelingse stappen",
+ "Querzustellung": "Zijdelingse stap",
+ "Federschnitt": "Naloopsnede",
+ "Rückzug auf Kurve": "Terugtrekken op curve",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "De gereedschapspunt volgt de curven van een schets die in een vlak door de draaias ligt – de afstand tot de as is de radius. Voor vormen die niet in het model staan: een draaduitloop of vrijloop, een siergroef. De snijkantgeometrie wordt niet verrekend; de curve is de baan van de punt.",
+ "Fasenwinkel": "Afschuiningshoek",
+ "Fasendurchgang umkehren": "Afschuiningsgang omkeren",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "De gereedschapspunt volgt de curven van een schets door de draaias",
+ "Kontur drehen (Skizze)": "Contour draaien (schets)",
+ "Kontur drehen braucht ein Außenwerkzeug": "Contourdraaien vereist een uitwendig gereedschap",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "De schets moet in een vlak door de draaias liggen"
+}

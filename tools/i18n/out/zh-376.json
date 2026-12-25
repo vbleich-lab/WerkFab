@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "切槽车削粗加工",
+ "Stechdrehen Schlichten": "切槽车削精加工",
+ "Fase drehen": "车倒角",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "在两条封闭的导向曲线之间，走刀路径会连成一条连续的螺旋线。导向曲线开放时，以及带有切入或切出走刀时，仍保持各条独立走刀。",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "用切槽刀粗加工轮廓：一刀挨一刀地切入，直至轮廓加余量。用于车刀无法进入的退刀槽和沟槽。",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "用切槽刀精加工轮廓：从两端向下加工至最低点，使切削刃绝不沿壁面向上拖拽。",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "在起点 Z 与终点Z之间，将零件前端边和每个朝向刀具的台肩倒 45° 角。",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "用切槽刀预切轮廓 – 一刀挨一刀切入",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "用切槽刀精加工轮廓，从两侧向下",
+ "Vordere Kante und Schultern des Drehteils anfasen": "对车削件的前端边和台肩倒角",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "切槽车削需要外圆切槽刀",
+ "Start Z muss über Ende Z liegen": "起点 Z 必须高于终点Z",
+ "Kein Material zwischen Start Z und Ende Z": "起点 Z 与终点Z之间没有材料",
+ "Keine Kontur zwischen Start Z und Ende Z": "起点 Z 与终点Z之间没有轮廓",
+ "Fase drehen braucht einen Außen-Drehmeißel": "车倒角需要外圆车刀",
+ "Keine Kante für eine Fase gefunden": "未找到可倒角的边"
+}

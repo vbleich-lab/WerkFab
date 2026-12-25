@@ -1,0 +1,6 @@
+{
+ "Gleichmäßige Schnitttiefen": "Even cutting depths",
+ "Ohne Hinterschnitt": "No undercuts",
+ "Das Werkzeug geht nie tiefer als die Kontur davor: Einstiche und Freistiche bleiben für ein Stechwerkzeug stehen.": "The tool never goes deeper than the contour in front of it: grooves and reliefs are left for a grooving tool.",
+ "Start Z liegt hinter Ende Z": "Start Z lies behind end Z"
+}

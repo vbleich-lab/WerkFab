@@ -1,0 +1,16 @@
+{
+ "Stangenrückzug": "Tirar da barra",
+ "BAUTEILHANDHABUNG": "MANIPULACIÓN DE PEZAS",
+ "Gegenspindel greifen": "Agarre contrafuso",
+ "Die Gegenspindel übernimmt das Teil von der Hauptspindel": "O contrafuso recolle a peza do fuso principal",
+ "Die Stange im Futter zurückziehen": "Tirar da barra cara atrás no prato",
+ "Gegenspindel zurück": "Retorno contrafuso",
+ "Die Gegenspindel fährt in ihre Grundstellung zurück": "O contrafuso volve á súa posición inicial",
+ "Die Stange für das nächste Teil vorschieben": "Avanzar a barra para a seguinte peza",
+ "Werkzeugaufruf": "Chamada de ferramenta",
+ "Das Werkzeug vor der nächsten Operation neu aufrufen": "Volver chamar a ferramenta antes da seguinte operación",
+ "Geschlossene Höhenlinien kommen auf ihrem Weg von der Ebene darüber herunter, statt auf ihre Höhe einzutauchen – ohne Absatz an der Wand.": "As curvas de nivel pechadas baixan ao longo do seu percorrido desde o nivel superior en vez de penetrar ata a súa altura, sen chanzo na parede.",
+ "Spitzenhöhe (steil)": "Altura de crista (empinado)",
+ "Zustellung gilt": "Aplícase a profundidade de corte",
+ "Versätze glätten": "Suavizar offsets"
+}

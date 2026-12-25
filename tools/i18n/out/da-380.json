@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "Kontrollér flade (flere punkter i Z)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "Kontrollér flade: intet målepunkt på fladen – reducér kantafstanden",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "Kontrollér flade måler mod en tolerance – vælg anvendelsen “Kontrollér mål”",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "NC-koden indeholder en pladsholder uden værdi: ",
+ "Fläche prüfen": "Kontrollér flade",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "Mål en plan flade i flere punkter i Z mod en tolerance",
+ "Anzahl der Messpunkte": "Antal målepunkter",
+ "Messpunkte": "Målepunkter",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "Fordeler målepunkterne jævnt over den valgte plane flade og måler hvert punkt i Z mod tolerancen – så ses det, om fladen er plan og i den rigtige højde.",
+ "Greifposition Z": "Gribeposition Z",
+ "Rückzugsposition Z": "Tilbagetrækningsposition Z",
+ "Zugabstand": "Trækafstand",
+ "Vorschublänge": "Fremføringslængde",
+ "Spindeln anhalten": "Stop spindler"
+}

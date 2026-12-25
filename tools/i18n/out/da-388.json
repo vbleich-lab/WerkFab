@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Manuel kontrol",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Manuel kontrol: opret kendetegn med nominelt mål og tolerancer, der måles i hånden",
+ "Manuelles Prüfen aufzeichnen": "Registrer manuel kontrol",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Indtast målte værdier, vurder dem og gem dem som en kontrolrapport",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Skrubber kun dér, hvor de foregående drejeoperationer har efterladt materiale – for eksempel med et slankere værktøj i frigange.",
+ "Nutunterdrückung": "Undertrykkelse af noter",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Indstik og frigange køres hen over: banen går aldrig dybere end konturen foran dem.",
+ "außer Toleranz": "uden for tolerance",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Kendetegn, der måles i hånden – med skydelære, mikrometerskrue eller måleværktøj (lære). Indtast nominelt mål og tolerancer, og efter målingen den målte værdi.",
+ "Merkmal hinzufügen": "Tilføj kendetegn",
+ "Merkmal {0}": "Kendetegn {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Målt: {0} af {1}, uden for tolerance: {2}",
+ "Prüfbericht speichern": "Gem kontrolrapport",
+ "Abweichung": "Afvigelse",
+ "Teil": "Emne",
+ "{0} - Prüfbericht.csv": "{0} - kontrolrapport.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Manuel kontrol: {0} kendetegn gemt."
+}

@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Innstikksgrovdreiing",
+ "Stechdrehen Schlichten": "Innstikksfindreiing",
+ "Fase drehen": "Drei fas",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Mellom to lukkede ledekurver blir banene til én sammenhengende spiral. Med åpne ledekurver og med innkjørings- eller utkjøringspass forblir det enkeltbaner.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Grovbearbeider konturen med innstikkstålet: innstikk ved siden av innstikk ned til konturen pluss overmål. For frispor og spor som et dreiestål ikke kommer inn i.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Finbearbeider konturen med innstikkstålet: fra begge ender nedover til det dypeste punktet, slik at eggen aldri dras opp langs en vegg.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Faser fremre kant på delen og hver skulder som vender mot verktøyet, i 45° – mellom Start Z og Slutt Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Forstikk konturen med innstikkstålet – innstikk ved siden av innstikk",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Finbearbeid konturen med innstikkstålet, nedover fra begge sider",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Fas fremre kant og skuldre på dreiedelen",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "Innstikksdreiing krever et utvendig stikkstål",
+ "Start Z muss über Ende Z liegen": "Start Z må ligge over Slutt Z",
+ "Kein Material zwischen Start Z und Ende Z": "Ikke noe materiale mellom Start Z og Slutt Z",
+ "Keine Kontur zwischen Start Z und Ende Z": "Ingen kontur mellom Start Z og Slutt Z",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Dreiing av fas krever et utvendig dreiestål",
+ "Keine Kante für eine Fase gefunden": "Fant ingen kant for en fas"
+}

@@ -1,0 +1,7 @@
+{
+ "Für die Fase einen Fasenfräser (V) wählen": "Choose a chamfer mill (V) for the chamfer",
+ "Fase: Seitliche Kompensation „Links“ oder „Rechts“ wählen": "Chamfer: choose sideways compensation “Left” or “Right”",
+ "Fasenspitzenversatz": "Chamfer tip offset",
+ "Ein Fasenfräser neben der Kurve bricht die Kante, auf der die Kurve liegt – in einem Durchgang. Die Tiefe ergibt sich aus der Fasenbreite; die Spitze läuft um den Fasenspitzenversatz tiefer, als die Fase reicht.": "A chamfer mill beside the curve breaks the edge the curve lies on – in one pass. The depth follows from the chamfer width; the tip runs deeper than the chamfer reaches by the chamfer tip offset.",
+ "Gegenlauf: gefräst wird von oben nach unten. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.": "Conventional milling: the thread is milled from the top down. M6 = nominal Ø 6, pitch 1; M8 = 8 / 1.25; M10 = 10 / 1.5."
+}

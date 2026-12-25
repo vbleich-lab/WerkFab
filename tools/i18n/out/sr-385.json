@@ -1,0 +1,17 @@
+{
+ "Mindestradius-Analyse: wo ein Fräser mit diesem Radius nicht hinkommt": "Анализа најмањег полупречника: где глодало овог полупречника не може да дође",
+ "Formschräge-Analyse: steile und flache Flächen": "Анализа нагиба: стрме и равне површи",
+ "Berechnen": "Израчунај",
+ "Alle Werkzeugwege neu berechnet.": "Све путање алата су поново израчунате.",
+ "Berechnen: alle Werkzeugwege des Dokuments neu erzeugen": "Израчунај: поново направи све путање алата у документу",
+ "Neuer Ordner": "Нова фасцикла",
+ "Erst eine Operation wählen, die in einen Ordner soll.": "Прво изаберите операцију која треба да иде у фасциклу.",
+ "Neuer Ordner: die gewählte Operation in einen Ordner legen – Ordner fassen Operationen im Browser zusammen": "Нова фасцикла: ставите изабрану операцију у фасциклу – фасцикле групишу операције у прегледачу",
+ "Neues Muster": "Нови узорак",
+ "Erst eine Operation wählen, deren Bahn als Muster wiederholt werden soll.": "Прво изаберите операцију чија путања треба да се понови као узорак.",
+ "Diese Operation lässt sich nicht als Muster wiederholen.": "Ова операција не може да се понови као узорак.",
+ "Neues Muster: die Bahn der gewählten Operation als Raster, Kreis oder gespiegelt wiederholen": "Нови узорак: поновите путању изабране операције као мрежу, кружно или у огледалу",
+ "Erst eine Operation wählen, aus deren Bahn Durchgänge entfallen sollen.": "Прво изаберите операцију из чије путање треба да отпадну пролази.",
+ "Durchgänge, die entfallen (z. B. 1-3, 7; leer = keine):": "Пролази који отпадају (нпр. 1-3, 7; празно = ниједан):",
+ "Durchgänge löschen: einzelne Durchgänge aus der Bahn der gewählten Operation weglassen": "Обриши пролазе: изоставите појединачне пролазе из путање изабране операције"
+}

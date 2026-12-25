@@ -1,0 +1,7 @@
+{
+ "Für die Fase einen Fasenfräser (V) wählen": "Scegliere una fresa per smussi (V) per lo smusso",
+ "Fase: Seitliche Kompensation „Links“ oder „Rechts“ wählen": "Smusso: scegliere la compensazione laterale «Sinistra» o «Destra»",
+ "Fasenspitzenversatz": "Offset della punta di smussatura",
+ "Ein Fasenfräser neben der Kurve bricht die Kante, auf der die Kurve liegt – in einem Durchgang. Die Tiefe ergibt sich aus der Fasenbreite; die Spitze läuft um den Fasenspitzenversatz tiefer, als die Fase reicht.": "Una fresa per smussi accanto alla curva rompe lo spigolo su cui giace la curva – in una sola passata. La profondità deriva dalla larghezza dello smusso; la punta scende più in basso dello smusso, di una quantità pari all’offset della punta.",
+ "Gegenlauf: gefräst wird von oben nach unten. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.": "Fresatura discordante: la filettatura viene fresata dall’alto verso il basso. M6 = Ø nominale 6, passo 1; M8 = 8 / 1,25; M10 = 10 / 1,5."
+}

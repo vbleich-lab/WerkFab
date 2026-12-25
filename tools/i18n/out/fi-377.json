@@ -1,0 +1,16 @@
+{
+ "Stangenrückzug": "Tangon veto",
+ "BAUTEILHANDHABUNG": "KAPPALEENKÄSITTELY",
+ "Gegenspindel greifen": "Vastakaran tartunta",
+ "Die Gegenspindel übernimmt das Teil von der Hauptspindel": "Vastakara ottaa kappaleen vastaan pääkaralta",
+ "Die Stange im Futter zurückziehen": "Vedä tankoa taaksepäin istukassa",
+ "Gegenspindel zurück": "Vastakaran paluu",
+ "Die Gegenspindel fährt in ihre Grundstellung zurück": "Vastakara palaa perusasentoonsa",
+ "Die Stange für das nächste Teil vorschieben": "Syötä tankoa eteenpäin seuraavaa kappaletta varten",
+ "Werkzeugaufruf": "Työkalukutsu",
+ "Das Werkzeug vor der nächsten Operation neu aufrufen": "Kutsu työkalu uudelleen ennen seuraavaa operaatiota",
+ "Geschlossene Höhenlinien kommen auf ihrem Weg von der Ebene darüber herunter, statt auf ihre Höhe einzutauchen – ohne Absatz an der Wand.": "Suljetut korkeuskäyrät laskeutuvat matkan aikana yläpuoliselta tasolta sen sijaan, että ne uppoaisivat korkeudelleen – seinään ei jää porrasta.",
+ "Spitzenhöhe (steil)": "Särmäkorkeus (jyrkkä)",
+ "Zustellung gilt": "Leikkaussyvyys on voimassa",
+ "Versätze glätten": "Tasoita siirrokset"
+}

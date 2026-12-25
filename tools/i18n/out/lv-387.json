@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Vārpsta un padeve",
+ "Spindelrotation": "Vārpstas rotācija",
+ "Im Uhrzeigersinn (M3)": "Pulksteņrādītāja virzienā (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Pretēji pulksteņrādītāja virzienam (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Izmantot konstantu griešanas ātrumu",
+ "Maximale Spindeldrehzahl": "Maksimālais vārpstas apgriezienu skaits",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "Vadība uztur griešanas ātrumu: jo mazāks diametrs, jo ātrāk griežas vārpsta – līdz maksimālajiem apgriezieniem. Ja lauks ir tukšs, tiek izmantots griešanas ātrums, kas izriet no vārpstas apgriezieniem pie sagataves diametra.",
+ "Vorschub pro Umdrehung verwenden": "Izmantot padevi uz apgriezienu",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "NC programma izvada padevi mm uz apgriezienu: griešanas padeve {0} mm/apgr. (griešanas padeve ÷ vārpstas apgriezieni).",
+ "Aufmaß Z": "Uzlaide Z",
+ "Außenradius": "Ārējais rādiuss",
+ "Weitere Positionen Z": "Papildu Z pozīcijas",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Virpošana: vārpsta ar konstantu griešanas ātrumu ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Virpošana: padeve uz apgriezienu ieslēgta",
+ "Drehen: Vorschub pro Minute ein": "Virpošana: padeve minūtē ieslēgta"
+}

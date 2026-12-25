@@ -1,0 +1,19 @@
+{
+ "Zierrille": "Ukrasni žlijeb",
+ "Kontur drehen": "Tokarenje konture",
+ "Reduzierter Vorschub zur Mitte": "Smanjen posmak prema sredini",
+ "Ab Durchmesser": "Ispod promjera",
+ "Von vorne nach hinten": "Od naprijed prema nazad",
+ "Von hinten nach vorne": "Od nazad prema naprijed",
+ "Anzahl der Querzustellungen": "Broj bočnih koraka",
+ "Querzustellung": "Bočni korak",
+ "Federschnitt": "Prolaz bez dostave",
+ "Rückzug auf Kurve": "Povlačenje na krivu",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "Vrh alata prati krive skice koja leži u ravni kroz os rotacije – udaljenost od ose je radijus. Za oblike kojih nema u modelu: opuštanje, ukrasni žlijeb. Geometrija oštrice se ne uračunava; kriva je putanja vrha.",
+ "Fasenwinkel": "Ugao skošenja",
+ "Fasendurchgang umkehren": "Obrni prolaz skošenja",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "Vrh alata prati krive skice kroz os rotacije",
+ "Kontur drehen (Skizze)": "Tokarenje konture (skica)",
+ "Kontur drehen braucht ein Außenwerkzeug": "Za tokarenje konture potreban je alat za vanjsku obradu",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "Skica mora ležati u ravni kroz os rotacije"
+}

@@ -1,0 +1,19 @@
+{
+ "Zierrille": "Dekoratīva rieva",
+ "Kontur drehen": "Virpot kontūru",
+ "Reduzierter Vorschub zur Mitte": "Samazināta padeve virzienā uz centru",
+ "Ab Durchmesser": "Zem diametra",
+ "Von vorne nach hinten": "No priekšpuses uz aizmuguri",
+ "Von hinten nach vorne": "No aizmugures uz priekšu",
+ "Anzahl der Querzustellungen": "Sānu soļu skaits",
+ "Querzustellung": "Sānu solis",
+ "Federschnitt": "Atsperes gājiens",
+ "Rückzug auf Kurve": "Atvilkšana uz līkni",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "Instrumenta smaile seko skices līknēm, kas atrodas plaknē caur rotācijas asi – attālums līdz asij ir rādiuss. Formām, kuru modelī nav: atslogojuma rieva, dekoratīva rieva. Griezējšķautnes ģeometrija netiek ņemta vērā; līkne ir smailes ceļš.",
+ "Fasenwinkel": "Fāzes leņķis",
+ "Fasendurchgang umkehren": "Apgriezt fāzes gājienu",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "Instrumenta smaile seko skices līknēm caur rotācijas asi",
+ "Kontur drehen (Skizze)": "Virpot kontūru (skice)",
+ "Kontur drehen braucht ein Außenwerkzeug": "Kontūras virpošanai nepieciešams ārējās virpošanas instruments",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "Skicei jāatrodas plaknē caur rotācijas asi"
+}

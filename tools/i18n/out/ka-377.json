@@ -1,0 +1,16 @@
+{
+ "Stangenrückzug": "ღეროს გამოწევა",
+ "BAUTEILHANDHABUNG": "დეტალის მანიპულირება",
+ "Gegenspindel greifen": "კონტრშპინდელის ჩაჭიდება",
+ "Die Gegenspindel übernimmt das Teil von der Hauptspindel": "კონტრშპინდელი დეტალს მთავარი შპინდელისგან იღებს",
+ "Die Stange im Futter zurückziehen": "ღეროს უკან გამოწევა ვაზნაში",
+ "Gegenspindel zurück": "კონტრშპინდელის დაბრუნება",
+ "Die Gegenspindel fährt in ihre Grundstellung zurück": "კონტრშპინდელი საწყის მდგომარეობაში ბრუნდება",
+ "Die Stange für das nächste Teil vorschieben": "ღეროს წინ მიწოდება შემდეგი დეტალისთვის",
+ "Werkzeugaufruf": "ხელსაწყოს გამოძახება",
+ "Das Werkzeug vor der nächsten Operation neu aufrufen": "ხელსაწყოს ხელახლა გამოძახება შემდეგი ოპერაციის წინ",
+ "Geschlossene Höhenlinien kommen auf ihrem Weg von der Ebene darüber herunter, statt auf ihre Höhe einzutauchen – ohne Absatz an der Wand.": "შეკრული შემოხაზვის ხაზები ზედა დონიდან გზადაგზა ეშვება, ნაცვლად თავის სიმაღლეზე ჩაჭრისა – კედელზე საფეხურის გარეშე.",
+ "Spitzenhöhe (steil)": "ბურცის სიმაღლე (ციცაბო)",
+ "Zustellung gilt": "მოქმედებს ჭრის სიღრმე",
+ "Versätze glätten": "ოფსეტების გაგლუვება"
+}

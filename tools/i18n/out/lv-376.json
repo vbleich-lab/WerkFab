@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Iegriešanas rupjapstrāde",
+ "Stechdrehen Schlichten": "Iegriešanas tīrapstrāde",
+ "Fase drehen": "Fāzes virpošana",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Starp divām noslēgtām vadlīknēm gājieni kļūst par vienu nepārtrauktu spirāli. Ar atvērtām vadlīknēm un ar ieejas vai izejas gājieniem tie paliek atsevišķi gājieni.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Rupji apstrādā kontūru ar iegriešanas kaltu: iegriezums blakus iegriezumam līdz kontūrai plus piedevai. Padziļinājumiem un gropēm, kurās virpas tērauds nevar iekļūt.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Tīri apstrādā kontūru ar iegriešanas kaltu: no abiem galiem uz leju līdz dziļākajam punktam, lai griezējšķautne nekad nevilktos augšup gar sienu.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Nofāzē detaļas priekšējo malu un katru pret instrumentu vērsto plecu 45° leņķī – starp Sākums Z un Beigas Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Iepriekš iegriezt kontūru ar iegriešanas kaltu – iegriezums blakus iegriezumam",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Tīri apstrādāt kontūru ar iegriešanas kaltu, uz leju no abām pusēm",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Nofāzēt virpojamās detaļas priekšējo malu un plecus",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "Iegriešanas virpošanai nepieciešams ārējais iegriešanas tērauds",
+ "Start Z muss über Ende Z liegen": "Sākums Z jābūt virs Beigas Z",
+ "Kein Material zwischen Start Z und Ende Z": "Starp Sākums Z un Beigas Z nav materiāla",
+ "Keine Kontur zwischen Start Z und Ende Z": "Starp Sākums Z un Beigas Z nav kontūras",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Fāzes virpošanai nepieciešams ārējais virpas tērauds",
+ "Keine Kante für eine Fase gefunden": "Fāzei netika atrasta neviena mala"
+}

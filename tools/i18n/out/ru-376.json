@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Черновое канавочное точение",
+ "Stechdrehen Schlichten": "Чистовое канавочное точение",
+ "Fase drehen": "Точение фаски",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Между двумя замкнутыми направляющими кривыми проходы превращаются в одну непрерывную спираль. При открытых направляющих кривых, а также с проходами захода или выхода остаются отдельные проходы.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Черновая обработка контура канавочным резцом: врезание за врезанием до контура плюс припуск. Для поднутрений и канавок, куда токарный резец не проходит.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Чистовая обработка контура канавочным резцом: с обоих концов вниз до самой глубокой точки, чтобы режущая кромка никогда не шла вверх по стенке.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Снимает фаску 45° на передней кромке детали и на каждом уступе, обращённом к инструменту, – между Старт Z и Конец Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Предварительная прорезка контура канавочным резцом – врезание за врезанием",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Чистовая обработка контура канавочным резцом, с обеих сторон вниз",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Снять фаски на передней кромке и уступах токарной детали",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "Для канавочного точения нужен наружный канавочный резец",
+ "Start Z muss über Ende Z liegen": "Старт Z должен быть выше, чем Конец Z",
+ "Kein Material zwischen Start Z und Ende Z": "Нет материала между Старт Z и Конец Z",
+ "Keine Kontur zwischen Start Z und Ende Z": "Нет контура между Старт Z и Конец Z",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Для точения фаски нужен наружный токарный резец",
+ "Keine Kante für eine Fase gefunden": "Не найдена кромка для фаски"
+}

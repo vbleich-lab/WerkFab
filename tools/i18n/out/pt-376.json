@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Desbaste de canais",
+ "Stechdrehen Schlichten": "Acabamento de canais",
+ "Fase drehen": "Tornear chanfro",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Entre duas curvas guia fechadas, as passagens tornam-se uma única espiral contínua. Com curvas guia abertas e com passagens de entrada ou de saída, permanecem passagens separadas.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Desbasta o contorno com a ferramenta de canais: mergulho ao lado de mergulho até o contorno mais o sobremetal. Para alívios e canais em que uma ferramenta de torneamento não consegue entrar.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Faz o acabamento do contorno com a ferramenta de canais: das duas extremidades para baixo até o ponto mais profundo, para que a aresta de corte nunca suba arrastando em uma parede.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Chanfra a 45° a aresta frontal da peça e cada ombro voltado para a ferramenta – entre Início Z e Z final.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Pré-desbastar o contorno com a ferramenta de canais – mergulho ao lado de mergulho",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Dar acabamento no contorno com a ferramenta de canais, para baixo a partir dos dois lados",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Chanfrar a aresta frontal e os ombros da peça torneada",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "O torneamento de canais exige uma ferramenta de canal externa",
+ "Start Z muss über Ende Z liegen": "Início Z deve ficar acima de Z final",
+ "Kein Material zwischen Start Z und Ende Z": "Não há material entre Início Z e Z final",
+ "Keine Kontur zwischen Start Z und Ende Z": "Não há contorno entre Início Z e Z final",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Tornear um chanfro exige uma ferramenta de torneamento externa",
+ "Keine Kante für eine Fase gefunden": "Nenhuma aresta encontrada para um chanfro"
+}

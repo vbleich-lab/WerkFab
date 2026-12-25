@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Käytä uran avausta",
+ "Nutbreite": "Uran leveys",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Uppoutumisen jälkeen työkalu avaa ensin tämän levyisen uran pituussuunnassa alueen läpi ja etenee sitten urasta kohti seinämiä.",
+ "Maximaler Flächenkontaktabstand": "Suurin matka alhaalla pysyen",
+ "Minimaler Flächenkontaktabstand": "Pienin välys alhaalla pysyttäessä",
+ "Nie": "Ei koskaan",
+ "Immer": "Aina",
+ "Verbindungsvorschub": "Yhdysliikkeiden syöttö",
+ "{0} (Übergangsvorschub)": "{0} (siirtymäsyöttö)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Kahden lastun välillä työkalu pysyy alhaalla ja kulkee kaaressa avatun alueen läpi nostokorkeuden verran nostettuna ja yhdysliikkeiden syötöllä. Suurinta alhaalla pysyttävää matkaa pidemmät siirrot kulkevat poisvetokorkeuden kautta. ”Pidä työkalu alhaalla” painottaa tätä matkaa: 50 % = kuten syötetty, ”Aina” = ei rajaa, ”Ei koskaan” = jokainen siirto poisvetokorkeuden kautta. Pienin välys pitää työkalun matkalla irti seinämistä.",
+ "Rampenverjüngungswinkel": "Rampin kartiokulma",
+ "Minimaler Rampendurchmesser": "Rampin pienin halkaisija"
+}

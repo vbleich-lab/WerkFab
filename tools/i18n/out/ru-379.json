@@ -1,0 +1,19 @@
+{
+ "Zierrille": "Декоративная канавка",
+ "Kontur drehen": "Точение контура",
+ "Reduzierter Vorschub zur Mitte": "Сниженная подача к центру",
+ "Ab Durchmesser": "Ниже диаметра",
+ "Von vorne nach hinten": "Спереди назад",
+ "Von hinten nach vorne": "Сзади вперёд",
+ "Anzahl der Querzustellungen": "Число боковых шагов",
+ "Querzustellung": "Боковой шаг",
+ "Federschnitt": "Выхаживающий проход",
+ "Rückzug auf Kurve": "Отвод на кривую",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "Вершина инструмента следует по кривым эскиза, лежащего в плоскости, проходящей через ось вращения, – расстояние до оси равно радиусу. Для форм, которых нет в модели: проточка, декоративная канавка. Геометрия режущей кромки не учитывается; кривая – это путь вершины.",
+ "Fasenwinkel": "Угол фаски",
+ "Fasendurchgang umkehren": "Обратить проход фаски",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "Вершина инструмента следует по кривым эскиза, проходящего через ось вращения",
+ "Kontur drehen (Skizze)": "Точение контура (эскиз)",
+ "Kontur drehen braucht ein Außenwerkzeug": "Для точения контура нужен инструмент для наружной обработки",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "Эскиз должен лежать в плоскости, проходящей через ось вращения"
+}

@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Mandrino e avanzamento",
+ "Spindelrotation": "Rotazione del mandrino",
+ "Im Uhrzeigersinn (M3)": "Senso orario (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Senso antiorario (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Usa velocità di taglio costante",
+ "Maximale Spindeldrehzahl": "Velocità massima del mandrino",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "Il controllo mantiene la velocità di taglio: più piccolo è il diametro, più velocemente gira il mandrino, fino alla velocità massima. Se lasciato vuoto, vale la velocità di taglio risultante dalla velocità del mandrino sul diametro del grezzo.",
+ "Vorschub pro Umdrehung verwenden": "Usa avanzamento al giro",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "Il programma NC riporta l’avanzamento in mm al giro: avanzamento di taglio {0} mm/giro (avanzamento di taglio ÷ velocità del mandrino).",
+ "Aufmaß Z": "Sovrametallo Z",
+ "Außenradius": "Raggio esterno",
+ "Weitere Positionen Z": "Altre posizioni Z",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Tornitura: mandrino a velocità di taglio costante ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Tornitura: avanzamento al giro attivo",
+ "Drehen: Vorschub pro Minute ein": "Tornitura: avanzamento al minuto attivo"
+}

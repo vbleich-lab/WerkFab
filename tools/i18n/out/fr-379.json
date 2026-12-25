@@ -1,0 +1,19 @@
+{
+ "Zierrille": "Gorge décorative",
+ "Kontur drehen": "Tourner contour",
+ "Reduzierter Vorschub zur Mitte": "Avance réduite vers le centre",
+ "Ab Durchmesser": "Sous le diamètre",
+ "Von vorne nach hinten": "D'avant en arrière",
+ "Von hinten nach vorne": "D'arrière en avant",
+ "Anzahl der Querzustellungen": "Nombre de pas latéraux",
+ "Querzustellung": "Pas latéral",
+ "Federschnitt": "Passe à vide",
+ "Rückzug auf Kurve": "Retrait sur la courbe",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "La pointe de l'outil suit les courbes d'une esquisse située dans un plan passant par l'axe de rotation – la distance à l'axe est le rayon. Pour les formes absentes du modèle : un dégagement, une gorge décorative. La géométrie de l'arête n'est pas compensée ; la courbe est la trajectoire de la pointe.",
+ "Fasenwinkel": "Angle du chanfrein",
+ "Fasendurchgang umkehren": "Inverser la passe de chanfrein",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "La pointe de l'outil suit les courbes d'une esquisse passant par l'axe de rotation",
+ "Kontur drehen (Skizze)": "Tourner contour (esquisse)",
+ "Kontur drehen braucht ein Außenwerkzeug": "Le tournage d'un contour nécessite un outil extérieur",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "L'esquisse doit être dans un plan passant par l'axe de rotation"
+}

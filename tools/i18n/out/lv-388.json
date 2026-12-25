@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Manuālā pārbaude",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Manuālā pārbaude: izveidojiet ar roku mērāmas pazīmes ar nominālo izmēru un pielaidēm",
+ "Manuelles Prüfen aufzeichnen": "Reģistrēt manuālo pārbaudi",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Ievadiet izmērītās vērtības, novērtējiet tās un saglabājiet kā pārbaudes protokolu",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Rupji apstrādā tikai tur, kur iepriekšējās virpošanas operācijas atstājušas materiālu – piemēram, ar slaidāku instrumentu atslodzes rievās.",
+ "Nutunterdrückung": "Rievu izlaišana",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Iedziļinājumi un atslodzes rievas tiek pārbraukti: trajektorija nekad neiet dziļāk par kontūru pirms tiem.",
+ "außer Toleranz": "ārpus pielaides",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Pazīmes, ko mēra ar roku – ar bīdmēru, mikrometru vai kalibru. Ievadiet nominālo izmēru un pielaides, bet pēc mērīšanas izmērīto vērtību.",
+ "Merkmal hinzufügen": "Pievienot pazīmi",
+ "Merkmal {0}": "Pazīme {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Izmērīts: {0} no {1}, ārpus pielaides: {2}",
+ "Prüfbericht speichern": "Saglabāt pārbaudes protokolu",
+ "Abweichung": "Novirze",
+ "Teil": "Detaļa",
+ "{0} - Prüfbericht.csv": "{0} - pārbaudes protokols.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Manuālā pārbaude: saglabātas pazīmes: {0}."
+}

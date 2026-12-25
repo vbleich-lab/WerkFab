@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "استخدام تفريغ المجرى",
+ "Nutbreite": "عرض المجرى",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "بعد الغوص تفرّغ الأداة أولاً مجرى بهذا العرض طوليًا عبر المنطقة، ثم تتقدم من المجرى نحو الجدران.",
+ "Maximaler Flächenkontaktabstand": "أقصى مسافة بقاء في الأسفل",
+ "Minimaler Flächenkontaktabstand": "أدنى خلوص أثناء البقاء في الأسفل",
+ "Nie": "أبدًا",
+ "Immer": "دائمًا",
+ "Verbindungsvorschub": "معدل تغذية الربط",
+ "{0} (Übergangsvorschub)": "{0} (معدل تغذية الانتقال)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "بين قطعين تبقى الأداة في الأسفل وتسير على قوس عبر المنطقة المفرّغة، مرفوعةً بمقدار ارتفاع الرفع وبمعدل تغذية الربط. المسارات الأطول من أقصى مسافة بقاء في الأسفل تمر عبر ارتفاع الانسحاب. يحدد «إبقاء الأداة في الأسفل» وزن هذه المسافة: 50 % = كما أُدخلت، «دائمًا» = بلا حد، «أبدًا» = كل مسار عبر ارتفاع الانسحاب. يُبقي أدنى خلوص أثناء البقاء في الأسفل الأداةَ بعيدة عن الجدران في الطريق.",
+ "Rampenverjüngungswinkel": "زاوية استدقاق المنحدر",
+ "Minimaler Rampendurchmesser": "أدنى قطر للمنحدر"
+}

@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Use slot clearing",
+ "Nutbreite": "Slot width",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "After plunging, the tool first clears a slot of this width lengthwise through the area and then works its way from the slot out to the walls.",
+ "Maximaler Flächenkontaktabstand": "Maximum stay-down distance",
+ "Minimaler Flächenkontaktabstand": "Minimum stay-down clearance",
+ "Nie": "Never",
+ "Immer": "Always",
+ "Verbindungsvorschub": "No-engagement feedrate",
+ "{0} (Übergangsvorschub)": "{0} (transition feed)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Between two cuts the tool stays down and travels on an arc through the cleared area, lifted by the lift height and at the no-engagement feedrate. Moves longer than the maximum stay-down distance go over the retract height. “Keep tool down” weights this distance: 50 % = as entered, “Always” = no limit, “Never” = every move over the retract height. The minimum stay-down clearance keeps the tool away from the walls on the way.",
+ "Rampenverjüngungswinkel": "Ramp taper angle",
+ "Minimaler Rampendurchmesser": "Minimum ramp diameter"
+}

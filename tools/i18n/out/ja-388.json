@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "手動検査",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "手動検査: 手で測定する項目を呼び寸法と公差を指定して作成します",
+ "Manuelles Prüfen aufzeichnen": "手動検査を記録",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "測定した実測値を入力して判定し、検査成績書として保存します",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "前の旋削工程で材料が残った部分だけを荒加工します。たとえば逃げ溝をより細い工具で加工します。",
+ "Nutunterdrückung": "溝の抑制",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "溝と逃げ溝は通過します。パスは手前の輪郭より深く入りません。",
+ "außer Toleranz": "公差外",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "手で測定する項目です（ノギス、マイクロメータ、ゲージを使用）。呼び寸法と公差を入力し、測定後に実測値を入力します。",
+ "Merkmal hinzufügen": "測定項目を追加",
+ "Merkmal {0}": "測定項目 {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "測定済み: {0} / {1}、公差外: {2}",
+ "Prüfbericht speichern": "検査成績書を保存",
+ "Abweichung": "偏差",
+ "Teil": "部品",
+ "{0} - Prüfbericht.csv": "{0} - 検査成績書.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "手動検査: {0} 件の測定項目を保存しました。"
+}

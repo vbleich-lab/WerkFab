@@ -93,9 +93,11 @@ export const MANUAL_KINDS = { comment: 'Kommentar', stop: 'Programmhalt (M0)', o
   alarm: 'Alarm', callProg: 'Programm aufrufen', forceTool: 'Werkzeugwechsel erzwingen',
   toolBreak: 'Werkzeugbruchkontrolle', toolMeasure: 'Werkzeug vermessen', chipOn: 'Späneförderer ein', chipOff: 'Späneförderer aus',
   doorOpen: 'Tür öffnen', doorClose: 'Tür schließen', clean: 'Bauteil reinigen', calibrate: 'Kalibrieren', action: 'Aktion der Maschine',
-  barFeed: 'Stangenvorschub', catcherOn: 'Teilefänger vor', catcherOff: 'Teilefänger zurück', subGrab: 'Gegenspindel: Teil übernehmen', subReturn: 'Gegenspindel zurückfahren' };
+  barFeed: 'Stangenvorschub', barPull: 'Stangenrückzug', catcherOn: 'Teilefänger vor', catcherOff: 'Teilefänger zurück', subGrab: 'Gegenspindel: Teil übernehmen', subReturn: 'Gegenspindel zurückfahren' };
 // functions of the machine whose code differs from machine to machine: the user enters it, the kind names it in the program
-export const MANUAL_MACHINE = ['toolBreak', 'toolMeasure', 'chipOn', 'chipOff', 'doorOpen', 'doorClose', 'clean', 'calibrate', 'action', 'barFeed', 'catcherOn', 'catcherOff', 'subGrab', 'subReturn'];
+export const MANUAL_MACHINE = ['toolBreak', 'toolMeasure', 'chipOn', 'chipOff', 'doorOpen', 'doorClose', 'clean', 'calibrate', 'action', 'barFeed', 'barPull', 'catcherOn', 'catcherOff', 'subGrab', 'subReturn'];
+// part handling on a lathe: these kinds carry values (position, feed, speed, dwell) that the entered code can use as {z} {f} {s} {dwell}
+export const MANUAL_HANDLING = ['subGrab', 'subReturn', 'barPull', 'barFeed'];
 export const PATTERN_KINDS = { none: 'Kein Muster', linear: 'Linear (Reihen und Spalten)', circular: 'Kreisförmig', mirror: 'Gespiegelt', points: 'An Punkten (Versatz X Y)' };
 export const TOOL_TYPES = {
   ball: 'Kugelkopffräser', torus: 'Torusfräser', flat: 'Schaftfräser', facemill: 'Planfräser', tapered: 'Konusfräser', radius: 'Radienfräser', chamfer: 'Gravur-/Fasenfräser',
@@ -722,6 +724,12 @@ export function orderHoles(items, getPt, mode = 'shortest', start = [0, 0]) {
     const out = mode === 'keep' ? items.slice() : nearestOrder(items, it => getPt(it), { x: start[0], y: start[1] });
     return { items: out, len: pathLen(out.map(getPt), start), before };
   }
+  if (mode === 'inout') {
+    // "Von innen nach außen": the hole nearest to the middle of all holes first, then outwards
+    const c = pts0.reduce((s, p) => [s[0] + p[0] / pts0.length, s[1] + p[1] / pts0.length], [0, 0]);
+    const out = items.map(it => ({ it, d: Math.hypot(getPt(it)[0] - c[0], getPt(it)[1] - c[1]), a: Math.atan2(getPt(it)[1] - c[1], getPt(it)[0] - c[0]) })).sort((u, v) => (Math.abs(u.d - v.d) > 0.01 ? u.d - v.d : u.a - v.a)).map(u => u.it);
+    return { items: out, len: pathLen(out.map(getPt), start), before };
+  }
   if (mode === 'x' || mode === 'y') {
     const a = mode === 'x' ? 0 : 1, b = 1 - a;
     // rows: holes whose cross coordinate differs by less than a third of the smallest row spacing (min 0.5 mm)
@@ -936,11 +944,13 @@ function genFace(op, t, P, h, stock) {
   };
   let n = 0;
   let zA = h.top;
+  const rv = op.faceLeadIn ? Math.max(0, +op.faceLeadV || 0) : 0, rvOut = op.faceLeadOut ? Math.max(0, +(op.faceLeadSame === false ? op.faceLeadVOut : op.faceLeadV) || 0) : 0;
   for (const z of lv) {
     const rows = ys.map(y => [y, rowSpan(y, z, zA)]).filter(([, sp]) => sp);
     zA = z;
     if (!rows.length) continue;
-    let k = 0, last = null, lastX = null;
+    let k = 0, last = null, lastX = null, lastU = 1, lastY = 0;
+    const leadUp = () => { if (!(rvOut > 0) || lastX == null) return; for (let q = 1; q <= 8; q++) { const ph = (Math.PI / 2) * (q / 8), W2 = W(lastX + lastU * rvOut * Math.sin(ph), lastY); P.feed(W2[0], W2[1], z + rvOut * (1 - Math.cos(ph)), t.leadOutFeed ?? t.feed); } };
     // "Reihenfolge für kürzere Verbindungen" (one way only): a row from this side, then one from the far side
     // running back, and so on towards the middle – the uncut material stays on the same side of the cutter, and
     // the way back to the next row is the distance between the two rows instead of the whole row length
@@ -951,15 +961,22 @@ function genFace(op, t, P, h, stock) {
       const fwd = oneWay ? ((op.faceDir === 'climb') === !!op.fromOther) !== (reorder && k % 2 === 1) : k % 2 === 0, xa = fwd ? xa0 : xb0, xb = fwd ? xb0 : xa0;
       const A = W(xa, y), B = W(xb, y);
       // rows next to each other are linked at the side; after a gap (or when cutting one way) the tool lifts
-      if (oneWay || last == null || Math.abs(y - last) > so + 1e-6) { if (last != null) P.retract(); P.plungeAt(A[0], A[1], z, t.plunge); }
+      if (oneWay || last == null || Math.abs(y - last) > so + 1e-6) {
+        if (last != null) { leadUp(); P.retract(); }
+        // "Vertikaler Einfahrradius": the tool comes down onto the row on a quarter circle and leaves it on one
+        if (rv > 0) { const ux = Math.sign(xb - xa) || 1, S0 = W(xa - ux * rv, y); P.plungeAt(S0[0], S0[1], z + rv, t.plunge); for (let q = 1; q <= 8; q++) { const ph = (Math.PI / 2) * (q / 8), W2 = W(xa - ux * rv * Math.cos(ph), y); P.feed(W2[0], W2[1], z + rv * (1 - Math.sin(ph)), t.leadInFeed ?? t.feed); } }
+        else P.plungeAt(A[0], A[1], z, t.plunge);
+      }
       else if (op.faceLink === 'smooth' && lastX != null && Math.abs(lastX - xa) < 1e-6) {
         // "Übergangstyp glatt": a half circle from row to row instead of a straight step
         const yc = (last + y) / 2, rr = Math.abs(y - last) / 2, sx = fwd ? -1 : 1, sy = Math.sign(y - last);
         for (let q = 1; q <= 12; q++) { const ph = (Math.PI * q) / 12, W2 = W(xa + sx * rr * Math.sin(ph), yc - sy * rr * Math.cos(ph)); P.feed(W2[0], W2[1], z, t.transitionFeed ?? t.feed); }
       } else P.feed(A[0], A[1], z, t.feed);
       P.feed(B[0], B[1], z, fRow);
+      lastU = Math.sign(xb - xa) || 1; lastY = y;
       last = y; lastX = xb; k++; n++;
     }
+    leadUp();
     P.retract();
   }
   if (!n) throw new Error('Kein Material zum Planfräsen – das Rohteil ist hier schon abgetragen');
@@ -974,6 +991,21 @@ function genFace(op, t, P, h, stock) {
   };
 }
 
+// "Endabstand Ein-/Ausfahrt": the last stretch of the cut before the lead-out already runs at the lead-out feed
+function tailFeed(P, dist, feed) {
+  const m = P.m;
+  let left = dist;
+  for (let i = m.length - 1; i > 0 && left > 1e-9; i--) {
+    const a = m[i - 1], b = m[i];
+    if (b.t !== 'f' || Math.abs(a.z - b.z) > 1e-9) break;
+    const L = Math.hypot(b.x - a.x, b.y - a.y);
+    if (L <= left + 1e-9) { b.f = feed; left -= L; continue; }
+    const u = 1 - left / L;
+    m.splice(i, 0, { ...b, x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u });
+    m[i + 1].f = feed;
+    break;
+  }
+}
 function contourLoops(op, g, offset, insideOp) {
   let polys;
   // (each profile of a contour selection in the model has its own side)
@@ -982,7 +1014,10 @@ function contourLoops(op, g, offset, insideOp) {
   else if (!Array.isArray(op.entities)) polys = insideOp ? g.regions.flatMap(r => (r.holes.length ? r.holes : [r.outer])) : g.regions.map(r => r.outer);
   else polys = g.items.map(i => i.poly);
   const loops = [];
-  const minR = +op.minCutRadius || 0;
+  // "Kompensationsradius-Zugabe": with compensation at the control the path also has to suit a cutter that is
+  // larger by this amount – inside corners are rounded by it
+  const compOn = ['control', 'wear', 'inverseWear'].includes(op.compType);
+  const minR = Math.max(+op.minCutRadius || 0, compOn ? +op.compAllowance || 0 : 0);
   for (const poly of polys) {
     const inside = poly.inside ?? insideOp;
     const wantCW = !inside === (op.direction !== 'conventional');
@@ -1241,6 +1276,7 @@ function genContour(op, t, P, h, project, stock) {
       P.lead = null;
       P.loopPass(loop, z, f, tabs);
       if (ov > 0) overlapRun(P, loop, z, f, ov);
+      if (+op.leadEndDist > 0) tailFeed(P, +op.leadEndDist, t.leadOutFeed ?? t.feed);
       P.lead = tag('out', lead.out || lead);
       for (const [x, y] of lout.slice(1)) P.feed(x, y, z, t.leadOutFeed ?? t.feed);
       P.lead = null;
@@ -1404,14 +1440,38 @@ function faceOpenZone(g, t, R, allowed, sb) {
   return { wide, more };
 }
 
-function pocketRings(region, firstOffset, so) {
+function pocketRings(region, firstOffset, so, dev = 0) {
   const rings = [];
   let cur = offsetPaths(region, -firstOffset);
+  // "Glättungsabweichung": the corners of the clearing rings (not of the ring along the wall) are rounded so far
+  // that the ring leaves its exact course by at most this amount; the next ring outwards takes what stays
+  const R = dev > 0 ? dev / (Math.SQRT2 - 1) : 0;
   for (let guard = 0; cur.length && guard < 3000; guard++) {
-    rings.push(cur.map(fromC));
+    const sm = R > 0 && guard > 0 ? offsetPaths(offsetPaths(cur, -R), R) : cur;
+    rings.push((sm.length ? sm : cur).map(fromC));
     cur = offsetPaths(cur, -so);
   }
   return rings;
+}
+// "Morph-Spirale": the rings of a pocket as one continuous spiral from the innermost ring to the ring along the
+// wall – between two rings the path changes over evenly from one to the other. Null when a ring has more than
+// one loop (islands, a pocket that splits): then the rings stay.
+function ringSpiral(rings, rev = false) {
+  if (rings.length < 2 || rings.some(r => r.length !== 1)) return null;
+  const N = 180, res = loop => {
+    const n = loop.length, cum = [0];
+    for (let i = 0; i < n; i++) { const a = loop[i], b = loop[(i + 1) % n]; cum.push(cum[i] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+    const tot = cum[n], out = [];
+    for (let k = 0, i = 0; k < N; k++) { const d = (tot * k) / N; while (i < n - 1 && cum[i + 1] < d) i++; const a = loop[i], b = loop[(i + 1) % n], u = (d - cum[i]) / (cum[i + 1] - cum[i] || 1); out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]); }
+    return out;
+  };
+  // inside-out, all rings in the same turning sense, each starting next to the start of the ring before
+  const seq = rings.slice().reverse().map(r => ((signedArea(r[0]) < 0) !== rev ? r[0].slice().reverse() : r[0]));
+  const rs = [res(seq[0])];
+  for (let k = 1; k < seq.length; k++) rs.push(res(rotateNearestOn(seq[k], { x: rs[k - 1][0][0], y: rs[k - 1][0][1] })));
+  const pts = [];
+  for (let k = 0; k < rs.length - 1; k++) for (let i = 0; i < N; i++) { const u = i / N, a = rs[k][i], b = rs[k + 1][i]; pts.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]); }
+  return { inner: rs[0], pts, outer: rs[rs.length - 1], last: seq[seq.length - 1] };
 }
 
 // Eckenfreistich ("Dogbone"): a round cutter leaves its radius in every inside corner, so a square part does not
@@ -1462,13 +1522,17 @@ function helixEntry(P, loop, zFrom, z, t, op, hx) {
     if (d < bd) { bd = d; best = q; }
   }
   if (!best) return false;
+  // the start of the loop itself lies where the whole helix has room: the helix goes down around it, instead of
+  // at the edge of that area with a cut through the full material over to the loop
+  if (hx.inner.reduce((n, l) => n + (pointInPoly(s, l) ? 1 : 0), 0) % 2 === 1) best = [s[0] - 1e-6, s[1]];
   // the centre a little inside the place found, towards the middle of that area
   const inAllowed = q => hx.allowed.reduce((n, l) => n + (pointInPoly(q, l) ? 1 : 0), 0) % 2 === 1;
   const rh = hx.r, a0 = Math.atan2(s[1] - best[1], s[0] - best[0]);
+  const maxStep = +op.rampMaxStep > 0 ? +op.rampMaxStep : Infinity;
   const end = [best[0] + rh * Math.cos(a0), best[1] + rh * Math.sin(a0)];
   for (let q = 0; q <= 8; q++) if (!inAllowed([end[0] + ((s[0] - end[0]) * q) / 8, end[1] + ((s[1] - end[1]) * q) / 8]) && q > 0 && q < 8) return false;
   const drop = zFrom - z, dir = op.direction === 'conventional' ? -1 : 1;
-  const turns = Math.min(200, Math.max(1, Math.ceil(drop / (2 * Math.PI * rh * Math.tan(((+op.ramp > 0 ? +op.ramp : 2) * Math.PI) / 180))))), steps = turns * 72;
+  const turns = Math.min(400, Math.max(1, Math.ceil(drop / Math.min(maxStep, 2 * Math.PI * rh * Math.tan(((+op.ramp > 0 ? +op.ramp : 2) * Math.PI) / 180))))), steps = turns * 72;
   P.plungeAt(end[0], end[1], zFrom, t.plunge);
   for (let k = 1; k <= steps + 72; k++) { const a = a0 + (dir * 2 * Math.PI * k) / 72; P.feed(best[0] + rh * Math.cos(a), best[1] + rh * Math.sin(a), Math.max(z, zFrom - (drop * k) / steps), t.helixFeed ?? t.feed); }
   P.feed(s[0], s[1], z, t.feed);
@@ -1485,13 +1549,35 @@ function predrillEntry(P, loop, z, t, pre) {
   P.feed(s[0], s[1], z, t.feed);
   return true;
 }
+// the helix in its full diameter, or – "Minimaler Rampendurchmesser" – the largest smaller one that fits
+function helixAny(P, loop, zFrom, z, t, op, hx) {
+  if (!hx?.r) return false;
+  for (const h1 of hx.tries || [hx]) if (helixEntry(P, loop, zFrom, z, t, op, { ...hx, ...h1 })) return true;
+  return false;
+}
 function clearRings(P, rings, lv, t, op, so, zTop, hx = null) {
   const ordered = rings.slice().reverse();
   let zPrev = zTop;
+  const spiral = op.morphSpiral ? ringSpiral(rings, op.direction === 'conventional') : null;
   for (const z of lv) {
+    if (spiral) {
+      const inner = spiral.inner, pts = spiral.pts, outer = spiral.outer;
+      if (pts) {
+        if (!(hx?.pre && predrillEntry(P, inner, z, t, hx.pre)) && !helixAny(P, inner, zPrev + rampClearOf(op), z, t, op, hx)) P.enterLoop(inner, zPrev + rampClearOf(op), z, t, op.rampType === 'plunge' ? 0 : +op.ramp);
+        for (const [x, y] of pts.slice(1)) P.feed(x, y, z, t.feed);
+        P.feed(outer[0][0], outer[0][1], z, t.feed);
+        P.loopPass(rotateNearestOn(spiral.last, P.p), z, t.feed);
+        P.retract();
+        zPrev = z;
+        continue;
+      }
+    }
+    let ri = 0;
     for (const ring of ordered) {
+      const flip = !!op.bothWays && ri++ % 2 === 1;
       for (let loop of ring) {
-        if (op.direction === 'conventional') loop = loop.slice().reverse();
+        // "Beide Richtungen": every second ring runs the other way round
+        if ((op.direction === 'conventional') !== flip) loop = loop.slice().reverse();
         // the next ring starts where it is closest: one stepover away, so the cutter stays down and crosses
         // only material this ring removes anyway (a longer link could clip a wall, so it retracts instead)
         const fresh = !(P.p && Math.abs(P.p.z - z) < 1e-6);
@@ -1501,7 +1587,7 @@ function clearRings(P, rings, lv, t, op, so, zTop, hx = null) {
         const near = P.p && Math.abs(P.p.z - z) < 1e-6 && Math.hypot(P.p.x - sx, P.p.y - sy) <= so + 0.01;
         if (near) P.feed(sx, sy, z, t.feed);
         else if (hx?.pre && predrillEntry(P, loop, z, t, hx.pre)) { /* entered through the drilled hole */ }
-        else if (!(hx?.r && helixEntry(P, loop, zPrev + rampClearOf(op), z, t, op, hx))) P.enterLoop(loop, zPrev + rampClearOf(op), z, t, op.rampType === 'plunge' ? 0 : +op.ramp);
+        else if (!helixAny(P, loop, zPrev + rampClearOf(op), z, t, op, hx)) P.enterLoop(loop, zPrev + rampClearOf(op), z, t, op.rampType === 'plunge' ? 0 : +op.ramp);
         P.loopPass(loop, z, t.feed);
       }
     }
@@ -1513,7 +1599,10 @@ function clearRings(P, rings, lv, t, op, so, zTop, hx = null) {
 function genPocket(op, t, P, h, project, stock) {
   const g = opGeometry(op, project);
   const paths = Array.isArray(op.entities) ? g.items.map(i => i.poly) : g.regions.flatMap(r => [r.outer, ...r.holes]);
-  const so = t.dia * (+op.stepover || t.stepover);
+  // without "Querzustellungsspitzen zulassen" the stepover stays so small that no ridge is left between two
+  // rings in a square corner (the flat of the cutter must reach over the diagonal of the step)
+  const flatD = Math.max(0.1 * t.dia, t.dia - 2 * cuspRadius(t));
+  const so = Math.min(t.dia * (+op.stepover || t.stepover), op.allowCusps === false ? flatD * Math.SQRT1_2 : Infinity);
   const stl = +op.stockToLeave || 0, rest = +op.restDia > t.dia;
   let region = unionEvenOdd(paths.map(toC));
   // a chosen face with open edges: the pocket reaches out over them (see faceOpenZone), so the rings run out there too
@@ -1543,7 +1632,7 @@ function genPocket(op, t, P, h, project, stock) {
     rings = [];
     for (let cur = band, guard = 0; cur.length && guard < 3000; guard++) { rings.push(cur.map(fromC)); cur = offsetPaths(cur, -so); }
     if (!rings.length) throw new Error('Kein Restmaterial – der vorige Fräser erreicht schon alles');
-  } else rings = pocketRings(region, t.dia / 2 + stl + nF * sF, so);
+  } else rings = pocketRings(region, t.dia / 2 + stl + nF * sF, so, +op.smoothDev || 0);
   const wall = nF ? Array.from({ length: nF }, (_, k) => smoothLoops(offsetPaths(region, -(t.dia / 2 + stl + (nF - 1 - k) * sF)).map(fromC), op)) : [];
   if (!rings.length && !wall.some(w => w.length)) throw new Error('Werkzeug zu groß für die Tasche');
   rings = rings.map(ring => smoothLoops(ring, op));
@@ -1555,11 +1644,21 @@ function genPocket(op, t, P, h, project, stock) {
   let hx = null;
   if (!rest && op.rampType === 'helix') {
     const rh = (+op.helixDia > 0 ? +op.helixDia : t.dia * 0.9) / 2, allowed = offsetPaths(region, -(t.dia / 2 + stl + nF * sF));
-    hx = { r: rh, allowed: allowed.map(fromC), inner: offsetPaths(allowed, -(rh + 0.01)).map(fromC) };
+    // "Radialer Helix-Sicherheitsabstand": the helix keeps this far from the walls; "Minimaler Rampendurchmesser":
+    // where the full helix has no room, smaller ones are tried down to this diameter
+    const hc = Math.max(0, +op.helixClear || 0), rMin = +op.minRampDia > 0 ? Math.min(rh, +op.minRampDia / 2) : rh;
+    const tries = [];
+    for (let k = 0; k <= 4; k++) { const r1 = rh - ((rh - rMin) * k) / 4; tries.push({ r: r1, inner: offsetPaths(allowed, -(r1 + 0.01 + hc)).map(fromC) }); if (rMin >= rh - 1e-9) break; }
+    hx = { r: rh, allowed: allowed.map(fromC), inner: tries[0].inner, tries };
   }
   const prePts = rest ? [] : (op.predrillPts || []).filter(q => Array.isArray(q));
   if (prePts.length) hx = { ...(hx || {}), pre: { pts: prePts, allowed: offsetPaths(region, -(t.dia / 2 + stl + nF * sF)).map(fromC) } };
-  if (rings.length) clearRings(P, rings, lv, t, op, so, h.top, hx);
+  // "Reihenfolge beibehalten": one pocket after the other in the order of the selection, each finished before
+  // the next begins (otherwise ring by ring over all pockets)
+  const comps = !rest && op.keepOrder && !openFace && !Array.isArray(op.entities) && g.regions.length > 1
+    ? g.regions.map(r => clip(region, unionEvenOdd([r.outer, ...r.holes].map(toC)), 'ctIntersection')).filter(c => c.length) : null;
+  if (comps) for (const c of comps) { const rr = pocketRings(c, t.dia / 2 + stl + nF * sF, so, +op.smoothDev || 0).map(ring => smoothLoops(ring, op)); if (rr.length) clearRings(P, rr, lv, t, op, so, h.top, hx); }
+  else if (rings.length) clearRings(P, rings, lv, t, op, so, h.top, hx);
   if (nF) {
     const lead = leadOpts(op), ff = +op.finishFeed > 0 ? +op.finishFeed : t.finishFeed ?? t.feed;
     for (const z of op.wallFinishFinal ? lv.slice(-1) : lv) for (const loops of wall) for (let loop of loops) {
@@ -1771,7 +1870,7 @@ function genAdaptive(op, t, P, h, project, stock) {
     const sm = stockMatAt(stock, z, zPrev);
     const mat = sm ? (sm.length ? clip(material, sm, 'ctIntersection') : []) : material;
     if (!mat.length) continue;
-    adaptiveLevel(P, { allowed, material: mat, z, zFrom: zPrev + rampClearOf(op), tool: t, ae, rampDeg: +op.ramp || 2, climb: op.direction !== 'conventional', finishPass: !(+op.restDia > t.dia), leadR: +op.adLeadR || 0, leadV: +op.adLeadV || 0, predrill: (op.predrillPts || []).length ? op.predrillPts : null });
+    adaptiveLevel(P, { allowed, material: mat, z, zFrom: zPrev + rampClearOf(op), tool: t, ae, rampDeg: +op.ramp || 2, climb: op.direction !== 'conventional', finishPass: !(+op.restDia > t.dia), leadR: +op.adLeadR || 0, leadV: +op.adLeadV || 0, lift: +op.liftHeight || 0, both: !!op.bothWays, minCutRadius: +op.minCutRadius || 0, helixDia: +op.helixDia || 0, slotWidth: op.slotClear ? (+op.slotWidth > 0 ? +op.slotWidth : t.dia * 1.5) : 0, maxStay: +op.maxStayDown || 0, stayClear: +op.minStayClear || 0, stayLevel: op.stayLevel == null || op.stayLevel === '' ? 100 : +op.stayLevel, linkFeed: +op.linkFeedrate || 0, taperDeg: +op.rampTaper || 0, minRampDia: +op.minRampDia || 0, rampMaxStep: +op.rampMaxStep || 0, helixClear: +op.helixClear || 0, predrill: (op.predrillPts || []).length ? op.predrillPts : null });
     zPrev = z; n++;
   }
   if (!n) throw new Error('Kein Material im Bereich – das Rohteil ist hier schon abgetragen');
@@ -1899,36 +1998,55 @@ function genTrace(op, t, P, h, project) {
   const depth = Math.max(0.001, (+op.depth || 0.5) - (+op.axialStock || 0));
   // "Axialer Versatz": the whole path higher (+) or lower (−) than the curve lies
   const zTop = X.z + (+op.traceAxial || 0);
-  const lv = levels(zTop, zTop - depth, +op.stepdown || depth);
+  let lv = levels(zTop, zTop - depth, +op.stepdown || depth);
+  // "Fase": a chamfer mill beside the curve breaks the edge the curve lies on – one pass, the depth follows from
+  // the chamfer width, the tip runs "Fasenspitzenversatz" deeper than the chamfer ends
+  let chamOff = null;
+  if (op.traceChamfer) {
+    if (t.type !== 'chamfer') throw new Error('Für die Fase einen Fasenfräser (V) wählen');
+    if (op.traceSide !== 'left' && op.traceSide !== 'right') throw new Error('Fase: Seitliche Kompensation „Links“ oder „Rechts“ wählen');
+    const half = ((t.angle || 90) / 2) * (Math.PI / 180), tipR = (t.tip || 0) / 2;
+    const w = +op.traceChamferWidth > 0 ? +op.traceChamferWidth : 0.5, extra = +op.traceChamferTip > 0 ? +op.traceChamferTip : 0.2;
+    const cd = w / Math.tan(half) + extra;
+    if (tipR + cd * Math.tan(half) > t.dia / 2 + 1e-6) throw new Error('Fase zu breit für dieses Werkzeug');
+    chamOff = tipR + extra * Math.tan(half);
+    lv = [zTop - cd];
+  }
   // "Seitliche Kompensation": the cutter beside the curve (left / right seen along it) instead of on it;
   // "Verlängerung": open curves are run longer by this length at both ends
   const side = op.traceSide === 'left' ? 1 : op.traceSide === 'right' ? -1 : 0, ext = +op.traceExt || 0;
   // "Mehrere Durchgänge": beside the curve first further away, each pass nearer by the stepover, the last one on size
-  const nT = side && op.traceMulti ? Math.max(1, Math.min(50, Math.round(+op.tracePasses || 2))) : 1, sT = +op.traceStepover > 0 ? +op.traceStepover : t.dia * 0.4;
-  const made = nearestOrder(curves, x => x.pts[0]).flatMap(c => {
+  const nT = side && op.traceMulti && chamOff == null ? Math.max(1, Math.min(50, Math.round(+op.tracePasses || 2))) : 1, sT = +op.traceStepover > 0 ? +op.traceStepover : t.dia * 0.4;
+  // "Reihenfolge beibehalten": the curves in the order of the sketch instead of the shortest way
+  const made = (op.traceKeepOrder ? curves : nearestOrder(curves, x => x.pts[0])).flatMap(c => {
     let pts = c.pts;
     if (!c.closed && ext > 0 && pts.length >= 2) {
       const e = (a, b) => { const L = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; return [a[0] + ((a[0] - b[0]) / L) * ext, a[1] + ((a[1] - b[1]) / L) * ext]; };
       pts = [e(pts[0], pts[1]), ...pts, e(pts[pts.length - 1], pts[pts.length - 2])];
     }
     if (!side) return [{ pts, closed: c.closed }];
-    return Array.from({ length: nT }, (_, k) => sideCurves(pts, c.closed, side * (t.dia / 2 + (+op.stockToLeave || 0) + (nT - 1 - k) * sT))).flat();
+    return Array.from({ length: nT }, (_, k) => sideCurves(pts, c.closed, side * ((chamOff ?? t.dia / 2) + (+op.stockToLeave || 0) + (nT - 1 - k) * sT))).flat();
   });
   if (!made.length) throw new Error('Keine Kurven ausgewählt');
   for (const c of made) {
     const ring = c.closed && (op.entryPts || []).length ? entryRotate(c.pts, op, P) : c.pts;
     const pts = c.closed ? [...ring, ring[0]] : c.pts;
     lv.forEach((z, i) => {
-      // open curves are cut back and forth so the tool never leaves the groove
-      const seq = !c.closed && i % 2 ? pts.slice().reverse() : pts;
-      if (i === 0) P.plungeAt(seq[0][0], seq[0][1], z, t.plunge);
+      // open curves are cut back and forth so the tool never leaves the groove ("Beide Richtungen"); without it
+      // every depth runs in the direction of the curve, with a retract in between
+      const oneWay = op.traceBoth === false && !c.closed;
+      const seq = !c.closed && !oneWay && i % 2 ? pts.slice().reverse() : pts;
+      if (oneWay && i > 0) P.retract();
+      if (i === 0 || oneWay) P.plungeAt(seq[0][0], seq[0][1], z, t.plunge);
       else P.feed(seq[0][0], seq[0][1], z, t.plunge);
       for (const q of seq.slice(1)) P.feed(q[0], q[1], z, t.feed);
     });
     // "Durchgänge wiederholen": the last depth once more, without infeed (takes off what the cutter pushed away)
     if (op.traceRepeat && lv.length) {
-      const z = lv[lv.length - 1], seq = !c.closed && lv.length % 2 ? pts.slice().reverse() : pts;
-      P.feed(seq[0][0], seq[0][1], z, t.feed);
+      const oneWay = op.traceBoth === false && !c.closed;
+      const z = lv[lv.length - 1], seq = !c.closed && !oneWay && lv.length % 2 ? pts.slice().reverse() : pts;
+      if (oneWay) { P.retract(); P.plungeAt(seq[0][0], seq[0][1], z, t.plunge); }
+      else P.feed(seq[0][0], seq[0][1], z, t.feed);
       for (const q of seq.slice(1)) P.feed(q[0], q[1], z, t.finishFeed ?? t.feed);
     }
     P.retract();
@@ -1990,8 +2108,10 @@ function genThread(op, t, P, h, project) {
     if (Rf <= 0.05) throw new Error(`Gewinde Ø${D} ist zu klein für Werkzeug Ø${t.dia}`);
     const N = 72;
     // right-hand internal thread, climb milling: counter-clockwise while rising
-    const dir = (rightHand ? 1 : -1) * (external ? -1 : 1);
-    const zTop = cycleTop(h);
+    // "Richtung": conventional milling runs the other way round – from the top down
+    const conv = op.threadDir === 'conventional';
+    const dir = (rightHand ? 1 : -1) * (external ? -1 : 1) * (conv ? -1 : 1);
+    const zTop = cycleTop(h), zS = conv ? zTop + pitch * 0.25 : h.bottom;
     // (a pin: start beside it with 1 mm of air to the nominal diameter – the room a contour around the pin leaves)
     // ("Startwinkel": where on the circle the cutter enters the thread)
     const aBase = ((+op.startAngle || 0) * Math.PI) / 180, outR = external ? Rf + depthT + Math.max(1, 0.2 * t.dia) : 0;
@@ -2004,18 +2124,18 @@ function genThread(op, t, P, h, project) {
       const outX = cx + outR * Math.cos(a0), outY = cy + outR * Math.sin(a0);
       // (external: the cutter stands further out while less deep; internal: further in)
       const R = Math.max(0.05, (external ? Rf + back : Rf - back) + offT);
-      if (k === 0) { P.moveAbove(outX, outY); P.feed(outX, outY, h.bottom, t.plunge); }
-      else P.rapid(outX, outY, h.bottom); // through the space the first pass has left
+      if (k === 0) { P.moveAbove(outX, outY); P.feed(outX, outY, zS, t.plunge); }
+      else P.rapid(outX, outY, zS); // through the space the first pass has left
       // "Ein-/Ausfahrt": into and out of the thread on a half circle from the middle, so the cutter meets the wall along it
       const arcs = !external && !!leadOpts(op) && ctT !== 'control';
       P.comp = compT;
-      if (arcs) for (let q = 1; q <= 18; q++) { const b = a0 + Math.PI + (dir * Math.PI * q) / 18; P.feed(cx + (R / 2) * (Math.cos(a0) + Math.cos(b)), cy + (R / 2) * (Math.sin(a0) + Math.sin(b)), h.bottom, t.leadInFeed ?? t.feed / 2); }
-      else P.feed(cx + R * Math.cos(a0), cy + R * Math.sin(a0), h.bottom, t.feed / 2);
-      let a = a0, z = h.bottom;
-      while (z < zTop - 1e-6) {
-        for (let q = 1; q <= N && z < zTop + pitch; q++) {
+      if (arcs) for (let q = 1; q <= 18; q++) { const b = a0 + Math.PI + (dir * Math.PI * q) / 18; P.feed(cx + (R / 2) * (Math.cos(a0) + Math.cos(b)), cy + (R / 2) * (Math.sin(a0) + Math.sin(b)), zS, t.leadInFeed ?? t.feed / 2); }
+      else P.feed(cx + R * Math.cos(a0), cy + R * Math.sin(a0), zS, t.feed / 2);
+      let a = a0, z = zS;
+      while (conv ? z > h.bottom + 1e-6 : z < zTop - 1e-6) {
+        for (let q = 1; q <= N && (conv ? z > h.bottom + 1e-6 : z < zTop + pitch); q++) {
           a += (dir * 2 * Math.PI) / N;
-          z = Math.min(zTop + pitch * 0.25, z + pitch / N);
+          z = conv ? Math.max(h.bottom, z - pitch / N) : Math.min(zTop + pitch * 0.25, z + pitch / N);
           P.feed(cx + R * Math.cos(a), cy + R * Math.sin(a), z, t.feed);
         }
       }
@@ -2032,7 +2152,7 @@ function genThread(op, t, P, h, project) {
     threadPasses: steps.length,
     millCycle: {
       kind: 'thread', holes: holes.map(({ p, r }) => ({ x: p[0], y: p[1], dia: +op.majorDia || 2 * r })), top: cycleTop(h), bottom: h.bottom,
-      pitch, right: rightHand, climb: true, feed: t.feed, plunge: t.plunge, clear: P.clear,
+      pitch, right: rightHand, climb: op.threadDir !== 'conventional', feed: t.feed, plunge: t.plunge, clear: P.clear,
     },
   };
 }
@@ -2333,6 +2453,16 @@ export function filletProfile(pts, R) {
 // "Aufwärts-/Abwärtsfräsen": a pass cut into pieces that only climb or only fall; the pieces that run the wrong
 // way are turned round, so the cutter only ever cuts uphill (up = true) or downhill. Level stretches stay with the
 // piece they follow.
+// the pieces of a run that climb or fall more steeply than the angle (tan), for "Steile Bereiche bearbeiten"
+export function steepRuns(run, tanA) {
+  const out = [];
+  let cur = null;
+  for (let i = 1; i < run.length; i++) {
+    const a = run[i - 1], b = run[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (Math.abs(b[2] - a[2]) >= tanA * d && Math.abs(b[2] - a[2]) > 1e-6) { if (!cur) out.push((cur = [a])); cur.push(b); } else cur = null;
+  }
+  return out.filter(r => Math.hypot(r[r.length - 1][0] - r[0][0], r[r.length - 1][1] - r[0][1], r[r.length - 1][2] - r[0][2]) > 0.3);
+}
 export function monoRuns(run, up) {
   const out = [];
   let cur = [run[0]], sg = 0;
@@ -2430,12 +2560,26 @@ function genSpiral3d(op, t, P, h, stock, ctx) {
   const maxR = Math.max(...[[stock.minX, stock.minY], [stock.maxX, stock.minY], [stock.minX, stock.maxY], [stock.maxX, stock.maxY]].map(([x, y]) => Math.hypot(x - cx, y - cy)));
   const pts = [], cw = op.spiralCw ? -1 : 1, rIn = +op.innerR > 0 ? +op.innerR : 0, rOut = +op.outerR > 0 ? Math.min(maxR, +op.outerR) : maxR;
   if (rIn >= rOut) throw new Error('Innere Begrenzung liegt außerhalb der äußeren');
+  const circle = (r, th0) => { const n = Math.max(12, Math.ceil((2 * Math.PI * r) / step)); for (let k = 0; k <= n; k++) { const a = th0 + (2 * Math.PI * k) / n; pts.push([cx + r * Math.cos(cw * a), cy + r * Math.sin(cw * a)]); } };
+  const inF = boundaryFn(op, t, stock, hm);
+  if (op.spiralMode === 'circles') {
+    // "Konzentrische Kreise": closed circles the stepover apart instead of one spiral
+    const runs = [];
+    for (let r = Math.max(rIn, so); r <= rOut + 1e-6; r += so) { pts.length = 0; circle(r, 0); runs.push(...dropRuns(pts.slice(), hm, t, stl, h.bottom, inF)); }
+    if (!runs.length) throw new Error('Keine Bahnen im Bereich');
+    emitRuns(P, runs, t, hm, stl, h.bottom, so * 2);
+    return;
+  }
+  // "Spirale mit Kreisen": a full circle on the inner and on the outer limit, so both edges are cut all round
+  const ends = op.spiralMode === 'spiralCircles';
+  let thEnd = 0, first = true;
   for (let th = 0, r = 0; r <= rOut; ) {
-    if (r >= rIn) pts.push([cx + r * Math.cos(cw * th), cy + r * Math.sin(cw * th)]);
+    if (r >= rIn) { if (first && ends && rIn > 0) circle(rIn, th - 2 * Math.PI); first = false; pts.push([cx + r * Math.cos(cw * th), cy + r * Math.sin(cw * th)]); thEnd = th; }
     th += step / Math.max(r, step);
     r = (so * th) / (2 * Math.PI);
   }
-  emitRuns(P, dropRuns(pts, hm, t, stl, h.bottom, boundaryFn(op, t, stock, hm)), t, hm, stl, h.bottom, so * 2);
+  if (ends) circle(rOut, thEnd);
+  emitRuns(P, dropRuns(pts, hm, t, stl, h.bottom, inF), t, hm, stl, h.bottom, so * 2);
 }
 
 function genRadial3d(op, t, P, h, stock, ctx) {
@@ -2622,12 +2766,22 @@ function genSteep3d(op, t, P, h, stock, ctx) {
   const steepRuns = [], flatRuns = [];
   if (areas !== 'flat') {
     // steep passes: waterlines, only where the surface is steeper than the limit
-    const lv = levels(h.top, h.bottom, +op.stepdown || 0.5);
+    // "Spitzenhöhe (steil)": the stepdown that leaves this cusp on a wall
+    const sdC = cuspStepover(cuspRadius(t), +op.steepCusp);
+    const lv = levels(h.top, h.bottom, sdC > 0 ? sdC : +op.stepdown || 0.5);
     if (op.bottomUp) lv.reverse();
+    // "Spirale": a closed waterline comes down from the level above along its way instead of plunging to its height
+    const spiral = !!op.steepSpiral && !op.bottomUp;
     const inB = bp ? insidePaths(bp) : () => true, inS = at(SM), ok = (x, y) => inB(x, y) && inS(x, y);
     const minLen = Math.max(2 * res, 0.3), len = q => q.reduce((s, p, i) => (i ? s + Math.hypot(p[0] - q[i - 1][0], p[1] - q[i - 1][1]) : 0), 0);
-    for (const z of lv) for (const loop of waterLoops(hm, T, z, op.direction !== 'conventional')) {
+    for (const [li, z] of lv.entries()) for (const loop of waterLoops(hm, T, z, op.direction !== 'conventional')) {
       const pts = densify(loop, step, true), parts = [];
+      if (spiral && pts.length > 3 && pts.every(([x, y]) => ok(x, y))) {
+        const ring = pts.concat([pts[0]]), n = ring.length - 1;
+        if (li > 0) steepRuns.push(simplify3d(ring.map(([x, y], i) => [x, y, lv[li - 1] + ((z - lv[li - 1]) * i) / n])));
+        if (li === 0 || li === lv.length - 1) steepRuns.push(simplify3d(ring.map(([x, y]) => [x, y, z])));
+        continue;
+      }
       let cur = null;
       for (const [x, y] of pts) { if (ok(x, y)) (cur ||= []).push([x, y, z]); else { if (cur) parts.push(cur); cur = null; } }
       // a loop cut open somewhere along its way: the piece at its end goes on with the piece at its start
@@ -2644,7 +2798,9 @@ function genSteep3d(op, t, P, h, stock, ctx) {
       region = CL().Clipper.CleanPolygons(offsetPaths(offsetPaths(region, res * 0.6), -res * 0.6), res * 0.3 * S);
       region = clip(region, bp || [toC([[stock.minX, stock.minY], [stock.maxX, stock.minY], [stock.maxX, stock.maxY], [stock.minX, stock.maxY]])], 'ctIntersection');
       for (let guard = 0; region.length && guard < 2000; guard++) {
-        for (const path of region.map(fromC)) if (path.length > 2) flatRuns.push(...dropRuns(densify(path, step, true), hm, t, stl, h.bottom, () => true));
+        // "Versätze glätten": the rings with rounded corners (the region itself keeps its shape)
+        const rings = op.flatSmooth ? offsetPaths(offsetPaths(offsetPaths(offsetPaths(region, -so * 0.45), so * 0.9), -so * 0.45), 0) : region;
+        for (const path of (rings.length ? rings : region).map(fromC)) if (path.length > 2) flatRuns.push(...dropRuns(densify(path, step, true), hm, t, stl, h.bottom, () => true));
         region = offsetPaths(region, -so);
       }
     } else {
@@ -3166,12 +3322,25 @@ function genVcarve(op, t, P, h, project) {
   P.retract();
 }
 
+// "Flachbereichserkennung": the levels plus one at the height of every flat area of the part (T = height of the
+// tool tip over the part on the grid), no nearer to another level than minStep
+function flatLevels(lv, T, hm, h, t, minStep = 0) {
+  const cnt = new Map(), out = lv.slice();
+  for (let k = 0; k < T.length; k++) { const v = T[k]; if (v > h.bottom + 1e-3 && v < h.top - 1e-3) { const q = Math.round(v * 100); cnt.set(q, (cnt.get(q) || 0) + 1); } }
+  const need = Math.max(6, (0.5 * t.dia * t.dia) / (hm.res * hm.res)), gap = Math.max(minStep, 0.02);
+  for (const [q, n] of [...cnt].sort((a, b) => b[1] - a[1])) {
+    const z = q / 100 + 1e-4;
+    if (n >= need && out.every(l => Math.abs(l - z) >= gap)) out.push(z);
+  }
+  return out.sort((a, b) => b - a);
+}
 // Waterline finishing: one pass around the part at every Z level.
 function genContour3d(op, t, P, h, stock, ctx) {
   const stl = +op.stockToLeave || 0;
   const { hm, T } = heightGrid(ctx, stock, t, stl, -Infinity);
-  const lv = levels(h.top, h.bottom, +op.stepdown || 0.5);
+  let lv = levels(h.top, h.bottom, +op.stepdown || 0.5);
   if (!lv.length) throw new Error('Keine Höhenstufen');
+  if (op.flatDetect) lv = flatLevels(lv, T, hm, h, t);
   // "Reihenfolge von unten nach oben": the lowest level first (finishing a wall that is already roughed)
   if (op.bottomUp) lv.reverse();
   const climb = op.direction !== 'conventional';
@@ -3342,9 +3511,13 @@ function genRough3d(op, t, P, h, stock, ctx) {
   // rest machining: grid of the larger previous tool
   const Tprev = op.strategy === 'adaptive' && +op.restDia > t.dia ? heightGrid(ctx, stock, { type: 'flat', dia: +op.restDia }, stl, h.bottom).T : null;
   const so = t.dia * (+op.stepover || t.stepover);
-  const lv = levels(h.top, h.bottom, +op.stepdown || t.stepdown);
+  let lv = levels(h.top, h.bottom, +op.stepdown || t.stepdown);
   if (!lv.length) throw new Error('Kein Material zum Räumen');
-  const fine = +op.fineStep > 0 ? +op.fineStep : 0;
+  const minStep = Math.max(0, +op.minStepdown || 0), minAxial = Math.max(0, +op.minAxial || 0);
+  // "Flachbereichserkennung": every flat area of the part gets a level of its own, so the stock to leave on it
+  // is exact instead of whatever the level above happened to leave
+  if (op.flatDetect) lv = flatLevels(lv, T, hm, h, t, minStep);
+  const fine = +op.fineStep > 0 ? Math.max(+op.fineStep, minStep) : 0;
   let nFine = 0;
   const ceilH = SURF?.ceil && SURF.ceil.nx === hm.nx && SURF.ceil.ny === hm.ny ? SURF.ceil.h : null;
   const pad = t.dia / 2 + 1;
@@ -3367,22 +3540,26 @@ function genRough3d(op, t, P, h, stock, ctx) {
       zA = z;
     }
   }
-  let zPrev = h.top;
-  for (const ps of passes) {
+  const lastPs = passes[passes.length - 1];
+  // one level (zone: only inside these areas); returns the area the tool reached, null when nothing was cut
+  const cutPass = (ps, zone, zPrev) => {
     const z = ps.z;
+    // "Minimaler axialer Eingriff": a level that would take off less than this is left to the next one
+    if (minAxial > 0 && ps !== lastPs && !ps.pred && zPrev - z < minAxial - 1e-9) return false;
     const blocked = blockedAt(hm, T, z);
     let free = blocked.length ? clip(outer, blocked, 'ctDifference') : outer;
     if (bnd) free = clip(free, bnd, 'ctIntersection');
+    if (zone) free = clip(free, zone, 'ctIntersection');
     // "Bodenflächen": beside the stock the levels know no floor – the tool centre stays over the stock
     if (SURF?.floor) free = clip(free, [toC([[hm.minX, hm.minY], [hm.minX + (hm.nx - 1) * hm.res, hm.minY], [hm.minX + (hm.nx - 1) * hm.res, hm.minY + (hm.ny - 1) * hm.res], [hm.minX, hm.minY + (hm.ny - 1) * hm.res]])], 'ctIntersection');
     // "Deckenflächen" of the face manager: nothing is cut where these faces lie at or below the level
     if (ceilH) {
       const okC = rasterPolys(hm, k => !(ceilH[k] > -Infinity) || ceilH[k] > z + 1e-6);
       free = okC.length ? clip(free, okC, 'ctIntersection') : [];
-      if (!free.length) { zPrev = z; continue; }
+      if (!free.length) return null;
     }
     const restMat = ps.pred ? rasterPolys(hm, ps.pred) : restAt(z, ps.zA);
-    if (rest && !restMat.length) { zPrev = z; continue; }
+    if (rest && !restMat.length) return null;
     // "Luftschnitte reduzieren": only around material that is still there
     if (op.reduceAir || rest) {
       const near = offsetPaths(restMat || stockOutline(stock), t.dia / 2 + 0.5);
@@ -3393,7 +3570,7 @@ function genRough3d(op, t, P, h, stock, ctx) {
     if (+op.minRegion > 0) {
       const small = cleaned.filter(q => { if (!CL().Clipper.Orientation(q)) return false; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const p of q) { x0 = Math.min(x0, p.X); x1 = Math.max(x1, p.X); y0 = Math.min(y0, p.Y); y1 = Math.max(y1, p.Y); } return Math.max(x1 - x0, y1 - y0) / S + t.dia < +op.minRegion; });
       if (small.length) cleaned = clip(cleaned, small, 'ctDifference');
-      if (!cleaned.length) { zPrev = z; continue; }
+      if (!cleaned.length) return null;
     }
     // a thin skin (left by the previous setup) is faced off with wide passes instead of adaptive clearing
     let skinFace = false, zStart = zPrev;
@@ -3415,9 +3592,9 @@ function genRough3d(op, t, P, h, stock, ctx) {
         material = swept.length ? clip(material, swept, 'ctDifference') : material;
         // ignore slivers thinner than the stock allowance grid
         material = offsetPaths(offsetPaths(material, -hm.res), hm.res);
-        if (!material.length) { zPrev = z; continue; }
+        if (!material.length) return null;
       }
-      const opts = { finishPass: !Tprev, z, zFrom: zStart + 0.5, tool: t, ae: t.dia * (+op.stepover || 0.1), rampDeg: +op.ramp || 2, climb: op.direction !== 'conventional', leadR: +op.adLeadR || 0, leadV: +op.adLeadV || 0 };
+      const opts = { predrill: (op.predrillPts || []).filter(q => Array.isArray(q)), noHelix: op.machineCavities === false, finishPass: !Tprev, z, zFrom: zStart + 0.5, tool: t, ae: t.dia * (+op.stepover || 0.1), rampDeg: +op.ramp || 2, climb: op.direction !== 'conventional', leadR: +op.adLeadR || 0, leadV: +op.adLeadV || 0, lift: +op.liftHeight || 0, both: !!op.bothWays, minCutRadius: +op.minCutRadius || 0, helixDia: +op.helixDia || 0, slotWidth: op.slotClear ? (+op.slotWidth > 0 ? +op.slotWidth : t.dia * 1.5) : 0, maxStay: +op.maxStayDown || 0, stayClear: +op.minStayClear || 0, stayLevel: op.stayLevel == null || op.stayLevel === '' ? 100 : +op.stayLevel, linkFeed: +op.linkFeedrate || 0, taperDeg: +op.rampTaper || 0, minRampDia: +op.minRampDia || 0, rampMaxStep: +op.rampMaxStep || 0, helixClear: +op.helixClear || 0 };
       if (!Tprev) adaptiveLevel(P, { allowed: cleaned, material, ...opts });
       else {
         // rest material is usually scattered (corners, holes): clear each zone on its own small grid
@@ -3428,10 +3605,12 @@ function genRough3d(op, t, P, h, stock, ctx) {
       }
     } else {
       const sw = skinFace ? t.dia * 0.6 : so;
-      const rings = [];
+      const rings = [], Rsm = +op.smoothDev > 0 && !skinFace ? +op.smoothDev / (Math.SQRT2 - 1) : 0;
       let cur = cleaned;
       for (let guard = 0; cur.length && guard < 3000; guard++) {
-        rings.push(cur.map(fromC));
+        // "Glättungsabweichung": the corners of the inner rings are rounded (the ring along the wall stays exact)
+        const sm = Rsm > 0 && guard > 0 ? offsetPaths(offsetPaths(cur, -Rsm), Rsm) : cur;
+        rings.push((sm.length ? sm : cur).map(fromC));
         cur = offsetPaths(cur, -sw);
       }
       if (rings.length) clearRings(P, rings, [z], t, op, sw, zStart);
@@ -3472,7 +3651,21 @@ function genRough3d(op, t, P, h, stock, ctx) {
         if (grown.length) { done = clip(done, grown, 'ctUnion'); inFree = insidePaths(done); edge = done.flatMap(l => densify(fromC(l), stp, true)); reach = insidePaths(offsetPaths(done, reachD)); }
       }
     }
-    zPrev = z;
+    return cleaned;
+  };
+  if (!op.orderByArea) { let zp = h.top; for (const ps of passes) { if (cutPass(ps, null, zp) !== false) zp = ps.z; } }
+  else {
+    // "Nach Bereich sortieren": where a level falls apart into separate areas (pockets), each of them is taken
+    // down to its floor before the next one begins
+    const rec = (i, zone, zp) => {
+      for (; i < passes.length; i++) {
+        const cl = cutPass(passes[i], zone, zp), z = passes[i].z;
+        const outs = cl ? cl.filter(q => CL().Clipper.Orientation(q)) : [];
+        if (outs.length > 1) { for (const o of outs) { const part = offsetPaths(clip(cl, [o], 'ctIntersection'), so); if (part.length) rec(i + 1, zone ? clip(part, zone, 'ctIntersection') : part, z); } return; }
+        if (cl !== false) zp = z;
+      }
+    };
+    rec(0, null, h.top);
   }
 }
 
@@ -3481,13 +3674,17 @@ function genParallel3d(op, t, P, h, stock, ctx) {
   const stl = +op.stockToLeave || 0;
   const so = +op.stepoverMm || t.dia * (+op.stepover || 0.1);
   const step = Math.min(hm.res, 0.5);
-  const alongY = +op.angle === 90;
+  const ang = (((+op.angle || 0) % 180) + 180) % 180;
+  const alongY = Math.abs(ang - 90) < 1e-6;
   const [a0, a1] = alongY ? [stock.minY, stock.maxY] : [stock.minX, stock.maxX];
   const [b0, b1] = alongY ? [stock.minX, stock.maxX] : [stock.minY, stock.maxY];
   const zAt = (a, b) => dropCutter(hm, alongY ? b : a, alongY ? a : b, growStl(t, stl), h.bottom - stl) + stl;
   const bndP = boundaryPaths(op, t, stock, hm);
   const upDn = op.upDown === 'up' || op.upDown === 'down' ? op.upDown : null;
   const Rfil = op.fillets && +op.filletR > 0 ? +op.filletR : 0;
+  // the second set of passes of "Steile Bereiche bearbeiten": only where these passes climb steeply
+  const tanS = op._steepOnly ? Math.tan(((+op.steepAngle > 0 ? Math.min(85, +op.steepAngle) : 45) * Math.PI) / 180) : 0;
+  const pick = rs => { const o = tanS ? rs.flatMap(r => steepRuns(r, tanS)) : rs; return upDn ? o.flatMap(r => monoRuns(r, upDn === 'up')) : o; };
   // (a run inside a boundary: points every 0.5 mm again, rounded, thinned)
   const filRun = run => {
     const d = [run[0]];
@@ -3495,6 +3692,32 @@ function genParallel3d(op, t, P, h, stock, ctx) {
     const pr = filletProfile(d.map(q => [alongY ? q[1] : q[0], q[2]]), Rfil);
     return simplify3d(d.map((q, i) => [q[0], q[1], pr[i][1]]));
   };
+  if (!alongY && ang > 1e-6) {
+    // "Bearbeitungsrichtung" at any angle: straight lines across the stock, turned by the angle
+    const th = (ang * Math.PI) / 180, c = Math.cos(th), s = Math.sin(th);
+    const cx = (stock.minX + stock.maxX) / 2, cy = (stock.minY + stock.maxY) / 2, D = Math.hypot(stock.maxX - stock.minX, stock.maxY - stock.minY) / 2;
+    const inB = bndP ? insidePaths(bndP) : null;
+    const inside = (x, y) => x >= stock.minX - 1e-6 && x <= stock.maxX + 1e-6 && y >= stock.minY - 1e-6 && y <= stock.maxY + 1e-6 && (!inB || inB(x, y));
+    const runs = [], n = Math.ceil(D / so);
+    let rev = false;
+    for (let i = -n; i <= n; i++) {
+      const v = i * so, pts = [];
+      for (let u = -D; u <= D + 1e-6; u += step) pts.push([cx + u * c - v * s, cy + u * s + v * c]);
+      if (rev) pts.reverse();
+      const rs = dropRuns(pts, hm, t, stl, h.bottom, inside);
+      if (rs.length) { runs.push(...rs); rev = !rev; }
+    }
+    if (!runs.length) { if (tanS) return; throw new Error('Keine Bahnen im Bereich'); }
+    const fil = run => {
+      const d = [run[0]];
+      for (let i = 1; i < run.length; i++) { const a = run[i - 1], b = run[i], m = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.5)); for (let k = 1; k <= m; k++) d.push([a[0] + ((b[0] - a[0]) * k) / m, a[1] + ((b[1] - a[1]) * k) / m, a[2] + ((b[2] - a[2]) * k) / m]); }
+      const pr = filletProfile(d.map(q => [q[0] * c + q[1] * s, q[2]]), Rfil);
+      return simplify3d(d.map((q, i) => [q[0], q[1], pr[i][1]]));
+    };
+    const runsF = Rfil ? runs.map(fil) : runs;
+    emitRuns(P, pick(runsF), t, hm, stl, h.bottom, upDn || tanS ? 0 : so * 1.5);
+    return;
+  }
   if (bndP) {
     // with a boundary: parallel passes as runs inside it
     const inside = insidePaths(bndP), runs = [];
@@ -3506,9 +3729,9 @@ function genParallel3d(op, t, P, h, stock, ctx) {
       rev = !rev;
       runs.push(...dropRuns(pts, hm, t, stl, h.bottom, inside));
     }
-    if (!runs.length) throw new Error('Keine Bahnen innerhalb der Begrenzung');
+    if (!runs.length) { if (tanS) return; throw new Error('Keine Bahnen innerhalb der Begrenzung'); }
     const runsF = Rfil ? runs.map(filRun) : runs;
-    emitRuns(P, upDn ? runsF.flatMap(r => monoRuns(r, upDn === 'up')) : runsF, t, hm, stl, h.bottom, upDn ? 0 : so * 1.5);
+    emitRuns(P, pick(runsF), t, hm, stl, h.bottom, upDn || tanS ? 0 : so * 1.5);
     return;
   }
   const xy = (a, b) => (alongY ? [b, a] : [a, b]);
@@ -3535,9 +3758,9 @@ function genParallel3d(op, t, P, h, stock, ctx) {
       if (Math.abs(cross) > 0.002 * Math.abs(p2[0] - p0[0] + 1e-9)) simp.push(p1);
     }
     simp.push(pts[pts.length - 1]);
-    if (upDn) {
-      // each climbing or falling piece on its own, lifted in between
-      for (const piece of monoRuns(simp.map(([a, z]) => [...xy(a, b), z]), upDn === 'up')) {
+    if (upDn || tanS) {
+      // each climbing or falling piece (or each steep piece) on its own, lifted in between
+      for (const piece of pick([simp.map(([a, z]) => [...xy(a, b), z])])) {
         P.plungeAt(piece[0][0], piece[0][1], piece[0][2], t.plunge);
         for (const q of piece.slice(1)) P.feed(q[0], q[1], q[2], t.feed);
         P.retract();
@@ -3681,8 +3904,11 @@ function genFlat3d(op, t, P, h, stock, ctx) {
     };
     const rings = region => {
       if (op.flatSpiral) return spiral(region);
+      // "Glättungsabweichung": inner rings with rounded corners, at most this far off the sharp corner
+      const Rsm = +op.smoothDev > 0 ? Math.min(so * 0.49, +op.smoothDev / (Math.SQRT2 - 1)) : 0;
       for (let guard = 0; region.length && guard < 2000; guard++) {
-        for (const path of region.map(fromC)) if (path.length > 2) runs.push(...dropRuns(densify(path, step, true), hm, t, stl, h.bottom, flat));
+        const sm = Rsm > 0 && guard > 0 ? offsetPaths(offsetPaths(offsetPaths(offsetPaths(region, -Rsm), 2 * Rsm), -Rsm), 0) : region;
+        for (const path of (sm.length ? sm : region).map(fromC)) if (path.length > 2) runs.push(...dropRuns(densify(path, step, true), hm, t, stl, h.bottom, flat));
         region = offsetPaths(region, -so);
       }
     };
@@ -3795,8 +4021,9 @@ function linkTo(P, x, y, z, t, hm, stl, floor, hop) {
 function genRamp3d(op, t, P, h, stock, ctx) {
   const stl = opStl(op);
   const { hm, T } = heightGrid(ctx, stock, t, stl, -Infinity);
-  const lv = levels(h.top, h.bottom, +op.stepdown || 0.5);
+  let lv = levels(h.top, h.bottom, +op.stepdown || 0.5);
   if (!lv.length) throw new Error('Keine Höhenstufen');
+  if (op.flatDetect) lv = flatLevels(lv, T, hm, h, t);
   const climb = op.direction !== 'conventional';
   let zPrev = h.top, n = 0;
   lv.forEach((z, li) => {
@@ -3951,8 +4178,8 @@ function genMorphSpiral3d(op, t, P, h, stock, ctx) {
   const Rof = th => { const f = (((th / (2 * Math.PI)) % 1) + 1) % 1 * NA, a0 = Math.floor(f) % NA, a1 = (a0 + 1) % NA, w = f - Math.floor(f); return Rt[a0] * (1 - w) + Rt[a1] * w; };
   const pts = [];
   for (let th = 0; th <= total; ) {
-    const s = th / total, r = s * Rof(th);
-    pts.push([cx + r * Math.cos(th), cy + r * Math.sin(th)]);
+    const s = th / total, av = op.spiralCw ? -th : th, r = s * Rof(av);
+    pts.push([cx + r * Math.cos(av), cy + r * Math.sin(av)]);
     th += step / Math.max(r, step);
   }
   emitRuns(P, dropRuns(pts, hm, t, stl, h.bottom, () => true), t, hm, stl, h.bottom, so * 2);
@@ -3982,6 +4209,16 @@ function genBlend3d(op, t, P, h, stock, ctx, project) {
   const cnt = (on, v) => (on ? Math.max(1, Math.min(50, Math.round(+v || 1))) : 0);
   const nIn = cnt(op.blendIn, op.blendInCount), nOut = cnt(op.blendOut, op.blendOutCount);
   const hIn = Math.max(0, +op.blendInHeight || 0), hOut = Math.max(0, +op.blendOutHeight || 0);
+  const closedG = Math.hypot(A[0][0] - A[N - 1][0], A[0][1] - A[N - 1][1]) < 1e-6 && Math.hypot(B[0][0] - B[N - 1][0], B[0][1] - B[N - 1][1]) < 1e-6;
+  if (op.blendSpiral && closedG && !nIn && !nOut) {
+    // "Spirale": between two closed guide curves the passes become one continuous path that moves over by the
+    // stepover in every lap; a last lap lies on the second curve
+    const line = [];
+    for (let k = 0; k <= n; k++) for (let i = 0; i < N - 1; i++) { const s = Math.min(1, (k + i / (N - 1)) / n); line.push([A[i][0] * (1 - s) + B[i][0] * s, A[i][1] * (1 - s) + B[i][1] * s]); }
+    line.push([B[0][0], B[0][1]]);
+    emitRuns(P, dropRuns(densify(line, step), hm, t, stl, h.bottom, () => true), t, hm, stl, h.bottom, so * 2);
+    return;
+  }
   for (let k = -nIn; k <= n + nOut; k++) {
     const s = k / n, line = A.map((p, i) => [p[0] * (1 - s) + B[i][0] * s, p[1] * (1 - s) + B[i][1] * s]);
     if ((k + nIn) % 2) line.reverse();
@@ -4236,8 +4473,27 @@ function genDeburr3d(op, t, P, h, stock, ctx) {
     }
     if (pts.length > 1) runs.push(pts);
   }
-  const keep = runs.map(r2 => simplify3d(r2)).filter(r2 => r2.length > 1);
+  let keep = runs.map(r2 => simplify3d(r2)).filter(r2 => r2.length > 1);
   if (!keep.length) throw new Error('Keine Kante ohne Kollision erreichbar');
+  // "Tangentiale Verlängerung": an open edge is run on past both ends, as far as the tool stays clear of the part
+  const ext = +op.tanExt > 0 ? +op.tanExt : 0;
+  if (ext > 0) keep = keep.map(r2 => {
+    const a = r2[0], b = r2[r2.length - 1];
+    if (Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1e-6) return r2;
+    const grow = (end, from) => {
+      const dv = [end[0] - from[0], end[1] - from[1], end[2] - from[2]], L = Math.hypot(...dv), out = [];
+      if (L < 1e-9) return out;
+      for (let s = Math.min(step, ext); s <= ext + 1e-9; s += step) {
+        const q = [end[0] + (dv[0] / L) * s, end[1] + (dv[1] / L) * s, end[2] + (dv[2] / L) * s];
+        if (dropCutter(hm, q[0], q[1], growStl(t, stl), -Infinity) + stl > q[2] + 0.02) break;
+        out.push(q);
+      }
+      return out;
+    };
+    return [...grow(a, r2[1]).reverse(), ...r2, ...grow(b, r2[r2.length - 2])];
+  });
+  // "Richtung umkehren": every edge the other way round
+  if (op.deburrReverse) keep = keep.map(r2 => r2.slice().reverse());
   emitRuns(P, nearestOrder(keep, r2 => r2[0]), t, hm, stl, h.bottom, step * 4);
 }
 
@@ -4675,7 +4931,7 @@ function stats(moves, rapid = RAPID_FEED) {
 }
 
 // ---------- probing: work offset from the part (touch probe cycles in the post) ----------
-export const PROBE_MODES = { z: 'Z-Fläche (Höhe)', bore: 'Bohrung (Mitte X/Y)', boss: 'Zapfen (Mitte X/Y)', rectOut: 'Rechteck außen (Mitte X/Y)', rectIn: 'Rechtecktasche innen (Mitte X/Y)' };
+export const PROBE_MODES = { z: 'Z-Fläche (Höhe)', bore: 'Bohrung (Mitte X/Y)', boss: 'Zapfen (Mitte X/Y)', rectOut: 'Rechteck außen (Mitte X/Y)', rectIn: 'Rechtecktasche innen (Mitte X/Y)', surface: 'Fläche prüfen (mehrere Punkte in Z)' };
 function genProbe(op, t, P, project) {
   const g = opGeometry(op, project);
   const mode = op.probeMode || 'z';
@@ -4698,8 +4954,34 @@ function genProbe(op, t, P, project) {
       res.y = (o[0][1] * 2 + o[1][1] + o[o.length - 1][1]) / 4;
     }
   }
+  if (mode === 'surface') {
+    // "Fläche prüfen": points spread over the chosen face, each measured in Z against the tolerance
+    const want = Math.max(1, Math.min(100, Math.round(+op.probePoints || 4))), edge = Math.max(0, +op.probeEdge >= 0 && op.probeEdge !== '' && op.probeEdge != null ? +op.probeEdge : 3);
+    const on = q => g.regions.some(r => pointInPoly(q, r.outer) && !r.holes.some(hh => pointInPoly(q, hh)));
+    const clear = q => [[edge, 0], [-edge, 0], [0, edge], [0, -edge]].every(([dx, dy]) => on([q[0] + dx, q[1] + dy]));
+    const xs = g.regions.flatMap(r => r.outer.map(q => q[0])), ys = g.regions.flatMap(r => r.outer.map(q => q[1]));
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    let pts = [];
+    // a finer grid until enough points lie on the face
+    for (let n = Math.ceil(Math.sqrt(want)); n <= 40 && pts.length < want; n++) {
+      pts = [];
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+        const q = [x0 + ((x1 - x0) * (i + 0.5)) / n, y0 + ((y1 - y0) * ((j % 2 ? n - 1 - i : i) + 0.5)) / n];
+        const p = [x0 + ((x1 - x0) * ((j % 2 ? n - 1 - i : i) + 0.5)) / n, y0 + ((y1 - y0) * (j + 0.5)) / n];
+        void q;
+        if (on(p) && clear(p)) pts.push(p);
+      }
+    }
+    if (!pts.length) throw new Error('Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern');
+    // evenly thinned to the wanted number, in the order of the rows (zigzag)
+    if (pts.length > want) pts = Array.from({ length: want }, (_, k) => pts[Math.round((k * (pts.length - 1)) / Math.max(1, want - 1))]);
+    if (op.probeReverse) pts.reverse();
+    res.points = pts.map(([x, y]) => ({ x, y }));
+    res.x = pts[0][0]; res.y = pts[0][1];
+    if (op.probeUse !== 'check') throw new Error('Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen');
+  }
   const depth = Math.max(0, +op.probeDepth || 0);
-  res.zMeas = mode === 'z' ? res.z : res.z - (depth || 3);
+  res.zMeas = mode === 'z' || mode === 'surface' ? res.z : res.z - (depth || 3);
   res.clearance = Math.max(0.5, +op.probeClear || 5);
   if (op.probeUse === 'check') {
     const up = Number.isFinite(+op.probeTolUp) && op.probeTolUp !== '' && op.probeTolUp != null ? +op.probeTolUp : 0.05;
@@ -4708,9 +4990,11 @@ function genProbe(op, t, P, project) {
     res.check = { up, low, stop: op.probeStop !== false };
   }
   // shown path only: above the point, down to the safety distance, back (the cycle does the probing)
-  P.rapid(res.x, res.y, P.safe);
-  P.rapid(res.x, res.y, res.z + res.clearance);
-  P.rapid(res.x, res.y, P.safe);
+  for (const q of res.points || [res]) {
+    P.rapid(q.x, q.y, P.safe);
+    P.rapid(q.x, q.y, res.z + res.clearance);
+    P.rapid(q.x, q.y, P.safe);
+  }
   return { probe: res };
 }
 
@@ -4835,7 +5119,10 @@ export function manualResult(op) {
   if (MANUAL_MACHINE.includes(kind) && !text) throw new Error('NC-Code der Maschine für diese Funktion eintragen (steht im Handbuch der Maschine)');
   if (kind === 'callProg' && !text) throw new Error('Name oder Nummer des Programms eintragen');
   if (kind === 'dwell' && !(sec > 0)) throw new Error('Verweilzeit in Sekunden eintragen');
-  return { moves: [], manual: { kind, text, sec }, length: 0, time: sec };
+  const num = v => (v != null && v !== '' && Number.isFinite(+v) ? +v : null);
+  const vals = MANUAL_HANDLING.includes(kind) ? { z: num(op.manualZ), f: num(op.manualF), s: op.manualStop ? 0 : num(op.manualS), dwell: num(op.manualDwell) } : null;
+  if (vals) for (const m of text.matchAll(/\{(z|f|s|dwell)\}/g)) if (vals[m[1]] == null) throw new Error('Im NC-Code steht ein Platzhalter ohne Wert: ' + '{' + m[1] + '}');
+  return { moves: [], manual: { kind, text, sec, ...(vals ? { vals } : {}) }, length: 0, time: sec + (vals?.dwell > 0 ? vals.dwell : 0) };
 }
 
 // ISO fit of an operation: the radial stock that puts the diameter into the middle of the tolerance zone
@@ -4999,7 +5286,8 @@ function generateOpInner2(op, project, stock, ctx, t, s) {
     case 'parallel3d':
       genParallel3d(op, t, P, h, stock, ctx);
       // "Zusätzlich um 90° gedrehte Bahnen": the same passes once more across the first ones
-      if (op.crossPasses) { P.retract(); genParallel3d({ ...op, angle: +op.angle === 90 ? 0 : 90 }, t, P, h, stock, ctx); }
+      if (op.crossPasses) { P.retract(); genParallel3d({ ...op, angle: (+op.angle || 0) + 90 }, t, P, h, stock, ctx); }
+      else if (op.steepPasses) { P.retract(); genParallel3d({ ...op, angle: (+op.angle || 0) + 90, _steepOnly: true }, t, P, h, stock, ctx); }
       break;
     case 'probe': extra = genProbe(op, t, P, project); break;
   }

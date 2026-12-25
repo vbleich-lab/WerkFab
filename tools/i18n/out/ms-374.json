@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Guna pembersihan alur",
+ "Nutbreite": "Lebar alur",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Selepas terjunan, alat terlebih dahulu membersihkan alur selebar ini secara memanjang melalui kawasan itu, kemudian mara dari alur ke arah dinding.",
+ "Maximaler Flächenkontaktabstand": "Jarak maksimum kekal di bawah",
+ "Minimaler Flächenkontaktabstand": "Kelegaan minimum semasa kekal di bawah",
+ "Nie": "Tidak pernah",
+ "Immer": "Sentiasa",
+ "Verbindungsvorschub": "Kadar suapan gerakan penghubung",
+ "{0} (Übergangsvorschub)": "{0} (kadar suapan peralihan)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Antara dua pemotongan, alat kekal di bawah dan bergerak mengikut lengkok melalui kawasan yang telah dibersihkan, diangkat setinggi ketinggian angkat dan pada kadar suapan gerakan penghubung. Laluan yang lebih panjang daripada jarak maksimum kekal di bawah melalui ketinggian tarik balik. “Kekalkan alat di bawah” memberi pemberat pada jarak ini: 50 % = seperti dimasukkan, “Sentiasa” = tanpa had, “Tidak pernah” = setiap laluan melalui ketinggian tarik balik. Kelegaan minimum menjauhkan alat daripada dinding semasa bergerak.",
+ "Rampenverjüngungswinkel": "Sudut tirus ramp",
+ "Minimaler Rampendurchmesser": "Diameter ramp minimum"
+}

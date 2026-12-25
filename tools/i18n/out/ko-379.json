@@ -1,0 +1,19 @@
+{
+ "Zierrille": "장식 홈",
+ "Kontur drehen": "윤곽 선삭",
+ "Reduzierter Vorschub zur Mitte": "중심 방향 이송 감속",
+ "Ab Durchmesser": "이 지름 미만",
+ "Von vorne nach hinten": "앞에서 뒤로",
+ "Von hinten nach vorne": "뒤에서 앞으로",
+ "Anzahl der Querzustellungen": "경로 간격 수",
+ "Querzustellung": "경로 간격",
+ "Federschnitt": "스프링 패스",
+ "Rückzug auf Kurve": "곡선으로 후퇴",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "공구 끝은 회전축을 지나는 평면에 놓인 스케치의 곡선을 따라갑니다. 축까지의 거리가 반지름입니다. 릴리프 홈, 장식 홈처럼 모델에 없는 형상에 사용합니다. 절삭날 형상은 보정되지 않으며, 곡선이 곧 공구 끝의 경로입니다.",
+ "Fasenwinkel": "모따기 각도",
+ "Fasendurchgang umkehren": "모따기 패스 반전",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "공구 끝은 회전축을 지나는 스케치의 곡선을 따라갑니다",
+ "Kontur drehen (Skizze)": "윤곽 선삭(스케치)",
+ "Kontur drehen braucht ein Außenwerkzeug": "윤곽 선삭에는 외경 공구가 필요합니다",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "스케치는 회전축을 지나는 평면에 있어야 합니다"
+}

@@ -171,6 +171,16 @@ for (const c of cases) {
     ok('Antasten prüfen Heidenhain: Zyklen 421 und 427 mit Größt- und Kleinstmaß', /TCH PROBE 421 /.test(hc) && /Q275=\+10\.10* /.test(hc) && /Q276=\+10(\.0+)? /.test(hc) && /TCH PROBE 427 /.test(hc) && /Q309=\+1 /.test(hc) && /Q309=\+0 /.test(hc) && !/Q305=/.test(hc),
       (hc.split('\n').filter(l => /Q27[56]=|Q28[89]=/.test(l)).map(l => l.trim()).join(' ')));
     hhLint(q, g2, 'Antasten prüfen');
+    // "Fläche prüfen": several Z points on the face, the check cycle at each of them
+    q.cam.ops = [{ ...pb, id: 's1', name: 'Flaeche', sketch: 'skDome', probeMode: 'surface', probePoints: 5, probeEdge: 1, probeTolUp: 0.02, probeTolLow: -0.02 }];
+    const g3 = cam.generateSetup(q, bodies, q.cam.setups[0], null, null);
+    g3.setup = q.cam.setups[0];
+    const r3 = g3.results.get('s1'), pts3 = r3?.probe?.points || [];
+    const far = pts3.length ? Math.max(...pts3.map(a2 => Math.max(...pts3.map(b2 => Math.hypot(a2.x - b2.x, a2.y - b2.y))))) : 0;
+    ok('Fläche prüfen: fünf verteilte Messpunkte', !r3?.error && pts3.length === 5 && far > 3, r3?.error || `${pts3.length} Punkte, größter Abstand ${far.toFixed(1)} mm`);
+    const f3 = r3?.error ? '' : post.postProcess(q, g3, null, { postId: 'fanuc' }).code, h3 = r3?.error ? '' : post.postProcess(q, g3, null, { postId: 'heidenhain' }).code;
+    ok('Fläche prüfen: Prüfzyklus an jedem Punkt (Fanuc P9811, Heidenhain 427)', (f3.match(/P9811/g) || []).length === 5 && (h3.match(/TCH PROBE 427 /g) || []).length === 5 && !/ S\d/.test(f3.split('\n').find(l => /P9811/.test(l)) || ''), `${(f3.match(/P9811/g) || []).length} / ${(h3.match(/TCH PROBE 427 /g) || []).length}`);
+    if (!r3?.error) hhLint(q, g3, 'Fläche prüfen');
   }
 
   // corner feed on a square: slower stretches before and after each corner, path unchanged
@@ -737,6 +747,14 @@ const bbox = pts => pts.reduce((b, q) => q.map((v, i) => [Math.min(b[i][0], v), 
   ok('Gewindefräsen in 3 Zustellungen mit Leerdurchgang: viermal so viele Umläufe, gleicher Enddurchmesser', !three.error && three.threadPasses === 4 && Math.abs(far(three) - far(one)) < 1e-9 && Math.abs(far(one) - (5 - R)) < 1e-6 && three.length > one.length * 3, `${one.length.toFixed(0)} → ${three.length.toFixed(0)} mm Weg, Achsabstand ${far(three).toFixed(3)}`);
   const radii = [...new Set(three.moves.filter(m => m.t === 'f' && m.z > three.heights.bottom + 0.5 && Math.hypot(m.x - 100, m.y - 60) < 6).map(m => +Math.hypot(m.x - 100, m.y - 60).toFixed(3)))].filter(v => v > 0.5).sort((a, b) => a - b);
   ok('Gewindefräsen: Zustellungen wachsen mit der Wurzel', radii.length === 3 && radii[1] - radii[0] > radii[2] - radii[1], radii.join(' / '));
+  {
+    // "Richtung": conventional milling runs the helix from the top down, turning the other way
+    const cv = run({ type: 'thread', tool: 'T6', sketch: 'skBig', entities: ['g0'], pitch: 1.5, threadDir: 'conventional' }).r, cl = run({ type: 'thread', tool: 'T6', sketch: 'skBig', entities: ['g0'], pitch: 1.5 }).r;
+    const hel = r => r.moves.filter(m => m.t === 'f' && Math.abs(Math.hypot(m.x - 100, m.y - 60) - (5 - R)) < 1e-6);
+    const turn = r => { const q = hel(r); let s = 0; for (let k = 1; k < q.length; k++) { let d = Math.atan2(q[k].y - 60, q[k].x - 100) - Math.atan2(q[k - 1].y - 60, q[k - 1].x - 100); while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; s += d; } return s; };
+    const hc = hel(cv), hl = hel(cl);
+    ok('Gewindefräsen im Gegenlauf: von oben nach unten, andere Drehrichtung, gleiche Tiefe', !cv.error && hc[0].z > hc[hc.length - 1].z && hl[0].z < hl[hl.length - 1].z && Math.sign(turn(cv)) === -Math.sign(turn(cl)) && Math.abs(Math.min(...hc.map(m => m.z)) - Math.min(...hl.map(m => m.z))) < 1e-6, cv.error || `Z ${hc[0].z.toFixed(2)} → ${hc[hc.length - 1].z.toFixed(2)}, Drehung ${turn(cl).toFixed(1)} / ${turn(cv).toFixed(1)} rad`);
+  }
   // external thread on a pin Ø10, pitch 1.5: the teeth cut down to the root diameter (10 − 2 · 0.6134 · 1.5), so
   // the cutter axis comes as close as root radius + cutter radius – and no closer, also in several passes
   const near = r => Math.min(...r.moves.filter(m => m.t === 'f').map(m => Math.hypot(m.x - 100, m.y - 60)));

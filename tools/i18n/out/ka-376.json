@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "უხეში ტორნვა ჩაჭრით",
+ "Stechdrehen Schlichten": "დასრულებითი ტორნვა ჩაჭრით",
+ "Fase drehen": "ფასკის ტორნვა",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "ორ დახურულ მიმმართველ მრუდს შორის გავლები ერთ უწყვეტ სპირალად იქცევა. ღია მიმმართველი მრუდებისას და შესვლის ან გამოსვლის გავლებისას ცალკეული გავლები რჩება.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "კონტურს უხეშად ამუშავებს ჩამჭრელი საჭრელით: ჩაჭრა ჩაჭრის გვერდით კონტურამდე, დამუშავების მარაგის დატოვებით. ღარებისა და ქვეჭრილებისთვის, რომლებშიც სახარატო საჭრელი ვერ შედის.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "კონტურს საბოლოოდ ამუშავებს ჩამჭრელი საჭრელით: ორივე ბოლოდან ქვემოთ ყველაზე ღრმა წერტილამდე, რათა მჭრელი პირი კედელზე არასოდეს ამოვიდეს.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "45°-ით ხსნის ფასკას დეტალის წინა წიბოზე და ხელსაწყოსკენ მიმართულ ყველა მხარზე – დაწყება Z-სა და ბოლო Z-ს შორის.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "კონტურის წინასწარი ჩაჭრა ჩამჭრელი საჭრელით – ჩაჭრა ჩაჭრის გვერდით",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "კონტურის დასრულებითი დამუშავება ჩამჭრელი საჭრელით, ორივე მხრიდან ქვემოთ",
+ "Vordere Kante und Schultern des Drehteils anfasen": "სატორნო დეტალის წინა წიბოსა და მხრებზე ფასკის მოხსნა",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "ჩაჭრით ტორნვას სჭირდება გარე ჩამჭრელი საჭრელი",
+ "Start Z muss über Ende Z liegen": "დაწყება Z უნდა იყოს ბოლო Z-ის ზემოთ",
+ "Kein Material zwischen Start Z und Ende Z": "დაწყება Z-სა და ბოლო Z-ს შორის მასალა არ არის",
+ "Keine Kontur zwischen Start Z und Ende Z": "დაწყება Z-სა და ბოლო Z-ს შორის კონტური არ არის",
+ "Fase drehen braucht einen Außen-Drehmeißel": "ფასკის ტორნვას სჭირდება გარე სახარატო საჭრელი",
+ "Keine Kante für eine Fase gefunden": "ფასკისთვის წიბო ვერ მოიძებნა"
+}

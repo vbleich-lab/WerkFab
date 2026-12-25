@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "Nombre de filets",
+ "Zustellwinkel": "Angle de pénétration",
+ "0 = gerade": "0 = droit",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "Filetages à plusieurs filets : l'avance par tour vaut nombre de filets × pas, et chaque filet commence un pas plus loin. Les passes à vide répètent la dernière profondeur. Avec un angle de pénétration (par exemple 29°), un seul flanc coupe. Avec ces réglages, le filetage est sorti en blocs individuels, et non en cycle de la commande."
+}

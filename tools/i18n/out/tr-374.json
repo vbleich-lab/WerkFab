@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Kanal boşaltmayı kullan",
+ "Nutbreite": "Kanal genişliği",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Dalmadan sonra takım önce bölge boyunca uzunlamasına bu genişlikte bir kanal açar, ardından kanaldan duvarlara doğru ilerler.",
+ "Maximaler Flächenkontaktabstand": "Maksimum aşağıda kalma mesafesi",
+ "Minimaler Flächenkontaktabstand": "Minimum aşağıda kalma boşluğu",
+ "Nie": "Asla",
+ "Immer": "Her zaman",
+ "Verbindungsvorschub": "Bağlantı hareketi ilerlemesi",
+ "{0} (Übergangsvorschub)": "{0} (geçiş ilerlemesi)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "İki kesim arasında takım aşağıda kalır ve kaldırma yüksekliği kadar kaldırılmış olarak, bağlantı hareketi ilerlemesiyle boşaltılmış bölgeden bir yay çizerek geçer. Maksimum aşağıda kalma mesafesinden uzun yollar geri çekilme yüksekliği üzerinden gider. “Takımı aşağıda tut” bu mesafeyi ağırlıklandırır: 50 % = girildiği gibi, “Her zaman” = sınırsız, “Asla” = her yol geri çekilme yüksekliği üzerinden. Minimum aşağıda kalma boşluğu, yol boyunca takımı duvarlardan uzak tutar.",
+ "Rampenverjüngungswinkel": "Rampa koniklik açısı",
+ "Minimaler Rampendurchmesser": "Minimum rampa çapı"
+}

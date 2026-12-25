@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "בדיקה ידנית",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "בדיקה ידנית: יצירת מאפיינים עם מידה נומינלית וטולרנסים הנמדדים ידנית",
+ "Manuelles Prüfen aufzeichnen": "רישום בדיקה ידנית",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "הזנת ערכים מדודים, הערכתם ושמירתם כדוח בדיקה",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "מבצע חריטה גסה רק היכן שפעולות החריטה הקודמות השאירו חומר – לדוגמה עם כלי צר יותר בחריצי שחרור.",
+ "Nutunterdrückung": "דילוג על חריצים",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "חריצים וחריצי שחרור נעברים מעליהם: המסלול לעולם לא יורד עמוק יותר מהקונטור שלפניהם.",
+ "außer Toleranz": "מחוץ לטולרנס",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "מאפיינים הנמדדים ידנית – בזחון, במיקרומטר או במדיד. הזינו מידה נומינלית וטולרנסים, ולאחר המדידה את הערך המדוד.",
+ "Merkmal hinzufügen": "הוספת מאפיין",
+ "Merkmal {0}": "מאפיין {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "נמדדו: {0} מתוך {1}, מחוץ לטולרנס: {2}",
+ "Prüfbericht speichern": "שמירת דוח בדיקה",
+ "Abweichung": "סטייה",
+ "Teil": "חלק",
+ "{0} - Prüfbericht.csv": "{0} - דוח בדיקה.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "בדיקה ידנית: {0} מאפיינים נשמרו."
+}

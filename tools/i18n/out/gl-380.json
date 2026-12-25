@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "Comprobar superficie (varios puntos en Z)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "Comprobar superficie: ningún punto de medición sobre a cara – reduza a distancia ao bordo",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "Comprobar superficie mide contra unha tolerancia – escolla o uso «Comprobar medida»",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "O código NC contén un marcador sen valor: ",
+ "Fläche prüfen": "Comprobar superficie",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "Medir unha cara plana en varios puntos en Z contra unha tolerancia",
+ "Anzahl der Messpunkte": "Número de puntos de medición",
+ "Messpunkte": "Puntos de medición",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "Distribúe os puntos de medición uniformemente sobre a cara plana escollida e mide cada un en Z contra a tolerancia; así vese se a cara é plana e está á altura correcta.",
+ "Greifposition Z": "Posición de agarre Z",
+ "Rückzugsposition Z": "Posición de retirada Z",
+ "Zugabstand": "Distancia de tracción",
+ "Vorschublänge": "Lonxitude de avance",
+ "Spindeln anhalten": "Deter os fusos"
+}

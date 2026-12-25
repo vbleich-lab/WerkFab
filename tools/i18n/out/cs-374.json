@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Použít uvolnění drážkou",
+ "Nutbreite": "Šířka drážky",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Po zanoření nástroj nejprve vyfrézuje drážku této šířky podélně skrz oblast a poté od drážky postupuje ke stěnám.",
+ "Maximaler Flächenkontaktabstand": "Maximální vzdálenost bez vyzvednutí",
+ "Minimaler Flächenkontaktabstand": "Minimální odstup bez vyzvednutí",
+ "Nie": "Nikdy",
+ "Immer": "Vždy",
+ "Verbindungsvorschub": "Posuv spojovacích pohybů",
+ "{0} (Übergangsvorschub)": "{0} (přechodový posuv)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Mezi dvěma řezy zůstává nástroj dole a přejíždí obloukem uvolněnou oblastí, nadzvednutý o výšku vyzvednutí a posuvem spojovacích pohybů. Dráhy delší než maximální vzdálenost bez vyzvednutí vede přes výšku odjezdu. „Držet nástroj dole“ tuto vzdálenost váží: 50 % = jak je zadána, „Vždy“ = bez omezení, „Nikdy“ = každá dráha přes výšku odjezdu. Minimální odstup bez vyzvednutí drží nástroj cestou dál od stěn.",
+ "Rampenverjüngungswinkel": "Úhel zúžení rampy",
+ "Minimaler Rampendurchmesser": "Minimální průměr rampy"
+}

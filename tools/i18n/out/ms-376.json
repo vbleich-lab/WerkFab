@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Pengasaran alur",
+ "Stechdrehen Schlichten": "Penamat alur",
+ "Fase drehen": "Larik chamfer",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Antara dua lengkung panduan tertutup, laluan menjadi satu lingkaran berterusan. Dengan lengkung panduan terbuka dan dengan laluan masuk atau keluar, laluan kekal berasingan.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Mengasarkan kontur dengan alat pengaluran: alur bersebelahan alur sehingga kontur campur elaun bahan. Untuk potongan bawah dan alur yang tidak dapat dimasuki alat larik.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Menamatkan kontur dengan alat pengaluran: dari kedua-dua hujung ke bawah hingga titik paling dalam, supaya mata pemotong tidak sekali-kali menyeret naik dinding.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Membuat chamfer 45° pada tepi hadapan bahagian dan setiap bahu yang menghadap alat – antara Mula Z dan Hujung Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Kasarkan awal kontur dengan alat pengaluran – alur bersebelahan alur",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Kemaskan kontur dengan alat pengaluran, ke bawah dari kedua-dua sisi",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Buat chamfer pada tepi hadapan dan bahu bahagian larik",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "Pelarikan alur memerlukan alat alur luar",
+ "Start Z muss über Ende Z liegen": "Mula Z mesti berada di atas Hujung Z",
+ "Kein Material zwischen Start Z und Ende Z": "Tiada bahan antara Mula Z dan Hujung Z",
+ "Keine Kontur zwischen Start Z und Ende Z": "Tiada kontur antara Mula Z dan Hujung Z",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Melarik chamfer memerlukan alat larik luar",
+ "Keine Kante für eine Fase gefunden": "Tiada tepi ditemui untuk chamfer"
+}

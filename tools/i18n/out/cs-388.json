@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Ruční kontrola",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Ruční kontrola: vytvořte znaky se jmenovitým rozměrem a tolerancemi, které se měří ručně",
+ "Manuelles Prüfen aufzeichnen": "Zaznamenat ruční kontrolu",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Zadejte naměřené hodnoty, vyhodnoťte je a uložte jako protokol o kontrole",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Hrubuje jen tam, kde předchozí soustružnické operace nechaly materiál – například štíhlejším nástrojem v odlehčovacích zápichech.",
+ "Nutunterdrückung": "Potlačení drážek",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Zápichy a odlehčovací zápichy se přejíždějí: dráha nikdy nejde hlouběji než kontura před nimi.",
+ "außer Toleranz": "mimo toleranci",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Znaky, které se měří ručně – posuvným měřítkem, mikrometrem nebo kalibrem. Zadejte jmenovitý rozměr a tolerance a po změření naměřenou hodnotu.",
+ "Merkmal hinzufügen": "Přidat znak",
+ "Merkmal {0}": "Znak {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Změřeno: {0} z {1}, mimo toleranci: {2}",
+ "Prüfbericht speichern": "Uložit protokol o kontrole",
+ "Abweichung": "Odchylka",
+ "Teil": "Díl",
+ "{0} - Prüfbericht.csv": "{0} - protokol o kontrole.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Ruční kontrola: uloženo znaků: {0}."
+}

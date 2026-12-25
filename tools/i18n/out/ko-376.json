@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "홈 선삭 황삭",
+ "Stechdrehen Schlichten": "홈 선삭 정삭",
+ "Fase drehen": "모따기 선삭",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "닫힌 가이드 곡선 두 개 사이에서는 패스가 하나의 연속된 나선이 됩니다. 가이드 곡선이 열려 있거나 진입 또는 진출 패스가 있으면 개별 패스로 남습니다.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "홈 가공 바이트로 윤곽을 황삭합니다. 여유량을 남긴 윤곽까지 홈을 나란히 가공합니다. 선삭 공구가 들어갈 수 없는 언더컷과 홈에 사용합니다.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "홈 가공 바이트로 윤곽을 정삭합니다. 양쪽 끝에서 가장 깊은 지점까지 아래로 가공하므로 절삭날이 벽을 끌며 올라가지 않습니다.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "시작 Z와 끝 Z 사이에서 부품의 앞쪽 모서리와 공구를 향한 모든 어깨부를 45°로 모따기합니다.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "홈 가공 바이트로 윤곽 사전 황삭 – 홈을 나란히",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "홈 가공 바이트로 윤곽 정삭, 양쪽에서 아래로",
+ "Vordere Kante und Schultern des Drehteils anfasen": "선삭 부품의 앞쪽 모서리와 어깨부 모따기",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "홈 선삭에는 외경 홈 가공 공구가 필요합니다",
+ "Start Z muss über Ende Z liegen": "시작 Z는 끝 Z보다 위에 있어야 합니다",
+ "Kein Material zwischen Start Z und Ende Z": "시작 Z와 끝 Z 사이에 소재가 없습니다",
+ "Keine Kontur zwischen Start Z und Ende Z": "시작 Z와 끝 Z 사이에 윤곽이 없습니다",
+ "Fase drehen braucht einen Außen-Drehmeißel": "모따기 선삭에는 외경 선삭 공구가 필요합니다",
+ "Keine Kante für eine Fase gefunden": "모따기할 모서리를 찾을 수 없습니다"
+}

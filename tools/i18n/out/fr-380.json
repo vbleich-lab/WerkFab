@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "Contrôler la surface (plusieurs points en Z)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "Contrôler la surface : aucun point de mesure sur la face – réduisez la distance au bord",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "Le contrôle de surface mesure par rapport à une tolérance – choisissez l'utilisation « Contrôler la cote »",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "Le code NC contient une variable sans valeur : ",
+ "Fläche prüfen": "Contrôler la surface",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "Mesurer une face plane en plusieurs points en Z par rapport à une tolérance",
+ "Anzahl der Messpunkte": "Nombre de points de mesure",
+ "Messpunkte": "Points de mesure",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "Répartit les points de mesure uniformément sur la face plane choisie et mesure chacun en Z par rapport à la tolérance – on voit ainsi si la face est plane et à la bonne hauteur.",
+ "Greifposition Z": "Position de saisie Z",
+ "Rückzugsposition Z": "Position de retrait Z",
+ "Zugabstand": "Distance de tirage",
+ "Vorschublänge": "Longueur d'avance",
+ "Spindeln anhalten": "Arrêter les broches"
+}

@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "ציר ראשי והזנה",
+ "Spindelrotation": "סיבוב הציר",
+ "Im Uhrzeigersinn (M3)": "עם כיוון השעון (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "נגד כיוון השעון (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "שימוש במהירות חיתוך קבועה",
+ "Maximale Spindeldrehzahl": "מהירות ציר מרבית",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "הבקר שומר על מהירות החיתוך: ככל שהקוטר קטן יותר, הציר מסתובב מהר יותר – עד למהירות המרבית. אם נשאר ריק, חלה מהירות החיתוך המתקבלת ממהירות הציר בקוטר חומר הגלם.",
+ "Vorschub pro Umdrehung verwenden": "שימוש בהזנה לסיבוב",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "תוכנית ה-NC רושמת את ההזנה במ\"מ לסיבוב: הזנת חיתוך {0} mm/סיבוב (הזנת חיתוך ÷ מהירות ציר).",
+ "Aufmaß Z": "תוספת עיבוד Z",
+ "Außenradius": "רדיוס חיצוני",
+ "Weitere Positionen Z": "מיקומי Z נוספים",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "חריטה: ציר במהירות חיתוך קבועה ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "חריטה: הזנה לסיבוב מופעלת",
+ "Drehen: Vorschub pro Minute ein": "חריטה: הזנה לדקה מופעלת"
+}

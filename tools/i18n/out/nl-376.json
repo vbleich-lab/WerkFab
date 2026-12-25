@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Steekdraaien voor",
+ "Stechdrehen Schlichten": "Steekdraaien na",
+ "Fase drehen": "Afschuining draaien",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Tussen twee gesloten geleidekrommen worden de banen één doorlopende spiraal. Bij open geleidekrommen en met inloop- of uitloopbanen blijven het afzonderlijke banen.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Bewerkt de contour voor met de steekbeitel: insteek naast insteek tot op de contour plus overmaat. Voor ondersnijdingen en groeven waar een draaibeitel niet in kan.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Werkt de contour af met de steekbeitel: van beide uiteinden omlaag tot het diepste punt, zodat de snijkant nooit langs een wand omhoog trekt.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Schuint de voorste rand van het onderdeel en elke schouder die naar het gereedschap wijst onder 45° af – tussen Start Z en Eind-Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Contour voorsteken met de steekbeitel – insteek naast insteek",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Contour nabewerken met de steekbeitel, van beide zijden omlaag",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Voorste rand en schouders van het draaideel afschuinen",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "Steekdraaien vereist een buitensteekbeitel",
+ "Start Z muss über Ende Z liegen": "Start Z moet boven Eind-Z liggen",
+ "Kein Material zwischen Start Z und Ende Z": "Geen materiaal tussen Start Z en Eind-Z",
+ "Keine Kontur zwischen Start Z und Ende Z": "Geen contour tussen Start Z en Eind-Z",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Een afschuining draaien vereist een buitendraaibeitel",
+ "Keine Kante für eine Fase gefunden": "Geen rand gevonden voor een afschuining"
+}

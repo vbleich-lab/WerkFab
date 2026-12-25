@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "Antal gevindgange",
+ "Zustellwinkel": "Fremføringsvinkel",
+ "0 = gerade": "0 = lige",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "Flerløbede gevind: stigningen pr. omdrejning er gange × delingen, og hver gang begynder én deling længere fremme. Fjedersnit gentager den sidste dybde. Med en fremføringsvinkel (for eksempel 29°) skærer kun den ene flanke. Med disse indstillinger udlæses gevindet i enkelte blokke, ikke som styringscyklus."
+}

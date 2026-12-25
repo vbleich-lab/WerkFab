@@ -1,0 +1,17 @@
+{
+ "Mindestradius-Analyse: wo ein Fräser mit diesem Radius nicht hinkommt": "Аналіз мінімального радіуса: куди не дістає фреза з таким радіусом",
+ "Formschräge-Analyse: steile und flache Flächen": "Аналіз ухилів: круті та пологі грані",
+ "Berechnen": "Розрахувати",
+ "Alle Werkzeugwege neu berechnet.": "Усі траєкторії перераховано.",
+ "Berechnen: alle Werkzeugwege des Dokuments neu erzeugen": "Розрахувати: заново побудувати всі траєкторії документа",
+ "Neuer Ordner": "Нова папка",
+ "Erst eine Operation wählen, die in einen Ordner soll.": "Спочатку виберіть операцію, яку слід помістити в папку.",
+ "Neuer Ordner: die gewählte Operation in einen Ordner legen – Ordner fassen Operationen im Browser zusammen": "Нова папка: помістити вибрану операцію в папку – папки об’єднують операції в браузері",
+ "Neues Muster": "Новий шаблон",
+ "Erst eine Operation wählen, deren Bahn als Muster wiederholt werden soll.": "Спочатку виберіть операцію, траєкторію якої слід повторити шаблоном.",
+ "Diese Operation lässt sich nicht als Muster wiederholen.": "Цю операцію не можна повторити шаблоном.",
+ "Neues Muster: die Bahn der gewählten Operation als Raster, Kreis oder gespiegelt wiederholen": "Новий шаблон: повторити траєкторію вибраної операції сіткою, по колу або дзеркально",
+ "Erst eine Operation wählen, aus deren Bahn Durchgänge entfallen sollen.": "Спочатку виберіть операцію, з траєкторії якої слід прибрати проходи.",
+ "Durchgänge, die entfallen (z. B. 1-3, 7; leer = keine):": "Проходи, що вилучаються (наприклад, 1-3, 7; порожньо = немає):",
+ "Durchgänge löschen: einzelne Durchgänge aus der Bahn der gewählten Operation weglassen": "Видалити проходи: пропустити окремі проходи в траєкторії вибраної операції"
+}

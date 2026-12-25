@@ -1,0 +1,17 @@
+{
+ "Mindestradius-Analyse: wo ein Fräser mit diesem Radius nicht hinkommt": "Analiza promienia minimalnego: gdzie frez o tym promieniu nie dotrze",
+ "Formschräge-Analyse: steile und flache Flächen": "Analiza pochyleń: ściany strome i płaskie",
+ "Berechnen": "Generuj",
+ "Alle Werkzeugwege neu berechnet.": "Przeliczono wszystkie ścieżki narzędzia.",
+ "Berechnen: alle Werkzeugwege des Dokuments neu erzeugen": "Generuj: utwórz ponownie wszystkie ścieżki narzędzia w dokumencie",
+ "Neuer Ordner": "Nowy folder",
+ "Erst eine Operation wählen, die in einen Ordner soll.": "Najpierw wybierz operację, która ma trafić do folderu.",
+ "Neuer Ordner: die gewählte Operation in einen Ordner legen – Ordner fassen Operationen im Browser zusammen": "Nowy folder: umieść wybraną operację w folderze – foldery grupują operacje w przeglądarce",
+ "Neues Muster": "Nowy wzór",
+ "Erst eine Operation wählen, deren Bahn als Muster wiederholt werden soll.": "Najpierw wybierz operację, której ścieżka ma zostać powtórzona jako wzór.",
+ "Diese Operation lässt sich nicht als Muster wiederholen.": "Tej operacji nie można powtórzyć jako wzoru.",
+ "Neues Muster: die Bahn der gewählten Operation als Raster, Kreis oder gespiegelt wiederholen": "Nowy wzór: powtórz ścieżkę wybranej operacji jako siatkę, po okręgu lub w odbiciu",
+ "Erst eine Operation wählen, aus deren Bahn Durchgänge entfallen sollen.": "Najpierw wybierz operację, z której ścieżki mają zostać usunięte przejścia.",
+ "Durchgänge, die entfallen (z. B. 1-3, 7; leer = keine):": "Pomijane przejścia (np. 1-3, 7; puste = żadne):",
+ "Durchgänge löschen: einzelne Durchgänge aus der Bahn der gewählten Operation weglassen": "Usuń przejścia: pomiń pojedyncze przejścia w ścieżce wybranej operacji"
+}

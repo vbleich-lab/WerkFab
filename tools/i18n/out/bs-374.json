@@ -1,0 +1,14 @@
+{
+ "Nut-Freiräumen verwenden": "Koristi raščišćavanje utorom",
+ "Nutbreite": "Širina utora",
+ "Nach dem Eintauchen räumt das Werkzeug zuerst eine Nut dieser Breite längs durch den Bereich und arbeitet sich dann von der Nut aus zu den Wänden.": "Nakon uranjanja alat prvo izrađuje utor ove širine uzduž kroz područje, a zatim od utora napreduje prema zidovima.",
+ "Maximaler Flächenkontaktabstand": "Maksimalna udaljenost bez podizanja",
+ "Minimaler Flächenkontaktabstand": "Minimalni razmak bez podizanja",
+ "Nie": "Nikad",
+ "Immer": "Uvijek",
+ "Verbindungsvorschub": "Posmak spojnih kretanja",
+ "{0} (Übergangsvorschub)": "{0} (posmak prijelaza)",
+ "Zwischen zwei Schnitten bleibt das Werkzeug unten und fährt im Bogen durch den freigeräumten Bereich, um die Abhebhöhe angehoben und mit dem Verbindungsvorschub. Wege, die länger sind als der maximale Flächenkontaktabstand, fährt es über die Rückzugshöhe. „Werkzeug unten halten“ gewichtet diesen Abstand: 50 % = wie eingegeben, „Immer“ = ohne Grenze, „Nie“ = jeder Weg über die Rückzugshöhe. Der minimale Flächenkontaktabstand hält das Werkzeug unterwegs von den Wänden fern.": "Između dva reza alat ostaje dolje i kreće se u luku kroz raščišćeno područje, podignut za visinu podizanja i posmakom spojnih kretanja. Putanje duže od maksimalne udaljenosti bez podizanja prelazi preko visine povlačenja. „Drži alat dolje“ ponderiše ovu udaljenost: 50 % = kako je uneseno, „Uvijek“ = bez ograničenja, „Nikad“ = svaka putanja preko visine povlačenja. Minimalni razmak bez podizanja drži alat usput dalje od zidova.",
+ "Rampenverjüngungswinkel": "Ugao suženja rampe",
+ "Minimaler Rampendurchmesser": "Minimalni promjer rampe"
+}

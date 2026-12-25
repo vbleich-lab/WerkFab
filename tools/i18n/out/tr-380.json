@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "Yüzeyi kontrol et (Z'de birkaç nokta)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "Yüzeyi kontrol et: yüzey üzerinde ölçüm noktası yok – kenar mesafesini küçültün",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "Yüzey kontrolü bir toleransa göre ölçer – “Ölçüyü kontrol et” kullanımını seçin",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "NC kodunda değeri olmayan bir yer tutucu var: ",
+ "Fläche prüfen": "Yüzeyi kontrol et",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "Düz bir yüzeyi Z'de birkaç noktada toleransa göre ölç",
+ "Anzahl der Messpunkte": "Ölçüm noktası sayısı",
+ "Messpunkte": "Ölçüm noktaları",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "Ölçüm noktalarını seçilen düz yüzeye eşit olarak dağıtır ve her birini Z'de toleransa göre ölçer – böylece yüzeyin düz ve doğru yükseklikte olup olmadığı görülür.",
+ "Greifposition Z": "Kavrama konumu Z",
+ "Rückzugsposition Z": "Geri çekilme konumu Z",
+ "Zugabstand": "Çekme mesafesi",
+ "Vorschublänge": "Besleme uzunluğu",
+ "Spindeln anhalten": "İş millerini durdur"
+}

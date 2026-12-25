@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "나사 줄 수",
+ "Zustellwinkel": "절입각",
+ "0 = gerade": "0 = 직선",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "다줄 나사: 1회전당 리드는 줄 수 × 피치이며, 각 줄은 한 피치씩 떨어진 위치에서 시작합니다. 스프링 패스는 마지막 깊이를 반복합니다. 절입각(예: 29°)을 사용하면 한쪽 플랭크만 절삭합니다. 이 설정에서는 나사가 제어기 사이클이 아닌 개별 블록으로 출력됩니다."
+}

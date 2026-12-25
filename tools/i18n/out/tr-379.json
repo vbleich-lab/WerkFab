@@ -1,0 +1,19 @@
+{
+ "Zierrille": "Süs kanalı",
+ "Kontur drehen": "Kontur tornala",
+ "Reduzierter Vorschub zur Mitte": "Merkeze doğru azaltılmış ilerleme",
+ "Ab Durchmesser": "Bu çapın altında",
+ "Von vorne nach hinten": "Önden arkaya",
+ "Von hinten nach vorne": "Arkadan öne",
+ "Anzahl der Querzustellungen": "Yanal paso sayısı",
+ "Querzustellung": "Yanal paso",
+ "Federschnitt": "Yaylanma pasosu",
+ "Rückzug auf Kurve": "Eğriye geri çekilme",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "Takım ucu, dönme ekseninden geçen bir düzlemde bulunan eskizin eğrilerini izler – eksene olan mesafe yarıçaptır. Modelde bulunmayan şekiller için: bir boşaltma kanalı, bir süs kanalı. Kesici kenar geometrisi hesaba katılmaz; eğri, ucun yoludur.",
+ "Fasenwinkel": "Pah açısı",
+ "Fasendurchgang umkehren": "Pah pasosunu ters çevir",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "Takım ucu, dönme ekseninden geçen bir eskizin eğrilerini izler",
+ "Kontur drehen (Skizze)": "Kontur tornala (eskiz)",
+ "Kontur drehen braucht ein Außenwerkzeug": "Kontur tornalama için dış çap takımı gerekir",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "Eskiz, dönme ekseninden geçen bir düzlemde olmalıdır"
+}

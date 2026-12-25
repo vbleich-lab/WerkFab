@@ -1,0 +1,7 @@
+{
+ "Für die Fase einen Fasenfräser (V) wählen": "Pah için bir pah frezesi (V) seçin",
+ "Fase: Seitliche Kompensation „Links“ oder „Rechts“ wählen": "Pah: yanal kompanzasyonu “Sol” veya “Sağ” olarak seçin",
+ "Fasenspitzenversatz": "Pah ucu ofseti",
+ "Ein Fasenfräser neben der Kurve bricht die Kante, auf der die Kurve liegt – in einem Durchgang. Die Tiefe ergibt sich aus der Fasenbreite; die Spitze läuft um den Fasenspitzenversatz tiefer, als die Fase reicht.": "Eğrinin yanındaki pah frezesi, eğrinin üzerinde bulunduğu kenarı tek pasoda kırar. Derinlik pah genişliğinden elde edilir; takım ucu, pahın ulaştığı yerden pah ucu ofseti kadar daha derinde ilerler.",
+ "Gegenlauf: gefräst wird von oben nach unten. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.": "Zıt yönlü frezeleme: diş yukarıdan aşağıya frezelenir. M6 = anma Ø 6, hatve 1; M8 = 8 / 1,25; M10 = 10 / 1,5."
+}

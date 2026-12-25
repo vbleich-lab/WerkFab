@@ -1,0 +1,19 @@
+{
+ "Manuelle Prüfung": "Manual inspection",
+ "Manuelle Prüfung: Merkmale mit Sollmaß und Toleranzen anlegen, die von Hand gemessen werden": "Manual inspection: create features with nominal size and tolerances that are measured by hand",
+ "Manuelles Prüfen aufzeichnen": "Record manual inspection",
+ "Gemessene Istwerte eintragen, bewerten und als Prüfbericht speichern": "Enter measured values, evaluate them and save them as an inspection report",
+ "Schruppt nur dort, wo die Drehoperationen davor Material stehen gelassen haben – zum Beispiel mit einem schlankeren Werkzeug in Freistichen.": "Roughs only where the turning operations before have left material – for example with a slimmer tool in reliefs.",
+ "Nutunterdrückung": "Groove suppression",
+ "Einstiche und Freistiche werden überfahren: Die Bahn geht nie tiefer als die Kontur davor.": "Grooves and reliefs are passed over: the path never goes deeper than the contour in front of it.",
+ "außer Toleranz": "out of tolerance",
+ "Merkmale, die von Hand gemessen werden – mit Messschieber, Bügelmessschraube oder Lehre. Sollmaß und Toleranzen eintragen, nach dem Messen den Istwert.": "Features that are measured by hand – with a calliper, micrometer or gauge. Enter nominal size and tolerances, and the measured value after measuring.",
+ "Merkmal hinzufügen": "Add feature",
+ "Merkmal {0}": "Feature {0}",
+ "Gemessen: {0} von {1}, außer Toleranz: {2}": "Measured: {0} of {1}, out of tolerance: {2}",
+ "Prüfbericht speichern": "Save inspection report",
+ "Abweichung": "Deviation",
+ "Teil": "Part",
+ "{0} - Prüfbericht.csv": "{0} - inspection report.csv",
+ "Manuelle Prüfung: {0} Merkmal(e) gespeichert.": "Manual inspection: {0} feature(s) saved."
+}

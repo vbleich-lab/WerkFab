@@ -1,0 +1,17 @@
+{
+ "Mindestradius-Analyse: wo ein Fräser mit diesem Radius nicht hinkommt": "Analyse af mindste radius: hvor en fræser med denne radius ikke kan nå",
+ "Formschräge-Analyse: steile und flache Flächen": "Støbeskråningsanalyse: stejle og flade flader",
+ "Berechnen": "Beregn",
+ "Alle Werkzeugwege neu berechnet.": "Alle værktøjsbaner er genberegnet.",
+ "Berechnen: alle Werkzeugwege des Dokuments neu erzeugen": "Beregn: generér alle dokumentets værktøjsbaner igen",
+ "Neuer Ordner": "Ny mappe",
+ "Erst eine Operation wählen, die in einen Ordner soll.": "Vælg først en operation, der skal i en mappe.",
+ "Neuer Ordner: die gewählte Operation in einen Ordner legen – Ordner fassen Operationen im Browser zusammen": "Ny mappe: læg den valgte operation i en mappe – mapper samler operationer i browseren",
+ "Neues Muster": "Nyt mønster",
+ "Erst eine Operation wählen, deren Bahn als Muster wiederholt werden soll.": "Vælg først en operation, hvis bane skal gentages som mønster.",
+ "Diese Operation lässt sich nicht als Muster wiederholen.": "Denne operation kan ikke gentages som mønster.",
+ "Neues Muster: die Bahn der gewählten Operation als Raster, Kreis oder gespiegelt wiederholen": "Nyt mønster: gentag den valgte operations bane som gitter, cirkel eller spejlet",
+ "Erst eine Operation wählen, aus deren Bahn Durchgänge entfallen sollen.": "Vælg først en operation, hvis bane skal have gennemløb fjernet.",
+ "Durchgänge, die entfallen (z. B. 1-3, 7; leer = keine):": "Gennemløb, der udgår (f.eks. 1-3, 7; tom = ingen):",
+ "Durchgänge löschen: einzelne Durchgänge aus der Bahn der gewählten Operation weglassen": "Slet gennemløb: udelad enkelte gennemløb fra den valgte operations bane"
+}

@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "Zkontrolovat plochu (více bodů v Z)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "Zkontrolovat plochu: na ploše není žádný měřicí bod – zmenšete vzdálenost od okraje",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "Kontrola plochy měří vůči toleranci – zvolte použití „Zkontrolovat rozměr“",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "V NC kódu je zástupný symbol bez hodnoty: ",
+ "Fläche prüfen": "Zkontrolovat plochu",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "Změřit rovinnou plochu v několika bodech v Z vůči toleranci",
+ "Anzahl der Messpunkte": "Počet měřicích bodů",
+ "Messpunkte": "Měřicí body",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "Rozmístí měřicí body rovnoměrně po zvolené rovinné ploše a každý změří v Z vůči toleranci – ukáže se tak, zda je plocha rovná a ve správné výšce.",
+ "Greifposition Z": "Poloha úchopu Z",
+ "Rückzugsposition Z": "Poloha odjezdu Z",
+ "Zugabstand": "Délka vytažení",
+ "Vorschublänge": "Délka posuvu",
+ "Spindeln anhalten": "Zastavit vřetena"
+}

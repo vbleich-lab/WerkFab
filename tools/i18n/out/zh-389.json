@@ -1,0 +1,7 @@
+{
+ "Für die Fase einen Fasenfräser (V) wählen": "请为倒角选择倒角刀（V）",
+ "Fase: Seitliche Kompensation „Links“ oder „Rechts“ wählen": "倒角：请选择侧向补偿“左”或“右”",
+ "Fasenspitzenversatz": "倒角刀尖偏移",
+ "Ein Fasenfräser neben der Kurve bricht die Kante, auf der die Kurve liegt – in einem Durchgang. Die Tiefe ergibt sich aus der Fasenbreite; die Spitze läuft um den Fasenspitzenversatz tiefer, als die Fase reicht.": "倒角刀沿曲线旁侧走刀，一次走刀即可将曲线所在的棱边倒角。深度由倒角宽度决定；刀尖比倒角所及位置更深，深出量为倒角刀尖偏移。",
+ "Gegenlauf: gefräst wird von oben nach unten. M6 = Nenn-Ø 6, Steigung 1; M8 = 8 / 1,25; M10 = 10 / 1,5.": "逆铣：螺纹自上而下铣削。M6 = 公称直径 Ø 6，螺距 1；M8 = 8 / 1.25；M10 = 10 / 1.5。"
+}

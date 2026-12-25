@@ -1,0 +1,19 @@
+{
+ "Zierrille": "Gola decorativa",
+ "Kontur drehen": "Tornisci contorno",
+ "Reduzierter Vorschub zur Mitte": "Avanzamento ridotto verso il centro",
+ "Ab Durchmesser": "Sotto il diametro",
+ "Von vorne nach hinten": "Dal davanti al retro",
+ "Von hinten nach vorne": "Dal retro al davanti",
+ "Anzahl der Querzustellungen": "Numero di passi laterali",
+ "Querzustellung": "Passo laterale",
+ "Federschnitt": "Passata a vuoto",
+ "Rückzug auf Kurve": "Ritrazione sulla curva",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze, die in einer Ebene durch die Drehachse liegt – der Abstand zur Achse ist der Radius. Für Formen, die nicht im Modell stehen: ein Freistich, eine Zierrille. Die Schneidengeometrie wird nicht verrechnet; die Kurve ist der Weg der Spitze.": "La punta dell'utensile segue le curve di uno schizzo che giace in un piano passante per l'asse di rotazione: la distanza dall'asse è il raggio. Per forme non presenti nel modello: una gola di scarico, una gola decorativa. La geometria del tagliente non viene compensata; la curva è il percorso della punta.",
+ "Fasenwinkel": "Angolo dello smusso",
+ "Fasendurchgang umkehren": "Inverti passata di smusso",
+ "Die Werkzeugspitze folgt den Kurven einer Skizze durch die Drehachse": "La punta dell'utensile segue le curve di uno schizzo passante per l'asse di rotazione",
+ "Kontur drehen (Skizze)": "Tornisci contorno (schizzo)",
+ "Kontur drehen braucht ein Außenwerkzeug": "La tornitura di un contorno richiede un utensile per esterni",
+ "Die Skizze muss in einer Ebene durch die Drehachse liegen": "Lo schizzo deve giacere in un piano passante per l'asse di rotazione"
+}

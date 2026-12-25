@@ -1,0 +1,6 @@
+{
+ "Gewindegänge": "Число заходов резьбы",
+ "Zustellwinkel": "Угол врезания",
+ "0 = gerade": "0 = прямо",
+ "Mehrgängige Gewinde: die Steigung je Umdrehung ist Gänge × Steigung, jeder Gang beginnt eine Steigung weiter. Federschnitte wiederholen die letzte Tiefe. Mit Zustellwinkel (zum Beispiel 29°) schneidet nur eine Flanke. Mit diesen Einstellungen wird das Gewinde in einzelnen Sätzen ausgegeben, nicht als Steuerungszyklus.": "Многозаходные резьбы: ход за оборот равен числу заходов × шаг, каждый заход начинается на один шаг дальше. Выхаживающие проходы повторяют последнюю глубину. С углом врезания (например, 29°) режет только одна боковая сторона. С этими настройками резьба выводится отдельными кадрами, а не циклом системы ЧПУ."
+}

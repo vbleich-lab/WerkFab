@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "Semak permukaan (beberapa titik dalam Z)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "Semak permukaan: tiada titik ukur pada muka – kurangkan jarak tepi",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "Semak permukaan mengukur berbanding toleransi – pilih kegunaan “Semak ukuran”",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "Kod NC mengandungi pemegang tempat tanpa nilai: ",
+ "Fläche prüfen": "Semak permukaan",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "Ukur muka rata di beberapa titik dalam Z berbanding toleransi",
+ "Anzahl der Messpunkte": "Bilangan titik ukur",
+ "Messpunkte": "Titik ukur",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "Mengagihkan titik ukur secara sekata pada muka rata yang dipilih dan mengukur setiap satu dalam Z berbanding toleransi – ini menunjukkan sama ada muka itu rata dan pada ketinggian yang betul.",
+ "Greifposition Z": "Kedudukan cengkaman Z",
+ "Rückzugsposition Z": "Kedudukan undur Z",
+ "Zugabstand": "Jarak tarikan",
+ "Vorschublänge": "Panjang suapan",
+ "Spindeln anhalten": "Hentikan spindel"
+}

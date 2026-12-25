@@ -353,7 +353,9 @@ function edgeCutter(fr, kind, size) {
   // the part of the profile that reaches out must reach into air – not into a rib or wall standing next to the edge
   const at = (q, sv) => V3.add(V3.add(a, V3.mul(t, sv)), V3.add(V3.mul(m1, q[0]), V3.mul(w, q[1])));
   const clear = [-e0, 0.02 * L, 0.5 * L, 0.98 * L, L + e1].every(sv => air.every(q => !insideMesh(fr.mesh, at(q, sv))));
-  return { reach, clear, inner: [e0 === 0, e1 === 0], tool: () => shapeOf(call({ op: 'extrude', plane: { o: a, x: m1, n: t }, regions: [{ outer, holes: [] }], from: -e0, len: L + e0 + e1 })) };
+  // cross-section of what is cut away, times the length of the edge
+  const expect = (kind === 'chamfer' ? 0.5 * size * size * Math.sin(phi) : reach * size - ((Math.PI - phi) / 2) * size * size) * L;
+  return { reach, clear, expect, inner: [e0 === 0, e1 === 0], tool: () => shapeOf(call({ op: 'extrude', plane: { o: a, x: m1, n: t }, regions: [{ outer, holes: [] }], from: -e0, len: L + e0 + e1 })) };
 }
 function edgeBreak(bodies, f) {
   const kind = f.type, size = kind === 'fillet' ? +f.radius : +f.distance;
@@ -387,7 +389,18 @@ function edgeBreak(bodies, f) {
       const ends = chosen.flatMap(fr => [fr.a, fr.b]);
       for (let i = 0; i < ends.length; i++) for (let j = i + 1; j < ends.length; j++) if (Math.floor(i / 2) !== Math.floor(j / 2) && V3.len(V3.sub(ends[i], ends[j])) < 1e-4) fail('Fase/Verrundung: Kanten, die sich in einer Ecke treffen, rechnet nur der OCC-Kern');
     }
-    for (const c of cutters) { b.shape = boolOp('cut', b.shape, c.tool()); if (!b.shape) fail('Fase/Verrundung fehlgeschlagen'); }
+    // every cut must take away about what its profile holds: now and then the boolean returns the body nearly
+    // untouched. Then it is tried again, and if that does not help the design goes to OpenCascade.
+    for (const c of cutters) {
+      const v0 = call({ op: 'volume', h: b.shape.h });
+      let next = null;
+      for (let tries = 0; tries < 3 && !next; tries++) {
+        const r = boolOp('cut', b.shape, c.tool());
+        if (r && v0 - call({ op: 'volume', h: r.h }) > 0.5 * c.expect) next = r;
+      }
+      if (!next) fail('Fase/Verrundung fehlgeschlagen');
+      b.shape = next;
+    }
     n += chosen.length;
   }
   if (!n) fail('Keine Kanten gewählt (oder nicht mehr gefunden)');

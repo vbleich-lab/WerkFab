@@ -1,0 +1,18 @@
+{
+ "Stechdrehen Schruppen": "Groove turning roughing",
+ "Stechdrehen Schlichten": "Groove turning finishing",
+ "Fase drehen": "Turning chamfer",
+ "Zwischen zwei geschlossenen Leitkurven wird aus den Bahnen eine durchgehende Spirale. Bei offenen Leitkurven und mit Ein- oder Ausfahrdurchgängen bleibt es bei einzelnen Bahnen.": "Between two closed guide curves the passes become one continuous spiral. With open guide curves and with lead-in or lead-out passes the separate passes remain.",
+ "Schruppt die Kontur mit dem Stechmeißel: Einstich neben Einstich bis auf die Kontur plus Aufmaß. Für Freistiche und Nuten, in die ein Drehmeißel nicht hineinkommt.": "Roughs the contour with the grooving tool: plunge beside plunge down to the contour plus stock to leave. For undercuts and grooves a turning tool cannot get into.",
+ "Schlichtet die Kontur mit dem Stechmeißel: von beiden Enden her abwärts bis zum tiefsten Punkt, damit die Schneide nie eine Wand hinaufzieht.": "Finishes the contour with the grooving tool: from both ends downwards to the lowest point, so the cutting edge never drags up a wall.",
+ "Fast die vordere Kante des Teils und jede Schulter, die zum Werkzeug zeigt, unter 45° an – zwischen Start Z und Ende Z.": "Chamfers the front edge of the part and every shoulder facing the tool at 45° – between start Z and end Z.",
+ "Kontur mit dem Stechmeißel vorstechen – Einstich neben Einstich": "Rough the contour with the grooving tool – plunge beside plunge",
+ "Kontur mit dem Stechmeißel schlichten, von beiden Seiten abwärts": "Finish the contour with the grooving tool, downwards from both sides",
+ "Vordere Kante und Schultern des Drehteils anfasen": "Chamfer the front edge and the shoulders of the turned part",
+ "Stechdrehen braucht einen Außen-Stechmeißel": "Groove turning needs an external grooving tool",
+ "Start Z muss über Ende Z liegen": "Start Z must lie above end Z",
+ "Kein Material zwischen Start Z und Ende Z": "No material between start Z and end Z",
+ "Keine Kontur zwischen Start Z und Ende Z": "No contour between start Z and end Z",
+ "Fase drehen braucht einen Außen-Drehmeißel": "Turning a chamfer needs an external turning tool",
+ "Keine Kante für eine Fase gefunden": "No edge found for a chamfer"
+}

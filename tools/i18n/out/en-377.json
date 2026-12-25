@@ -1,0 +1,16 @@
+{
+ "Stangenrückzug": "Bar pull",
+ "BAUTEILHANDHABUNG": "PART HANDLING",
+ "Gegenspindel greifen": "Subspindle grab",
+ "Die Gegenspindel übernimmt das Teil von der Hauptspindel": "The subspindle takes the part over from the main spindle",
+ "Die Stange im Futter zurückziehen": "Pull the bar back in the chuck",
+ "Gegenspindel zurück": "Subspindle return",
+ "Die Gegenspindel fährt in ihre Grundstellung zurück": "The subspindle returns to its home position",
+ "Die Stange für das nächste Teil vorschieben": "Feed the bar forward for the next part",
+ "Werkzeugaufruf": "Tool call",
+ "Das Werkzeug vor der nächsten Operation neu aufrufen": "Call the tool again before the next operation",
+ "Geschlossene Höhenlinien kommen auf ihrem Weg von der Ebene darüber herunter, statt auf ihre Höhe einzutauchen – ohne Absatz an der Wand.": "Closed waterlines come down along their way from the level above instead of plunging to their height – without a step on the wall.",
+ "Spitzenhöhe (steil)": "Cusp height (steep)",
+ "Zustellung gilt": "Stepdown applies",
+ "Versätze glätten": "Smooth offsets"
+}

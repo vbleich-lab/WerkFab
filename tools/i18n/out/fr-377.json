@@ -1,0 +1,16 @@
+{
+ "Stangenrückzug": "Tirage barre",
+ "BAUTEILHANDHABUNG": "MANIPULATION DE PIÈCES",
+ "Gegenspindel greifen": "Saisie contre-broche",
+ "Die Gegenspindel übernimmt das Teil von der Hauptspindel": "La contre-broche reprend la pièce à la broche principale",
+ "Die Stange im Futter zurückziehen": "Tirer la barre en arrière dans le mandrin",
+ "Gegenspindel zurück": "Retour contre-broche",
+ "Die Gegenspindel fährt in ihre Grundstellung zurück": "La contre-broche revient à sa position de base",
+ "Die Stange für das nächste Teil vorschieben": "Avancer la barre pour la pièce suivante",
+ "Werkzeugaufruf": "Appel d'outil",
+ "Das Werkzeug vor der nächsten Operation neu aufrufen": "Rappeler l'outil avant l'opération suivante",
+ "Geschlossene Höhenlinien kommen auf ihrem Weg von der Ebene darüber herunter, statt auf ihre Höhe einzutauchen – ohne Absatz an der Wand.": "Les courbes de niveau fermées descendent le long de leur parcours depuis le niveau supérieur au lieu de plonger à leur hauteur – sans ressaut sur la paroi.",
+ "Spitzenhöhe (steil)": "Hauteur de crête (raide)",
+ "Zustellung gilt": "La passe en profondeur s'applique",
+ "Versätze glätten": "Lisser les décalages"
+}

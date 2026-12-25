@@ -1,0 +1,16 @@
+{
+ "Fläche prüfen (mehrere Punkte in Z)": "Kontroller flate (flere punkter i Z)",
+ "Fläche prüfen: kein Messpunkt auf der Fläche – Randabstand verkleinern": "Kontroller flate: ingen målepunkt på flaten – reduser kantavstanden",
+ "Fläche prüfen misst gegen eine Toleranz – Verwendung „Maß prüfen“ wählen": "Kontroller flate måler mot en toleranse – velg bruken «Kontroller mål»",
+ "Im NC-Code steht ein Platzhalter ohne Wert:": "NC-koden inneholder en plassholder uten verdi: ",
+ "Fläche prüfen": "Kontroller flate",
+ "Eine ebene Fläche an mehreren Punkten in Z gegen eine Toleranz messen": "Mål en plan flate i flere punkter i Z mot en toleranse",
+ "Anzahl der Messpunkte": "Antall målepunkter",
+ "Messpunkte": "Målepunkter",
+ "Verteilt die Messpunkte gleichmäßig über die gewählte ebene Fläche und misst jeden in Z gegen die Toleranz – so zeigt sich, ob die Fläche eben und auf Höhe ist.": "Fordeler målepunktene jevnt over den valgte plane flaten og måler hvert punkt i Z mot toleransen – da ser man om flaten er plan og i riktig høyde.",
+ "Greifposition Z": "Gripeposisjon Z",
+ "Rückzugsposition Z": "Tilbaketrekkingsposisjon Z",
+ "Zugabstand": "Trekkavstand",
+ "Vorschublänge": "Matelengde",
+ "Spindeln anhalten": "Stopp spindler"
+}

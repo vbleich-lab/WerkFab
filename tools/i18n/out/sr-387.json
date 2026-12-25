@@ -1,0 +1,17 @@
+{
+ "Spindel und Vorschub": "Вретено и посмак",
+ "Spindelrotation": "Смер обртања вретена",
+ "Im Uhrzeigersinn (M3)": "У смеру казаљке на сату (M3)",
+ "Gegen den Uhrzeigersinn (M4)": "Супротно од казаљке на сату (M4)",
+ "Konstante Schnittgeschwindigkeit verwenden": "Користи константну брзину резања",
+ "Maximale Spindeldrehzahl": "Максимални број обртаја вретена",
+ "Die Steuerung hält die Schnittgeschwindigkeit: je kleiner der Durchmesser, desto schneller dreht die Spindel – bis zur maximalen Drehzahl. Ohne Angabe gilt die Schnittgeschwindigkeit, die sich aus der Spindeldrehzahl am Rohteildurchmesser ergibt.": "Управљање одржава брзину резања: што је пречник мањи, то се вретено брже обрће – до максималног броја обртаја. Ако се остави празно, важи брзина резања која произлази из броја обртаја вретена на пречнику припремка.",
+ "Vorschub pro Umdrehung verwenden": "Користи посмак по обртају",
+ "Das NC-Programm gibt den Vorschub in mm je Umdrehung aus: Schnittvorschub {0} mm/U (Schnittvorschub ÷ Spindeldrehzahl).": "NC програм исписује посмак у mm по обртају: посмак резања {0} mm/о (посмак резања ÷ број обртаја вретена).",
+ "Aufmaß Z": "Додатак Z",
+ "Außenradius": "Спољни полупречник",
+ "Weitere Positionen Z": "Додатне позиције Z",
+ "Drehen: Spindel mit konstanter Schnittgeschwindigkeit ({vc}, {cssmax})": "Стругање: вретено са константном брзином резања ({vc}, {cssmax})",
+ "Drehen: Vorschub pro Umdrehung ein": "Стругање: посмак по обртају укључен",
+ "Drehen: Vorschub pro Minute ein": "Стругање: посмак по минуту укључен"
+}
