@@ -122,6 +122,53 @@ function lenIn(text) {
   if (m && m[1].trim() && !/[A-Za-z_]$/.test(m[1].trim())) return [m[1].trim(), m[2].toLowerCase() === 'mm' ? 1 : INCH];
   return [s, inchUnits() ? INCH : 1];
 }
+// Names of the parameters while typing: a small list under the field (↓ ↑ choose, Tab or Enter take the name over,
+// Esc closes the list).
+let suggestEl = null;
+function closeSuggest() { suggestEl?.remove(); suggestEl = null; }
+function paramSuggest(i) {
+  let items = [], at = -1, word = '';
+  const take = k => {
+    const p = items[k];
+    if (!p) return;
+    const pos = i.selectionStart ?? i.value.length, from = pos - word.length;
+    i.value = i.value.slice(0, from) + p.name + i.value.slice(pos);
+    i.setSelectionRange(from + p.name.length, from + p.name.length);
+    closeSuggest(); items = [];
+  };
+  const draw = () => {
+    closeSuggest();
+    if (!items.length || !i.isConnected) return;
+    const r = i.getBoundingClientRect(), scope = paramScope(state.project);
+    suggestEl = h('div', { class: 'param-suggest' },
+      ...items.map((p, k) => h('div', { class: 'ps-item' + (k === at ? ' on' : ''), onpointerdown: ev => { ev.preventDefault(); ev.stopPropagation(); take(k); } },
+        h('b', null, p.name), h('span', null, Number.isFinite(scope[p.name]) ? f2(scope[p.name]) : '⚠'))));
+    suggestEl.style.left = Math.round(r.left) + 'px';
+    suggestEl.style.top = Math.round(r.bottom + 2) + 'px';
+    suggestEl.style.minWidth = Math.round(Math.max(r.width, 120)) + 'px';
+    document.body.append(suggestEl);
+  };
+  const update = () => {
+    const pos = i.selectionStart ?? i.value.length, m = i.value.slice(0, pos).match(/[A-Za-z_]\w*$/);
+    // (a name right before "=" is a new parameter being named – see applyDimEdit)
+    word = m ? m[0] : ''; at = -1; items = [];
+    if (word && !/^\w/.test(i.value.slice(pos))) {
+      const w = word.toLowerCase(), all = (state.project.params || []).filter(p => p.name.toLowerCase().includes(w) && p.name !== word);
+      items = [...all.filter(p => p.name.toLowerCase().startsWith(w)), ...all.filter(p => !p.name.toLowerCase().startsWith(w))].slice(0, 8);
+    }
+    draw();
+  };
+  i.addEventListener('input', update);
+  i.addEventListener('blur', () => { closeSuggest(); items = []; });
+  i.addEventListener('keydown', e => {
+    if (!suggestEl || !items.length) return;
+    const stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { at = (at + (e.key === 'ArrowDown' ? 1 : items.length - 1) + (at < 0 && e.key === 'ArrowUp' ? 1 : 0)) % items.length; stop(); draw(); }
+    else if (e.key === 'Tab' || (e.key === 'Enter' && at >= 0)) { stop(); take(Math.max(at, 0)); }
+    else if (e.key === 'Escape') { stop(); closeSuggest(); items = []; }
+  }, true);
+  return i;
+}
 // Numeric input: plain arithmetic is stored as a number, anything with parameter
 // names as an "=expr" string that stays parametric.
 function num(value, set, opt = {}) {
@@ -144,6 +191,7 @@ function num(value, set, opt = {}) {
     if (opt.int) v = Math.round(v);
     set(+(v * k).toFixed(4));
   });
+  if (!opt.int) paramSuggest(i);
   i.addEventListener('keydown', e => { if (e.key === 'Enter') i.blur(); });
   // Einstellungen → Allgemein: mouse wheel and ↑ ↓ change a plain number (Umschalt ×10, Alt ×0,1)
   const stepBy = (dir, e) => {
@@ -456,7 +504,7 @@ function showSketchCoords(p) {
 }
 const sketcher = new Sketcher(vp, {
   cursor: p => showSketchCoords(p),
-  changed: () => { renderProps(); renderToolbar(); rebuildScene(); skCmdSync(); },
+  changed: () => { sketchParams = false; renderProps(); renderToolbar(); rebuildScene(); skCmdSync(); },
   resolve: id => resolved().features.find(f => f.id === id),
   commitSketch: (id, fn) => commitSketch(id, fn),
   status: msg => status(msg),
@@ -471,6 +519,8 @@ const sketcher = new Sketcher(vp, {
   overlay: () => refreshSketchOverlay(),
   corner: (kind, ref) => sketchCorner(kind, [ref]), cornerLines: (kind, a, b) => sketchCornerLines(kind, a, b), offset: (id, sign) => sketchOffsetAt(id, sign), offsetDrag: (p, done, e) => skOffsetDrag(p, done, e), xform: (kind, data) => sketchXform(kind, data),
   addDim: d => createDim(d),
+  // the dimension tool on a rounded corner: its radius opens for typing
+  cornerArc: p => { const c = cornerArcAt(p); if (!c) return false; cornerEdit = c; cornerEditFocus = true; refreshSketchOverlay(); return true; },
   text: id => sketchTextDialog(id),
   cmd: c => ({ extrude: () => { finishSketch(); createFeature('extrude'); }, offset: sketchOffset, move: () => sketchMoveTool('xmove'), fillet: sketchFillet, measure: toggleMeasure })[c]?.(),
   evalNum: str => { const v = /^[-+]?[0-9.]+$/.test(str) ? +str : evalExpr(str, paramScope(state.project)); return Number.isFinite(v) ? v : NaN; },
@@ -656,8 +706,9 @@ function writeEntityValues(sk, solved) {
 }
 
 // Commit a sketch change and re-solve its constraints; pinned fields keep the typed value.
-function commitSketch(id, fn, pin = []) {
+function commitSketch(id, fn, pin = [], before = null) {
   commit(p => {
+    before?.(p);
     const sk = p.features.find(f => f.id === id);
     fn(sk);
     if (!sk.constraints?.length) return;
@@ -3260,6 +3311,7 @@ function sketchOverlay(sk) {
         const rc = raw.constraints.find(x => x.id === c.id);
         const inp = h('input', { type: 'text', value: String(typeof rc?.value === 'number' && c.kind !== 'angle' ? lenOut(rc.value) : rc?.value ?? c.value), spellcheck: 'false' });
         let done = false;
+        paramSuggest(inp);
         const finish = ok => { if (done) return; done = true; if (ok) applyDimEdit(c.id, inp.value); else { dimEdit = null; refreshSketchOverlay(); } };
         inp.addEventListener('keydown', ev => { ev.stopPropagation(); if (ev.key === 'Enter') { ev.preventDefault(); finish(true); } if (ev.key === 'Escape') { ev.preventDefault(); finish(false); } });
         inp.addEventListener('blur', () => setTimeout(() => finish(true), 0));
@@ -3288,8 +3340,80 @@ function sketchOverlay(sk) {
       g.add(o);
     } catch { /* constraint references a deleted handle */ }
   }
+  // rounded corners of a polyline or rectangle carry their radius as a label (double click = change the value)
+  if (prefs.sketchDims !== false) for (const e of sk.entities) {
+    const re = raw.entities.find(x => x.id === e.id);
+    for (const a of cornerArcs(e)) {
+      if (a.k === 'r' && a.i !== 2) continue;
+      const stored = a.k === 'r' ? re?.r : re?.radii?.[a.k], u = unit(sub(a.m, a.c));
+      let el;
+      if (cornerEdit && cornerEdit.id === e.id && String(cornerEdit.k) === String(a.k)) {
+        const inp = h('input', { type: 'text', value: typeof stored === 'string' ? stored.replace(/^=/, '') : String(lenOut(+stored || a.r)), spellcheck: 'false' });
+        let done = false;
+        paramSuggest(inp);
+        const finish = ok => { if (done) return; done = true; if (ok) applyCornerEdit(e.id, a.k, inp.value); else { cornerEdit = null; refreshSketchOverlay(); } };
+        inp.addEventListener('keydown', ev => { ev.stopPropagation(); if (ev.key === 'Enter') { ev.preventDefault(); finish(true); } if (ev.key === 'Escape') { ev.preventDefault(); finish(false); } });
+        inp.addEventListener('blur', () => setTimeout(() => finish(true), 0));
+        el = h('div', { class: 'sk-label dim edit at', onpointerdown: ev => ev.stopPropagation() }, 'R', inp, lenUnit());
+        if (cornerEditFocus) { cornerEditFocus = false; setTimeout(() => { inp.focus(); inp.select(); }, 0); }
+      } else {
+        const open = ev => { ev.stopPropagation(); cornerEdit = { id: e.id, k: a.k }; cornerEditFocus = true; refreshSketchOverlay(); };
+        el = h('div', {
+          class: 'sk-label dim at corner', 'data-corner': `${e.id}:${a.k}`,
+          title: 'Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)',
+          onpointerdown: ev => ev.stopPropagation(),
+          onclick: ev => { ev.stopPropagation(); if (ev.detail >= 2) open(ev); else status('Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.'); },
+          ondblclick: open,
+        }, (typeof stored === 'string' ? 'ƒ ' : '') + 'R' + lenOut(+(a.k === 'r' ? e.r : e.radii[a.k]) || a.r));
+      }
+      const o = new CSS2DObject(el);
+      o.position.copy(V([a.m[0] - u[0] * 16 * wpp, a.m[1] - u[1] * 16 * wpp], 0.1));
+      g.add(o);
+    }
+  }
   if (dimLines.length) g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(dimLines), new THREE.LineBasicMaterial({ color: 0x0696d7, depthTest: false, transparent: true, opacity: 0.7 })));
   return g;
+}
+// the rounding arcs at the corners of a polyline (k = number of the corner) or of a rectangle (k = 'r', i = corner)
+function cornerArcs(e) {
+  if (e?.type === 'poly' && !e.curve && e.radii) {
+    const plan = cornerPlan(e);
+    return Object.keys(e.radii).map(k => ({ k: +k, q: plan.corner[k] })).filter(x => x.q?.seg?.k === 'A').map(x => ({ k: x.k, a: x.q.seg.a, m: x.q.seg.m, c: x.q.seg.c, r: x.q.seg.r }));
+  }
+  if (e?.type === 'rect' && +e.r > 0) {
+    const x0 = +e.x, y0 = +e.y, x1 = x0 + +e.w, y1 = y0 + +e.h, r = Math.min(+e.r, Math.abs(+e.w) / 2, Math.abs(+e.h) / 2), d = r * (1 - Math.SQRT1_2);
+    return [[x0, y0, 1, 1], [x1, y0, -1, 1], [x1, y1, -1, -1], [x0, y1, 1, -1]].map(([x, y, sx, sy], i) => ({ k: 'r', i, a: [x + sx * r, y], m: [x + sx * d, y + sy * d], c: [x + sx * r, y + sy * r], r }));
+  }
+  return [];
+}
+// the rounded corner at a point of the sketch (within tol)
+function cornerArcAt(p, tol = vp.worldPerPixel() * 7) {
+  const rsk = resolved().features.find(f => f.id === state.sketchId);
+  for (const e of rsk?.entities || []) for (const a of cornerArcs(e)) {
+    const w = [p[0] - a.c[0], p[1] - a.c[1]], L = Math.hypot(w[0], w[1]);
+    if (L < 1e-9 || a.r < 1e-9 || Math.abs(L - a.r) > tol) continue;
+    const um = [(a.m[0] - a.c[0]) / a.r, (a.m[1] - a.c[1]) / a.r], ua = [(a.a[0] - a.c[0]) / a.r, (a.a[1] - a.c[1]) / a.r];
+    if ((w[0] * um[0] + w[1] * um[1]) / L >= um[0] * ua[0] + um[1] * ua[1] - 1e-6) return { id: e.id, k: a.k };
+  }
+  return null;
+}
+let cornerEdit = null, cornerEditFocus = false;
+function applyCornerEdit(id, k, text) {
+  cornerEdit = null;
+  let t = String(text).trim().replace(/,/g, '.'), f = 1;
+  if (!t) return refreshSketchOverlay();
+  if (t.startsWith('=')) t = t.slice(1).trim();
+  [t, f] = lenIn(t);
+  const ev = evalExpr(t, paramScope(state.project));
+  if (!Number.isFinite(ev) || ev < 0) { status(`„${t}“ ist kein gültiger Wert.`); return refreshSketchOverlay(); }
+  const v = /[A-Za-z_]/.test(t) ? (f === 1 ? `=${t}` : `=(${t})*${f}`) : +(ev * f).toFixed(4);
+  const cur = feature(state.sketchId)?.entities.find(x => x.id === id);
+  if (!cur || (k === 'r' ? cur.r : cur.radii?.[k]) === v) return refreshSketchOverlay();
+  commitSketch(state.sketchId, sk => {
+    const x = sk.entities.find(q => q.id === id);
+    if (k === 'r') x.r = v;
+    else { x.radii ||= {}; if (v !== 0) x.radii[k] = v; else delete x.radii[k]; if (!Object.keys(x.radii).length) delete x.radii; }
+  });
 }
 
 function selectedEdgeRefs() {
@@ -3767,6 +3891,7 @@ function toolbarTabs() {
         ...['horizontal', 'vertical', 'coincident', 'tangent', 'equal', 'parallel', 'perpendicular', 'fix', 'midpoint', 'concentric', 'collinear', 'symmetric']
           .map(t => { const b = gbtn(GLYPH[t], CONSTRAINTS[t], () => applyConstraint(t)); b.dataset.art = 'sk_c_' + t; return b; })),
       tgroup('PRÜFEN', tbtn('measure', 'Messen', toggleMeasure, state.pick?.mode === 'measure' ? 'active' : '', 'Messen (I)')),
+      tgroup('PARAMETER', tbtn('params', 'Parameter ändern', () => toggleSketchParams(), sketchParams ? 'active' : '', 'Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze')),
       tgroup('EINFÜGEN', tbtn('decal', 'Bild nachzeichnen', traceImageDialog, '', 'Bild nachzeichnen: aus einem Bild Konturen oder Mittellinien als Skizzenkurven, SVG oder DXF erzeugen'),
         tbtn('canvas', 'Bild als Vorlage', insertCanvas, '', 'Bild als Vorlage auf die Skizzenebene legen (zum Nachzeichnen von Hand)'),
         tbtn('measure', 'Vorlage kalibrieren', () => calibrateCanvas(), '', 'Vorlage kalibrieren: zwei Punkte im Bild anklicken und ihren wirklichen Abstand eingeben'),
@@ -4995,7 +5120,7 @@ function buildProps() {
     return propsRender(b);
   }
   if (state.workspace === 'design') {
-    if (state.sketchId) return propsSketchEdit(b);
+    if (state.sketchId) return sketchParams ? propsParams(b) : propsSketchEdit(b);
     if (state.sel?.kind === 'params') return propsParams(b);
     if (state.sel?.kind === 'joint') { const j = (state.project.assembly?.joints || []).find(x => x.id === state.sel.id); if (j) return propsJoint(b, j); }
     if (state.sel?.kind === 'jorigin') { const o = (state.project.assembly?.origins || []).find(x => x.id === state.sel.id); if (o) return propsJointOrigin(b, o); }
@@ -5373,9 +5498,13 @@ function runScriptFile() {
   inp.click();
 }
 
+// the parameter table while a sketch is open (the palette of the sketch is back with the next click in the sketch)
+let sketchParams = false;
+function toggleSketchParams(on = !sketchParams) { sketchParams = on; renderProps(); renderToolbar(); }
 function propsParams(b) {
   setTitle('PARAMETER');
   const p = state.project;
+  if (state.sketchId) b.append(h('div', { class: 'btns' }, btn('← Zurück zur Skizzenpalette', () => toggleSketchParams(false))));
   const scope = paramScope(p);
   b.append(h('p', { class: 'hint' }, 'Parameter in jedem Zahlenfeld verwenden, z. B. „laenge/2“ oder „dicke-3“. Funktionen: sqrt, sin, cos, tan (Grad), min, max, round, PI.'));
   const grid = h('div', { class: 'ptable' }, h('b', null, 'Name'), h('b', null, 'Ausdruck'), h('b', null, 'Wert'), h('span'));
@@ -7222,7 +7351,7 @@ const testApi = {
   camResult(id) {
     const r = [...getCam().setups.values()].map(g => g.results.get(id)).find(Boolean);
     if (!r) return null;
-    const fm = (r.moves || []).filter(q => q.t === 'f' && Number.isFinite(q.x)), mm = k => [Math.min(...fm.map(q => q[k])), Math.max(...fm.map(q => q[k]))].map(v => +v.toFixed(3));
+    const fm = (r.moves || []).filter(q => q.t === 'f' && Number.isFinite(q.x)), mm = k => { let lo = Infinity, hi = -Infinity; for (const q of fm) { if (q[k] < lo) lo = q[k]; if (q[k] > hi) hi = q[k]; } return [lo, hi].map(v => +v.toFixed(3)); };
     return { error: r.error || null, warning: r.warning || null, feeds: fm.length, x: mm('x'), y: mm('y'), z: mm('z'), openChains: r.openChains || 0 };
   },
   camMoves(id) { const r = [...getCam().setups.values()].map(g => g.results.get(id)).find(Boolean); return (r?.moves || []).filter(q => q.t === 'f' && Number.isFinite(q.x)).map(q => [+q.x.toFixed(2), +q.y.toFixed(2), +q.z.toFixed(3)]); },
@@ -12736,6 +12865,7 @@ function propsPost(b) {
 // ---------- actions ----------
 function select(kind, id = null, bodies = null, faces = null) {
   if (kind === 'post') return openPostDialog();
+  if (kind === 'params' && state.sketchId && state.workspace === 'design') return toggleSketchParams(true);
   state.selBodies = kind === 'body' && bodies?.length > 1 ? bodies : null;
   state.preFaces = kind === 'body' && faces?.length ? faces : null;
   if (state.pick && state.pick.mode !== 'measure') state.pick = null;
@@ -14050,6 +14180,9 @@ function applyDimEdit(cid, text) {
   const rc = feature(state.sketchId)?.constraints?.find(x => x.id === cid);
   if (!rc || !t) return refreshSketchOverlay();
   if (t.startsWith('=')) t = t.slice(1).trim();
+  // "breite = 10 mm": a parameter of that name is made and the dimension follows it
+  const def = t.match(/^([A-Za-z_]\w*)\s*=\s*(.+)$/);
+  if (def) return dimParam(cid, rc, def[1], def[2]);
   if (rc.kind !== 'angle') [t, k] = lenIn(t);
   // a plain number or plain arithmetic ("5+5") is stored as a number; anything with a parameter name stays an
   // "=expression", which follows the parameter
@@ -14063,6 +14196,24 @@ function applyDimEdit(cid, text) {
   if (typeof v === 'number' && (!Number.isFinite(v) || (v <= 0 && rc.kind !== 'angle'))) { status('Das Maß muss größer als 0 sein.'); return refreshSketchOverlay(); }
   if (rc.value === v) return refreshSketchOverlay();
   commitSketch(state.sketchId, sk => { sk.constraints.find(x => x.id === cid).value = v; });
+}
+const PARAM_RESERVED = 'sqrt sin cos tan abs min max round pi'.split(' ');
+function dimParam(cid, rc, name, text) {
+  let s = text.trim(), k = 1;
+  if (rc.kind !== 'angle') [s, k] = lenIn(s);
+  const ev = evalExpr(s, paramScope(state.project));
+  if (PARAM_RESERVED.includes(name.toLowerCase())) { status(`„${name}“ ist der Name einer Funktion und kann kein Parameter sein.`); return refreshSketchOverlay(); }
+  if (!Number.isFinite(ev) || new RegExp(`\\b${name}\\b`).test(s)) { status(`„${s}“ ist kein gültiger Wert.`); return refreshSketchOverlay(); }
+  if (ev * k <= 0 && rc.kind !== 'angle') { status('Das Maß muss größer als 0 sein.'); return refreshSketchOverlay(); }
+  const expr = /[A-Za-z_]/.test(s) ? (k === 1 ? s : `(${s})*${k}`) : String(+(ev * k).toFixed(4));
+  const old = (state.project.params || []).find(p => p.name === name);
+  if (old && String(old.expr) !== expr && !confirm(`Den Parameter „${name}“ gibt es schon (${old.expr}).\n\nMit „${expr}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.`)) return refreshSketchOverlay();
+  commitSketch(state.sketchId, sk => { sk.constraints.find(x => x.id === cid).value = '=' + name; }, [], p => {
+    p.params ||= [];
+    const q = p.params.find(x => x.name === name);
+    if (q) q.expr = expr; else p.params.push({ name, expr });
+  });
+  status(old ? `Parameter „${name}“ auf ${expr} gesetzt` : `Parameter „${name}“ = ${expr} angelegt`);
 }
 // drag a dimension label to a new place (dimensions can be pulled away from the geometry)
 function startDimDrag(ev, c, sk) {
@@ -15801,10 +15952,12 @@ function compColourMat(id) {
 let replayTimer = 0;
 function replayHistory() {
   if (replayTimer) { clearTimeout(replayTimer); replayTimer = 0; setRollback(null); showBanner(null); return renderToolbar(); }
-  const n = state.project.features.length;
-  if (!n) return status('Die Zeitleiste ist leer.');
+  if (!state.project.features.length) return status('Die Zeitleiste ist leer.');
   let i = 1;
   const step = () => {
+    // the timeline may get shorter while it plays (undo, a deleted feature)
+    const n = state.project.features.length;
+    if (i > n) { replayTimer = 0; setRollback(null); showBanner(null); return renderToolbar(); }
     setRollback(i >= n ? null : i);
     const stop = () => { clearTimeout(replayTimer); replayTimer = 0; setRollback(null); showBanner(null); renderToolbar(); };
     showBanner([`Verlauf: Schritt ${i} von ${n} – ${state.project.features[i - 1].name}`, h('button', { onclick: stop }, i < n ? 'Stopp' : 'Schließen')]);

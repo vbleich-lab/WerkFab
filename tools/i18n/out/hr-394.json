@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Polumjer kuta zaobljenja (dvoklik = promijeni vrijednost, 0 = ukloni)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Polumjer kuta: dvoklik mijenja vrijednost – broj, parametar ili računski izraz; 0 uklanja zaobljenje.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Promjena parametara: imenovane kote i formule – i dok je skica otvorena",
+ "← Zurück zur Skizzenpalette": "← Natrag na paletu skice",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "„{0}“ je naziv funkcije i ne može biti parametar.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "Parametar „{0}“ već postoji ({1}).\n\nPrebrisati ga s „{2}“? Sve što ga koristi mijenja se zajedno s njim.",
+ "Parameter „{0}“ auf {1} gesetzt": "Parametar „{0}“ postavljen na {1}",
+ "Parameter „{0}“ = {1} angelegt": "Parametar „{0}“ = {1} stvoren"
+}

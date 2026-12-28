@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Corner radius of the fillet (double-click = change value, 0 = remove)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Corner radius: double-click changes the value – a number, a parameter or an expression; 0 removes the fillet.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Change parameters: named dimensions and formulas – also while a sketch is open",
+ "← Zurück zur Skizzenpalette": "← Back to the sketch palette",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "“{0}” is the name of a function and cannot be a parameter.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "The parameter “{0}” already exists ({1}).\n\nOverwrite it with “{2}”? Everything that uses it changes with it.",
+ "Parameter „{0}“ auf {1} gesetzt": "Parameter “{0}” set to {1}",
+ "Parameter „{0}“ = {1} angelegt": "Parameter “{0}” = {1} created"
+}

@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Raggio d’angolo del raccordo (doppio clic = modifica valore, 0 = rimuovi)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Raggio d’angolo: il doppio clic modifica il valore – un numero, un parametro o un’espressione aritmetica; 0 rimuove il raccordo.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Modifica parametri: quote con nome e formule – anche con uno schizzo aperto",
+ "← Zurück zur Skizzenpalette": "← Torna alla palette schizzo",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "“{0}” è il nome di una funzione e non può essere un parametro.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "Il parametro “{0}” esiste già ({1}).\n\nSovrascriverlo con “{2}”? Tutto ciò che lo usa cambia di conseguenza.",
+ "Parameter „{0}“ auf {1} gesetzt": "Parametro “{0}” impostato su {1}",
+ "Parameter „{0}“ = {1} angelegt": "Parametro “{0}” = {1} creato"
+}

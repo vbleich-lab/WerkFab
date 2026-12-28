@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Promień naroża zaokrąglenia (dwukrotne kliknięcie = zmiana wartości, 0 = usuń)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Promień naroża: dwukrotne kliknięcie zmienia wartość – liczba, parametr lub wyrażenie arytmetyczne; 0 usuwa zaokrąglenie.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Zmień parametry: nazwane wymiary i formuły – także przy otwartym szkicu",
+ "← Zurück zur Skizzenpalette": "← Powrót do palety szkicu",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "„{0}” to nazwa funkcji i nie może być parametrem.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "Parametr „{0}” już istnieje ({1}).\n\nNadpisać go wartością „{2}”? Wszystko, co go używa, zmieni się razem z nim.",
+ "Parameter „{0}“ auf {1} gesetzt": "Parametr „{0}” ustawiono na {1}",
+ "Parameter „{0}“ = {1} angelegt": "Utworzono parametr „{0}” = {1}"
+}

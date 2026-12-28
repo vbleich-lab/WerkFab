@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Hjørneradius for avrundingen (dobbeltklikk = endre verdi, 0 = fjern)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Hjørneradius: dobbeltklikk endrer verdien – et tall, en parameter eller et regneuttrykk; 0 fjerner avrundingen.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Endre parametere: navngitte mål og formler – også mens en skisse er åpen",
+ "← Zurück zur Skizzenpalette": "← Tilbake til skissepaletten",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "«{0}» er navnet på en funksjon og kan ikke være en parameter.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "Parameteren «{0}» finnes allerede ({1}).\n\nOverskrive den med «{2}»? Alt som bruker den, endres også.",
+ "Parameter „{0}“ auf {1} gesetzt": "Parameteren «{0}» satt til {1}",
+ "Parameter „{0}“ = {1} angelegt": "Parameteren «{0}» = {1} opprettet"
+}

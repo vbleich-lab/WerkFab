@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Угловой радиус скругления (двойной щелчок = изменить значение, 0 = удалить)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Угловой радиус: двойной щелчок изменяет значение – число, параметр или арифметическое выражение; 0 удаляет скругление.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Изменить параметры: именованные размеры и формулы – в том числе при открытом эскизе",
+ "← Zurück zur Skizzenpalette": "← Назад к палитре эскиза",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "«{0}» – это имя функции, оно не может быть параметром.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "Параметр «{0}» уже существует ({1}).\n\nПерезаписать значением «{2}»? Всё, что его использует, тоже изменится.",
+ "Parameter „{0}“ auf {1} gesetzt": "Параметру «{0}» присвоено значение {1}",
+ "Parameter „{0}“ = {1} angelegt": "Создан параметр «{0}» = {1}"
+}

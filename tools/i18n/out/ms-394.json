@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Jejari sudut filet (klik dua kali = ubah nilai, 0 = buang)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Jejari sudut: klik dua kali mengubah nilai – nombor, parameter atau ungkapan aritmetik; 0 membuang filet.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Ubah parameter: dimensi bernama dan formula – juga semasa lakaran dibuka",
+ "← Zurück zur Skizzenpalette": "← Kembali ke palet lakaran",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "“{0}” ialah nama fungsi dan tidak boleh dijadikan parameter.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "Parameter “{0}” sudah wujud ({1}).\n\nTulis ganti dengan “{2}”? Semua yang menggunakannya akan turut berubah.",
+ "Parameter „{0}“ auf {1} gesetzt": "Parameter “{0}” ditetapkan kepada {1}",
+ "Parameter „{0}“ = {1} angelegt": "Parameter “{0}” = {1} dicipta"
+}

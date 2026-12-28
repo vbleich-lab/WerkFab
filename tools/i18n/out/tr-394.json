@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Radyüsün köşe yarıçapı (çift tıklama = değeri değiştir, 0 = kaldır)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Köşe yarıçapı: çift tıklama değeri değiştirir – bir sayı, parametre veya aritmetik ifade; 0 radyüsü kaldırır.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Parametreleri değiştir: adlandırılmış ölçüler ve formüller – eskiz açıkken de",
+ "← Zurück zur Skizzenpalette": "← Eskiz paletine dön",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "“{0}” bir fonksiyon adıdır ve parametre olamaz.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "“{0}” parametresi zaten var ({1}).\n\n“{2}” ile üzerine yazılsın mı? Onu kullanan her şey de değişir.",
+ "Parameter „{0}“ auf {1} gesetzt": "“{0}” parametresi {1} olarak ayarlandı",
+ "Parameter „{0}“ = {1} angelegt": "“{0}” = {1} parametresi oluşturuldu"
+}

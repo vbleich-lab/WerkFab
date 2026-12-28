@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "フィレットのコーナー半径（ダブルクリック = 値を変更、0 = 削除）",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "コーナー半径: ダブルクリックで値を変更します – 数値、パラメータ、または計算式。0 でフィレットを削除します。",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "パラメータを変更: 名前付き寸法と数式 – スケッチを開いたままでも可能",
+ "← Zurück zur Skizzenpalette": "← スケッチパレットに戻る",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "「{0}」は関数名のため、パラメータにできません。",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "パラメータ「{0}」はすでに存在します（{1}）。\n\n「{2}」で上書きしますか？このパラメータを使用しているものもすべて変わります。",
+ "Parameter „{0}“ auf {1} gesetzt": "パラメータ「{0}」を {1} に設定しました",
+ "Parameter „{0}“ = {1} angelegt": "パラメータ「{0}」= {1} を作成しました"
+}

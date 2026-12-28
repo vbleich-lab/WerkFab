@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "רדיוס הפינה של העיגול (לחיצה כפולה = שינוי הערך, 0 = הסרה)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "רדיוס פינה: לחיצה כפולה משנה את הערך – מספר, פרמטר או ביטוי חשבוני; 0 מסיר את העיגול.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "שינוי פרמטרים: מידות בעלות שם ונוסחאות – גם כשסקיצה פתוחה",
+ "← Zurück zur Skizzenpalette": "← חזרה ללוח הסקיצה",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "“{0}” הוא שם של פונקציה ואינו יכול להיות פרמטר.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "הפרמטר “{0}” כבר קיים ({1}).\n\nלדרוס אותו עם “{2}”? כל מה שמשתמש בו ישתנה איתו.",
+ "Parameter „{0}“ auf {1} gesetzt": "הפרמטר “{0}” הוגדר ל-{1}",
+ "Parameter „{0}“ = {1} angelegt": "הפרמטר “{0}” = {1} נוצר"
+}

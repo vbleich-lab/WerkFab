@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "نصف قطر زاوية التدوير (نقر مزدوج = تغيير القيمة، 0 = إزالة)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "نصف قطر الزاوية: النقر المزدوج يغيّر القيمة – عدد أو معامل أو تعبير حسابي؛ القيمة 0 تزيل التدوير.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "تغيير المعاملات: أبعاد مسماة وصيغ – حتى أثناء فتح الرسم التخطيطي",
+ "← Zurück zur Skizzenpalette": "← العودة إلى لوحة الرسم التخطيطي",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "“{0}” اسم دالة ولا يمكن أن يكون معاملاً.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "المعامل “{0}” موجود بالفعل ({1}).\n\nهل تريد الكتابة فوقه بالقيمة “{2}”؟ سيتغير معه كل ما يستخدمه.",
+ "Parameter „{0}“ auf {1} gesetzt": "تم ضبط المعامل “{0}” على {1}",
+ "Parameter „{0}“ = {1} angelegt": "تم إنشاء المعامل “{0}” = {1}"
+}

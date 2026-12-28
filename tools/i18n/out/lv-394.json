@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Noapaļojuma stūra rādiuss (dubultklikšķis = mainīt vērtību, 0 = noņemt)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Stūra rādiuss: dubultklikšķis maina vērtību – skaitlis, parametrs vai aritmētiska izteiksme; 0 noņem noapaļojumu.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Mainīt parametrus: nosaukti izmēri un formulas – arī tad, ja ir atvērta skice",
+ "← Zurück zur Skizzenpalette": "← Atpakaļ uz skices paleti",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "“{0}” ir funkcijas nosaukums un nevar būt parametrs.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "Parametrs “{0}” jau pastāv ({1}).\n\nVai pārrakstīt to ar “{2}”? Mainīsies arī viss, kas to izmanto.",
+ "Parameter „{0}“ auf {1} gesetzt": "Parametram “{0}” iestatīta vērtība {1}",
+ "Parameter „{0}“ = {1} angelegt": "Parametrs “{0}” = {1} izveidots"
+}

@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Hoekradius van de afronding (dubbelklik = waarde wijzigen, 0 = verwijderen)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Hoekradius: dubbelklikken wijzigt de waarde – een getal, een parameter of een rekenkundige expressie; 0 verwijdert de afronding.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Parameters wijzigen: benoemde maten en formules – ook bij een geopende schets",
+ "← Zurück zur Skizzenpalette": "← Terug naar het schetspalet",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "“{0}” is de naam van een functie en kan geen parameter zijn.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "De parameter “{0}” bestaat al ({1}).\n\nOverschrijven met “{2}”? Alles wat deze gebruikt, verandert mee.",
+ "Parameter „{0}“ auf {1} gesetzt": "Parameter “{0}” ingesteld op {1}",
+ "Parameter „{0}“ = {1} angelegt": "Parameter “{0}” = {1} gemaakt"
+}

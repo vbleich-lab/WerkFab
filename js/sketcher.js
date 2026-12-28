@@ -401,6 +401,8 @@ export class Sketcher {
   dimClick(raw) {
     const ref = this.pick(raw);
     const refs = this.dim.refs;
+    // (a rounded corner is not a curve of its own: its radius is a value of the corner)
+    if (!refs.length && (!ref || /:c$/.test(ref)) && this.hooks.cornerArc?.(raw)) return;
     const ownEnd = ref && refs.some(r => this.dragPoints(r).includes(ref));
     if (ref && !refs.includes(ref) && !ownEnd && refs.length < 2 && (!refs.length || dimensionFor([...refs, ref]))) {
       refs.push(ref);

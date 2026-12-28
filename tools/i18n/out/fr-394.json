@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Rayon d’angle du congé (double-clic = modifier la valeur, 0 = supprimer)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Rayon d’angle : un double-clic modifie la valeur – un nombre, un paramètre ou une expression arithmétique ; 0 supprime le congé.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Modifier les paramètres : cotes nommées et formules – même avec une esquisse ouverte",
+ "← Zurück zur Skizzenpalette": "← Retour à la palette d’esquisse",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "« {0} » est le nom d’une fonction et ne peut pas être un paramètre.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "Le paramètre « {0} » existe déjà ({1}).\n\nLe remplacer par « {2} » ? Tout ce qui l’utilise change également.",
+ "Parameter „{0}“ auf {1} gesetzt": "Paramètre « {0} » défini sur {1}",
+ "Parameter „{0}“ = {1} angelegt": "Paramètre « {0} » = {1} créé"
+}

@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Rohový poloměr zaoblení (dvojklik = změnit hodnotu, 0 = odstranit)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Rohový poloměr: dvojklikem změníte hodnotu – číslo, parametr nebo početní výraz; 0 zaoblení odstraní.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Změnit parametry: pojmenované kóty a vzorce – i při otevřené skice",
+ "← Zurück zur Skizzenpalette": "← Zpět na paletu skicy",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "„{0}“ je název funkce a nemůže být parametrem.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "Parametr „{0}“ již existuje ({1}).\n\nPřepsat jej hodnotou „{2}“? Vše, co ho používá, se změní také.",
+ "Parameter „{0}“ auf {1} gesetzt": "Parametr „{0}“ nastaven na {1}",
+ "Parameter „{0}“ = {1} angelegt": "Vytvořen parametr „{0}“ = {1}"
+}

@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "მომრგვალების კუთხის რადიუსი (ორმაგი დაწკაპება = მნიშვნელობის შეცვლა, 0 = წაშლა)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "კუთხის რადიუსი: ორმაგი დაწკაპება ცვლის მნიშვნელობას – რიცხვი, პარამეტრი ან არითმეტიკული გამოსახულება; 0 შლის მომრგვალებას.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "პარამეტრების შეცვლა: სახელდებული ზომები და ფორმულები – ღია ესკიზის დროსაც",
+ "← Zurück zur Skizzenpalette": "← ესკიზის პალიტრაზე დაბრუნება",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "„{0}“ ფუნქციის სახელია და პარამეტრი ვერ იქნება.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "პარამეტრი „{0}“ უკვე არსებობს ({1}).\n\nგადაეწეროს მნიშვნელობით „{2}“? ყველაფერი, რაც მას იყენებს, მასთან ერთად შეიცვლება.",
+ "Parameter „{0}“ auf {1} gesetzt": "პარამეტრს „{0}“ მიენიჭა {1}",
+ "Parameter „{0}“ = {1} angelegt": "შეიქმნა პარამეტრი „{0}“ = {1}"
+}

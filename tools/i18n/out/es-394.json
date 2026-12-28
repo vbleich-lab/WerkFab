@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Radio de esquina del empalme (doble clic = cambiar valor, 0 = eliminar)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Radio de esquina: el doble clic cambia el valor – un número, un parámetro o una expresión aritmética; 0 elimina el empalme.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Cambiar parámetros: cotas con nombre y fórmulas – también con un boceto abierto",
+ "← Zurück zur Skizzenpalette": "← Volver a la paleta de boceto",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "«{0}» es el nombre de una función y no puede ser un parámetro.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "El parámetro «{0}» ya existe ({1}).\n\n¿Sobrescribirlo con «{2}»? Todo lo que lo usa cambia también.",
+ "Parameter „{0}“ auf {1} gesetzt": "Parámetro «{0}» establecido en {1}",
+ "Parameter „{0}“ = {1} angelegt": "Parámetro «{0}» = {1} creado"
+}

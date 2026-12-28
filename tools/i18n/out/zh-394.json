@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "圆角的拐角半径（双击 = 更改数值，0 = 移除）",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "拐角半径：双击可更改数值 – 数字、参数或算术表达式；0 表示移除圆角。",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "更改参数：命名尺寸和公式 – 草图打开时也可使用",
+ "← Zurück zur Skizzenpalette": "← 返回草图选项板",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "“{0}”是函数名称，不能用作参数。",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "参数“{0}”已存在（{1}）。\n\n要用“{2}”覆盖它吗？所有使用它的内容都会随之改变。",
+ "Parameter „{0}“ auf {1} gesetzt": "参数“{0}”已设置为 {1}",
+ "Parameter „{0}“ = {1} angelegt": "已创建参数“{0}” = {1}"
+}

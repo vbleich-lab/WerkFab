@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Кутовий радіус заокруглення (подвійне клацання = змінити значення, 0 = видалити)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Кутовий радіус: подвійне клацання змінює значення – число, параметр або арифметичний вираз; 0 видаляє заокруглення.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Змінити параметри: іменовані розміри та формули – також при відкритому ескізі",
+ "← Zurück zur Skizzenpalette": "← Назад до палітри ескізу",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "«{0}» – це ім’я функції, воно не може бути параметром.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "Параметр «{0}» уже існує ({1}).\n\nПерезаписати значенням «{2}»? Усе, що його використовує, також зміниться.",
+ "Parameter „{0}“ auf {1} gesetzt": "Параметру «{0}» задано значення {1}",
+ "Parameter „{0}“ = {1} angelegt": "Створено параметр «{0}» = {1}"
+}

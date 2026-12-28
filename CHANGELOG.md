@@ -1,5 +1,17 @@
 # Änderungen
 
+## v1.0.0-rc.72 – 2026-12-28
+
+### Konstruktion
+- **Parameternamen beim Tippen**: In Skizzenmaßen und in allen Zahlenfeldern erscheint unter dem Feld eine Liste der passenden Parameter mit ihrem Wert. Pfeiltasten wählen, Tab oder Enter übernimmt den Namen, Esc schließt die Liste.
+- **Parameter bei geöffneter Skizze ändern**: „Parameter ändern“ steht jetzt auch in der Skizzenleiste; der Eintrag „Parameter“ im Browser öffnet die Tabelle ebenfalls, ohne die Skizze zu verlassen. „Zurück zur Skizzenpalette“ oder ein Klick in die Skizze zeigt wieder die Palette.
+- **Parameter aus einem Maß anlegen**: „breite=10mm“ im Wertfeld eines Skizzenmaßes legt den Parameter „breite“ an und verknüpft das Maß mit ihm. Gibt es den Namen schon, fragt das Programm vor dem Überschreiben nach.
+- **Radius von Abrundungen in der Skizze**: Abgerundete Ecken eines Linienzugs oder Rechtecks tragen ihren Radius als Etikett. Ein Doppelklick ändert den Wert – als Zahl, Parameter oder Rechenausdruck; 0 entfernt die Abrundung. Das Bemaßungswerkzeug öffnet auf einer Abrundung dasselbe Feld. Bisher ließ sich der Radius nur in der Punktliste der Kontur ändern.
+- **Verlauf abspielen**: Wird die Zeitleiste während des Abspielens kürzer (Rückgängig, gelöschtes Feature), endet das Abspielen sauber statt mit einem Fehler.
+
+### Rendern
+- **Szeneneinstellungen**: Die Vorschaubilder der Umgebungen waren leer; sie werden wieder angezeigt.
+
 ## v1.0.0-rc.71 – 2026-12-28
 
 ### Konstruktion

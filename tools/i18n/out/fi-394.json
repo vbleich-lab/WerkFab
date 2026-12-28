@@ -1,0 +1,10 @@
+{
+ "Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)": "Pyöristyksen nurkkasäde (kaksoisnapsautus = muuta arvoa, 0 = poista)",
+ "Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.": "Nurkkasäde: kaksoisnapsautus muuttaa arvoa – luku, parametri tai laskulauseke; 0 poistaa pyöristyksen.",
+ "Parameter ändern: benannte Maße und Formeln – auch bei geöffneter Skizze": "Muuta parametreja: nimetyt mitat ja kaavat – myös luonnoksen ollessa auki",
+ "← Zurück zur Skizzenpalette": "← Takaisin luonnospalettiin",
+ "„{0}“ ist der Name einer Funktion und kann kein Parameter sein.": "”{0}” on funktion nimi eikä voi olla parametri.",
+ "Den Parameter „{0}“ gibt es schon ({1}).\n\nMit „{2}“ überschreiben? Alles, was ihn verwendet, ändert sich mit.": "Parametri ”{0}” on jo olemassa ({1}).\n\nKorvataanko se arvolla ”{2}”? Kaikki sitä käyttävä muuttuu samalla.",
+ "Parameter „{0}“ auf {1} gesetzt": "Parametrin ”{0}” arvoksi asetettu {1}",
+ "Parameter „{0}“ = {1} angelegt": "Parametri ”{0}” = {1} luotu"
+}
