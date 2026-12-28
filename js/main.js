@@ -3273,6 +3273,10 @@ function sketchOverlay(sk) {
           onclick: ev => {
             ev.stopPropagation();
             if (el._dragged) return;
+            // the second click of a double click (the label is rebuilt after the first one, so some browsers
+            // never send "dblclick" to it)
+            if (ev.detail >= 2 && c.type === 'dim' && !isGhost) { dimEdit = c.id; dimEditFocus = true; refreshSketchOverlay(); return; }
+            if (sketcher.selConstraint === c.id) return;
             sketcher.selConstraint = c.id; renderProps(); rebuildScene();
             if (c.type !== 'dim') setTimeout(() => document.querySelector(`[data-cid="${c.id}"] input`)?.focus(), 0);
           },
@@ -5554,7 +5558,8 @@ function propsSketchEdit(b) {
     const del = h('button', { class: 'btn', title: 'Löschen', onclick: ev => { ev.stopPropagation(); commitSketch(sk.id, s => { s.constraints = s.constraints.filter(x => x.id !== c.id); }); } }, '✕');
     const line = h('div', {
       class: `list-item cons ${sketcher.selConstraint === c.id ? 'sel' : ''}`, 'data-cid': c.id,
-      onclick: () => { sketcher.selConstraint = c.id; renderProps(); rebuildScene(); },
+      // (a click into the value field must not rebuild the list: the field would lose the focus)
+      onclick: ev => { if (ev.target.closest('input, select, button') || sketcher.selConstraint === c.id) return; sketcher.selConstraint = c.id; renderProps(); rebuildScene(); },
       style: unsat.has(c.id) ? 'color:var(--danger)' : '',
     }, h('span', { class: 'cl' }, label, h('small', null, ' ' + c.refs.map(r => refLabel(rsk, r)).join(' · '))));
     if (c.type === 'dim') {
@@ -14044,9 +14049,17 @@ function applyDimEdit(cid, text) {
   let t = String(text).trim().replace(',', '.'), k = 1;
   const rc = feature(state.sketchId)?.constraints?.find(x => x.id === cid);
   if (!rc || !t) return refreshSketchOverlay();
+  if (t.startsWith('=')) t = t.slice(1).trim();
   if (rc.kind !== 'angle') [t, k] = lenIn(t);
-  let v = /^[-+]?[0-9.]+$/.test(t) ? +(t * k).toFixed(4) : t;
-  if (typeof v === 'string' && !Number.isFinite(evalExpr(v, paramScope(state.project)))) { status(`„${t}“ ist kein gültiger Wert.`); return refreshSketchOverlay(); }
+  // a plain number or plain arithmetic ("5+5") is stored as a number; anything with a parameter name stays an
+  // "=expression", which follows the parameter
+  let v = t;
+  if (/^[-+]?[0-9.]+$/.test(t)) v = +(t * k).toFixed(4);
+  else {
+    const ev = evalExpr(t, paramScope(state.project));
+    if (!Number.isFinite(ev)) { status(`„${t}“ ist kein gültiger Wert.`); return refreshSketchOverlay(); }
+    v = /[A-Za-z_]/.test(t) ? (k === 1 ? `=${t}` : `=(${t})*${k}`) : +(ev * k).toFixed(4);
+  }
   if (typeof v === 'number' && (!Number.isFinite(v) || (v <= 0 && rc.kind !== 'angle'))) { status('Das Maß muss größer als 0 sein.'); return refreshSketchOverlay(); }
   if (rc.value === v) return refreshSketchOverlay();
   commitSketch(state.sketchId, sk => { sk.constraints.find(x => x.id === cid).value = v; });

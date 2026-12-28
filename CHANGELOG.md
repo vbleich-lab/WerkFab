@@ -1,5 +1,12 @@
 # Änderungen
 
+## v1.0.0-rc.71 – 2026-12-28
+
+### Konstruktion
+- **Skizzenmaße mit Parametern und Rechenausdrücken**: Ein Maß nimmt wieder einen Parameternamen („p1“, „p1*2“) oder eine Rechnung („5+5“) an. Ausdrücke mit Parametern bleiben mit dem Parameter verknüpft; bisher meldete das Maß „NaN“.
+- **Maß per Doppelklick ändern**: funktioniert jetzt auch in Firefox.
+- **Liste der Abhängigkeiten und Bemaßungen**: Das Wertfeld verliert beim Anklicken nicht mehr den Fokus.
+
 ## v1.0.0-rc.70 – 2026-12-25
 
 ### Fertigung
