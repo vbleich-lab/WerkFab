@@ -61,6 +61,9 @@ for (const f of files) {
   ok('Eingesetzter Teil wird selbst übersetzt', t('Restmaterial: Tasche') === 'Rest material: Pocket', t('Restmaterial: Tasche'));
   ok('Das genauere Muster gewinnt', t('Restmaterial: Kontur (Vorfräser Ø12)') === 'Rest material: Contour (previous cutter Ø12)', t('Restmaterial: Kontur (Vorfräser Ø12)'));
   ok('Zeichen vor einer Meldung bleibt, die Meldung wird übersetzt', t('⚠ Restmaterial: Tasche') === '⚠ Rest material: Pocket' && t('⚠ Unbekannt') === '⚠ Unbekannt', t('⚠ Restmaterial: Tasche'));
+  ok('Name mit Nummer', t('Tasche12') === 'Pocket12' && t('Tasche (F)') === 'Pocket (F)', t('Tasche12') + ' / ' + t('Tasche (F)'));
+  ok('Zusammengesetzter Text wird Teil für Teil übersetzt', t('Setup1 · Tasche') === 'Setup1 · Pocket' && t('Kontur (7.85 g/cm³)') === 'Contour (7.85 g/cm³)', t('Setup1 · Tasche') + ' / ' + t('Kontur (7.85 g/cm³)'));
+  ok('Name vor einer Meldung, auch in einem mehrzeiligen Hinweis', t('Kontur1 – Versatz 2 mm erstellt – weitere Kontur anklicken oder Esc\nAbbrechen') === 'Contour1 – Offset 2 mm created – click another contour or Esc\nCancel', t('Kontur1 – Versatz 2 mm erstellt – weitere Kontur anklicken oder Esc\nAbbrechen'));
   ok('Zahlen und Namen bleiben',t('12,5') === '12,5' && t('M8×1,25') === 'M8×1,25');
   ok('Texte in Markup (Export)', tHtml('<text x="1">Schnitt A–A</text><td>Tasche</td><style>.a{b:c}</style>') === '<text x="1">Section A–A</text><td>Pocket</td><style>.a{b:c}</style>', tHtml('<text x="1">Schnitt A–A</text><td>Tasche</td>'));
   useDictionary(null);

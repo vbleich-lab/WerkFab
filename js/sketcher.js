@@ -703,7 +703,7 @@ export class Sketcher {
 
     if (this.tool === 'select') {
       const ref = this.pick(raw);
-      if ((e.shiftKey || this.additive) && ref) {
+      if ((e.shiftKey || e.ctrlKey || e.metaKey || this.additive) && ref) {
         const i = this.selection.indexOf(ref);
         if (i >= 0) this.selection.splice(i, 1); else this.selection.push(ref);
       } else if (!this.additive) this.selection = ref ? [ref] : [];

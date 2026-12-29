@@ -1,5 +1,20 @@
 # Änderungen
 
+## v1.0.0-rc.73 – 2026-12-29
+
+### Konstruktion
+- **Abrundungen in der Skizze gleichsetzen**: Die Radius-Etiketten abgerundeter Ecken lassen sich anklicken (Strg- oder Umschalt-Klick für mehrere). „Gleich“ verknüpft die gewählten Abrundungen – ein neuer Wert an einer gilt für alle, das Etikett zeigt „=“. Ein Rechtsklick auf ein Etikett bietet „Wert ändern …“, „Alle Abrundungen dieses Umrisses gleich“, „Gewählte Abrundungen gleich“ und „Gleichheit lösen“.
+- **Mehrfachauswahl in der Skizze mit Strg**: Strg-Klick (am Mac Befehlstaste) wählt wie Umschalt-Klick weitere Elemente dazu.
+
+### Fertigung
+- **Parameter in der Fertigung**: „Parameter ändern“ steht jetzt auch in der Gruppe VERWALTEN; die Parametertabelle öffnet sich, ohne den Arbeitsbereich zu wechseln.
+- **Schnittdaten mit Parametern**: Die Schnittdaten einer Operation (Drehzahl, Vorschübe) nehmen Parameternamen und Rechenausdrücke an, z. B. „vorschub*1.5“. Der Ausdruck bleibt gespeichert und folgt dem Parameter; beim Tippen erscheint die Liste der passenden Parameter.
+
+### Sprachen
+- **Beispielprojekte in der gewählten Sprache**: Namen von Operationen, Werkzeugen, Körpern und Features der Beispiele werden beim Laden übersetzt.
+- **Zusammengesetzte Texte**: Namen mit Nummer („Skizze12“), mit Tastenkürzel in Klammern, mit „ · “ verbundene Angaben und „Name – Meldung“ werden Teil für Teil übersetzt; Werkzeugbezeichnungen ebenso.
+- 81 fehlende Texte ergänzt, vor allem Namen von Normteilen und Profilen – in allen 26 Sprachen.
+
 ## v1.0.0-rc.72 – 2026-12-28
 
 ### Konstruktion

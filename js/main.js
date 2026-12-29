@@ -502,9 +502,10 @@ function showSketchCoords(p) {
   el.hidden = false;
   el.textContent = `X ${f2(p[0])}   Y ${f2(p[1])}`;
 }
+let cornerSel = []; // radius labels of rounded corners picked in the sketch
 const sketcher = new Sketcher(vp, {
   cursor: p => showSketchCoords(p),
-  changed: () => { sketchParams = false; renderProps(); renderToolbar(); rebuildScene(); skCmdSync(); },
+  changed: () => { sketchParams = false; if (sketcher.selection.length || !state.sketchId) cornerSel = []; renderProps(); renderToolbar(); rebuildScene(); skCmdSync(); },
   resolve: id => resolved().features.find(f => f.id === id),
   commitSketch: (id, fn) => commitSketch(id, fn),
   status: msg => status(msg),
@@ -3320,7 +3321,7 @@ function sketchOverlay(sk) {
       } else {
         el = h('div', {
           class: `sk-label ${c.type === 'dim' ? 'dim' : 'glyph'} ${lp && c.type === 'dim' ? 'at' : ''} ${isGhost ? 'ghost' : ''} ${unsat.has(c.id) ? 'bad' : ''} ${sketcher.selConstraint === c.id ? 'sel' : ''}`,
-          title: isGhost ? '' : `${CONSTRAINTS[c.type]}${c.type === 'dim' ? ' – ' + DIM_KINDS[c.kind] + ' (ziehen = verschieben, Doppelklick = Wert ändern)' : ' (klicken zum Bearbeiten)'}`,
+          title: isGhost ? '' : c.type === 'dim' ? tr(CONSTRAINTS[c.type]) + ' – ' + tr(DIM_KINDS[c.kind]) + ' – ' + tr('Ziehen = verschieben, Doppelklick = Wert ändern') : tr(CONSTRAINTS[c.type]) + ' – ' + tr('Klicken zum Bearbeiten'),
           onpointerdown: ev => { ev.stopPropagation(); if (c.type === 'dim' && !isGhost && ev.button === 0) startDimDrag(ev, c, sk); },
           onclick: ev => {
             ev.stopPropagation();
@@ -3358,13 +3359,33 @@ function sketchOverlay(sk) {
         if (cornerEditFocus) { cornerEditFocus = false; setTimeout(() => { inp.focus(); inp.select(); }, 0); }
       } else {
         const open = ev => { ev.stopPropagation(); cornerEdit = { id: e.id, k: a.k }; cornerEditFocus = true; refreshSketchOverlay(); };
+        const key = `${e.id}:${a.k}`, group = cornerEqOf(raw, key);
         el = h('div', {
-          class: 'sk-label dim at corner', 'data-corner': `${e.id}:${a.k}`,
-          title: 'Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen)',
+          class: 'sk-label dim at corner' + (cornerSel.includes(key) ? ' sel' : ''), 'data-corner': key,
+          title: 'Eckenradius der Abrundung (Doppelklick = Wert ändern, 0 = entfernen; Strg-Klick wählt mehrere, „Gleich“ hält sie auf demselben Wert)',
           onpointerdown: ev => ev.stopPropagation(),
-          onclick: ev => { ev.stopPropagation(); if (ev.detail >= 2) open(ev); else status('Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung.'); },
+          onclick: ev => {
+            ev.stopPropagation();
+            if (ev.detail >= 2) return open(ev);
+            const at = cornerSel.indexOf(key);
+            if (ev.shiftKey || ev.ctrlKey || ev.metaKey) { if (at >= 0) cornerSel.splice(at, 1); else cornerSel.push(key); }
+            else cornerSel = at >= 0 && cornerSel.length === 1 ? [] : [key];
+            if (cornerSel.length) { sketcher.selection = []; sketcher.selected = null; }
+            status(cornerSel.length > 1 ? `${cornerSel.length} Abrundungen gewählt – „Gleich“ hält sie auf demselben Radius.` : 'Eckenradius: Doppelklick ändert den Wert – eine Zahl, ein Parameter oder ein Rechenausdruck; 0 entfernt die Abrundung. Strg-Klick wählt weitere Abrundungen.');
+            refreshSketchOverlay();
+          },
           ondblclick: open,
-        }, (typeof stored === 'string' ? 'ƒ ' : '') + 'R' + lenOut(+(a.k === 'r' ? e.r : e.radii[a.k]) || a.r));
+          oncontextmenu: ev => {
+            ev.preventDefault(); ev.stopPropagation();
+            const others = Object.keys(re?.radii || {}).map(k => `${e.id}:${k}`);
+            ctxMenu(ev.clientX, ev.clientY, [
+              { label: 'Wert ändern …', onclick: () => { cornerEdit = { id: e.id, k: a.k }; cornerEditFocus = true; refreshSketchOverlay(); } },
+              a.k !== 'r' && others.length > 1 && { label: 'Alle Abrundungen dieses Umrisses gleich', onclick: () => cornerEqual([key, ...others.filter(x => x !== key)]) },
+              cornerSel.length > 1 && cornerSel.includes(key) && { label: 'Gewählte Abrundungen gleich', onclick: () => cornerEqual([key, ...cornerSel.filter(x => x !== key)]) },
+              group && { label: 'Gleichheit lösen', onclick: () => commitSketch(state.sketchId, sk => { for (const g of sk.cornerEq || []) { const i = g.indexOf(key); if (i >= 0) g.splice(i, 1); } cornerEqClean(sk); }) },
+            ].filter(Boolean), 'Abrundung');
+          },
+        }, (typeof stored === 'string' ? 'ƒ ' : '') + 'R' + lenOut(+(a.k === 'r' ? e.r : e.radii[a.k]) || a.r) + (group ? ' =' : ''));
       }
       const o = new CSS2DObject(el);
       o.position.copy(V([a.m[0] - u[0] * 16 * wpp, a.m[1] - u[1] * 16 * wpp], 0.1));
@@ -3410,10 +3431,48 @@ function applyCornerEdit(id, k, text) {
   const cur = feature(state.sketchId)?.entities.find(x => x.id === id);
   if (!cur || (k === 'r' ? cur.r : cur.radii?.[k]) === v) return refreshSketchOverlay();
   commitSketch(state.sketchId, sk => {
-    const x = sk.entities.find(q => q.id === id);
-    if (k === 'r') x.r = v;
-    else { x.radii ||= {}; if (v !== 0) x.radii[k] = v; else delete x.radii[k]; if (!Object.keys(x.radii).length) delete x.radii; }
+    const key = `${id}:${k}`;
+    // rounded corners made equal follow the one that was changed
+    for (const m of cornerEqOf(sk, key) || [key]) cornerSet(sk, m, v);
+    cornerEqClean(sk);
   });
+}
+// Rounded corners made equal: sk.cornerEq = [['<element>:<corner>', …], …] – the radius of one goes to all of its group.
+const cornerKey = key => { const i = key.lastIndexOf(':'); return [key.slice(0, i), key.slice(i + 1)]; };
+function cornerStored(sk, key) {
+  const [id, k] = cornerKey(key), e = sk.entities.find(x => x.id === id);
+  if (!e) return undefined;
+  if (k === 'r') return e.type === 'rect' && (typeof e.r === 'string' || +e.r > 0) ? e.r : undefined;
+  return e.radii?.[k];
+}
+function cornerSet(sk, key, v) {
+  const [id, k] = cornerKey(key), x = sk.entities.find(q => q.id === id);
+  if (!x) return;
+  if (k === 'r') x.r = v;
+  else { x.radii ||= {}; if (v !== 0) x.radii[k] = v; else delete x.radii[k]; if (!Object.keys(x.radii).length) delete x.radii; }
+}
+const cornerEqOf = (sk, key) => (sk?.cornerEq || []).find(g => g.includes(key));
+// groups whose corners are gone (point deleted, rounding removed) are dropped
+function cornerEqClean(sk) {
+  const gs = (sk.cornerEq || []).map(g => g.filter(key => cornerStored(sk, key) !== undefined)).filter(g => g.length > 1);
+  if (gs.length) sk.cornerEq = gs; else delete sk.cornerEq;
+}
+function cornerEqual(keys) {
+  const v = cornerStored(feature(state.sketchId), keys[0]);
+  if (v === undefined) return;
+  let n = 0;
+  commitSketch(state.sketchId, sk => {
+    const all = new Set(keys);
+    for (const g of sk.cornerEq || []) if (g.some(x => all.has(x))) for (const x of g) all.add(x);
+    sk.cornerEq = (sk.cornerEq || []).filter(g => !g.some(x => all.has(x)));
+    sk.cornerEq.push([...all]);
+    for (const x of all) if (cornerStored(sk, x) !== undefined) cornerSet(sk, x, v);
+    cornerEqClean(sk);
+    n = all.size;
+  });
+  cornerSel = [];
+  refreshSketchOverlay();
+  status(`${n} Abrundungen sind gleich – eine Änderung des Radius gilt für alle („=“ am Etikett; Rechtsklick löst die Gleichheit).`);
 }
 
 function selectedEdgeRefs() {
@@ -3536,7 +3595,7 @@ function hinted(b, label, title, hint = TIPS[label]) {
 }
 const gbtn = (glyph, label, onClick, title) => hinted(h('button', { class: 'tbtn gl', onclick: onClick, title: title || label }, h('b', { class: 'glyph-ic' }, glyph), h('span', null, label)), label, title);
 // Like a group shows its main tools; the label opens a dropdown with all of them.
-const GROUP_VISIBLE = { VERWALTEN: 4, 'EINFÜGEN': 4, ERSTELLEN: 7, 'ÄNDERN': 6, 'ABHÄNGIGKEITEN': 8, SKIZZE: 8, KONSTRUKTION: 3, KONSTRUIEREN: 3, '2D-FRÄSEN': 6, '3D-FRÄSEN': 5, 'FLÄCHE ERSTELLEN': 7,
+const GROUP_VISIBLE = { VERWALTEN: 5, 'EINFÜGEN': 4, ERSTELLEN: 7, 'ÄNDERN': 6, 'ABHÄNGIGKEITEN': 8, SKIZZE: 8, KONSTRUKTION: 3, KONSTRUIEREN: 3, '2D-FRÄSEN': 6, '3D-FRÄSEN': 5, 'FLÄCHE ERSTELLEN': 7,
   ANORDNEN: 3, KONFIGURIEREN: 1, BEARBEITEN: 5, GELENKE: 4, POSITION: 2, ANSICHTEN: 7, 'AUSWÄHLEN': 6, PARAMETER: 3, MATERIALIEN: 3, REGELN: 3, DESIGN: 4, MESSEN: 3, OBERFLÄCHE: 4, VERLAUF: 3, BIBLIOTHEK: 3, ABWICKLUNG: 3, AUSGABE: 3, BEMASSUNG: 8, MITTELLINIEN: 2, TEXT: 1, SYMBOLE: 1, TABELLEN: 2, 'PRÜFEN': 5 };
 // Which commands sit in the toolbar is up to the user (⋮ in the group dropdown).
 // The buttons of a group are placed by fillGroup() once the tab is known.
@@ -3904,7 +3963,9 @@ function toolbarTabs() {
   }
   const VERWALTEN = () => tgroup('VERWALTEN', tbtn('formtool', 'Formfräser', createFormTool, '', 'Formfräser aus einer Profilskizze erstellen'),
     tbtn('holder3d', 'Volumenhalter', e => ctxMenu(e.clientX, e.clientY, [{ label: 'Halter aus Volumenkörper erstellen …', onclick: createHolderFromBody }, { label: 'Halter in der Werkzeugbibliothek', onclick: openToolLibrary }], 'Volumenhalter'), '', 'Werkzeughalter aus einem Volumenkörper'),
-    tbtn('tools', 'Werkzeugbibliothek', openToolLibrary, '', 'Werkzeugbibliothek in eigenem Fenster'), tbtn('material', 'Rohteilmaterialbibliothek', openMaterialLib, '', 'Rohteilmaterialien mit Dichte, Schnittgeschwindigkeit und Farbe'),
+    tbtn('tools', 'Werkzeugbibliothek', openToolLibrary, '', 'Werkzeugbibliothek in eigenem Fenster'),
+    tbtn('params', 'Parameter ändern', () => select('params'), state.sel?.kind === 'params' ? 'active' : '', 'Parameter ändern: benannte Maße und Formeln'),
+    tbtn('material', 'Rohteilmaterialbibliothek', openMaterialLib, '', 'Rohteilmaterialien mit Dichte, Schnittgeschwindigkeit und Farbe'),
     tbtn('setup', 'Maschinenbibliothek', () => openMachineLib(), '', 'Maschinenbibliothek'), tbtn('post', 'Postprozessor-Bibliothek', () => openPostEditor(), '', 'Postprozessor-Editor'),
     tbtn('template', 'Vorlagenbibliothek', openTemplateLib, '', 'Operationen als Vorlage speichern und anwenden'), tbtn('tasks', 'Task-Manager', openTaskManager, '', 'Status und Rechenzeit aller Operationen'), tbtn('clock', 'Bearbeitungszeit', () => openMachiningTime(), '', 'Bearbeitungszeit, Werkzeugwechsel und Wege je Setup'),
     tbtn('exportdef', 'Vorgaben exportieren', exportDefaults, '', 'Einstellungen, Symbolleiste, Tastenkürzel, Materialien, Vorlagen und Bibliotheken als Datei sichern'),
@@ -4728,7 +4789,7 @@ function renderTree() {
       for (const b of m.bodies) {
         const src = feature(b.id) || feature(String(b.id).replace(/_\d+$/, ''));
         t.append(node({
-          svg: b.surface ? SVG.surfbody : SVG.body, name: bodyName(b) + (b.surface ? ' (Fläche)' : ''), depth: 2, selected: isSel('body', b.id) || multiSel.includes(b.id), onclick: e => (e?.ctrlKey || e?.metaKey || e?.shiftKey ? toggleBodySel(b.id) : select('body', b.id)), fid: src?.id,
+          svg: b.surface ? SVG.surfbody : SVG.body, name: bodyName(b) + (b.surface ? ` (${tr('Fläche')})` : ''), depth: 2, selected: isSel('body', b.id) || multiSel.includes(b.id), onclick: e => (e?.ctrlKey || e?.metaKey || e?.shiftKey ? toggleBodySel(b.id) : select('body', b.id)), fid: src?.id,
           eye: { on: !state.hiddenBodies.has(b.id), toggle: () => setBodyHidden([b.id], !state.hiddenBodies.has(b.id)) },
           oncontext: e => bodyMenu(e, b, m.bodies),
         }));
@@ -5147,11 +5208,12 @@ function buildProps() {
       b.append(sec('MODELL'), h('div', { class: 'stats' },
         h('span', null, 'Abmessungen'), h('b', null, `${f2(s.x)} × ${f2(s.y)} × ${f2(s.z)} mm`),
         h('span', null, 'Körper'), h('b', null, m.bodies.length),
-        h('span', null, 'Berechnung'), h('b', null, `${Math.round(m.ms || 0)} ms` + (m.featureCount ? ` · ${m.featureCount - (m.resumedAt || 0)} von ${m.featureCount} Features neu` : '')),
+        h('span', null, 'Berechnung'), h('b', null, `${Math.round(m.ms || 0)} ms`, m.featureCount ? ` · ${m.featureCount - (m.resumedAt || 0)} von ${m.featureCount} Features neu` : null),
         h('span', null, 'Geometriekern'), h('b', m.byOcc ? { title: `Der gewählte Kern kann „${m.byOcc}“ nicht rechnen – dieses Design rechnet OpenCascade.` + (m.byOccWhy ? ` (${m.byOccWhy})` : '') } : null, (getKernel(m.kernel || activeKernelId())?.name || '') + (m.byOcc ? ` (wegen „${m.byOcc}“)` : ''))));
     }
     return;
   }
+  if (state.sel?.kind === 'params' && state.workspace === 'cam') return propsParams(b);
   if (state.sel?.kind === 'op' && camOp(state.sel.id)) return propsOp(b, camOp(state.sel.id));
   if (state.sel?.kind === 'tools') { state.sel = null; openToolLibrary(); return propsCamOverview(b); }
   if (state.sel?.kind === 'post') return propsPost(b);
@@ -5809,7 +5871,7 @@ function propsHole(b, f, ed) {
       row('Gesamtwinkel', num(f.patAngle ?? 360, v => ed(x => (x.patAngle = v)), { unit: '°' })),
       N('Mitte X', 'patCx', { min: null }), N('Mitte Y', 'patCy', { min: null })] : []),
     f.patKind && f.patKind !== 'none' ? h('p', { class: 'hint' }, f.patKind === 'linear' ? 'Jeder Kreis der Skizze wird zum Raster: Abstände in X und Y der Skizze (auch negativ).' : 'Jeder Kreis der Skizze wird um die Mitte (in Skizzenkoordinaten) gedreht wiederholt – ein Kreis im Abstand des Teilkreisradius ergibt einen Lochkreis.') : null,
-    h('p', { class: 'hint' }, 'Jeder Kreis der Skizze ist ein Bohrungsmittelpunkt. Gebohrt wird entgegen der Skizzennormalen (ins Material).' + (f.tapped ? ' Gewindebohrung: gebohrt wird das Kernloch; das Gewinde erscheint als Gewindedarstellung am Modell und mit seinem Namen in der Zeichnung.' : '')),
+    h('p', { class: 'hint' }, 'Jeder Kreis der Skizze ist ein Bohrungsmittelpunkt. Gebohrt wird entgegen der Skizzennormalen (ins Material).', f.tapped ? ' Gewindebohrung: gebohrt wird das Kernloch; das Gewinde erscheint als Gewindedarstellung am Modell und mit seinem Namen in der Zeichnung.' : null),
   );
 }
 
@@ -9326,7 +9388,7 @@ const PICK_IC = '<svg viewBox="0 0 16 16" width="13" height="13"><path d="M4 1.5
 
 // section headed by a checkbox ("☐ Haltestege"); content only when it is on
 const csec = (label, on, set, disabled = false) => h('label', { class: 'csec' + (on ? ' on' : '') + (disabled ? ' dis' : '') }, h('input', { type: 'checkbox', checked: !!on, disabled, onchange: e => set(e.target.checked) }), tipLabel(h('span', null, label), label));
-const toolLabel = x => `#${x.number} - Ø${f2(x.dia)}mm ${TOOL_TYPES[x.type] || x.type} (${x.name})`;
+const toolLabel = x => `#${x.number} - Ø${f2(x.dia)}mm ${tr(TOOL_TYPES[x.type] || x.type)} (${x.name})`;
 
 // tool with its cutting data preset, as the toolpath uses it
 function opToolData(op) {
@@ -9334,7 +9396,9 @@ function opToolData(op) {
   if (!t) return null;
   const pre = op.preset && (t.presets || []).find(x => x.id === op.preset);
   const base = pre ? { ...t, ...Object.fromEntries(Object.entries({ rpm: pre.rpm, feed: pre.feed, plunge: pre.plunge, stepdown: pre.stepdown, stepover: pre.stepover }).filter(([, v]) => v != null && v !== '' && Number.isFinite(+v))) } : t;
-  return applyCutData(base, op);
+  // cutting data typed as an expression with parameters ("=vorschub*1.5") counts with its value
+  const scope = paramScope(state.project), val = v => (typeof v === 'string' && v.startsWith('=') ? evalExpr(v.slice(1), scope) : v);
+  return applyCutData(base, op.cut ? { ...op, cut: Object.fromEntries(Object.entries(op.cut).map(([k, v]) => [k, val(v)])) } : op);
 }
 
 // tool picker of the operation ("Auswählen …")
@@ -9720,7 +9784,7 @@ function propsOpBody(b, op) {
   if (t && eff && !probe) {
     const setCut = (k, v) => ed(x => { x.cut = { ...(x.cut || {}) }; if (v == null) delete x.cut[k]; else x.cut[k] = v; if (!Object.keys(x.cut).length) delete x.cut; });
     const ov = k => op.cut?.[k] != null;
-    const F = (label, k, unit = 'mm/min') => { const el = row(label, num(f2(eff[k]), v => setCut(k, v), { unit, allowEmpty: true, min: 0 })); if (ov(k)) el.classList.add('ovr'); return el; };
+    const F = (label, k, unit = 'mm/min') => { const el = row(label, num(typeof op.cut?.[k] === 'string' ? op.cut[k] : f2(eff[k]), v => setCut(k, v), { unit, allowEmpty: true, min: 0 })); if (ov(k)) el.classList.add('ovr'); return el; };
     const z = +t.flutes || 2, d = +t.dia || 1, n = eff.rpm || 1;
     const vc = row('Schnittgeschwindigkeit', num(f2((Math.PI * d * n) / 1000), v => setCut('rpm', v == null ? null : Math.round((v * 1000) / (Math.PI * d))), { unit: 'm/min', allowEmpty: true, min: 0 }));
     const fz = row('Vorschub pro Zahn', num(+(eff.feed / (n * z)).toFixed(4), v => setCut('feed', v == null ? null : +(v * n * z).toFixed(1)), { unit: 'mm', allowEmpty: true, min: 0 }));
@@ -10838,7 +10902,7 @@ function propsManual(b, op, r, ed) {
       row('Spindeln anhalten', chk(!!op.manualStop, v => ed(x => (x.manualStop = v)))),
       op.manualStop ? null : row('Spindeldrehzahl', num(op.manualS ?? null, v => ed(x => (x.manualS = v)), { unit: 'U/min', min: 0, allowEmpty: true })),
       row('Verweilzeit', num(op.manualDwell ?? null, v => ed(x => (x.manualDwell = v)), { unit: 's', min: 0, allowEmpty: true })),
-      h('p', { class: 'hint' }, 'Im NC-Code stehen {z}, {f}, {s} und {dwell} für diese Werte – so bleibt der Code der Maschine gleich und nur die Zahlen ändern sich. Beispiel: G0 B{z}'),
+      h('p', { class: 'hint' }, 'Im NC-Code stehen Platzhalter für diese Werte – so bleibt der Code der Maschine gleich und nur die Zahlen ändern sich. Platzhalter und ein Beispiel: ', h('code', null, '{z} {f} {s} {dwell} · G0 B{z}')),
     ] : []),
     k === 'dwell' || k === 'optstop' || k === 'forceTool' ? null : h('div', { class: 'hint' }, k === 'code' || machineFn ? 'NC-Code' : k === 'stop' ? 'Hinweis für den Bediener (optional)' : k === 'callProg' ? 'Name oder Nummer des Programms' : 'Text'),
     k === 'dwell' || k === 'optstop' || k === 'forceTool' ? null : area,
@@ -14139,6 +14203,10 @@ function refLabel(rsk, ref) {
 }
 
 function applyConstraint(type) {
+  if (type === 'equal' && cornerSel.length) {
+    if (cornerSel.length < 2) return status('Gleich: mindestens zwei Abrundungen wählen (Strg- oder Umschalt-Klick auf die Radius-Etiketten).');
+    return cornerEqual(cornerSel.slice());
+  }
   const refs = sketcher.selection.slice();
   if (!constraintFor(type, refs)) {
     const need = {
@@ -14146,7 +14214,7 @@ function applyConstraint(type) {
       collinear: '2 Linien', equal: '2 Linien oder 2 Kreise', tangent: 'Linie + Kreis oder 2 Kreise', concentric: '2 Kreise oder Mittelpunkte', midpoint: 'Punkt + Linie',
       symmetric: '2 Punkte + Symmetrielinie', fix: '1 Punkt',
     }[type];
-    return status(`${CONSTRAINTS[type]}: bitte ${need} wählen (Umschalt-Klick für mehrere).`);
+    return status(`${CONSTRAINTS[type]}: bitte ${need} wählen (Strg- oder Umschalt-Klick für mehrere).`);
   }
   const c = { id: uid('c'), type, refs };
   if (type === 'fix') c.at = sketchHandles(resolved().features.find(f => f.id === state.sketchId).entities).point(refs[0]).map(round6);
@@ -18584,14 +18652,36 @@ function ncFileName(code, fallback, ext = 'h') {
   return m ? `${m[1]}.${ext || 'h'}` : fallback;
 }
 
+// The examples are written with German names: in another language the names of features, bodies, setups, operations
+// and tools are shown in that language (parameter names stay – expressions use them).
+function localizeNames(p) {
+  if (uiLang === 'de') return p;
+  const loc = s => {
+    const r = tr(s);
+    if (r !== s) return r;
+    const m = /^(\p{L}[\p{L} \-/.]*?)(\s?[Ø#]?\d.*)$/u.exec(s), head = m && tr(m[1].trim());
+    return m && head !== m[1].trim() ? head + m[2] : s;
+  };
+  const walk = o => {
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (!o || typeof o !== 'object') return;
+    for (const k in o) {
+      if (k === 'params' || k === 'configs') continue;
+      if (typeof o[k] === 'string') { if ((k === 'name' || k === 'comment' || k === 'note') && /\p{L}{2}/u.test(o[k])) o[k] = loc(o[k]); }
+      else walk(o[k]);
+    }
+  };
+  walk(p);
+  return p;
+}
 async function loadExample(turning = false) {
   if (turning === 'all') {
-    await openAsNewDoc(migrate(await exampleAllAssets(exampleAll(), putBlob, encodeMesh)));
+    await openAsNewDoc(migrate(localizeNames(await exampleAllAssets(exampleAll(), putBlob, encodeMesh))));
     // the view is fitted once the bodies are there (the first build of this part takes a while)
     for (let i = 0; i < 600 && !getModel().bodies.length; i++) await new Promise(r => setTimeout(r, 200));
     return fitView();
   }
-  openAsNewDoc(migrate(turning === 'design' ? exampleDesign() : turning === 'mill' ? exampleMilling() : turning ? exampleTurning() : exampleProject()));
+  openAsNewDoc(migrate(localizeNames(turning === 'design' ? exampleDesign() : turning === 'mill' ? exampleMilling() : turning ? exampleTurning() : exampleProject())));
   fitView();
 }
 
@@ -23170,7 +23260,7 @@ function openPostDialog(saved = null, opts = {}) {
   const saved = loadSaved();
   if (saved) await loadBlobs(saved);
   applySettings();
-  setProject(saved && Array.isArray(saved.features) ? migrate(saved) : getSettings().startExample ? migrate(exampleProject()) : freshProject());
+  setProject(saved && Array.isArray(saved.features) ? migrate(saved) : getSettings().startExample ? migrate(localizeNames(exampleProject())) : freshProject());
   if (!state.project.docId) { ensureDocId(state.project); persist(); }
   addTab(state.project);
   cleanSnap.set(state.project.docId, JSON.stringify(state.project));

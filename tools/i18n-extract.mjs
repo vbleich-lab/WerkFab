@@ -121,6 +121,9 @@ export function collect() {
   for (const f of readdirSync(join(root, 'css')).filter(x => x.endsWith('.css'))) {
     for (const m of readFileSync(join(root, 'css', f), 'utf8').matchAll(/content:\s*'([^']*\p{L}{2}[^']*)'/gu)) add(m[1], f);
   }
+  // texts the program puts together or cuts out of longer ones (names of standard parts without their standard, single words)
+  const extra = join(root, 'tools', 'i18n', 'extra.json');
+  if (existsSync(extra)) for (const k of JSON.parse(readFileSync(extra, 'utf8'))) { if (!keys.has(k)) keys.set(k, new Set()); keys.get(k).add('extra.json'); }
   return keys;
 }
 

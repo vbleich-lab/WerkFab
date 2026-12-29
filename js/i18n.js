@@ -110,6 +110,38 @@ function lookup(s, depth) {
 /** Uses a dictionary directly (tests; the app loads its own in initI18n). */
 export function useDictionary(dict) { cache.clear(); if (dict) compile(dict); else exact = null; }
 
+// A name in front of a message the dictionary has word for word ("Fase1 – Kein Körper getroffen"): looked up before
+// the patterns, which would take the line apart at the wrong place.
+function named(core) {
+  for (const m of core.matchAll(/ – |: /g)) {
+    const x = exact.get(core.slice(m.index + m[0].length).trim().replace(/[ \t]+/g, ' '));
+    // (only whole sentences: "Restmaterial: Tasche" is a pattern of its own)
+    if (x == null || core.length - m.index < 28) continue;
+    const head = core.slice(0, m.index).trim(), num = /^(.*\p{L})(\s?\d[\d.,]*)$/u.exec(head);
+    return (exact.get(head) ?? (num && exact.get(num[1]) != null ? exact.get(num[1]) + num[2] : head)) + m[0] + x;
+  }
+  return null;
+}
+// A text the program puts together from parts ("Setup1 · Oben", "Stahl (7.85 g/cm³)", "Skizze1", "Quader1 – Fehlertext").
+function joined(core, one) {
+  if (core.length >= 400 || core.includes('\n')) return null;
+  // a name with its number ("Skizze12")
+  const numbered = c => { const m = /^(.*\p{L})(\s?\d[\d.,]*)$/u.exec(c), x = m && one(m[1]); return x == null ? null : x + m[2]; };
+  const part = c => (/\p{L}{2}/u.test(c) ? one(c) ?? numbered(c) : null);
+  // a name in front of a whole message: the message is looked up as it is
+  for (const m of core.matchAll(/ – | · |: /g)) {
+    const x = one(core.slice(m.index + m[0].length).trim());
+    if (x == null) continue;
+    const head = core.slice(0, m.index);
+    return (part(head.trim()) ?? head) + m[0] + x;
+  }
+  // otherwise part by part
+  const parts = core.split(/( · | – | — |: |, | \(|\))/u);
+  let hit = 0;
+  const out = parts.map((p, i) => { if (i % 2) return p; const c = p.trim(), x = c && part(c); if (x == null) return p; hit++; return p.replace(c, () => x); });
+  return hit ? out.join('') : null;
+}
+
 /** The text in the chosen language (the German text itself when there is no translation). */
 export function t(s) {
   if (!exact || typeof s !== 'string' || !s) return s;
@@ -117,12 +149,18 @@ export function t(s) {
   if (out !== undefined) return out ?? s;
   const core = s.trim();
   const one = c => (c && /\p{L}{2}/u.test(c) ? lookup(c.replace(/[ \t]+/g, ' '), 0) : null);
-  let r = one(core);
+  const line = l => { const c = l.trim(), x = !c ? null : (exact.has(c) ? null : named(c)) ?? one(c) ?? joined(c, one); return x == null ? l : l.replace(c, () => x); };
+  let r = exact.has(core) ? one(core) : null;
+  // a name with a message in one of several lines (the tip of a step that failed)
+  if (r == null && core.includes('\n') && core.split('\n').some(l => named(l.trim()) != null)) r = core.split('\n').map(line).join('\n');
+  if (r == null) r = core.includes('\n') ? one(core) : named(core) ?? one(core);
   // a sign the program puts in front of a message ("⚠ " + error): the message itself is looked up
   if (r == null) { const m = /^([⚠✓✗ⓘ]\s+)([\s\S]+)$/u.exec(core); if (m) { const x = one(m[2]); if (x != null) r = m[1] + x; } }
+  // a key in brackets after a name ("Verrundung (F)"): the name is looked up
+  if (r == null) { const m = /^(.+\S) (\([A-Z0-9]\))$/u.exec(core); if (m) { const x = one(m[1]); if (x != null) r = x + ' ' + m[2]; } }
   // several lines put together by the program (a name above a hint): line by line
   if (r == null && core.includes('\n')) {
-    const lines = core.split('\n').map(l => { const c = l.trim(), x = one(c); return x == null ? l : l.replace(c, () => x); }).join('\n');
+    const lines = core.split('\n').map(line).join('\n');
     if (lines !== core) r = lines;
   }
   // lengths in inches ("Länge 0.5 in"): the dictionaries have the text with mm
@@ -130,6 +168,7 @@ export function t(s) {
     const mm = core.replace(/(\d) in(?![\p{L}\d])/gu, '$1 mm'), x = one(mm);
     if (x != null) r = x.replace(/(\d) mm(?![\p{L}\d])/gu, '$1 in');
   }
+  if (r == null) r = joined(core, one);
   out = r == null ? null : s.replace(core, () => r);
   if (cache.size > 20000) cache.clear();
   cache.set(s, out);
